@@ -49,7 +49,7 @@ void main() {
     expect(tester.getSize(find.byType(Dialog)).height, lessThanOrEqualTo(844));
   });
 
-  testWidgets('explains provider embed limits and offers the source link', (
+  testWidgets('shows a website fallback and offers the source link', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -60,7 +60,7 @@ void main() {
               onPressed: () => showLinkPreview(
                 context,
                 info: LinkPreviewInfo.fromUri(
-                  Uri.parse('https://example.com/portfolio'),
+                  Uri.parse('https://example.com/portfolio?token=private'),
                 ),
                 title: 'Portfolio link',
                 language: PortfolioLanguage.en,
@@ -76,12 +76,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Open link'), findsOneWidget);
+    expect(find.text('example.com'), findsOneWidget);
+    expect(
+      find.textContaining('https://example.com/portfolio'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('token=private'), findsNothing);
     expect(
       find.text(
-        'If the preview does not load, the provider may block embedding. Open the original link in a new tab.',
+        'Some websites block embedded previews. Open link to view the full page.',
       ),
       findsOneWidget,
     );
-    expect(find.byType(PlatformLinkPreview), findsOneWidget);
+    expect(find.byType(PlatformLinkPreview), findsNothing);
   });
 }

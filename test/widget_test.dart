@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wryck_porto/main.dart';
 import 'package:wryck_porto/widgets/neumorphic_controls.dart';
@@ -22,6 +23,54 @@ void main() {
     expect(scrollable.height, viewport.height);
     expect(find.byType(Scrollbar), findsNothing);
     expect(find.text('PROFIL PERSONAL  /  2026'), findsOneWidget);
+  });
+
+  testWidgets('profile shows the email address as the copy action', (
+    tester,
+  ) async {
+    String? copiedText;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copiedText = (call.arguments as Map)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('m.varianwarrick04@gmail.com'), findsOneWidget);
+    expect(find.byKey(const ValueKey('copy-profile-email')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('copy-profile-email')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(copiedText, 'm.varianwarrick04@gmail.com');
+    expect(find.text('Email disalin ke clipboard.'), findsOneWidget);
+  });
+
+  testWidgets('profile quote bubble rotates quotes automatically', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('profile-quote-bubble')), findsOneWidget);
+    expect(
+      find.text('Langkah kecil hari ini membangun karya besar esok.'),
+      findsOneWidget,
+    );
+
+    await tester.pump(const Duration(seconds: 8));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Terus belajar, terus bertumbuh.'), findsOneWidget);
   });
 
   testWidgets('system theme follows platform brightness and allows overrides', (

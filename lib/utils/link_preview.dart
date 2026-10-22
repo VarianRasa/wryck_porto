@@ -97,7 +97,12 @@ class LinkPreviewInfo {
     if (mediaKind == PortfolioMediaKind.document) {
       return _preview(sourceUri, LinkPreviewType.document);
     }
-    return _preview(sourceUri, LinkPreviewType.website);
+    return LinkPreviewInfo._(
+      sourceUri: sourceUri,
+      type: LinkPreviewType.website,
+      embedUri: null,
+      canOpenExternally: true,
+    );
   }
 
   final Uri sourceUri;

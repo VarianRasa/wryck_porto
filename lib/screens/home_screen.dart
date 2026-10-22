@@ -13,6 +13,7 @@ import '../widgets/link_preview_dialog.dart';
 import '../widgets/neumorphic_controls.dart';
 import '../widgets/neumorphic_surface.dart';
 import '../widgets/portfolio_section_view.dart';
+import '../widgets/profile_quote_bubble.dart';
 import '../widgets/section_heading.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -53,13 +54,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _copyEmail() async {
-    final email =
-        _contactAction('Email')?.value ?? 'm.varianwarrick04@gmail.com';
+    final email = _email;
     await Clipboard.setData(ClipboardData(text: email));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('Email disalin ke clipboard.'),
+        content: Text(
+          _language == PortfolioLanguage.en
+              ? 'Email copied to clipboard.'
+              : 'Email disalin ke clipboard.',
+        ),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(MoruRadius.control),
@@ -67,6 +71,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
+  String get _email =>
+      (_contactAction('Email')?.value ?? 'm.varianwarrick04@gmail.com')
+          .replaceFirst(RegExp(r'^mailto:'), '')
+          .trim();
 
   Future<void> _openCv() async {
     await _showExternalPreview(
@@ -279,6 +288,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: MoruSpacing.lg),
           _HeroSection(
             portraitKey: _heroPortraitKey,
+            email: _email,
             title: _profileEntry.titleFor(_language),
             headline: _headline,
             summary: _summary,
@@ -541,6 +551,7 @@ class _ProfileTabButton extends StatelessWidget {
 class _HeroSection extends StatelessWidget {
   const _HeroSection({
     required this.portraitKey,
+    required this.email,
     required this.title,
     required this.headline,
     required this.summary,
@@ -556,6 +567,7 @@ class _HeroSection extends StatelessWidget {
   });
 
   final GlobalKey portraitKey;
+  final String email;
   final String title;
   final String headline;
   final String summary;
@@ -589,6 +601,7 @@ class _HeroSection extends StatelessWidget {
             ),
             child: _ProfileDetails(
               title: title,
+              email: email,
               headline: headline,
               summary: summary,
               language: language,
@@ -692,6 +705,15 @@ class _ProfileCover extends StatelessWidget {
             bottom: 0,
             child: _HeroPortrait(key: portraitKey, size: 112),
           ),
+          Positioned(
+            left: 150,
+            right: 20,
+            top: 48,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: ProfileQuoteBubble(language: language),
+            ),
+          ),
         ],
       ),
     );
@@ -701,6 +723,7 @@ class _ProfileCover extends StatelessWidget {
 class _ProfileDetails extends StatelessWidget {
   const _ProfileDetails({
     required this.title,
+    required this.email,
     required this.headline,
     required this.summary,
     required this.language,
@@ -715,6 +738,7 @@ class _ProfileDetails extends StatelessWidget {
   });
 
   final String title;
+  final String email;
   final String headline;
   final String summary;
   final PortfolioLanguage language;
@@ -802,12 +826,27 @@ class _ProfileDetails extends StatelessWidget {
               icon: const Icon(Icons.link_rounded, size: 17),
               label: const Text('LinkedIn'),
             ),
-            IconButton(
-              tooltip: language == PortfolioLanguage.en
+            Tooltip(
+              message: language == PortfolioLanguage.en
                   ? 'Copy email address'
                   : 'Salin alamat email',
-              onPressed: onCopyEmail,
-              icon: const Icon(Icons.content_copy_rounded, size: 18),
+              child: OutlinedButton.icon(
+                key: const ValueKey('copy-profile-email'),
+                onPressed: onCopyEmail,
+                icon: const Icon(Icons.content_copy_rounded, size: 16),
+                label: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: (MediaQuery.sizeOf(context).width * 0.42)
+                        .clamp(120.0, 260.0)
+                        .toDouble(),
+                  ),
+                  child: Text(
+                    email,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
             ),
             TextButton.icon(
               onPressed: onViewProfile,

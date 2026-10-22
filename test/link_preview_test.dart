@@ -83,6 +83,16 @@ void main() {
       expect(preview.canOpenExternally, isTrue);
     });
 
+    test('uses a visible fallback for sites that block iframe previews', () {
+      final preview = LinkPreviewInfo.fromUri(
+        Uri.parse('https://www.linkedin.com/in/muhammad-varian-warrick/'),
+      );
+
+      expect(preview.type, LinkPreviewType.website);
+      expect(preview.embedUri, isNull);
+      expect(preview.canOpenExternally, isTrue);
+    });
+
     test('does not forward ordinary query strings to a third-party viewer', () {
       final source = Uri.parse(
         'https://files.example.com/brief.docx?download=1',

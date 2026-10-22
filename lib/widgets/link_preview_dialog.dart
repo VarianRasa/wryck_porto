@@ -58,7 +58,12 @@ class _LinkPreviewDialog extends StatelessWidget {
     final isNarrow = MediaQuery.sizeOf(context).width < MoruBreakpoint.expanded;
     final theme = Theme.of(context);
     final background = theme.colorScheme.surface;
-    final message = info.canEmbed
+    final isWebsiteFallback = info.type == LinkPreviewType.website;
+    final message = isWebsiteFallback
+        ? (isEnglish
+              ? 'Some websites block embedded previews. Open link to view the full page.'
+              : 'Sebagian situs memblokir pratinjau tertanam. Buka link untuk melihat halaman.')
+        : info.canEmbed
         ? (isEnglish
               ? 'If the preview does not load, the provider may block embedding. Open the original link in a new tab.'
               : 'Jika pratinjau tidak tampil, provider mungkin memblokir embed. Buka link asli di tab baru.')
@@ -128,6 +133,12 @@ class _LinkPreviewDialog extends StatelessWidget {
                         title: title,
                         backgroundColor: background,
                       )
+                    : isWebsiteFallback
+                    ? _WebsitePreviewCard(
+                        info: info,
+                        title: title,
+                        language: language,
+                      )
                     : PointerInterceptor(
                         child: Center(
                           child: Padding(
@@ -157,6 +168,88 @@ class _LinkPreviewDialog extends StatelessWidget {
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WebsitePreviewCard extends StatelessWidget {
+  const _WebsitePreviewCard({
+    required this.info,
+    required this.title,
+    required this.language,
+  });
+
+  final LinkPreviewInfo info;
+  final String title;
+  final PortfolioLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isEnglish = language == PortfolioLanguage.en;
+    final sourceUri = info.sourceUri;
+    final displayUri = Uri(
+      scheme: sourceUri.scheme,
+      host: sourceUri.host,
+      port: sourceUri.hasPort ? sourceUri.port : null,
+      path: sourceUri.path,
+    );
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Container(
+          margin: const EdgeInsets.all(MoruSpacing.lg),
+          padding: const EdgeInsets.all(MoruSpacing.xl),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(MoruRadius.feature),
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.language_rounded,
+                size: 30,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(height: MoruSpacing.md),
+              Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleLarge,
+              ),
+              const SizedBox(height: MoruSpacing.sm),
+              Text(
+                info.sourceUri.host,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: MoruSpacing.xs),
+              Text(
+                displayUri.toString(),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: MoruSpacing.md),
+              Text(
+                isEnglish
+                    ? 'The destination may prevent its page from appearing inside another site.'
+                    : 'Situs tujuan mungkin mencegah halamannya tampil di dalam situs lain.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

@@ -6,7 +6,7 @@
     "rules": "firebase/storage.rules"
   },
   "hosting": {
-    "site": "wryck-porto",
+    "site": "varianwarrick",
     "public": "build/web",
     "ignore": [
       "firebase.json",
