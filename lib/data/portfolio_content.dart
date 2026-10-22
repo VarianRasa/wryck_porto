@@ -88,6 +88,11 @@ final portfolioSections = <PortfolioSection>[
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
+      'wryck-porto',
+      'varian-canvas',
+      'var-lifeos',
+      'warrieck-timer',
+      'warrieck-studio',
     ],
   ),
   const PortfolioSection(
@@ -104,8 +109,8 @@ final portfolioSections = <PortfolioSection>[
   ),
   const PortfolioSection(
     id: 'extra',
-    title: 'EXTRA QUALIFICATION',
-    titleEn: 'EXTRA QUALIFICATION',
+    title: 'TOOLKIT / KUALIFIKASI TAMBAHAN',
+    titleEn: 'TOOLKIT / ADDITIONAL QUALIFICATIONS',
     entrySlugs: ['tools', 'languages'],
   ),
 ];
@@ -114,6 +119,11 @@ const featuredProjectSlugs = [
   'smart-employee-jsc-redesign',
   'data-warehouse-olap',
   'necliv-application',
+  'wryck-porto',
+  'varian-canvas',
+  'var-lifeos',
+  'warrieck-timer',
+  'warrieck-studio',
 ];
 
 const projectFilters = <ProjectFilter>[
@@ -125,6 +135,11 @@ const projectFilters = <ProjectFilter>[
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
+      'wryck-porto',
+      'varian-canvas',
+      'var-lifeos',
+      'warrieck-timer',
+      'warrieck-studio',
     ],
   ),
   ProjectFilter(
@@ -134,6 +149,8 @@ const projectFilters = <ProjectFilter>[
       'chemtwist-application-ui',
       'necliv-application',
       'smart-employee-jsc-redesign',
+      'wryck-porto',
+      'varian-canvas',
     ],
   ),
   ProjectFilter(
@@ -144,12 +161,30 @@ const projectFilters = <ProjectFilter>[
   ProjectFilter(
     id: 'mobile-web',
     label: 'Mobile/Web',
-    projectSlugs: ['chemtwist-application-ui', 'necliv-application'],
+    projectSlugs: [
+      'chemtwist-application-ui',
+      'necliv-application',
+      'wryck-porto',
+      'varian-canvas',
+      'var-lifeos',
+      'warrieck-timer',
+      'warrieck-studio',
+    ],
   ),
   ProjectFilter(
     id: 'internship',
     label: 'Internship',
     projectSlugs: ['smart-employee-jsc-redesign'],
+  ),
+  ProjectFilter(
+    id: 'fitness',
+    label: 'Fitness',
+    projectSlugs: ['warrieck-timer'],
+  ),
+  ProjectFilter(
+    id: 'creative-tools',
+    label: 'Creative Tools',
+    projectSlugs: ['warrieck-studio'],
   ),
 ];
 
@@ -647,6 +682,294 @@ final portfolioEntries = <PortfolioEntry>[
       'The listed language skills are Indonesian at native level and English at basic level.',
     ],
     tags: const ['Indonesia', 'English'],
+  ),
+  PortfolioEntry(
+    slug: 'wryck-porto',
+    kind: PortfolioEntryKind.project,
+    title: 'Wryck Porto',
+    titleEn: 'Wryck Portfolio',
+    subtitle: 'Personal Portfolio | Flutter Web',
+    subtitleEn: 'Personal Portfolio | Flutter Web',
+    summary:
+        'Membangun portofolio web interaktif dengan Flutter untuk menampilkan pengalaman, kemampuan, dan proyek dalam satu pengalaman yang mudah dijelajahi.',
+    summaryEn:
+        'Built an interactive Flutter web portfolio that presents experience, skills, and projects in one easy-to-navigate experience.',
+    bullets: const [
+      'Menyusun Featured Projects, pencarian, filter proyek, dan tautan detail yang mudah dibagikan.',
+      'Menyediakan pilihan Bahasa Indonesia dan Inggris serta tema terang dan gelap.',
+      'Membangun panel admin untuk memperbarui konten portofolio dan lampiran media.',
+    ],
+    bulletsEn: const [
+      'Added Featured Projects, project search and filters, and shareable project detail links.',
+      'Provided Indonesian and English content with light and dark themes.',
+      'Built an admin panel for updating portfolio content and media attachments.',
+    ],
+    detailParagraphs: const [
+      'Portofolio ini menyatukan profil, pengalaman, dan proyek ke dalam situs Flutter Web yang dapat diperbarui melalui panel admin.',
+      'Fitur pencarian, filter, navigasi detail, pratinjau tautan, dan pilihan bahasa membantu perekrut menemukan informasi yang relevan dengan cepat.',
+    ],
+    detailParagraphsEn: const [
+      'This portfolio brings profile, experience, and projects together in a Flutter Web site with content managed through an admin panel.',
+      'Search, filters, detail navigation, link previews, and language selection help recruiters find relevant information quickly.',
+    ],
+    categories: const ['Web', 'UI/UX'],
+    outcomes: const [
+      'Informasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.',
+      'Konten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.',
+    ],
+    learnings: const [
+      'Mengelola konten portofolio melalui backend Firebase.',
+      'Membangun navigasi dan kontrol responsif untuk pengalaman Flutter Web.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Portfolio',
+        url: 'https://wryck-porto.web.app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'GitHub Repository',
+        url: 'https://github.com/VarianRasa/wryck_porto',
+      ),
+    ],
+    tags: const ['Flutter', 'Dart', 'Firebase', 'Portfolio', 'Responsive Web'],
+  ),
+  PortfolioEntry(
+    slug: 'varian-canvas',
+    kind: PortfolioEntryKind.project,
+    title: 'Varian',
+    titleEn: 'Varian',
+    subtitle: 'Creative Canvas & Collaboration | Flutter',
+    subtitleEn: 'Creative Canvas & Collaboration | Flutter',
+    summary:
+        'Aplikasi canvas kreatif untuk menyusun ide dan media dalam satu ruang kerja, dengan fitur kolaborasi serta alur local-first.',
+    summaryEn:
+        'A creative canvas for organizing ideas and media in one workspace, with collaboration features and local-first workflows.',
+    bullets: const [
+      'Menggabungkan canvas interaktif, Capture Inbox, dan dukungan media seperti gambar, video, dokumen, serta model GLB.',
+      'Mendukung kolaborasi workspace, komentar, berbagi snapshot, dan kontrol akses berbasis peran.',
+      'Mengintegrasikan alur AI untuk pembuatan gambar, video, dan model 3D melalui worker asinkron.',
+    ],
+    bulletsEn: const [
+      'Combines an interactive canvas, Capture Inbox, and media support for images, video, documents, and GLB models.',
+      'Supports workspace collaboration, comments, snapshot sharing, and role-based access controls.',
+      'Integrates AI image, video, and 3D generation through asynchronous workers.',
+    ],
+    detailParagraphs: const [
+      'Varian adalah aplikasi Flutter untuk mengumpulkan dan mengolah ide visual dalam canvas. Konten dapat disimpan secara lokal, sementara sinkronisasi dan kolaborasi cloud tersedia melalui backend yang dikonfigurasi.',
+      'Arsitektur fiturnya mencakup penyimpanan artefak, autentikasi, kontrol akses, dan worker untuk pekerjaan generasi 3D yang berjalan secara asinkron.',
+    ],
+    detailParagraphsEn: const [
+      'Varian is a Flutter application for collecting and shaping visual ideas on a canvas. Content works locally, with cloud sync and collaboration available through its configured backend.',
+      'Its feature architecture includes artifact storage, authentication, access controls, and workers for asynchronous 3D generation tasks.',
+    ],
+    categories: const ['Mobile/Web', 'UI/UX', 'Creative Tools'],
+    outcomes: const [
+      'Satu workspace canvas mendukung alur kerja ide, media, dan kolaborasi.',
+      'Pekerjaan generasi 3D diproses secara asinkron dan hasil GLB dapat dimasukkan kembali ke canvas.',
+    ],
+    learnings: const [
+      'Merancang aplikasi lintas platform Flutter dengan alur local-first.',
+      'Menghubungkan fitur UI dengan layanan autentikasi, penyimpanan, dan worker asinkron.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'GitHub Repository',
+        url: 'https://github.com/VarianRasa/varian',
+      ),
+    ],
+    tags: const [
+      'Flutter',
+      'Dart',
+      'Supabase',
+      'Canvas',
+      'Collaboration',
+      'AI 3D',
+    ],
+  ),
+  PortfolioEntry(
+    slug: 'var-lifeos',
+    kind: PortfolioEntryKind.project,
+    title: 'Var LifeOS',
+    titleEn: 'Var LifeOS',
+    subtitle: 'Local-first Productivity App | Flutter',
+    subtitleEn: 'Local-first Productivity App | Flutter',
+    summary:
+        'Aplikasi produktivitas yang menjadikan kalender sebagai pusat untuk mengelola tugas, rencana, kebiasaan, dan catatan melalui mindmap harian.',
+    summaryEn:
+        'A productivity app centered on a calendar, connecting tasks, plans, habits, and notes through a mindmap for each day.',
+    bullets: const [
+      'Menghubungkan tampilan kalender Month, Week, dan Agenda dengan canvas mindmap per hari.',
+      'Mendukung node tugas, kanban, rencana, catatan, kebiasaan, tujuan, dan tautan lintas hari.',
+      'Mengutamakan penyimpanan lokal dan penggunaan offline dengan sinkronisasi/backup opsional.',
+    ],
+    bulletsEn: const [
+      'Connects Month, Week, and Agenda calendar views to a per-day mindmap canvas.',
+      'Supports task, kanban, plan, note, habit, goal, and cross-day link nodes.',
+      'Prioritizes local storage and offline use, with optional sync and backup.',
+    ],
+    detailParagraphs: const [
+      'Var LifeOS mengubah kalender harian menjadi ruang kerja yang dapat disusun sesuai kebutuhan. Pengguna dapat berpindah dari ringkasan kalender ke mindmap hari tertentu dan menghubungkan item antarhari.',
+      'Aplikasi dirancang local-first agar fitur utama tetap dapat digunakan offline; sinkronisasi HTTP menjadi lapisan opsional.',
+    ],
+    detailParagraphsEn: const [
+      'Var LifeOS turns each day on the calendar into a configurable workspace. Users can move from calendar summaries to a day mindmap and connect items across dates.',
+      'The app is designed local-first so core workflows remain available offline, with HTTP sync as an optional layer.',
+    ],
+    categories: const ['Mobile/Web', 'Productivity'],
+    outcomes: const [
+      'Kalender, agenda, dan mindmap harian terhubung dalam satu alur navigasi.',
+      'Fitur produktivitas inti tetap tersedia dengan penyimpanan lokal saat offline.',
+    ],
+    learnings: const [
+      'Menyusun model data produktivitas berbasis node dan relasi antarhari.',
+      'Memisahkan penyimpanan lokal dari adapter sinkronisasi opsional.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://var-lifeos.web.app/app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'GitHub Repository',
+        url: 'https://github.com/VarianRasa/var-lifeos',
+      ),
+    ],
+    tags: const [
+      'Flutter',
+      'Dart',
+      'Riverpod',
+      'Sembast',
+      'Local-first',
+      'Mindmap',
+    ],
+  ),
+  PortfolioEntry(
+    slug: 'warrieck-timer',
+    kind: PortfolioEntryKind.project,
+    title: 'Warrieck Timer',
+    titleEn: 'Warrieck Timer',
+    subtitle: 'Workout Timer | AMRAP · For Time · Tabata · EMOM',
+    subtitleEn: 'Workout Timer | AMRAP · For Time · Tabata · EMOM',
+    summary:
+        'Timer latihan yang membantu menjaga ritme workout, dari AMRAP dan For Time hingga Tabata dan EMOM, dengan rutinitas personal serta riwayat sesi.',
+    summaryEn:
+        'A workout timer for structured sessions, supporting AMRAP, For Time, Tabata, and EMOM, with personal routines and session history.',
+    bullets: const [
+      'Mendukung beberapa format latihan interval dan berbasis waktu dalam satu aplikasi.',
+      'Memungkinkan pengguna menyimpan rutinitas workout personal.',
+      'Menyediakan riwayat sesi untuk meninjau latihan yang sudah dilakukan.',
+    ],
+    bulletsEn: const [
+      'Supports multiple interval- and time-based workout formats in one app.',
+      'Lets users save personal workout routines.',
+      'Keeps session history so users can review completed workouts.',
+    ],
+    detailParagraphs: const [
+      'Warrieck Timer dirancang untuk membuat sesi latihan lebih terstruktur tanpa perlu merakit timer untuk setiap format secara terpisah.',
+      'Pilihan AMRAP, For Time, Tabata, dan EMOM, ditambah rutinitas personal serta riwayat sesi, menjadikannya alat latihan yang dapat digunakan berulang kali.',
+    ],
+    detailParagraphsEn: const [
+      'Warrieck Timer is designed to make workouts more structured without setting up a separate timer for each format.',
+      'AMRAP, For Time, Tabata, and EMOM modes, along with personal routines and session history, make it useful across repeated training sessions.',
+    ],
+    categories: const ['Fitness', 'Mobile/Web'],
+    outcomes: const [
+      'Berbagai format latihan waktu tersedia dalam satu alur penggunaan.',
+      'Rutinitas dan riwayat sesi mendukung penggunaan yang berulang dan personal.',
+    ],
+    learnings: const [
+      'Merancang alur timer yang sesuai untuk beberapa format latihan.',
+      'Menghubungkan rutinitas personal dengan pencatatan riwayat sesi.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Warrieck Timer Preview',
+        url:
+            'https://github.com/VarianRasa/VarianRasa/raw/master/assets/project-timer.gif',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Open App',
+        url: 'https://warrieck-timer.web.app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Project Notes in GitHub README',
+        url: 'https://github.com/VarianRasa/VarianRasa#selected-work',
+      ),
+    ],
+    tags: const ['Fitness', 'AMRAP', 'For Time', 'Tabata', 'EMOM', 'Workout'],
+  ),
+  PortfolioEntry(
+    slug: 'warrieck-studio',
+    kind: PortfolioEntryKind.project,
+    title: 'Warrieck Studio',
+    titleEn: 'Warrieck Studio',
+    subtitle: 'Photo & Video Editing | Upload · Refine · Share',
+    subtitleEn: 'Photo & Video Editing | Upload · Refine · Share',
+    summary:
+        'Studio web untuk mengunggah foto dan video, menyempurnakan tampilannya, lalu membagikannya lewat tautan publik.',
+    summaryEn:
+        'A web studio for uploading photos and videos, refining their appearance, and sharing them through public links.',
+    bullets: const [
+      'Mendukung penyesuaian rotasi, flip, crop, dan posisi media.',
+      'Menyediakan kontrol warna untuk menyempurnakan hasil foto dan video.',
+      'Menerbitkan hasil sebagai tautan publik agar mudah dibagikan.',
+    ],
+    bulletsEn: const [
+      'Supports rotation, flipping, crop, and media positioning adjustments.',
+      'Provides color controls to refine photo and video output.',
+      'Publishes the result as a public link for easy sharing.',
+    ],
+    detailParagraphs: const [
+      'Warrieck Studio menyatukan proses unggah, penyesuaian media, dan berbagi dalam satu alur web.',
+      'Pengguna dapat mengatur orientasi, crop, posisi, dan warna sebelum menerbitkan tautan publik, sehingga hasilnya siap dibagikan tanpa perlu mengirim file mentah.',
+    ],
+    detailParagraphsEn: const [
+      'Warrieck Studio brings media upload, editing adjustments, and sharing into one web workflow.',
+      'Users can adjust orientation, crop, position, and color before publishing a public link, making the result easy to share without sending the raw file.',
+    ],
+    categories: const ['Creative Tools', 'Mobile/Web'],
+    outcomes: const [
+      'Alur edit dan berbagi media tersedia dalam satu aplikasi web.',
+      'Tautan publik memudahkan hasil akhir dibagikan kepada orang lain.',
+    ],
+    learnings: const [
+      'Merancang alur media dari unggah hingga publikasi.',
+      'Menyediakan kontrol edit yang relevan tanpa membebani proses berbagi.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Warrieck Studio Preview',
+        url:
+            'https://github.com/VarianRasa/VarianRasa/raw/master/assets/project-studio.gif',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Open App',
+        url: 'https://warrieck-c7d03.web.app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Project Notes in GitHub README',
+        url: 'https://github.com/VarianRasa/VarianRasa#selected-work',
+      ),
+    ],
+    tags: const [
+      'Creative Tools',
+      'Photo Editing',
+      'Video Editing',
+      'Crop',
+      'Color Controls',
+      'Public Sharing',
+    ],
   ),
 ];
 

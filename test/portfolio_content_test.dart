@@ -50,6 +50,22 @@ void main() {
     }
   });
 
+  test('featured projects include new repos and retain existing projects', () {
+    expect(
+      featuredProjectSlugs,
+      containsAll([
+        'smart-employee-jsc-redesign',
+        'data-warehouse-olap',
+        'necliv-application',
+        'wryck-porto',
+        'varian-canvas',
+        'var-lifeos',
+        'warrieck-timer',
+        'warrieck-studio',
+      ]),
+    );
+  });
+
   test('content matches the current CV facts', () {
     final profile = portfolioEntryBySlug['profile']!;
     final education = portfolioEntryBySlug['upnvj-information-system']!;

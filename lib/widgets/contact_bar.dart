@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/portfolio_models.dart';
+import '../theme/moru_tokens.dart';
 import 'external_action_link.dart';
 
 class ContactBar extends StatelessWidget {
@@ -17,8 +18,8 @@ class ContactBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(
       alignment: alignment,
-      spacing: 10,
-      runSpacing: 6,
+      spacing: MoruSpacing.md,
+      runSpacing: MoruSpacing.sm,
       children: [
         for (final action in actions)
           ConstrainedBox(

@@ -4,12 +4,13 @@ Flutter web portfolio based on Muhammad Varian Warrick's CV.
 
 ## Highlights
 
-- CV-like document layout with responsive web polish.
-- Full detail pages for profile, education, internship, projects, skills, tools, and language.
+- Home tabs show skills (currently exploring, capabilities, certifications, and qualifications), projects, about (approach and education), and career (internship and volunteering).
+- Tab changes return the shared page scroll to the top; the side panel keeps project search, filters, locale, theme, and navigation controls.
 - Featured projects, project search, project filters, and readable project deep links.
 - Side control panel for table of contents, ID/EN language toggle, search, filters, theme, and actions.
-- Light and dark document themes.
+- Light and dark neumorphic themes with a muted blue-gray palette and teal accents.
 - Quick actions for copying email, opening LinkedIn, contacting by email, and opening the CV PDF.
+- Link attachments and CV links open responsive previews for Figma, PDFs, public documents, images, videos, and websites. Providers may block iframe embedding; the preview keeps an open-in-new-tab fallback.
 - `/admin` edit panel for updating homepage copy, section titles, CV entries,
   featured projects, currently-exploring items, media/link attachments, and
   contact/action links.
@@ -19,6 +20,17 @@ Flutter web portfolio based on Muhammad Varian Warrick's CV.
 ## Notes
 
 The CV PDF is available at `web/cv_muhammad_varian_warrick.pdf`.
+
+## Firebase Hosting Release
+
+Build into the Hosting public directory configured in `firebase.json` before deploying:
+
+```bash
+flutter build web --release --no-pub --output build/web
+firebase deploy --only hosting --project wryck-porto
+```
+
+Flutter's configured build directory can be changed with `flutter config --build-dir`, so verify it points to `build` (or pass the explicit output flag above) before deployment. Hosting deploys only the contents of the public directory.
 
 ## Firebase Setup
 

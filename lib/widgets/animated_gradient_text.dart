@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
+
 class AnimatedGradientText extends StatelessWidget {
   const AnimatedGradientText({
     super.key,
@@ -18,19 +20,15 @@ class AnimatedGradientText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors =
-        gradientColors ??
-        (theme.brightness == Brightness.dark
-            ? const [Color(0xff9aa8ff), Color(0xff5cc8d7)]
-            : const [Color(0xff3156b5), Color(0xff167b84)]);
+    final colors = MoruTokens.colorsFor(Theme.of(context).brightness);
+    final gradient = gradientColors ?? [colors.brandHover, colors.brand];
 
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (bounds) => LinearGradient(
         begin: Alignment.centerLeft,
         end: Alignment.centerRight,
-        colors: colors,
+        colors: gradient,
       ).createShader(bounds),
       child: Text(text, style: style, textAlign: textAlign),
     );

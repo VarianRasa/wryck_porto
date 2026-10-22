@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
 import 'motion.dart';
 
 class TiltCard extends StatefulWidget {
@@ -59,8 +60,8 @@ class _TiltCardState extends State<TiltCard> {
         });
       },
       child: TweenAnimationBuilder<double>(
-        duration: motionDuration(context, const Duration(milliseconds: 200)),
-        curve: Curves.easeOutCubic,
+        duration: motionDuration(context, MoruMotion.fast),
+        curve: MoruMotion.standard,
         tween: Tween<double>(begin: 0.0, end: isHovered ? 1.0 : 0.0),
         builder: (context, hoverAmount, _) {
           return Transform(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/portfolio_models.dart';
+import '../theme/moru_tokens.dart';
+import 'neumorphic_surface.dart';
 
 class PortfolioSectionView extends StatelessWidget {
   const PortfolioSectionView({
@@ -75,7 +77,10 @@ class _SectionIntro extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(top: 64, bottom: 20),
+      padding: const EdgeInsets.only(
+        top: MoruSpacing.xxxxl,
+        bottom: MoruSpacing.xl,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -106,7 +111,6 @@ class _SectionIntro extends StatelessWidget {
               style: theme.textTheme.displaySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.18),
                 fontWeight: FontWeight.w700,
-                fontSize: 34,
               ),
             ),
         ],
@@ -153,13 +157,11 @@ class _EditorialEntryState extends State<_EditorialEntry> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final accent = widget.entry.kind == PortfolioEntryKind.project
-        ? theme.colorScheme.primary
-        : theme.colorScheme.secondary;
+    final accent = theme.colorScheme.primary;
     final summary = widget.entry.summaryFor(widget.language);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: MoruSpacing.md),
       child: MouseRegion(
         onEnter: (_) => setState(() => _hovered = true),
         onExit: (_) => setState(() => _hovered = false),
@@ -168,20 +170,22 @@ class _EditorialEntryState extends State<_EditorialEntry> {
           color: Colors.transparent,
           child: InkWell(
             onTap: widget.onOpen,
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(14),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
-              decoration: BoxDecoration(
+              duration: MoruMotion.base,
+              padding: const EdgeInsets.all(MoruSpacing.lg),
+              decoration: NeumorphicTokens.decoration(
+                context,
+                radius: 14,
+                depth: _hovered ? 7 : 4,
+                showBorder: true,
                 color: _hovered
-                    ? accent.withValues(alpha: 0.07)
-                    : theme.colorScheme.surface.withValues(alpha: 0.45),
-                border: Border.all(
-                  color: _hovered
-                      ? accent.withValues(alpha: 0.5)
-                      : theme.dividerColor,
-                ),
-                borderRadius: BorderRadius.circular(4),
+                    ? Color.lerp(
+                        theme.scaffoldBackgroundColor,
+                        accent,
+                        theme.brightness == Brightness.dark ? 0.12 : 0.07,
+                      )
+                    : theme.scaffoldBackgroundColor,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +196,8 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                       children: [
                         LayoutBuilder(
                           builder: (context, constraints) {
-                            final narrow = constraints.maxWidth < 420;
+                            final narrow =
+                                constraints.maxWidth < MoruBreakpoint.medium;
                             final title = Text(
                               widget.entry.titleFor(widget.language),
                               style: theme.textTheme.titleMedium?.copyWith(
@@ -257,7 +262,7 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         if (widget.entry.tags.isNotEmpty) ...[
-                          const SizedBox(height: 12),
+                          const SizedBox(height: MoruSpacing.md),
                           Wrap(
                             spacing: 6,
                             runSpacing: 6,
@@ -265,9 +270,8 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                               for (final tag in widget.entry.tags.take(5))
                                 Text(
                                   '#${tag.replaceAll(' ', '')}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
+                                  style: theme.textTheme.labelSmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
-                                    fontSize: 11,
                                   ),
                                 ),
                             ],

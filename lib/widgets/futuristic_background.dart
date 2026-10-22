@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
+
 class FuturisticBackground extends StatelessWidget {
   const FuturisticBackground({super.key, required this.child});
 
@@ -8,6 +10,7 @@ class FuturisticBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = MoruTokens.colorsFor(theme.brightness);
     final isDark = theme.brightness == Brightness.dark;
 
     return Stack(
@@ -19,9 +22,7 @@ class FuturisticBackground extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: isDark
-                    ? [const Color(0xff121614), const Color(0xff0e1210)]
-                    : [const Color(0xfff1f0e8), const Color(0xffe9e8df)],
+                colors: [colors.surface, colors.canvas],
               ),
             ),
           ),
@@ -48,10 +49,8 @@ class FuturisticBackground extends StatelessWidget {
           child: IgnorePointer(
             child: CustomPaint(
               painter: _PaperGrainPainter(
-                lineColor: (isDark ? Colors.white : Colors.black).withValues(
-                  alpha: isDark ? 0.022 : 0.018,
-                ),
-                dotColor: theme.colorScheme.primary.withValues(alpha: 0.035),
+                lineColor: colors.border.withValues(alpha: 0.22),
+                dotColor: colors.brand.withValues(alpha: 0.035),
               ),
             ),
           ),

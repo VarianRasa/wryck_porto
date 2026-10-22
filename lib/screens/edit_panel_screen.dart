@@ -6,10 +6,13 @@ import 'package:flutter/material.dart';
 
 import '../controllers/portfolio_controller.dart';
 import '../models/portfolio_models.dart';
+import '../theme/moru_tokens.dart';
 import '../widgets/document_shell.dart';
 import '../widgets/entry_detail_view.dart';
 import '../widgets/glass_container.dart';
+import '../widgets/neumorphic_surface.dart';
 import '../widgets/section_heading.dart';
+import '../widgets/neumorphic_controls.dart';
 
 enum _EditPanelMode { page, entries, contact, messages }
 
@@ -680,7 +683,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
           behavior: SnackBarBehavior.floating,
           backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(MoruRadius.control),
           ),
         ),
       );
@@ -754,16 +757,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                       Navigator.of(context).pushReplacementNamed('/'),
                   icon: const Icon(Icons.arrow_back),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: MoruSpacing.sm),
                 Text(
                   'Edit Panel',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: MoruSpacing.xl),
             _LoginForm(
               emailController: _emailController,
               passwordController: _passwordController,
@@ -776,18 +777,19 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       );
     }
 
-    final isDesktop = MediaQuery.of(context).size.width > 1000;
+    final isDesktop = MediaQuery.sizeOf(context).width >= MoruBreakpoint.wide;
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Left Pane: Editor
             Container(
-              width: isDesktop ? 600 : MediaQuery.of(context).size.width,
+              width: isDesktop ? 600 : MediaQuery.sizeOf(context).width,
               decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
                 border: Border(
                   right: BorderSide(
                     color: Theme.of(
@@ -801,7 +803,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   _buildEditorHeader(context),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.all(MoruSpacing.xl),
                       child: _buildEditorForm(context),
                     ),
                   ),
@@ -813,19 +815,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             if (isDesktop)
               Expanded(
                 child: Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                  color: Theme.of(context).scaffoldBackgroundColor,
                   child: Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(
-                              color: Theme.of(
-                                context,
-                              ).dividerColor.withValues(alpha: 0.1),
-                            ),
-                          ),
+                        padding: const EdgeInsets.all(MoruSpacing.lg),
+                        decoration: NeumorphicTokens.decoration(
+                          context,
+                          radius: 0,
+                          depth: 2,
+                          showBorder: false,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -835,13 +834,15 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                               size: 18,
                               color: Theme.of(context).colorScheme.primary,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: MoruSpacing.sm),
                             Text(
                               'Live Preview',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
                             ),
                           ],
                         ),
@@ -849,10 +850,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                       Expanded(
                         child: SingleChildScrollView(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 40,
-                              vertical: 40,
-                            ),
+                            padding: const EdgeInsets.all(MoruSpacing.xxxl),
                             child: Center(
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(
@@ -910,24 +908,23 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       ];
 
       return GlassContainer(
-        padding: const EdgeInsets.all(28),
-        borderRadius: 18,
+        padding: const EdgeInsets.all(MoruSpacing.xxl),
+        borderRadius: MoruRadius.panel,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SectionHeading(title: 'CONTACT PREVIEW'),
-            const SizedBox(height: 16),
+            const SizedBox(height: MoruSpacing.lg),
             for (final row in contactRows) ...[
               Text(
                 row.$1,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: MoruSpacing.xs),
               Text(row.$2.isEmpty ? '-' : row.$2),
-              const SizedBox(height: 14),
+              const SizedBox(height: MoruSpacing.lg),
             ],
           ],
         ),
@@ -953,21 +950,19 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         : _profileSummaryController.text.trim();
 
     return GlassContainer(
-      padding: const EdgeInsets.all(28),
-      borderRadius: 18,
+      padding: const EdgeInsets.all(MoruSpacing.xxl),
+      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeading(title: 'HOMEPAGE PREVIEW'),
-          const SizedBox(height: 16),
+          const SizedBox(height: MoruSpacing.lg),
           Text(
             title.isEmpty ? 'Muhammad Varian Warrick' : title,
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w900,
-            ),
+            style: theme.textTheme.headlineMedium,
           ),
           if (subtitle.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: MoruSpacing.sm),
             Text(
               subtitle,
               style: theme.textTheme.titleMedium?.copyWith(
@@ -975,36 +970,26 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               ),
             ),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: MoruSpacing.lg),
           Text(
             summary.isEmpty ? 'Ringkasan profil akan tampil di sini.' : summary,
-            style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
+            style: theme.textTheme.bodyLarge,
           ),
-          const SizedBox(height: 24),
-          Text(
-            'Currently Exploring',
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: MoruSpacing.xl),
+          Text('Currently Exploring', style: theme.textTheme.titleSmall),
+          const SizedBox(height: MoruSpacing.sm),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: MoruSpacing.sm,
+            runSpacing: MoruSpacing.sm,
             children: [
-              for (final item in exploringItems) Chip(label: Text(item)),
+              for (final item in exploringItems) NeumorphicTag(label: item),
               if (exploringItems.isEmpty)
-                const Chip(label: Text('Belum ada item')),
+                const NeumorphicTag(label: 'Belum ada item'),
             ],
           ),
-          const SizedBox(height: 24),
-          Text(
-            'Featured Project Slugs',
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: MoruSpacing.xl),
+          Text('Featured Project Slugs', style: theme.textTheme.titleSmall),
+          const SizedBox(height: MoruSpacing.sm),
           Text(featuredSlugs.isEmpty ? '-' : featuredSlugs.join(', ')),
         ],
       ),
@@ -1033,14 +1018,15 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        border: Border(
-          bottom: BorderSide(
-            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
-          ),
-        ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: MoruSpacing.xl,
+        vertical: MoruSpacing.lg,
+      ),
+      decoration: NeumorphicTokens.decoration(
+        context,
+        radius: 0,
+        depth: 2,
+        showBorder: false,
       ),
       child: Column(
         children: [
@@ -1058,7 +1044,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 icon: const Icon(Icons.save_outlined, size: 18),
                 label: Text(saveLabel),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: MoruSpacing.sm),
               IconButton(
                 onPressed: _controller.isBusy
                     ? null
@@ -1068,7 +1054,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: MoruSpacing.lg),
           Align(
             alignment: Alignment.centerLeft,
             child: SingleChildScrollView(
@@ -1106,21 +1092,20 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ),
           ),
           if (_mode == _EditPanelMode.entries) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: MoruSpacing.lg),
             Row(
               children: [
                 Expanded(
                   child: DropdownButtonHideUnderline(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.surface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).dividerColor.withValues(alpha: 0.2),
-                        ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: MoruSpacing.md,
+                      ),
+                      decoration: NeumorphicTokens.decoration(
+                        context,
+                        radius: MoruRadius.control,
+                        depth: 2,
+                        inset: true,
                       ),
                       child: DropdownButton<String>(
                         value: _selectedSlug,
@@ -1149,14 +1134,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: MoruSpacing.sm),
                 IconButton.filledTonal(
                   onPressed: _createNewEntry,
                   icon: const Icon(Icons.add),
                   tooltip: 'Tambah Baru',
                 ),
                 if (_selectedSlug != 'profile') ...[
-                  const SizedBox(width: 8),
+                  const SizedBox(width: MoruSpacing.sm),
                   IconButton.filledTonal(
                     style: IconButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.error,
@@ -1186,8 +1171,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     final selectedSection = _selectedSection();
 
     return GlassContainer(
-      padding: const EdgeInsets.all(18),
-      borderRadius: 16,
+      padding: const EdgeInsets.all(MoruSpacing.lg),
+      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1198,19 +1183,19 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 color: theme.colorScheme.primary,
                 size: 18,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: MoruSpacing.sm),
               Text(
                 'Daftar Isi & Judul Section',
                 style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
                   color: theme.colorScheme.primary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           DropdownButtonFormField<String>(
             initialValue: selectedSection?.id,
+            isExpanded: true,
             decoration: const InputDecoration(labelText: 'Pilih bagian CV'),
             items: [
               for (final section in _controller.sections)
@@ -1227,7 +1212,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               });
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _sectionTitleController,
             decoration: const InputDecoration(
@@ -1235,7 +1220,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.title_rounded),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _sectionTitleEnController,
             decoration: const InputDecoration(
@@ -1243,7 +1228,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.translate_rounded),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           Align(
             alignment: Alignment.centerRight,
             child: FilledButton.tonalIcon(
@@ -1265,8 +1250,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     final theme = Theme.of(context);
 
     return GlassContainer(
-      padding: const EdgeInsets.all(18),
-      borderRadius: 16,
+      padding: const EdgeInsets.all(MoruSpacing.lg),
+      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1277,17 +1262,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 color: theme.colorScheme.primary,
                 size: 18,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: MoruSpacing.sm),
               Text(
                 'Kontak & Action Links',
                 style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
                   color: theme.colorScheme.primary,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _contactLocationController,
             decoration: const InputDecoration(
@@ -1295,7 +1279,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.location_on_outlined),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _contactPhoneController,
             decoration: const InputDecoration(
@@ -1303,7 +1287,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.phone_outlined),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _contactEmailController,
             decoration: const InputDecoration(
@@ -1311,7 +1295,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.email_outlined),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _contactLinkedInController,
             decoration: const InputDecoration(
@@ -1319,7 +1303,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.work_outline),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           TextField(
             controller: _contactCvUriController,
             decoration: const InputDecoration(
@@ -1327,7 +1311,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               prefixIcon: Icon(Icons.picture_as_pdf_outlined),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: MoruSpacing.md),
           Align(
             alignment: Alignment.centerRight,
             child: FilledButton.tonalIcon(
@@ -1356,10 +1340,10 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _buildSectionTitleEditor(context),
-        const SizedBox(height: 24),
+        const SizedBox(height: MoruSpacing.xl),
         GlassContainer(
-          padding: const EdgeInsets.all(18),
-          borderRadius: 16,
+          padding: const EdgeInsets.all(MoruSpacing.lg),
+          borderRadius: MoruRadius.panel,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1370,17 +1354,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                     color: theme.colorScheme.primary,
                     size: 18,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: MoruSpacing.sm),
                   Text(
                     'Hero / Profil Homepage',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
                       color: theme.colorScheme.primary,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: MoruSpacing.lg),
               TextField(
                 controller: _profileTitleController,
                 decoration: const InputDecoration(
@@ -1388,7 +1371,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.badge_outlined),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _profileTitleEnController,
                 decoration: const InputDecoration(
@@ -1396,7 +1379,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.translate_rounded),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _profileSubtitleController,
                 decoration: const InputDecoration(
@@ -1404,7 +1387,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.short_text_rounded),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _profileSubtitleEnController,
                 decoration: const InputDecoration(
@@ -1412,7 +1395,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.translate_rounded),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _profileSummaryController,
                 maxLines: 5,
@@ -1422,7 +1405,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.notes_outlined),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _profileSummaryEnController,
                 maxLines: 5,
@@ -1435,10 +1418,10 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: MoruSpacing.xl),
         GlassContainer(
-          padding: const EdgeInsets.all(18),
-          borderRadius: 16,
+          padding: const EdgeInsets.all(MoruSpacing.lg),
+          borderRadius: MoruRadius.panel,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1449,17 +1432,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                     color: theme.colorScheme.primary,
                     size: 18,
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: MoruSpacing.sm),
                   Text(
                     'Sorotan Homepage',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
                       color: theme.colorScheme.primary,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: MoruSpacing.lg),
               TextField(
                 controller: _currentlyExploringController,
                 maxLines: 6,
@@ -1469,7 +1451,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.explore_outlined),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _featuredProjectsController,
                 maxLines: 5,
@@ -1479,7 +1461,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   prefixIcon: Icon(Icons.star_outline_rounded),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: MoruSpacing.sm),
               Text(
                 availableProjectSlugs.isEmpty
                     ? 'Belum ada project slug.'
@@ -1488,7 +1470,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: MoruSpacing.lg),
               Align(
                 alignment: Alignment.centerRight,
                 child: FilledButton.tonalIcon(
@@ -1512,8 +1494,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     final theme = Theme.of(context);
 
     return GlassContainer(
-      padding: const EdgeInsets.all(18),
-      borderRadius: 16,
+      padding: const EdgeInsets.all(MoruSpacing.lg),
+      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1524,26 +1506,25 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 color: theme.colorScheme.primary,
                 size: 18,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: MoruSpacing.sm),
               Expanded(
                 child: Text(
                   'Media, Dokumen & Link Detail',
                   style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
                     color: theme.colorScheme.primary,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: MoruSpacing.sm),
           Text(
             'Tambahkan gambar, GIF, video, dokumen, atau link untuk ditampilkan di halaman detail entry ini.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: MoruSpacing.lg),
           Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -1574,7 +1555,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ],
           ),
           if (!_controller.isFirebaseConfigured) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: MoruSpacing.md),
             Text(
               'Upload file membutuhkan Firebase aktif. Kamu tetap bisa menambahkan URL manual.',
               style: theme.textTheme.bodySmall?.copyWith(
@@ -1582,17 +1563,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               ),
             ),
           ],
-          const SizedBox(height: 16),
+          const SizedBox(height: MoruSpacing.lg),
           if (_mediaItems.isEmpty)
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.35,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: theme.dividerColor),
+              padding: const EdgeInsets.all(MoruSpacing.lg),
+              decoration: NeumorphicTokens.decoration(
+                context,
+                radius: MoruRadius.control,
+                depth: 2,
+                inset: true,
               ),
               child: Text(
                 'Belum ada media atau link untuk detail ini.',
@@ -1608,7 +1588,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 onEdit: () => _editMediaItem(i),
                 onDelete: () => _removeMediaItem(i),
               ),
-              if (i < _mediaItems.length - 1) const SizedBox(height: 10),
+              if (i < _mediaItems.length - 1)
+                const SizedBox(height: MoruSpacing.md),
             ],
         ],
       ),
@@ -1616,35 +1597,41 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   }
 
   Widget _buildEditorForm(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_controller.statusMessage != null)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            margin: const EdgeInsets.only(bottom: 24),
-            decoration: BoxDecoration(
+            padding: const EdgeInsets.symmetric(
+              horizontal: MoruSpacing.md,
+              vertical: MoruSpacing.sm,
+            ),
+            margin: const EdgeInsets.only(bottom: MoruSpacing.xl),
+            decoration: NeumorphicTokens.decoration(
+              context,
+              radius: MoruRadius.control,
+              depth: 2,
+              inset: true,
               color: Theme.of(context).colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               _controller.statusMessage!,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-                fontWeight: FontWeight.bold,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onPrimaryContainer,
               ),
             ),
           ),
 
         if (_mode == _EditPanelMode.page) ...[
           _buildPageSettingsForm(context),
-          const SizedBox(height: 100),
+          const SizedBox(height: MoruSpacing.xxxxl),
         ] else if (_mode == _EditPanelMode.contact) ...[
           _buildContactEditor(context),
-          const SizedBox(height: 100),
+          const SizedBox(height: MoruSpacing.xxxxl),
         ] else if (_mode == _EditPanelMode.messages) ...[
           const _MessagesList(),
-          const SizedBox(height: 100),
+          const SizedBox(height: MoruSpacing.xxxxl),
         ] else ...[
           SegmentedButton<PortfolioLanguage>(
             segments: const [
@@ -1654,7 +1641,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             selected: {_editLanguage},
             onSelectionChanged: (s) => setState(() => _editLanguage = s.first),
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: MoruSpacing.xxl),
 
           // Notion-style inputs
           _DocsInput(
@@ -1664,9 +1651,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             controller: _editLanguage == PortfolioLanguage.en
                 ? _titleEnController
                 : _titleController,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+            style: theme.textTheme.headlineMedium,
           ),
           _DocsInput(
             hint: _editLanguage == PortfolioLanguage.en
@@ -1680,7 +1665,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ),
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           if (_editLanguage == PortfolioLanguage.id) ...[
             Row(
               children: [
@@ -1689,7 +1674,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   size: 16,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: MoruSpacing.sm),
                 Expanded(
                   child: _DocsInput(
                     hint: 'Periode (misal: 2023 - 2024)',
@@ -1708,7 +1693,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   size: 16,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: MoruSpacing.sm),
                 Expanded(
                   child: _DocsInput(
                     hint: 'Lokasi',
@@ -1720,7 +1705,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: MoruSpacing.lg),
           ],
 
           _DocsInput(
@@ -1728,13 +1713,13 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             controller: _editLanguage == PortfolioLanguage.en
                 ? _summaryEnController
                 : _summaryController,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
+            style: theme.textTheme.bodyLarge,
             maxLines: null,
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           const Divider(),
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
 
           if (_editLanguage == PortfolioLanguage.id) ...[
             const SectionHeading(title: 'PREVIEW IMAGE PATH'),
@@ -1745,11 +1730,11 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 color: Theme.of(context).colorScheme.primary,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: MoruSpacing.xl),
           ],
 
           _buildMediaEditor(context),
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
 
           const SectionHeading(title: 'OVERVIEW / DETAIL PARAGRAPHS'),
           _DocsInput(
@@ -1758,13 +1743,11 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             controller: _editLanguage == PortfolioLanguage.en
                 ? _detailsEnController
                 : _detailsController,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(height: 1.6),
+            style: theme.textTheme.bodyMedium,
             maxLines: null,
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           const SectionHeading(title: 'BULLETS / NOTES'),
           _DocsInput(
             hint:
@@ -1772,15 +1755,13 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             controller: _editLanguage == PortfolioLanguage.en
                 ? _bulletsEnController
                 : _bulletsController,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(height: 1.6),
+            style: theme.textTheme.bodyMedium,
             maxLines: null,
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           const Divider(),
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
 
           const SectionHeading(title: 'TAGS & METADATA'),
           Row(
@@ -1790,12 +1771,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Tags (Satu per baris)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
+                      style: theme.textTheme.labelMedium,
                     ),
                     _DocsInput(
                       hint: 'Misal: Flutter\nDart',
@@ -1805,17 +1783,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   ],
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: MoruSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Categories (Satu per baris)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
+                      style: theme.textTheme.labelMedium,
                     ),
                     _DocsInput(
                       hint: 'Misal: Mobile\nWeb',
@@ -1828,7 +1803,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ],
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1836,12 +1811,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Outcomes (Satu per baris)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
+                      style: theme.textTheme.labelMedium,
                     ),
                     _DocsInput(
                       hint: 'Hasil proyek...',
@@ -1851,17 +1823,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   ],
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: MoruSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Learnings (Satu per baris)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
+                      style: theme.textTheme.labelMedium,
                     ),
                     _DocsInput(
                       hint: 'Hal yang dipelajari...',
@@ -1874,7 +1843,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             ],
           ),
 
-          const SizedBox(height: 100), // spacing
+          const SizedBox(height: MoruSpacing.xxxxl),
         ],
       ],
     );
@@ -1896,20 +1865,33 @@ class _DocsInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      style: style,
-      maxLines: maxLines,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: style?.copyWith(
-          color:
-              style?.color?.withValues(alpha: 0.3) ??
-              Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
+    return DecoratedBox(
+      decoration: NeumorphicTokens.decoration(
+        context,
+        radius: MoruRadius.control,
+        depth: 2,
+        inset: true,
+      ),
+      child: TextField(
+        controller: controller,
+        style: style,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: style?.copyWith(
+            color:
+                style?.color?.withValues(alpha: 0.3) ??
+                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
+          ),
+          border: InputBorder.none,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: MoruSpacing.sm,
+            horizontal: MoruSpacing.md,
+          ),
+          filled: true,
+          fillColor: Colors.transparent,
         ),
-        border: InputBorder.none,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(vertical: 8),
       ),
     );
   }
@@ -1930,11 +1912,11 @@ class _MediaEditorTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor),
+      padding: const EdgeInsets.all(MoruSpacing.md),
+      decoration: NeumorphicTokens.decoration(
+        context,
+        radius: MoruRadius.control,
+        depth: 3,
       ),
       child: Row(
         children: [
@@ -1943,7 +1925,7 @@ class _MediaEditorTile extends StatelessWidget {
             height: 38,
             decoration: BoxDecoration(
               color: theme.colorScheme.primary.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(MoruRadius.control),
             ),
             child: Icon(
               _mediaKindIcon(item.kind),
@@ -1951,7 +1933,7 @@ class _MediaEditorTile extends StatelessWidget {
               size: 20,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: MoruSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1960,11 +1942,9 @@ class _MediaEditorTile extends StatelessWidget {
                   item.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: theme.textTheme.titleMedium,
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: MoruSpacing.xs),
                 Text(
                   item.url,
                   maxLines: 1,
@@ -2058,6 +2038,11 @@ class _MediaItemDialogState extends State<_MediaItemDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(MoruRadius.floating),
+      ),
       title: Text(
         widget.initialItem == null
             ? 'Tambah Media / Link'
@@ -2087,7 +2072,7 @@ class _MediaItemDialogState extends State<_MediaItemDialog> {
                   setState(() => _kind = value);
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _titleController,
                 decoration: const InputDecoration(
@@ -2095,7 +2080,7 @@ class _MediaItemDialogState extends State<_MediaItemDialog> {
                   prefixIcon: Icon(Icons.title_rounded),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _urlController,
                 decoration: const InputDecoration(
@@ -2103,7 +2088,7 @@ class _MediaItemDialogState extends State<_MediaItemDialog> {
                   prefixIcon: Icon(Icons.link_rounded),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: MoruSpacing.md),
               TextField(
                 controller: _descriptionController,
                 maxLines: 3,
@@ -2158,8 +2143,9 @@ class _LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GlassContainer(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(MoruSpacing.xxl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -2170,45 +2156,45 @@ class _LoginForm extends StatelessWidget {
                 : 'Firebase belum dikonfigurasi. Login ini membuka local draft mode untuk mengedit isi CV di sesi berjalan.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           TextField(
             controller: emailController,
             decoration: InputDecoration(
               labelText: 'Email',
               prefixIcon: const Icon(Icons.email_outlined),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MoruRadius.control),
               ),
               filled: true,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: MoruSpacing.lg),
           TextField(
             controller: passwordController,
             decoration: InputDecoration(
               labelText: 'Password',
               prefixIcon: const Icon(Icons.lock_outline),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MoruRadius.control),
               ),
               filled: true,
             ),
             obscureText: true,
             onSubmitted: (_) => isBusy ? null : onSignIn(),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: MoruSpacing.xl),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: MoruSpacing.lg),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(MoruRadius.control),
               ),
             ),
             onPressed: isBusy ? null : onSignIn,
             icon: const Icon(Icons.login),
-            label: const Text(
+            label: Text(
               'Masuk dengan Email',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: theme.textTheme.labelLarge,
             ),
           ),
         ],
@@ -2226,7 +2212,7 @@ class _MessagesList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SectionHeading(title: 'PESAN MASUK'),
-        const SizedBox(height: 16),
+        const SizedBox(height: MoruSpacing.lg),
         StreamBuilder<QuerySnapshot>(
           stream: FirebaseFirestore.instance
               .collection('messages')
@@ -2245,7 +2231,7 @@ class _MessagesList extends StatelessWidget {
             if (docs.isEmpty) {
               return const Center(
                 child: Padding(
-                  padding: EdgeInsets.all(32.0),
+                  padding: EdgeInsets.all(MoruSpacing.xxl),
                   child: Text('Belum ada pesan masuk.'),
                 ),
               );
@@ -2255,7 +2241,8 @@ class _MessagesList extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: docs.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: MoruSpacing.sm),
               itemBuilder: (context, index) {
                 final doc = docs[index];
                 final data = doc.data() as Map<String, dynamic>;
@@ -2265,7 +2252,7 @@ class _MessagesList extends StatelessWidget {
                     : '';
 
                 return GlassContainer(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(MoruSpacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -2275,8 +2262,7 @@ class _MessagesList extends StatelessWidget {
                           Expanded(
                             child: Text(
                               data['name'] ?? 'Unknown',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.bold),
+                              style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ),
                           Text(
@@ -2292,7 +2278,7 @@ class _MessagesList extends StatelessWidget {
                       ),
                       if (data['email'] != null &&
                           data['email'].toString().isNotEmpty) ...[
-                        const SizedBox(height: 4),
+                        const SizedBox(height: MoruSpacing.xs),
                         Row(
                           children: [
                             Icon(
@@ -2300,7 +2286,7 @@ class _MessagesList extends StatelessWidget {
                               size: 14,
                               color: Theme.of(context).colorScheme.primary,
                             ),
-                            const SizedBox(width: 4),
+                            const SizedBox(width: MoruSpacing.xs),
                             Text(
                               data['email'],
                               style: Theme.of(context).textTheme.bodyMedium
@@ -2313,7 +2299,7 @@ class _MessagesList extends StatelessWidget {
                           ],
                         ),
                       ],
-                      const SizedBox(height: 12),
+                      const SizedBox(height: MoruSpacing.md),
                       Text(
                         data['message'] ?? '',
                         style: Theme.of(context).textTheme.bodyMedium,

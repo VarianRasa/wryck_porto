@@ -9,8 +9,13 @@ import '../data/portfolio_content.dart';
 import '../models/portfolio_models.dart';
 
 class PortfolioAuthUser {
-  const PortfolioAuthUser({required this.email, required this.isLocalDraft});
+  const PortfolioAuthUser({
+    required this.distinctId,
+    required this.email,
+    required this.isLocalDraft,
+  });
 
+  final String distinctId;
   final String email;
   final bool isLocalDraft;
 }
@@ -71,7 +76,11 @@ class DisabledPortfolioBackend implements PortfolioBackend {
       );
     }
 
-    return PortfolioAuthUser(email: email.trim(), isLocalDraft: true);
+    return PortfolioAuthUser(
+      distinctId: 'local-draft-${DateTime.now().microsecondsSinceEpoch}',
+      email: email.trim(),
+      isLocalDraft: true,
+    );
   }
 
   @override
@@ -160,7 +169,11 @@ class FirebasePortfolioBackend implements PortfolioBackend {
       return null;
     }
 
-    return PortfolioAuthUser(email: user!.email!, isLocalDraft: false);
+    return PortfolioAuthUser(
+      distinctId: user!.uid,
+      email: user.email!,
+      isLocalDraft: false,
+    );
   }
 
   @override
@@ -173,8 +186,16 @@ class FirebasePortfolioBackend implements PortfolioBackend {
         email: email.trim(),
         password: password,
       );
-      final userEmail = credential.user?.email ?? email.trim();
-      return PortfolioAuthUser(email: userEmail, isLocalDraft: false);
+      final signedInUser = credential.user;
+      if (signedInUser == null) {
+        throw const PortfolioBackendException('Pengguna tidak ditemukan.');
+      }
+      final userEmail = signedInUser.email ?? email.trim();
+      return PortfolioAuthUser(
+        distinctId: signedInUser.uid,
+        email: userEmail,
+        isLocalDraft: false,
+      );
     } on FirebaseAuthException catch (error) {
       throw PortfolioBackendException(error.message ?? error.code);
     }

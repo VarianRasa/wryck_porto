@@ -1,195 +1,233 @@
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
+
 class DocumentShell extends StatelessWidget {
   const DocumentShell({
     super.key,
     required this.child,
     this.sideNavigation,
     this.floatingSideNavigation,
+    this.onDismissNavigation,
+    this.scrollController,
+    this.onScrollOffset,
+    this.scrollIntroOverlay,
+    this.scrollIntroFactor = 0,
   });
 
   final Widget child;
   final Widget? sideNavigation;
   final Widget? floatingSideNavigation;
-
-  Future<void> _showNavigation(BuildContext context) async {
-    if (sideNavigation == null) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: const Color(0xff151515),
-      builder: (_) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-          child: sideNavigation!,
-        ),
-      ),
-    );
-  }
+  final VoidCallback? onDismissNavigation;
+  final ScrollController? scrollController;
+  final ValueChanged<double>? onScrollOffset;
+  final Widget? scrollIntroOverlay;
+  final double scrollIntroFactor;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isDesktop = constraints.maxWidth >= 1200;
-            final showSidebar = sideNavigation != null && isDesktop;
-            final content = _PageContent(child: child);
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isDesktop = constraints.maxWidth >= MoruBreakpoint.wide;
+          final isPanelOpen = sideNavigation != null;
+          final panelWidth = constraints.maxWidth < MoruBreakpoint.medium
+              ? constraints.maxWidth
+              : (constraints.maxWidth * 0.9)
+                    .clamp(0.0, isDesktop ? 420.0 : 460.0)
+                    .toDouble();
+          final reduceMotion = MediaQuery.disableAnimationsOf(context);
+          final content = _PageContent(
+            scrollController: scrollController,
+            onScrollOffset: onScrollOffset,
+            scrollIntroFactor: scrollIntroFactor,
+            child: child,
+          );
+          final page = Center(
+            child: ConstrainedBox(
+              key: const ValueKey('moru-outer-container'),
+              constraints: const BoxConstraints(
+                maxWidth: MoruBreakpoint.containerMax,
+              ),
+              child: content,
+            ),
+          );
 
-            if (showSidebar) {
-              return Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1440),
-                  child: Padding(
-                    padding: EdgeInsets.all(isDesktop ? 24 : 16),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(
-                          width: isDesktop ? 272 : 232,
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.only(bottom: 24),
-                            child: sideNavigation,
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              AnimatedPadding(
+                key: const ValueKey('panel-aware-page-padding'),
+                padding: EdgeInsets.only(
+                  right:
+                      constraints.maxWidth >= MoruBreakpoint.expanded &&
+                          isPanelOpen
+                      ? panelWidth
+                      : 0,
+                ),
+                duration: reduceMotion ? Duration.zero : MoruMotion.base,
+                curve: MoruMotion.standard,
+                child: page,
+              ),
+              if (isPanelOpen)
+                Positioned.fill(
+                  right: panelWidth,
+                  child: GestureDetector(
+                    onTap: onDismissNavigation,
+                    behavior: HitTestBehavior.opaque,
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ?scrollIntroOverlay,
+              if (floatingSideNavigation != null)
+                Positioned(
+                  right: MoruSpacing.lg,
+                  bottom: MoruSpacing.lg,
+                  child: floatingSideNavigation!,
+                ),
+              if (sideNavigation != null || floatingSideNavigation != null)
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: SizedBox(
+                    width: panelWidth,
+                    child: SafeArea(
+                      left: false,
+                      right: false,
+                      child: AnimatedSlide(
+                        offset: isPanelOpen ? Offset.zero : const Offset(1, 0),
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : MoruMotion.entrance,
+                        curve: MoruMotion.enter,
+                        child: AnimatedOpacity(
+                          opacity: isPanelOpen ? 1 : 0,
+                          duration: reduceMotion
+                              ? Duration.zero
+                              : MoruMotion.fast,
+                          curve: MoruMotion.standard,
+                          child: IgnorePointer(
+                            ignoring: !isPanelOpen,
+                            child: AnimatedSwitcher(
+                              duration: reduceMotion
+                                  ? Duration.zero
+                                  : MoruMotion.base,
+                              reverseDuration: reduceMotion
+                                  ? Duration.zero
+                                  : MoruMotion.fast,
+                              switchInCurve: MoruMotion.enter,
+                              switchOutCurve: MoruMotion.exit,
+                              transitionBuilder: (child, animation) {
+                                final content = SingleChildScrollView(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    MoruSpacing.xl,
+                                    MoruSpacing.xs,
+                                    MoruSpacing.xl,
+                                    MoruSpacing.xxl,
+                                  ),
+                                  child: child,
+                                );
+                                final faded = FadeTransition(
+                                  opacity: animation,
+                                  child: content,
+                                );
+                                if (reduceMotion) return faded;
+                                return SlideTransition(
+                                  position: Tween<Offset>(
+                                    begin: const Offset(0.045, 0),
+                                    end: Offset.zero,
+                                  ).animate(animation),
+                                  child: faded,
+                                );
+                              },
+                              child:
+                                  sideNavigation ??
+                                  const SizedBox.shrink(
+                                    key: ValueKey('closed-panel'),
+                                  ),
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 18),
-                        Expanded(child: content),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              );
-            }
-
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (sideNavigation != null && constraints.maxWidth >= 640)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                        child: sideNavigation!,
-                      ),
-                    if (sideNavigation != null && constraints.maxWidth < 640)
-                      _MobileTopBar(onMenu: () => _showNavigation(context)),
-                    Expanded(child: content),
-                  ],
-                ),
-                if (floatingSideNavigation != null)
-                  Positioned(
-                    right: 18,
-                    bottom: 18,
-                    child: floatingSideNavigation!,
-                  ),
-              ],
-            );
-          },
-        ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
 class _PageContent extends StatelessWidget {
-  const _PageContent({required this.child});
+  const _PageContent({
+    required this.child,
+    this.scrollController,
+    this.onScrollOffset,
+    this.scrollIntroFactor = 0,
+  });
 
   final Widget child;
+  final ScrollController? scrollController;
+  final ValueChanged<double>? onScrollOffset;
+  final double scrollIntroFactor;
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Theme.of(context).dividerColor),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isNarrow = constraints.maxWidth < 640;
-            final horizontalPadding = isNarrow ? 40.0 : 96.0;
-            final contentWidth = (constraints.maxWidth - horizontalPadding)
-                .clamp(0.0, 980.0)
-                .toDouble();
-            return SizedBox.expand(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  isNarrow ? 20 : 48,
-                  isNarrow ? 24 : 38,
-                  isNarrow ? 20 : 48,
-                  72,
-                ),
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: SizedBox(width: contentWidth, child: child),
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isNarrow = constraints.maxWidth < MoruBreakpoint.medium;
+        final horizontalPadding = isNarrow ? MoruSpacing.lg : MoruSpacing.xxl;
+        final contentWidth = (constraints.maxWidth - horizontalPadding * 2)
+            .clamp(0.0, MoruBreakpoint.readingMax)
+            .toDouble();
+        return SizedBox.expand(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              if (notification.depth == 0 &&
+                  (notification is ScrollUpdateNotification ||
+                      notification is ScrollEndNotification ||
+                      notification is OverscrollNotification)) {
+                final pixels = notification.metrics.pixels;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (context.mounted) onScrollOffset?.call(pixels);
+                });
+              }
+              return false;
+            },
+            child: SingleChildScrollView(
+              key: const ValueKey('portfolio-scroll-view'),
+              controller: scrollController,
+              padding: EdgeInsets.fromLTRB(
+                isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
+                isNarrow ? MoruSpacing.xl : MoruSpacing.xxl,
+                isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
+                MoruSpacing.xxxxl,
               ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _MobileTopBar extends StatelessWidget {
-  const _MobileTopBar({required this.onMenu});
-
-  final VoidCallback onMenu;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              Icons.grid_view_rounded,
-              color: theme.colorScheme.onSurfaceVariant,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'MW / PORTFOLIO',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.onSurface,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: SizedBox(
+                  width: contentWidth,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (scrollIntroFactor > 0)
+                        SizedBox(
+                          height: constraints.maxHeight * scrollIntroFactor,
+                        ),
+                      child,
+                    ],
                   ),
                 ),
-                Text(
-                  'CV, projects, and selected work',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
+              ),
             ),
           ),
-          IconButton.filledTonal(
-            onPressed: onMenu,
-            tooltip: 'Open menu',
-            icon: const Icon(Icons.menu_rounded),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

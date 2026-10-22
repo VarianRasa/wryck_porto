@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 
 import '../models/portfolio_models.dart';
+import '../theme/moru_tokens.dart';
 import 'motion.dart';
+import 'neumorphic_surface.dart';
 
 class EntryLink extends StatefulWidget {
   const EntryLink({
@@ -30,13 +35,23 @@ class _EntryLinkState extends State<EntryLink> {
   bool _isHovered = false;
 
   Color _accentColor(BuildContext context) {
-    final theme = Theme.of(context);
-    return widget.entry.kind == PortfolioEntryKind.project
-        ? theme.colorScheme.primary
-        : theme.colorScheme.secondary;
+    return Theme.of(context).colorScheme.primary;
   }
 
   void _open(BuildContext context) {
+    final capture = Posthog().capture(
+      eventName: 'portfolio_entry_opened',
+      properties: {
+        'entry_slug': widget.entry.slug,
+        'entry_kind': widget.entry.kind.name,
+        'language': widget.language.name,
+      },
+    );
+    unawaited(
+      capture.catchError((Object error) {
+        debugPrint('PostHog capture failed for portfolio_entry_opened: $error');
+      }),
+    );
     final prefix = widget.entry.kind == PortfolioEntryKind.project
         ? '/projects/'
         : '/detail/';
@@ -54,7 +69,7 @@ class _EntryLinkState extends State<EntryLink> {
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: MoruSpacing.md),
       child: Semantics(
         link: true,
         button: true,
@@ -67,29 +82,28 @@ class _EntryLinkState extends State<EntryLink> {
             color: Colors.transparent,
             child: InkWell(
               onTap: () => _open(context),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(MoruRadius.control),
               child: AnimatedContainer(
-                duration: motionDuration(
-                  context,
-                  const Duration(milliseconds: 190),
-                ),
-                curve: Curves.easeOutCubic,
+                duration: motionDuration(context, MoruMotion.base),
+                curve: MoruMotion.standard,
                 padding: EdgeInsets.fromLTRB(
-                  widget.compact ? 14 : 20,
-                  widget.compact ? 12 : 18,
-                  widget.compact ? 14 : 20,
-                  widget.compact ? 12 : 18,
+                  widget.compact ? MoruSpacing.md : MoruSpacing.lg,
+                  widget.compact ? MoruSpacing.md : MoruSpacing.lg,
+                  widget.compact ? MoruSpacing.md : MoruSpacing.lg,
+                  widget.compact ? MoruSpacing.md : MoruSpacing.lg,
                 ),
-                decoration: BoxDecoration(
+                decoration: NeumorphicTokens.decoration(
+                  context,
+                  radius: 14,
+                  depth: _isHovered ? 7 : 4,
+                  showBorder: true,
                   color: _isHovered
-                      ? accent.withValues(alpha: 0.07)
-                      : theme.colorScheme.surface.withValues(alpha: 0.52),
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(
-                    color: _isHovered
-                        ? accent.withValues(alpha: 0.52)
-                        : theme.dividerColor,
-                  ),
+                      ? Color.lerp(
+                          theme.scaffoldBackgroundColor,
+                          accent,
+                          theme.brightness == Brightness.dark ? 0.12 : 0.07,
+                        )
+                      : theme.scaffoldBackgroundColor,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,8 +115,8 @@ class _EntryLinkState extends State<EntryLink> {
                         children: [
                           Wrap(
                             crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 10,
-                            runSpacing: 5,
+                            spacing: MoruSpacing.md,
+                            runSpacing: MoruSpacing.xs,
                             children: [
                               Text(
                                 widget.entry.titleFor(widget.language),
@@ -126,7 +140,7 @@ class _EntryLinkState extends State<EntryLink> {
                           if (widget.entry.subtitleFor(widget.language) !=
                                   null ||
                               widget.entry.location != null) ...[
-                            const SizedBox(height: 5),
+                            const SizedBox(height: MoruSpacing.xs),
                             Text(
                               [
                                 if (widget.entry.subtitleFor(widget.language) !=
@@ -136,13 +150,12 @@ class _EntryLinkState extends State<EntryLink> {
                                   widget.entry.location!,
                               ].join('  /  '),
                               style: mutedStyle?.copyWith(
-                                fontSize: 13,
                                 fontStyle: FontStyle.italic,
                               ),
                             ),
                           ],
                           if (!widget.compact) ...[
-                            const SizedBox(height: 9),
+                            const SizedBox(height: MoruSpacing.sm),
                             Text(
                               widget.entry.summaryFor(widget.language),
                               style: mutedStyle,
@@ -152,7 +165,7 @@ class _EntryLinkState extends State<EntryLink> {
                           ],
                           if (widget.entry.categories.isNotEmpty &&
                               !widget.compact) ...[
-                            const SizedBox(height: 12),
+                            const SizedBox(height: MoruSpacing.md),
                             Wrap(
                               spacing: 6,
                               runSpacing: 6,
@@ -164,19 +177,22 @@ class _EntryLinkState extends State<EntryLink> {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: accent.withValues(alpha: 0.09),
-                                      borderRadius: BorderRadius.circular(3),
+                                      color: theme.colorScheme.primaryContainer,
+                                      borderRadius: BorderRadius.circular(
+                                        MoruRadius.control,
+                                      ),
                                       border: Border.all(
-                                        color: accent.withValues(alpha: 0.22),
+                                        color: theme.colorScheme.outlineVariant,
                                       ),
                                     ),
                                     child: Text(
                                       category,
                                       style: theme.textTheme.bodySmall
                                           ?.copyWith(
-                                            color: accent,
                                             fontWeight: FontWeight.w700,
-                                            fontSize: 11,
+                                            color: theme
+                                                .colorScheme
+                                                .onPrimaryContainer,
                                           ),
                                     ),
                                   ),
@@ -186,12 +202,9 @@ class _EntryLinkState extends State<EntryLink> {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: MoruSpacing.lg),
                     AnimatedSlide(
-                      duration: motionDuration(
-                        context,
-                        const Duration(milliseconds: 190),
-                      ),
+                      duration: motionDuration(context, MoruMotion.base),
                       offset: reducedMotion(context) || !_isHovered
                           ? Offset.zero
                           : const Offset(0.18, 0),

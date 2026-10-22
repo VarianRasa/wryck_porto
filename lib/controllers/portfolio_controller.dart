@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 
 import '../data/portfolio_content.dart' as content;
 import '../models/portfolio_models.dart';
+import '../posthog/posthog.dart';
 import '../services/firebase_portfolio_backend.dart';
 
 class PortfolioController extends ChangeNotifier {
@@ -24,7 +26,7 @@ class PortfolioController extends ChangeNotifier {
   PortfolioPageSettings _pageSettings;
 
   PortfolioLanguage language = PortfolioLanguage.id;
-  ThemeMode themeMode = ThemeMode.light;
+  ThemeMode themeMode = ThemeMode.system;
   String selectedFilterId = 'all';
   String query = '';
   PortfolioAuthUser? user;
@@ -96,6 +98,9 @@ class PortfolioController extends ChangeNotifier {
 
   Future<void> initialize() async {
     user = await _backend.currentUser();
+    if (user != null) {
+      await _identifyUser(user!);
+    }
     await loadRemoteEntries();
   }
 
@@ -128,6 +133,10 @@ class PortfolioController extends ChangeNotifier {
         _pageSettings = remotePageSettings;
         statusMessage = 'Konten dimuat dari Firestore.';
       }
+
+      PortfolioLog.info('portfolio remote content loaded', {
+        'source': 'firestore',
+      });
     });
   }
 
@@ -154,6 +163,16 @@ class PortfolioController extends ChangeNotifier {
   Future<void> signIn({required String email, required String password}) async {
     await _runBusy(() async {
       user = await _backend.signInWithEmail(email: email, password: password);
+      await _identifyUser(user!);
+      await Posthog().capture(
+        eventName: 'editor_signed_in',
+        properties: {
+          'backend': _backend.isConfigured ? 'firebase' : 'local_draft',
+        },
+      );
+      PortfolioLog.info('portfolio editor signed in', {
+        'backend': _backend.isConfigured ? 'firebase' : 'local_draft',
+      });
       statusMessage = isLocalDraftMode
           ? 'Firebase belum dikonfigurasi. Edit berjalan sebagai local draft.'
           : 'Masuk sebagai ${user!.email}.';
@@ -181,6 +200,8 @@ class PortfolioController extends ChangeNotifier {
   Future<void> signOut() async {
     await _runBusy(() async {
       await _backend.signOut();
+      await Posthog().capture(eventName: 'editor_signed_out');
+      await Posthog().reset();
       user = null;
       statusMessage = 'Keluar dari edit panel.';
     });
@@ -190,7 +211,8 @@ class PortfolioController extends ChangeNotifier {
     final index = _entries.indexWhere(
       (entry) => entry.slug == updatedEntry.slug,
     );
-    if (index == -1) {
+    final isNewEntry = index == -1;
+    if (isNewEntry) {
       _entries = [..._entries, updatedEntry];
     } else {
       _entries = [
@@ -208,6 +230,14 @@ class PortfolioController extends ChangeNotifier {
       } else {
         statusMessage = 'Perubahan tersimpan sebagai local draft sesi ini.';
       }
+      await Posthog().capture(
+        eventName: 'portfolio_entry_saved',
+        properties: {
+          'entry_kind': updatedEntry.kind.name,
+          'operation': isNewEntry ? 'created' : 'updated',
+          'storage': _backend.isConfigured ? 'firestore' : 'local_draft',
+        },
+      );
     });
   }
 
@@ -225,6 +255,12 @@ class PortfolioController extends ChangeNotifier {
       } else {
         statusMessage = 'Konten dihapus dari local draft sesi ini.';
       }
+      await Posthog().capture(
+        eventName: 'portfolio_entry_deleted',
+        properties: {
+          'storage': _backend.isConfigured ? 'firestore' : 'local_draft',
+        },
+      );
     });
   }
 
@@ -299,18 +335,44 @@ class PortfolioController extends ChangeNotifier {
         bytes: bytes,
         contentType: contentType,
       );
+      await Posthog().capture(
+        eventName: 'portfolio_media_uploaded',
+        properties: {
+          'content_type': contentType ?? 'unknown',
+          'storage': _backend.isConfigured ? 'firebase' : 'local_draft',
+        },
+      );
       statusMessage = 'Media berhasil diupload.';
       return url;
     } on PortfolioBackendException catch (error) {
+      PortfolioLog.warn('portfolio media upload failed', {
+        'backend': _backend.isConfigured ? 'firebase' : 'local_draft',
+        'failure_type': 'portfolio_backend',
+      });
       statusMessage = error.message;
       return null;
     } catch (error) {
+      PortfolioLog.warn('portfolio media upload failed', {
+        'backend': _backend.isConfigured ? 'firebase' : 'local_draft',
+        'failure_type': 'unexpected',
+      });
       statusMessage = 'Terjadi kesalahan saat upload media: $error';
       return null;
     } finally {
       isBusy = false;
       notifyListeners();
     }
+  }
+
+  /// Links the anonymous session to the authenticated portfolio editor.
+  ///
+  /// Firebase supplies a stable UID; local drafts have no verified identity.
+  Future<void> _identifyUser(PortfolioAuthUser authenticatedUser) {
+    if (authenticatedUser.isLocalDraft) {
+      return Future<void>.value();
+    }
+
+    return Posthog().identify(userId: authenticatedUser.distinctId);
   }
 
   List<PortfolioEntry> _mergeEntries(List<PortfolioEntry> remoteEntries) {

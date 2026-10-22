@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
 import 'motion.dart';
 
 class FadeInSlide extends StatefulWidget {
@@ -9,7 +10,7 @@ class FadeInSlide extends StatefulWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 600),
+    this.duration = MoruMotion.entrance,
     this.offset = const Offset(0, 24),
   });
 
@@ -33,11 +34,11 @@ class _FadeInSlideState extends State<FadeInSlide>
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this, duration: widget.duration);
-    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _opacity = CurvedAnimation(parent: _controller, curve: MoruMotion.enter);
     _slide = Tween<Offset>(
       begin: widget.offset,
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+    ).animate(CurvedAnimation(parent: _controller, curve: MoruMotion.enter));
 
     if (_motionIsReduced) {
       _controller.value = 1;

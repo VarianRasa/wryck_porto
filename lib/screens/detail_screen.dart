@@ -5,6 +5,7 @@ import '../models/portfolio_models.dart';
 import '../widgets/document_shell.dart';
 import '../widgets/entry_detail_view.dart';
 import '../widgets/fade_in_widget.dart';
+import '../widgets/neumorphic_controls.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({
@@ -54,30 +55,16 @@ class _EntryDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return DocumentShell(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Back button
           FadeInSlide(
-            child: Container(
-              decoration: BoxDecoration(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.04)
-                    : Colors.black.withValues(alpha: 0.03),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: IconButton(
-                tooltip: 'Kembali',
-                onPressed: onBack,
-                icon: const Icon(Icons.arrow_back),
-                style: IconButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
+            child: NeumorphicIconButton(
+              tooltip: 'Kembali',
+              onPressed: onBack,
+              icon: Icons.arrow_back,
             ),
           ),
           const SizedBox(height: 16),
@@ -100,18 +87,13 @@ class _NotFoundDetail extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconButton(
+          NeumorphicIconButton(
             tooltip: 'Kembali',
             onPressed: onBack,
-            icon: const Icon(Icons.arrow_back),
+            icon: Icons.arrow_back,
           ),
           const SizedBox(height: 24),
-          Text(
-            'Konten tidak ditemukan',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
+          Text('Konten tidak ditemukan', style: theme.textTheme.headlineSmall),
           const SizedBox(height: 10),
           Text(
             'Tidak ada detail portofolio untuk "$slug".',

@@ -1,13 +1,16 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
+import '../theme/moru_tokens.dart';
+import 'neumorphic_surface.dart';
+
+/// Kept as a compatibility wrapper for existing callers; the visual treatment
+/// is now a shared neumorphic surface rather than blurred glass.
 class GlassContainer extends StatelessWidget {
   const GlassContainer({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
-    this.borderRadius = 16.0,
+    this.padding = const EdgeInsets.all(MoruSpacing.lg),
+    this.borderRadius = MoruRadius.floating,
     this.blur = 12.0,
     this.opacity,
     this.borderColor,
@@ -26,61 +29,11 @@ class GlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final surfaceOpacity = opacity ?? (isDark ? 0.18 : 0.65);
-    final border = borderColor ??
-        (isDark
-            ? Colors.white.withValues(alpha: 0.08)
-            : Colors.white.withValues(alpha: 0.5));
-
-    Widget content = ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: gradient ??
-                LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: isDark
-                      ? [
-                          const Color(0xff1e1b2e).withValues(alpha: surfaceOpacity),
-                          const Color(0xff1a1a2e).withValues(alpha: surfaceOpacity * 0.7),
-                        ]
-                      : [
-                          Colors.white.withValues(alpha: surfaceOpacity),
-                          Colors.white.withValues(alpha: surfaceOpacity * 0.6),
-                        ],
-                ),
-            borderRadius: BorderRadius.circular(borderRadius),
-            border: Border.all(color: border, width: 1.2),
-          ),
-          child: Padding(
-            padding: padding,
-            child: child,
-          ),
-        ),
-      ),
+    return NeumorphicSurface(
+      padding: padding,
+      radius: borderRadius,
+      depth: 5,
+      child: child,
     );
-
-    if (neonGlow && isDark) {
-      content = Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadius),
-          boxShadow: [
-            BoxShadow(
-              color: theme.colorScheme.primary.withValues(alpha: 0.15),
-              blurRadius: 20,
-              spreadRadius: 2,
-            ),
-          ],
-        ),
-        child: content,
-      );
-    }
-
-    return content;
   }
 }

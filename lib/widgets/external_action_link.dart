@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
+import '../theme/moru_tokens.dart';
+import '../utils/link_preview.dart';
+import 'link_preview_dialog.dart';
 import 'motion.dart';
+import 'neumorphic_surface.dart';
 
 class ExternalActionLink extends StatefulWidget {
   const ExternalActionLink({super.key, required this.action});
 
   final ContactAction action;
-
   @override
   State<ExternalActionLink> createState() => _ExternalActionLinkState();
 }
@@ -52,7 +56,24 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
 
   Future<void> _open(BuildContext context) async {
     final uri = _targetUri();
-    if (uri == null) {
+    if (uri == null) return;
+    await Posthog().capture(
+      eventName: 'contact_action_opened',
+      properties: {'contact_method': widget.action.label.toLowerCase()},
+    );
+    if (!context.mounted) return;
+    final isNativeContact = const {
+      'email',
+      'telepon',
+    }.contains(widget.action.label.toLowerCase());
+    final preview = LinkPreviewInfo.fromUri(uri);
+    if (!isNativeContact && preview.type != LinkPreviewType.external) {
+      await showLinkPreview(
+        context,
+        info: preview,
+        title: widget.action.label,
+        language: PortfolioLanguage.id,
+      );
       return;
     }
 
@@ -63,7 +84,6 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
     } catch (_) {
       opened = false;
     }
-
     if (!opened && messenger != null) {
       messenger.showSnackBar(
         SnackBar(content: Text('Tidak dapat membuka ${widget.action.label}.')),
@@ -74,7 +94,6 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final hasAction = _targetUri() != null;
 
     final child = MouseRegion(
@@ -82,31 +101,32 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
       onExit: hasAction ? (_) => setState(() => _isHovered = false) : null,
       cursor: hasAction ? SystemMouseCursors.click : SystemMouseCursors.basic,
       child: AnimatedContainer(
-        duration: motionDuration(context, const Duration(milliseconds: 200)),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
+        duration: motionDuration(context, MoruMotion.base),
+        padding: const EdgeInsets.symmetric(
+          horizontal: MoruSpacing.md,
+          vertical: MoruSpacing.sm,
+        ),
+        decoration: NeumorphicTokens.decoration(
+          context,
+          radius: MoruRadius.control,
+          depth: _isHovered ? 2 : 3,
+          inset: _isHovered,
           color: _isHovered
-              ? theme.colorScheme.primary.withValues(alpha: 0.08)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.03)
-                    : Colors.black.withValues(alpha: 0.02)),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: _isHovered
-                ? theme.colorScheme.primary.withValues(alpha: 0.2)
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.05)
-                      : Colors.black.withValues(alpha: 0.04)),
-          ),
+              ? Color.lerp(
+                  theme.scaffoldBackgroundColor,
+                  theme.colorScheme.primary,
+                  0.06,
+                )
+              : theme.scaffoldBackgroundColor,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(MoruSpacing.xs),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+                color: theme.colorScheme.primaryContainer,
+                borderRadius: BorderRadius.circular(MoruRadius.control),
               ),
               child: Icon(
                 widget.action.icon,
@@ -114,7 +134,7 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
                 color: theme.colorScheme.primary,
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: MoruSpacing.sm),
             Flexible(
               child: Text(
                 widget.action.value,
@@ -146,7 +166,7 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
         color: Colors.transparent,
         child: InkWell(
           onTap: () => _open(context),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(MoruRadius.control),
           child: child,
         ),
       ),
