@@ -60,7 +60,9 @@ class _EntryDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final editorial = Theme.of(context).extension<EditorialStyle>() != null;
+    final theme = Theme.of(context);
+    final colors = theme.extension<EditorialStyle>();
+    final editorial = colors != null;
     final detail = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -85,6 +87,11 @@ class _EntryDetail extends StatelessWidget {
     );
     return DocumentShell(
       editorial: editorial,
+      liquidColor: entry.kind == PortfolioEntryKind.project
+          ? (theme.brightness == Brightness.dark
+                ? colors?.lime
+                : colors?.accent)
+          : colors?.accent,
       child: editorial
           ? Center(
               child: ConstrainedBox(
@@ -113,9 +120,11 @@ class _NotFoundDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final editorial = theme.extension<EditorialStyle>() != null;
+    final colors = theme.extension<EditorialStyle>();
+    final editorial = colors != null;
     return DocumentShell(
       editorial: editorial,
+      liquidColor: colors?.muted,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 960),

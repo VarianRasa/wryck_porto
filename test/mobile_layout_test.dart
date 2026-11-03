@@ -100,7 +100,7 @@ void main() {
     }
   });
 
-  testWidgets('portrait settings remain in navigation, not hero', (
+  testWidgets('portrait settings are not duplicated in hero or menu', (
     tester,
   ) async {
     const viewport = Size(320, 568);
@@ -128,9 +128,7 @@ void main() {
       const ValueKey('editorial-setting-motion'),
       const ValueKey('editorial-setting-liquid'),
     ]) {
-      final control = find.byKey(key);
-      expect(control, findsOneWidget);
-      expect(tester.getRect(control).height, greaterThanOrEqualTo(44));
+      expect(find.byKey(key), findsNothing);
     }
     expect(tester.takeException(), isNull);
   });
@@ -182,7 +180,7 @@ void main() {
     }
   });
 
-  testWidgets('menu toga setting changes portrait asset at 320px', (
+  testWidgets('compact hero keeps its full-size default portrait', (
     tester,
   ) async {
     const viewport = Size(320, 568);
@@ -192,32 +190,21 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
+
+    final portrait = find.byKey(const ValueKey('portrait-static-image'));
+    expect(
+      (tester.widget<Image>(portrait).image as AssetImage).assetName,
+      'assets/redesign/editorial_teal/portraits/portrait-color.png',
+    );
+    expect(tester.getSize(portrait).width, greaterThan(200));
+
     await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
-
-    const toga = ValueKey('editorial-setting-toga');
-    await tester.ensureVisible(find.byKey(toga));
-    final target = tester.getRect(find.byKey(toga));
-    expect(target.height, greaterThanOrEqualTo(44));
-    expect(target.left, greaterThanOrEqualTo(0));
-    expect(target.right, lessThanOrEqualTo(viewport.width));
-    await tester.tap(find.byKey(toga));
-    await tester.pumpAndSettle();
-
-    expect(
-      (tester
-                  .widget<Image>(
-                    find.byKey(const ValueKey('portrait-static-image')),
-                  )
-                  .image
-              as AssetImage)
-          .assetName,
-      'assets/redesign/editorial_teal/depth-study/toga-v4/portrait-toga.png',
-    );
+    expect(find.byKey(const ValueKey('editorial-setting-toga')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('menu portrait settings fit 760x667 viewport', (tester) async {
+  testWidgets('menu omits portrait settings at tablet width', (tester) async {
     const viewport = Size(760, 667);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = viewport;
@@ -229,9 +216,9 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final key in [
-      const ValueKey('hero-setting-toga'),
-      const ValueKey('hero-setting-motion'),
-      const ValueKey('hero-setting-liquid'),
+      const ValueKey('editorial-setting-toga'),
+      const ValueKey('editorial-setting-motion'),
+      const ValueKey('editorial-setting-liquid'),
     ]) {
       expect(find.byKey(key), findsNothing);
     }

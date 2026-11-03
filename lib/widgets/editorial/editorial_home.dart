@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart';
 
 import '../../controllers/portfolio_controller.dart';
 import '../../data/portfolio_content.dart'
@@ -12,6 +13,7 @@ import '../../models/portfolio_models.dart';
 import '../../theme/editorial_theme.dart';
 import '../motion.dart';
 import 'editorial_chapters.dart';
+import 'editorial_liquid_surface.dart';
 import 'editorial_hero.dart';
 import 'editorial_social.dart';
 
@@ -108,7 +110,7 @@ class EditorialHome extends StatefulWidget {
 }
 
 class _EditorialHomeState extends State<EditorialHome>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   static const _sectionIds = [
     'home',
     'projects',
@@ -121,9 +123,11 @@ class _EditorialHomeState extends State<EditorialHome>
     for (final id in _sectionIds) id: GlobalKey(debugLabel: 'section-$id'),
   };
   late final AnimationController _splashController;
+  late final AnimationController _liquidController;
   final ValueNotifier<PortraitSettings> _portraitSettings = ValueNotifier(
     const PortraitSettings(),
   );
+  bool _appResumed = true;
   bool _showSplash = true;
 
   bool get _en => widget.controller.language == PortfolioLanguage.en;
@@ -132,6 +136,7 @@ class _EditorialHomeState extends State<EditorialHome>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _splashController =
         AnimationController(
           vsync: this,
@@ -141,6 +146,10 @@ class _EditorialHomeState extends State<EditorialHome>
             setState(() => _showSplash = false);
           }
         });
+    _liquidController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 34),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_showSplash) return;
       if (reducedMotion(context)) {
@@ -154,6 +163,7 @@ class _EditorialHomeState extends State<EditorialHome>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _syncLiquidMotion();
     if (_showSplash && reducedMotion(context)) {
       _splashController.stop();
       _showSplash = false;
@@ -162,9 +172,47 @@ class _EditorialHomeState extends State<EditorialHome>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _splashController.dispose();
+    _liquidController.dispose();
     _portraitSettings.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _appResumed = state == AppLifecycleState.resumed;
+    _syncLiquidMotion();
+  }
+
+  void _syncLiquidMotion() {
+    final shouldAnimate =
+        kIsWeb &&
+        _appResumed &&
+        TickerMode.valuesOf(context).enabled &&
+        !reducedMotion(context);
+    if (shouldAnimate && !_liquidController.isAnimating) {
+      _liquidController.repeat();
+    } else if (!shouldAnimate && _liquidController.isAnimating) {
+      _liquidController
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  Color _liquidColorForSection(
+    String id,
+    EditorialStyle colors,
+    Brightness brightness,
+  ) {
+    final dark = brightness == Brightness.dark;
+    return switch (id) {
+      'projects' => dark ? colors.lime : colors.accent,
+      'about' => dark ? colors.accent : colors.muted,
+      'skills' => dark ? colors.secondaryAccent : colors.darkOlive,
+      'career' => dark ? colors.muted : colors.accent,
+      _ => colors.accent,
+    };
   }
 
   void _setPortraitSettings(PortraitSettings settings) {
@@ -208,8 +256,10 @@ class _EditorialHomeState extends State<EditorialHome>
       key: _anchors[id],
       child: KeyedSubtree(
         key: ValueKey('editorial-section-$id'),
-        child: ColoredBox(
-          color: sectionBackground,
+        child: EditorialLiquidSurface(
+          backgroundColor: sectionBackground,
+          liquidColor: _liquidColorForSection(id, colors, theme.brightness),
+          phase: _liquidController,
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               compact ? 18 : 48,
@@ -368,6 +418,7 @@ class _EditorialHomeState extends State<EditorialHome>
                                     child: EditorialManifesto(
                                       en: _en,
                                       scrollController: widget.scrollController,
+                                      liquidPhase: _liquidController,
                                       headline: widget.headline,
                                       summary: widget.summary,
                                     ),
@@ -376,6 +427,7 @@ class _EditorialHomeState extends State<EditorialHome>
                                     child: EditorialGallery(
                                       en: _en,
                                       scrollController: widget.scrollController,
+                                      liquidPhase: _liquidController,
                                     ),
                                   ),
                                   EditorialViewport(
@@ -409,6 +461,7 @@ class _EditorialHomeState extends State<EditorialHome>
                         EditorialViewport(
                           child: EditorialStats(
                             en: _en,
+                            liquidPhase: _liquidController,
                             stats: [
                               EditorialStat(
                                 controller.entries
@@ -486,7 +539,12 @@ class _EditorialHomeState extends State<EditorialHome>
                               widget.contents['experience'] ??
                               const SizedBox.shrink(),
                         ),
-                        EditorialSocial(en: _en, onOpen: widget.onOpenSocial),
+                        EditorialSocial(
+                          en: _en,
+                          liquidPhase: _liquidController,
+                          onOpen: widget.onOpenSocial,
+                          hoverPreview: false,
+                        ),
                         KeyedSubtree(
                           key: _anchors['contact'],
                           child: KeyedSubtree(
@@ -582,7 +640,10 @@ class _ScrollHero extends StatelessWidget {
     final compactPortraitScale = compact && naturalPortraitWidth > 0
         ? math.min(
             1.0,
-            math.max(0.0, viewportHeight - 300) * .75 / naturalPortraitWidth,
+            math.max(
+              .45,
+              math.max(0.0, viewportHeight - 300) * .75 / naturalPortraitWidth,
+            ),
           )
         : 1.0;
     final travel = animated ? viewportHeight * .75 : 0.0;
@@ -729,8 +790,6 @@ class _HeroOverlay extends StatelessWidget {
                 searchController: searchController,
                 onNavigate: onNavigate,
                 onContact: onContact,
-                portraitSettings: portraitSettings,
-                onPortraitSettingsChanged: onPortraitSettingsChanged,
               ),
               if (!wide)
                 Padding(
@@ -1067,14 +1126,10 @@ class _EditorialHeader extends StatefulWidget {
     required this.searchController,
     required this.onNavigate,
     required this.onContact,
-    required this.portraitSettings,
-    required this.onPortraitSettingsChanged,
   });
 
   final PortfolioController controller;
   final TextEditingController searchController;
-  final ValueListenable<PortraitSettings> portraitSettings;
-  final ValueChanged<PortraitSettings> onPortraitSettingsChanged;
   final VoidCallback onOpenCv, onContact;
   final ValueChanged<String> onNavigate;
 
@@ -1105,8 +1160,6 @@ class _EditorialHeaderState extends State<_EditorialHeader> {
       widget.onNavigate,
       widget.onContact,
       widget.onOpenCv,
-      portraitSettings: widget.portraitSettings,
-      onPortraitSettingsChanged: widget.onPortraitSettingsChanged,
     ).whenComplete(() {
       if (mounted) _menuFocusNode.requestFocus();
     });
@@ -1197,10 +1250,8 @@ class _EditorialHeaderState extends State<_EditorialHeader> {
     TextEditingController searchController,
     ValueChanged<String> onNavigate,
     VoidCallback onContact,
-    VoidCallback onOpenCv, {
-    required ValueListenable<PortraitSettings> portraitSettings,
-    required ValueChanged<PortraitSettings> onPortraitSettingsChanged,
-  }) => showGeneralDialog<void>(
+    VoidCallback onOpenCv,
+  ) => showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
     barrierLabel: controller.language == PortfolioLanguage.en
@@ -1216,17 +1267,12 @@ class _EditorialHeaderState extends State<_EditorialHeader> {
       },
       child: Theme(
         data: EditorialTheme.build(Brightness.dark),
-        child: ValueListenableBuilder<PortraitSettings>(
-          valueListenable: portraitSettings,
-          builder: (context, settings, _) => _EditorialMenu(
-            controller: controller,
-            searchController: searchController,
-            onNavigate: onNavigate,
-            onContact: onContact,
-            onOpenCv: onOpenCv,
-            portraitSettings: settings,
-            onPortraitSettingsChanged: onPortraitSettingsChanged,
-          ),
+        child: _EditorialMenu(
+          controller: controller,
+          searchController: searchController,
+          onNavigate: onNavigate,
+          onContact: onContact,
+          onOpenCv: onOpenCv,
         ),
       ),
     ),
@@ -1257,13 +1303,49 @@ class _EditorialHeaderState extends State<_EditorialHeader> {
   );
 }
 
-const _menuDestinations = <(String, String, String)>[
-  ('home', 'Beranda', 'Home'),
-  ('projects', 'Proyek', 'Work'),
-  ('about', 'Tentang', 'About'),
-  ('skills', 'Keahlian', 'Skills'),
-  ('career', 'Karier', 'Career'),
-  ('contact', 'Kontak', 'Contact'),
+const _menuDestinations = <(String, String, String, String, String)>[
+  (
+    'home',
+    'Beranda',
+    'Home',
+    'Sekilas profil, fokus utama, dan karya pilihan.',
+    'A profile overview, key focus areas, and selected work.',
+  ),
+  (
+    'projects',
+    'Proyek',
+    'Work',
+    'Daftar proyek lengkap dengan pencarian dan filter.',
+    'The full project list, with search and filters.',
+  ),
+  (
+    'about',
+    'Tentang',
+    'About',
+    'Profil, pendidikan, dan latar belakang personal.',
+    'Profile, education, and personal background.',
+  ),
+  (
+    'skills',
+    'Keahlian',
+    'Skills',
+    'Keahlian, minat, sertifikasi, dan kualifikasi.',
+    'Skills, interests, certifications, and qualifications.',
+  ),
+  (
+    'career',
+    'Karier',
+    'Career',
+    'Pengalaman kerja, internship, dan kegiatan organisasi.',
+    'Work, internship, and volunteering experience.',
+  ),
+  (
+    'contact',
+    'Kontak',
+    'Contact',
+    'Kontak langsung, tautan sosial, dan CV.',
+    'Direct contact, social links, and the CV.',
+  ),
 ];
 
 const _menuPhotoAssets = <String>[
@@ -1311,13 +1393,9 @@ class _EditorialMenu extends StatefulWidget {
     required this.onNavigate,
     required this.onContact,
     required this.onOpenCv,
-    required this.portraitSettings,
-    required this.onPortraitSettingsChanged,
   });
   final PortfolioController controller;
   final TextEditingController searchController;
-  final PortraitSettings portraitSettings;
-  final ValueChanged<PortraitSettings> onPortraitSettingsChanged;
   final ValueChanged<String> onNavigate;
   final VoidCallback onContact, onOpenCv;
 
@@ -1327,24 +1405,11 @@ class _EditorialMenu extends StatefulWidget {
 
 class _EditorialMenuState extends State<_EditorialMenu> {
   late final ValueNotifier<String> _activeNavigation;
-  late PortraitSettings _portraitSettings;
 
   @override
   void initState() {
     super.initState();
     _activeNavigation = ValueNotifier('');
-    _portraitSettings = widget.portraitSettings;
-  }
-
-  @override
-  void didUpdateWidget(covariant _EditorialMenu oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _portraitSettings = widget.portraitSettings;
-  }
-
-  void _setPortraitSettings(PortraitSettings value) {
-    setState(() => _portraitSettings = value);
-    widget.onPortraitSettingsChanged(value);
   }
 
   @override
@@ -1360,8 +1425,6 @@ class _EditorialMenuState extends State<_EditorialMenu> {
     final onNavigate = widget.onNavigate;
     final onContact = widget.onContact;
     final onOpenCv = widget.onOpenCv;
-    final portraitSettings = _portraitSettings;
-    final onPortraitSettingsChanged = _setPortraitSettings;
     final en = controller.language == PortfolioLanguage.en;
     final theme = Theme.of(context);
     final colors = theme.extension<EditorialStyle>()!;
@@ -1393,6 +1456,8 @@ class _EditorialMenuState extends State<_EditorialMenu> {
             index: i + 1,
             id: destinations[i].$1,
             label: en ? destinations[i].$3 : destinations[i].$2,
+            summary: en ? destinations[i].$5 : destinations[i].$4,
+            previewAsset: _menuPhotoAssets[i],
             foreground: foreground,
             muted: colors.muted,
             lime: colors.lime,
@@ -1481,13 +1546,6 @@ class _EditorialMenuState extends State<_EditorialMenu> {
                       icon: const Icon(Icons.close),
                     ),
             ),
-          ),
-          const SizedBox(height: 16),
-          PortraitSettingsControls(
-            language: controller.language,
-            settings: portraitSettings,
-            onChanged: onPortraitSettingsChanged,
-            reduceMotion: reducedMotion(context),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
@@ -1721,6 +1779,8 @@ class _MenuNavItem extends StatefulWidget {
     required this.index,
     required this.id,
     required this.label,
+    required this.summary,
+    required this.previewAsset,
     required this.foreground,
     required this.muted,
     required this.lime,
@@ -1732,6 +1792,8 @@ class _MenuNavItem extends StatefulWidget {
   final int index;
   final String id;
   final String label;
+  final String summary;
+  final String previewAsset;
   final ValueNotifier<String> active;
   final Color foreground;
   final Color muted;
@@ -1748,7 +1810,29 @@ class _MenuNavItemState extends State<_MenuNavItem> {
   bool _focused = false;
   bool _entered = false;
   bool _staggerScheduled = false;
+  bool _touchPreviewOpen = false;
+  PointerDeviceKind? _tapKind;
   Timer? _staggerTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.active.addListener(_handleActiveChange);
+  }
+
+  @override
+  void didUpdateWidget(covariant _MenuNavItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.active != widget.active) {
+      oldWidget.active.removeListener(_handleActiveChange);
+      widget.active.addListener(_handleActiveChange);
+    }
+  }
+
+  void _handleActiveChange() {
+    if (widget.active.value != widget.id) _touchPreviewOpen = false;
+    if (mounted) setState(() {});
+  }
 
   @override
   void didChangeDependencies() {
@@ -1770,11 +1854,19 @@ class _MenuNavItemState extends State<_MenuNavItem> {
   @override
   void dispose() {
     _staggerTimer?.cancel();
+    widget.active.removeListener(_handleActiveChange);
     super.dispose();
   }
 
   bool get _emphasized =>
       _hover || _focused || widget.active.value == widget.id;
+  bool get _previewVisible => _emphasized;
+
+  void _clearActiveIfIdle() {
+    if (!_hover && !_focused && widget.active.value == widget.id) {
+      widget.active.value = '';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1788,7 +1880,7 @@ class _MenuNavItemState extends State<_MenuNavItem> {
       },
       onExit: (_) {
         setState(() => _hover = false);
-        if (widget.active.value == widget.id) widget.active.value = '';
+        _clearActiveIfIdle();
       },
       cursor: SystemMouseCursors.click,
       child: Semantics(
@@ -1796,13 +1888,23 @@ class _MenuNavItemState extends State<_MenuNavItem> {
         label: widget.label,
         child: InkWell(
           key: widget.itemKey,
-          onTap: widget.onTap,
+          onTapDown: (details) => _tapKind = details.kind,
+          onTap: () {
+            final tapKind = _tapKind;
+            _tapKind = null;
+            if (tapKind == PointerDeviceKind.touch && !_touchPreviewOpen) {
+              _touchPreviewOpen = true;
+              widget.active.value = widget.id;
+              return;
+            }
+            widget.onTap();
+          },
           onFocusChange: (focused) {
             setState(() => _focused = focused);
             if (focused) {
               widget.active.value = widget.id;
-            } else if (widget.active.value == widget.id) {
-              widget.active.value = '';
+            } else {
+              _clearActiveIfIdle();
             }
           },
           child: Focus(
@@ -1830,44 +1932,134 @@ class _MenuNavItemState extends State<_MenuNavItem> {
                       _entered ? 0 : -18,
                       0,
                     ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: compact ? 2 : 4),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 34,
-                            child: Text(
-                              widget.index.toString().padLeft(2, '0'),
-                              style: TextStyle(
-                                fontSize: 11,
-                                letterSpacing: 1.2,
-                                fontWeight: FontWeight.w600,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: compact ? 2 : 4,
+                          ),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 34,
+                                child: Text(
+                                  widget.index.toString().padLeft(2, '0'),
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    letterSpacing: 1.2,
+                                    fontWeight: FontWeight.w600,
+                                    color: _emphasized
+                                        ? widget.lime
+                                        : widget.muted,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  widget.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: 'Mona Sans',
+                                    fontSize: size,
+                                    height: 1.02,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: -size * .035,
+                                    color: _emphasized
+                                        ? widget.lime
+                                        : widget.muted,
+                                  ),
+                                ),
+                              ),
+                              Icon(
+                                Icons.north_east,
+                                size: compact ? 18 : 24,
                                 color: _emphasized ? widget.lime : widget.muted,
                               ),
-                            ),
+                            ],
                           ),
-                          Expanded(
-                            child: Text(
-                              widget.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Mona Sans',
-                                fontSize: size,
-                                height: 1.02,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -size * .035,
-                                color: _emphasized ? widget.lime : widget.muted,
-                              ),
-                            ),
-                          ),
-                          Icon(
-                            Icons.north_east,
-                            size: compact ? 18 : 24,
-                            color: _emphasized ? widget.lime : widget.muted,
-                          ),
-                        ],
-                      ),
+                        ),
+                        AnimatedSize(
+                          duration: reduceMotion
+                              ? Duration.zero
+                              : const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: _previewVisible
+                              ? Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    34,
+                                    8,
+                                    0,
+                                    12,
+                                  ),
+                                  child: Container(
+                                    key: ValueKey(
+                                      'editorial-navigation-preview-${widget.id}',
+                                    ),
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color: widget.foreground.withValues(
+                                        alpha: .06,
+                                      ),
+                                      border: Border(
+                                        left: BorderSide(
+                                          color: widget.lime,
+                                          width: 3,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SizedBox(
+                                          width: compact ? 62 : 84,
+                                          height: compact ? 70 : 92,
+                                          child: Image.asset(
+                                            widget.previewAsset,
+                                            fit: BoxFit.cover,
+                                            excludeFromSemantics: true,
+                                            errorBuilder: (_, _, _) =>
+                                                ColoredBox(
+                                                  color: widget.foreground
+                                                      .withValues(alpha: .08),
+                                                ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                widget.label,
+                                                style: TextStyle(
+                                                  color: widget.foreground,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 6),
+                                              Text(
+                                                widget.summary,
+                                                style: TextStyle(
+                                                  color: widget.foreground
+                                                      .withValues(alpha: .78),
+                                                  height: 1.45,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -2800,6 +2992,7 @@ class _EditorialFooter extends StatelessWidget {
     );
 
     return ColoredBox(
+      key: const ValueKey('editorial-footer'),
       color: colors.lime,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -2816,7 +3009,24 @@ class _EditorialFooter extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final compact = constraints.maxWidth < 760;
+              final portraitWidth =
+                  (constraints.maxWidth * (compact ? .48 : .29))
+                      .clamp(compact ? 140.0 : 240.0, compact ? 220.0 : 400.0)
+                      .toDouble();
               final displaySize = compact ? 36.0 : 76.0;
+              Widget footerPortrait() => SizedBox(
+                key: const ValueKey('editorial-footer-portrait'),
+                width: portraitWidth,
+                height: portraitWidth * 1.18,
+                child: ExcludeSemantics(
+                  child: Image.asset(
+                    'assets/redesign/editorial_teal/portraits/portrait-desktop.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              );
+
               return Padding(
                 padding: EdgeInsets.fromLTRB(
                   compact ? 20 : 48,
@@ -2830,16 +3040,23 @@ class _EditorialFooter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          'VARIAN WARRICK',
-                          style: TextStyle(
-                            fontFamily: 'Mona Sans',
-                            fontSize: displaySize,
-                            height: .86,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -displaySize * .045,
-                            color: foreground,
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'VARIAN WARRICK',
+                                style: TextStyle(
+                                  fontFamily: 'Mona Sans',
+                                  fontSize: displaySize,
+                                  height: .86,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: -displaySize * .045,
+                                  color: foreground,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 10),
                         Text(
@@ -2855,45 +3072,63 @@ class _EditorialFooter extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: compact ? 34 : 56),
-                        Wrap(
-                          spacing: compact ? 32 : 72,
-                          runSpacing: 28,
-                          crossAxisAlignment: WrapCrossAlignment.start,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            section(en ? 'EXPLORE' : 'JELAJAH', [
-                              link(
-                                en ? 'HOME' : 'BERANDA',
-                                () => onNavigate('home'),
+                            Expanded(
+                              child: Wrap(
+                                spacing: compact ? 32 : 72,
+                                runSpacing: 28,
+                                crossAxisAlignment: WrapCrossAlignment.start,
+                                children: [
+                                  section(en ? 'EXPLORE' : 'JELAJAH', [
+                                    link(
+                                      en ? 'HOME' : 'BERANDA',
+                                      () => onNavigate('home'),
+                                    ),
+                                    link(
+                                      en ? 'PROJECTS' : 'PROYEK',
+                                      () => onNavigate('projects'),
+                                    ),
+                                    link(
+                                      en ? 'PROFILE' : 'PROFIL',
+                                      () => onNavigate('about'),
+                                    ),
+                                    link(
+                                      en ? 'CONTACT' : 'KONTAK',
+                                      () => onNavigate('contact'),
+                                    ),
+                                  ]),
+                                  section(en ? 'CONTACT' : 'KONTAK', [
+                                    link('CV', onOpenCv),
+                                    link(
+                                      en ? 'Write a message' : 'Kirim pesan',
+                                      onContact,
+                                    ),
+                                  ]),
+                                  section('SOCIAL', [
+                                    link('LINKEDIN ↗', onOpenLinkedIn),
+                                    link(
+                                      en ? 'Back to top' : 'Kembali ke atas',
+                                      () => onNavigate('home'),
+                                    ),
+                                  ]),
+                                ],
                               ),
-                              link(
-                                en ? 'PROJECTS' : 'PROYEK',
-                                () => onNavigate('projects'),
-                              ),
-                              link(
-                                en ? 'PROFILE' : 'PROFIL',
-                                () => onNavigate('about'),
-                              ),
-                              link(
-                                en ? 'CONTACT' : 'KONTAK',
-                                () => onNavigate('contact'),
-                              ),
-                            ]),
-                            section(en ? 'CONTACT' : 'KONTAK', [
-                              link('CV', onOpenCv),
-                              link(
-                                en ? 'Write a message' : 'Kirim pesan',
-                                onContact,
-                              ),
-                            ]),
-                            section('SOCIAL', [
-                              link('LINKEDIN ↗', onOpenLinkedIn),
-                              link(
-                                en ? 'Back to top' : 'Kembali ke atas',
-                                () => onNavigate('home'),
-                              ),
-                            ]),
+                            ),
+                            if (!compact) ...[
+                              const SizedBox(width: 32),
+                              footerPortrait(),
+                            ],
                           ],
                         ),
+                        if (compact) ...[
+                          const SizedBox(height: 20),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: footerPortrait(),
+                          ),
+                        ],
                         SizedBox(height: compact ? 36 : 56),
                         Container(
                           height: 1,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../theme/editorial_theme.dart';
 import '../theme/moru_tokens.dart';
+import 'editorial/editorial_liquid_surface.dart';
 
 class DocumentShell extends StatelessWidget {
   const DocumentShell({
@@ -14,6 +16,7 @@ class DocumentShell extends StatelessWidget {
     this.scrollIntroOverlay,
     this.scrollIntroFactor = 0,
     this.editorial = false,
+    this.liquidColor,
   });
 
   final Widget child;
@@ -25,143 +28,160 @@ class DocumentShell extends StatelessWidget {
   final Widget? scrollIntroOverlay;
   final double scrollIntroFactor;
   final bool editorial;
+  final Color? liquidColor;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final isDesktop = constraints.maxWidth >= MoruBreakpoint.wide;
-          final isPanelOpen = sideNavigation != null;
-          final panelWidth = constraints.maxWidth < MoruBreakpoint.medium
-              ? constraints.maxWidth
-              : (constraints.maxWidth * 0.9)
-                    .clamp(0.0, isDesktop ? 420.0 : 460.0)
-                    .toDouble();
-          final reduceMotion = MediaQuery.disableAnimationsOf(context);
-          final content = _PageContent(
-            editorial: editorial,
-            scrollController: scrollController,
-            onScrollOffset: onScrollOffset,
-            scrollIntroFactor: scrollIntroFactor,
-            child: child,
-          );
-          final page = Center(
-            child: ConstrainedBox(
-              key: const ValueKey('moru-outer-container'),
-              constraints: BoxConstraints(
-                maxWidth: editorial
-                    ? double.infinity
-                    : MoruBreakpoint.containerMax,
-              ),
-              child: content,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (editorial)
+            EditorialLiquidSurface(
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              liquidColor:
+                  liquidColor ??
+                  Theme.of(context).extension<EditorialStyle>()?.accent ??
+                  Theme.of(context).colorScheme.primary,
+              child: const SizedBox.expand(),
             ),
-          );
-
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedPadding(
-                key: const ValueKey('panel-aware-page-padding'),
-                padding: EdgeInsets.only(
-                  right:
-                      constraints.maxWidth >= MoruBreakpoint.expanded &&
-                          isPanelOpen
-                      ? panelWidth
-                      : 0,
-                ),
-                duration: reduceMotion ? Duration.zero : MoruMotion.base,
-                curve: MoruMotion.standard,
-                child: page,
-              ),
-              if (isPanelOpen)
-                Positioned.fill(
-                  right: panelWidth,
-                  child: GestureDetector(
-                    onTap: onDismissNavigation,
-                    behavior: HitTestBehavior.opaque,
-                    child: const SizedBox.expand(),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final isDesktop = constraints.maxWidth >= MoruBreakpoint.wide;
+              final isPanelOpen = sideNavigation != null;
+              final panelWidth = constraints.maxWidth < MoruBreakpoint.medium
+                  ? constraints.maxWidth
+                  : (constraints.maxWidth * 0.9)
+                        .clamp(0.0, isDesktop ? 420.0 : 460.0)
+                        .toDouble();
+              final reduceMotion = MediaQuery.disableAnimationsOf(context);
+              final content = _PageContent(
+                editorial: editorial,
+                scrollController: scrollController,
+                onScrollOffset: onScrollOffset,
+                scrollIntroFactor: scrollIntroFactor,
+                child: child,
+              );
+              final page = Center(
+                child: ConstrainedBox(
+                  key: const ValueKey('moru-outer-container'),
+                  constraints: BoxConstraints(
+                    maxWidth: editorial
+                        ? double.infinity
+                        : MoruBreakpoint.containerMax,
                   ),
+                  child: content,
                 ),
-              ?scrollIntroOverlay,
-              if (floatingSideNavigation != null)
-                Positioned(
-                  right: MoruSpacing.lg,
-                  bottom: MoruSpacing.lg,
-                  child: floatingSideNavigation!,
-                ),
-              if (sideNavigation != null || floatingSideNavigation != null)
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: SizedBox(
-                    width: panelWidth,
-                    child: SafeArea(
-                      left: false,
-                      right: false,
-                      child: AnimatedSlide(
-                        offset: isPanelOpen ? Offset.zero : const Offset(1, 0),
-                        duration: reduceMotion
-                            ? Duration.zero
-                            : MoruMotion.entrance,
-                        curve: MoruMotion.enter,
-                        child: AnimatedOpacity(
-                          opacity: isPanelOpen ? 1 : 0,
-                          duration: reduceMotion
-                              ? Duration.zero
-                              : MoruMotion.fast,
-                          curve: MoruMotion.standard,
-                          child: IgnorePointer(
-                            ignoring: !isPanelOpen,
-                            child: AnimatedSwitcher(
+              );
+
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedPadding(
+                    key: const ValueKey('panel-aware-page-padding'),
+                    padding: EdgeInsets.only(
+                      right:
+                          constraints.maxWidth >= MoruBreakpoint.expanded &&
+                              isPanelOpen
+                          ? panelWidth
+                          : 0,
+                    ),
+                    duration: reduceMotion ? Duration.zero : MoruMotion.base,
+                    curve: MoruMotion.standard,
+                    child: page,
+                  ),
+                  if (isPanelOpen)
+                    Positioned.fill(
+                      right: panelWidth,
+                      child: GestureDetector(
+                        onTap: onDismissNavigation,
+                        behavior: HitTestBehavior.opaque,
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
+                  ?scrollIntroOverlay,
+                  if (floatingSideNavigation != null)
+                    Positioned(
+                      right: MoruSpacing.lg,
+                      bottom: MoruSpacing.lg,
+                      child: floatingSideNavigation!,
+                    ),
+                  if (sideNavigation != null || floatingSideNavigation != null)
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: SizedBox(
+                        width: panelWidth,
+                        child: SafeArea(
+                          left: false,
+                          right: false,
+                          child: AnimatedSlide(
+                            offset: isPanelOpen
+                                ? Offset.zero
+                                : const Offset(1, 0),
+                            duration: reduceMotion
+                                ? Duration.zero
+                                : MoruMotion.entrance,
+                            curve: MoruMotion.enter,
+                            child: AnimatedOpacity(
+                              opacity: isPanelOpen ? 1 : 0,
                               duration: reduceMotion
                                   ? Duration.zero
-                                  : MoruMotion.base,
-                              reverseDuration: reduceMotion
-                                  ? Duration.zero
                                   : MoruMotion.fast,
-                              switchInCurve: MoruMotion.enter,
-                              switchOutCurve: MoruMotion.exit,
-                              transitionBuilder: (child, animation) {
-                                final content = SingleChildScrollView(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    MoruSpacing.xl,
-                                    MoruSpacing.xs,
-                                    MoruSpacing.xl,
-                                    MoruSpacing.xxl,
-                                  ),
-                                  child: child,
-                                );
-                                final faded = FadeTransition(
-                                  opacity: animation,
-                                  child: content,
-                                );
-                                if (reduceMotion) return faded;
-                                return SlideTransition(
-                                  position: Tween<Offset>(
-                                    begin: const Offset(0.045, 0),
-                                    end: Offset.zero,
-                                  ).animate(animation),
-                                  child: faded,
-                                );
-                              },
-                              child:
-                                  sideNavigation ??
-                                  const SizedBox.shrink(
-                                    key: ValueKey('closed-panel'),
-                                  ),
+                              curve: MoruMotion.standard,
+                              child: IgnorePointer(
+                                ignoring: !isPanelOpen,
+                                child: AnimatedSwitcher(
+                                  duration: reduceMotion
+                                      ? Duration.zero
+                                      : MoruMotion.base,
+                                  reverseDuration: reduceMotion
+                                      ? Duration.zero
+                                      : MoruMotion.fast,
+                                  switchInCurve: MoruMotion.enter,
+                                  switchOutCurve: MoruMotion.exit,
+                                  transitionBuilder: (child, animation) {
+                                    final content = SingleChildScrollView(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        MoruSpacing.xl,
+                                        MoruSpacing.xs,
+                                        MoruSpacing.xl,
+                                        MoruSpacing.xxl,
+                                      ),
+                                      child: child,
+                                    );
+                                    final faded = FadeTransition(
+                                      opacity: animation,
+                                      child: content,
+                                    );
+                                    if (reduceMotion) return faded;
+                                    return SlideTransition(
+                                      position: Tween<Offset>(
+                                        begin: const Offset(0.045, 0),
+                                        end: Offset.zero,
+                                      ).animate(animation),
+                                      child: faded,
+                                    );
+                                  },
+                                  child:
+                                      sideNavigation ??
+                                      const SizedBox.shrink(
+                                        key: ValueKey('closed-panel'),
+                                      ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-            ],
-          );
-        },
+                ],
+              );
+            },
+          ),
+        ],
       ),
     );
   }

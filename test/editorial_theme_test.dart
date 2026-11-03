@@ -604,6 +604,41 @@ void main() {
     }
   });
 
+  testWidgets('EditorialCTA portrait fills larger desktop frame', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1024, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: EditorialTheme.build(Brightness.light),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: EditorialCta(
+              en: false,
+              onViewProjects: () {},
+              onOpenCv: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final portrait = find.byKey(const ValueKey('editorial-cta-portrait'));
+    expect(portrait, findsOneWidget);
+    expect(tester.getSize(portrait).width, closeTo(184, 1));
+    expect(tester.getSize(portrait).height, closeTo(210, 1));
+    final image = tester.widget<Image>(
+      find.descendant(of: portrait, matching: find.byType(Image)),
+    );
+    expect(image.fit, BoxFit.cover);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('EditorialGallery metadata contrasts against its paper surface', (
     tester,
   ) async {

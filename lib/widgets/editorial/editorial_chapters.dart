@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/editorial_theme.dart';
 import '../motion.dart';
+import 'editorial_liquid_surface.dart';
 
 const editorialSerif = 'Instrument Serif';
 
@@ -305,12 +306,14 @@ class EditorialManifesto extends StatelessWidget {
     required this.scrollController,
     required this.headline,
     required this.summary,
+    this.liquidPhase,
   });
 
   final bool en;
   final ScrollController scrollController;
   final String headline;
   final String summary;
+  final Animation<double>? liquidPhase;
 
   @override
   Widget build(BuildContext context) {
@@ -396,8 +399,10 @@ class EditorialManifesto extends StatelessWidget {
       ),
     );
 
-    return ColoredBox(
-      color: colors.darkOlive,
+    return EditorialLiquidSurface(
+      backgroundColor: colors.darkOlive,
+      liquidColor: colors.lime,
+      phase: liquidPhase,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           compact ? 20 : 48,
@@ -647,10 +652,12 @@ class EditorialGallery extends StatelessWidget {
     super.key,
     required this.en,
     required this.scrollController,
+    this.liquidPhase,
   });
 
   final bool en;
   final ScrollController scrollController;
+  final Animation<double>? liquidPhase;
 
   Widget _frame(
     BuildContext context,
@@ -705,8 +712,10 @@ class EditorialGallery extends StatelessWidget {
         ? colors.ink
         : colors.muted;
 
-    return ColoredBox(
-      color: colors.paper,
+    return EditorialLiquidSurface(
+      backgroundColor: colors.paper,
+      liquidColor: colors.accent,
+      phase: liquidPhase,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           compact ? 20 : 48,
@@ -1137,10 +1146,12 @@ class EditorialStats extends StatelessWidget {
     super.key,
     required this.en,
     this.stats = editorialStats,
+    this.liquidPhase,
   });
 
   final bool en;
   final List<EditorialStat> stats;
+  final Animation<double>? liquidPhase;
 
   @override
   Widget build(BuildContext context) {
@@ -1150,8 +1161,12 @@ class EditorialStats extends StatelessWidget {
     final compact = width < 760;
     final labelColor = colors.paper;
 
-    return ColoredBox(
-      color: colors.ink,
+    return EditorialLiquidSurface(
+      backgroundColor: colors.ink,
+      liquidColor: theme.brightness == Brightness.dark
+          ? colors.accent
+          : colors.secondaryAccent,
+      phase: liquidPhase,
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: compact ? 20 : 48,
@@ -1363,6 +1378,8 @@ class EditorialCta extends StatelessWidget {
     const panelText = Color(0xfff4f4ed);
     final width = MediaQuery.sizeOf(context).width;
     final size = compact ? 52.0 : editorialDisplayL(width);
+    final portraitWidth = (width * .18).clamp(160.0, 220.0).toDouble();
+    final portraitHeight = portraitWidth * 1.14;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1378,8 +1395,9 @@ class EditorialCta extends StatelessWidget {
             if (!compact) ...[
               const SizedBox(width: 24),
               SizedBox(
-                width: 112,
-                height: 128,
+                key: const ValueKey('editorial-cta-portrait'),
+                width: portraitWidth,
+                height: portraitHeight,
                 child: ClipRect(
                   child: Image.asset(
                     portraitAsset,

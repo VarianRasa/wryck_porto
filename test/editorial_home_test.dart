@@ -245,7 +245,7 @@ void main() {
     }
   });
 
-  testWidgets('tablet portfolio mark does not cover header menu', (
+  testWidgets('tablet portfolio mark stays small and clear of header menu', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(800, 1000);
@@ -260,6 +260,8 @@ void main() {
       find.byKey(const ValueKey('portfolio-mark-hero')),
     );
     expect(menu.overlaps(mark), isFalse);
+    expect(mark.width, lessThanOrEqualTo(48));
+    expect(mark.top, lessThanOrEqualTo(menu.top));
   });
 
   testWidgets('editorial menu labels meet AA contrast', (tester) async {
@@ -496,15 +498,14 @@ void main() {
       find.byKey(const ValueKey('editorial-navigation-projects')),
       findsOneWidget,
     );
-    expect(find.byKey(const ValueKey('editorial-project-search')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-project-filter')), findsOneWidget);
-    for (final key in [
-      const ValueKey('editorial-setting-toga'),
-      const ValueKey('editorial-setting-motion'),
-      const ValueKey('editorial-setting-liquid'),
-    ]) {
-      expect(find.byKey(key), findsOneWidget);
-    }
+    expect(
+      find.byKey(const ValueKey('editorial-project-search')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-project-filter')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -534,6 +535,14 @@ void main() {
         const ValueKey('hero-setting-liquid'),
       ]) {
         expect(find.byKey(key), findsNothing);
+      }
+      if (viewport == const Size(640, 360)) {
+        expect(
+          tester
+              .getSize(find.byKey(const ValueKey('portrait-static-image')))
+              .width,
+          greaterThan(150),
+        );
       }
       expect(tester.takeException(), isNull);
     }
@@ -665,22 +674,30 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 90));
 
-    final heading = find.byKey(
-      const ValueKey('editorial-navigation-heading'),
+    final heading = find.byKey(const ValueKey('editorial-navigation-heading'));
+    final firstItem = find.byKey(
+      const ValueKey('editorial-navigation-item-home'),
     );
-    final firstItem = find.byKey(const ValueKey('editorial-navigation-item-home'));
     final lastItem = find.byKey(
       const ValueKey('editorial-navigation-item-contact'),
     );
-    expect(tester.getTopLeft(heading).dy, lessThan(tester.getTopLeft(firstItem).dy));
-    expect(tester.getTopLeft(firstItem).dy, lessThan(tester.getTopLeft(lastItem).dy));
+    expect(
+      tester.getTopLeft(heading).dy,
+      lessThan(tester.getTopLeft(firstItem).dy),
+    );
+    expect(
+      tester.getTopLeft(firstItem).dy,
+      lessThan(tester.getTopLeft(lastItem).dy),
+    );
 
     double entryOpacity(String id) => tester
         .widget<AnimatedOpacity>(
-          find.descendant(
-            of: find.byKey(ValueKey('editorial-navigation-item-$id')),
-            matching: find.byType(AnimatedOpacity),
-          ).first,
+          find
+              .descendant(
+                of: find.byKey(ValueKey('editorial-navigation-item-$id')),
+                matching: find.byType(AnimatedOpacity),
+              )
+              .first,
         )
         .opacity;
 
@@ -689,7 +706,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(entryOpacity('contact'), 1);
     expect(
-      tester.getTopLeft(find.byKey(const ValueKey('editorial-navigation-home'))).dy,
+      tester
+          .getTopLeft(find.byKey(const ValueKey('editorial-navigation-home')))
+          .dy,
       lessThan(250),
     );
     expect(tester.takeException(), isNull);
@@ -768,6 +787,32 @@ void main() {
     expect(find.text('PROYEK TERBARU', skipOffstage: false), findsOneWidget);
   });
 
+  testWidgets('formal portrait appears in footer beside closing links', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    final portrait = find.byKey(const ValueKey('editorial-footer-portrait'));
+    expect(portrait, findsOneWidget);
+    expect(tester.getSize(portrait).width, greaterThan(300));
+    final portraitImage = tester.widget<Image>(
+      find.descendant(of: portrait, matching: find.byType(Image)),
+    );
+    expect(
+      (portraitImage.image as AssetImage).assetName,
+      'assets/redesign/editorial_teal/portraits/portrait-desktop.png',
+    );
+    final footer = find.byKey(const ValueKey('editorial-footer'));
+    expect(
+      tester.getRect(portrait).bottom,
+      lessThanOrEqualTo(tester.getRect(footer).bottom),
+    );
+  });
+
   testWidgets('hero portfolio mark is smaller and above identity', (
     tester,
   ) async {
@@ -798,12 +843,18 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('editorial-navigation-projects')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-project-search')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-project-filter')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-setting-toga')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-setting-motion')), findsOneWidget);
-    expect(find.byKey(const ValueKey('editorial-setting-liquid')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('editorial-navigation-projects')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-project-search')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-project-filter')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -827,7 +878,15 @@ void main() {
       find.byKey(const ValueKey('editorial-navigation-projects')),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const ValueKey('editorial-navigation-career')));
+    final career = find.byKey(const ValueKey('editorial-navigation-career'));
+    await tester.tap(career);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('editorial-navigation-preview-career')),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(career);
+    await tester.tap(career);
     await tester.pumpAndSettle();
 
     final scrollable = tester.state<ScrollableState>(
@@ -959,6 +1018,8 @@ void main() {
     await tester.ensureVisible(about);
     await tester.tap(about);
     await tester.pumpAndSettle();
+    await tester.tap(about);
+    await tester.pumpAndSettle();
     final scrollView = tester.widget<SingleChildScrollView>(
       find.byKey(const ValueKey('portfolio-scroll-view')),
     );
@@ -974,6 +1035,8 @@ void main() {
       const ValueKey('editorial-navigation-projects'),
     );
     await tester.ensureVisible(projects);
+    await tester.tap(projects);
+    await tester.pumpAndSettle();
     await tester.tap(projects);
     await tester.pumpAndSettle();
     expect(find.textContaining('cocok dengan pencarian'), findsWidgets);

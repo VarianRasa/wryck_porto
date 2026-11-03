@@ -238,6 +238,8 @@ void main() {
     await tester.ensureVisible(projects);
     await tester.tap(projects);
     await tester.pumpAndSettle();
+    await tester.tap(projects);
+    await tester.pumpAndSettle();
     expect(controller.offset, greaterThan(0));
     expect(find.text('KARYA PILIHAN'), findsOneWidget);
   });
@@ -272,6 +274,8 @@ void main() {
       const ValueKey('editorial-navigation-projects'),
     );
     await tester.ensureVisible(projects);
+    await tester.tap(projects);
+    await tester.pumpAndSettle();
     await tester.tap(projects);
     await tester.pumpAndSettle();
     final project = find.text('Necliv Application').first;
