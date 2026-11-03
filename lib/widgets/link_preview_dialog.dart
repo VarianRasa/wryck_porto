@@ -21,7 +21,7 @@ Future<void> showLinkPreview(
   );
 }
 
-class _LinkPreviewDialog extends StatelessWidget {
+class _LinkPreviewDialog extends StatefulWidget {
   const _LinkPreviewDialog({
     required this.info,
     required this.title,
@@ -32,18 +32,25 @@ class _LinkPreviewDialog extends StatelessWidget {
   final String title;
   final PortfolioLanguage language;
 
+  @override
+  State<_LinkPreviewDialog> createState() => _LinkPreviewDialogState();
+}
+
+class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
+  bool _showWebsitePreview = false;
+
   Future<void> _openSource(BuildContext context) async {
-    if (!info.canOpenExternally) return;
+    if (!widget.info.canOpenExternally) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
     final opened = await launchUrl(
-      info.sourceUri,
+      widget.info.sourceUri,
       mode: LaunchMode.externalApplication,
     );
     if (!opened && context.mounted && messenger != null) {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            language == PortfolioLanguage.en
+            widget.language == PortfolioLanguage.en
                 ? 'Could not open this link.'
                 : 'Tidak dapat membuka link ini.',
           ),
@@ -54,6 +61,9 @@ class _LinkPreviewDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final info = widget.info;
+    final title = widget.title;
+    final language = widget.language;
     final isEnglish = language == PortfolioLanguage.en;
     final isNarrow = MediaQuery.sizeOf(context).width < MoruBreakpoint.expanded;
     final theme = Theme.of(context);
@@ -76,6 +86,8 @@ class _LinkPreviewDialog extends StatelessWidget {
               : 'Skema URL ini tidak didukung atau tidak aman.');
 
     return Dialog(
+      backgroundColor: background,
+      surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.all(isNarrow ? 0 : MoruSpacing.xl),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
@@ -126,18 +138,43 @@ class _LinkPreviewDialog extends StatelessWidget {
                 ),
               ),
               Divider(height: 1, color: theme.dividerColor),
+              if (isWebsiteFallback && info.canEmbed)
+                PointerInterceptor(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => setState(
+                        () => _showWebsitePreview = !_showWebsitePreview,
+                      ),
+                      icon: Icon(
+                        _showWebsitePreview
+                            ? Icons.arrow_back_rounded
+                            : Icons.visibility_outlined,
+                      ),
+                      label: Text(
+                        _showWebsitePreview
+                            ? (isEnglish
+                                  ? 'Back to link details'
+                                  : 'Kembali ke info link')
+                            : (isEnglish
+                                  ? 'Try embedded preview'
+                                  : 'Coba pratinjau tertanam'),
+                      ),
+                    ),
+                  ),
+                ),
               Expanded(
-                child: info.canEmbed
-                    ? _PreviewContent(
-                        info: info,
-                        title: title,
-                        backgroundColor: background,
-                      )
-                    : isWebsiteFallback
+                child: isWebsiteFallback && !_showWebsitePreview
                     ? _WebsitePreviewCard(
                         info: info,
                         title: title,
                         language: language,
+                      )
+                    : info.canEmbed
+                    ? _PreviewContent(
+                        info: info,
+                        title: title,
+                        backgroundColor: background,
                       )
                     : PointerInterceptor(
                         child: Center(
@@ -159,7 +196,7 @@ class _LinkPreviewDialog extends StatelessWidget {
                     horizontal: MoruSpacing.lg,
                     vertical: MoruSpacing.sm,
                   ),
-                  color: theme.colorScheme.surfaceContainerHighest,
+                  color: theme.colorScheme.surface,
                   child: Text(
                     message,
                     maxLines: 2,
@@ -207,7 +244,7 @@ class _WebsitePreviewCard extends StatelessWidget {
           margin: const EdgeInsets.all(MoruSpacing.lg),
           padding: const EdgeInsets.all(MoruSpacing.xl),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest,
+            color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(MoruRadius.feature),
             border: Border.all(color: theme.colorScheme.outlineVariant),
           ),

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wryck_porto/data/portfolio_content.dart' show profileSummary;
 import 'package:wryck_porto/main.dart';
-import 'package:wryck_porto/widgets/neumorphic_controls.dart';
-import 'package:wryck_porto/models/portfolio_models.dart';
-import 'package:wryck_porto/theme/moru_tokens.dart';
+import 'package:wryck_porto/theme/editorial_theme.dart';
 
 void main() {
-  testWidgets('homepage shell fills viewport without a surrounding frame', (
+  testWidgets('homepage scroll content fills viewport without an outer frame', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
@@ -20,12 +19,12 @@ void main() {
     expect(scrollable.left, 0);
     expect(scrollable.top, 0);
     expect(scrollable.width, viewport.width);
-    expect(scrollable.height, viewport.height);
+    expect(scrollable.bottom, viewport.height);
     expect(find.byType(Scrollbar), findsNothing);
-    expect(find.text('PROFIL PERSONAL  /  2026'), findsOneWidget);
+    expect(find.byKey(const ValueKey('editorial-home')), findsOneWidget);
   });
 
-  testWidgets('profile shows the email address as the copy action', (
+  testWidgets('profile email remains available as a copy action', (
     tester,
   ) async {
     String? copiedText;
@@ -43,11 +42,12 @@ void main() {
 
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
-
-    expect(find.text('m.varianwarrick04@gmail.com'), findsOneWidget);
-    expect(find.byKey(const ValueKey('copy-profile-email')), findsOneWidget);
-
-    await tester.tap(find.byKey(const ValueKey('copy-profile-email')));
+    final copyAction = find.descendant(
+      of: find.byKey(const ValueKey('editorial-section-contact')),
+      matching: find.text('Salin email'),
+    );
+    await tester.ensureVisible(copyAction);
+    await tester.tap(copyAction);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
@@ -55,21 +55,16 @@ void main() {
     expect(find.text('Email disalin ke clipboard.'), findsOneWidget);
   });
 
-  testWidgets('profile quote bubble rotates quotes automatically', (
-    tester,
-  ) async {
+  testWidgets('profile quote rotates in the About section', (tester) async {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
-
     expect(find.byKey(const ValueKey('profile-quote-bubble')), findsOneWidget);
     expect(
       find.text('Langkah kecil hari ini membangun karya besar esok.'),
       findsOneWidget,
     );
-
     await tester.pump(const Duration(seconds: 8));
     await tester.pump(const Duration(milliseconds: 300));
-
     expect(find.text('Terus belajar, terus bertumbuh.'), findsOneWidget);
   });
 
@@ -77,245 +72,211 @@ void main() {
     tester,
   ) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(
-      Theme.of(
-        tester.element(find.text('PROFIL PERSONAL  /  2026')),
-      ).brightness,
-      Brightness.dark,
-    );
-
-    await tester.tap(find.byTooltip('Buka panel samping'));
+    final home = find.byKey(const ValueKey('editorial-home'));
+    expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Light'));
-    await tester.tap(find.text('Light'));
+    final lightOption = find.text('Light');
+    await tester.ensureVisible(lightOption);
+    await tester.tap(lightOption);
     await tester.pumpAndSettle();
-    expect(
-      Theme.of(
-        tester.element(find.text('PROFIL PERSONAL  /  2026')),
-      ).brightness,
-      Brightness.light,
-    );
+    expect(Theme.of(tester.element(home)).brightness, Brightness.light);
 
-    await tester.ensureVisible(find.text('System'));
-    await tester.tap(find.text('System'));
+    final systemOption = find.text('System');
+    await tester.ensureVisible(systemOption);
+    await tester.tap(systemOption);
     await tester.pumpAndSettle();
-    expect(
-      Theme.of(
-        tester.element(find.text('PROFIL PERSONAL  /  2026')),
-      ).brightness,
-      Brightness.dark,
-    );
-
+    expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(home)).brightness, Brightness.light);
+  });
+
+  testWidgets('editorial theme uses its approved tokens in both modes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    final home = find.byKey(const ValueKey('editorial-home'));
+
+    var theme = Theme.of(tester.element(home));
+    expect(theme.extension<EditorialStyle>()!.paper, const Color(0xfff4f4ed));
+    expect(theme.extension<EditorialStyle>()!.ink, const Color(0xff111112));
+    expect(theme.extension<EditorialStyle>()!.accent, const Color(0xff386b00));
     expect(
-      Theme.of(
-        tester.element(find.text('PROFIL PERSONAL  /  2026')),
-      ).brightness,
-      Brightness.light,
+      theme.extension<EditorialStyle>()!.secondaryAccent,
+      const Color(0xffd2ff00),
     );
-    tester.platformDispatcher.clearPlatformBrightnessTestValue();
+    expect(theme.textTheme.bodyLarge?.fontFamily, 'Mona Sans');
+    expect(theme.textTheme.displayMedium?.fontFamily, 'Mona Sans');
+
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+    await tester.pumpAndSettle();
+    final darkOption = find.text('Dark');
+    await tester.ensureVisible(darkOption);
+    await tester.tap(darkOption);
+    await tester.pumpAndSettle();
+    theme = Theme.of(tester.element(home));
+    expect(theme.extension<EditorialStyle>()!.paper, const Color(0xff111112));
+    expect(theme.extension<EditorialStyle>()!.ink, const Color(0xfff4f4ed));
+    expect(theme.extension<EditorialStyle>()!.accent, const Color(0xffb2c73a));
+    expect(
+      theme.extension<EditorialStyle>()!.secondaryAccent,
+      const Color(0xffd2ff00),
+    );
   });
 
-  testWidgets('portfolio theme exposes neumorphic surfaces for both modes', (
+  testWidgets('availability label keeps a visible editorial accent', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-
-    final lightContext = tester.element(find.text('PROFIL PERSONAL  /  2026'));
-    final lightTheme = Theme.of(lightContext);
-    expect(lightTheme.scaffoldBackgroundColor, const Color(0xffedecef));
-    expect(lightTheme.cardTheme.shape, isA<RoundedRectangleBorder>());
-    expect(lightTheme.colorScheme.primary, const Color(0xffa82f60));
-
-    await tester.tap(find.byTooltip('Buka panel samping'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Dark'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
-
-    final darkContext = tester.element(find.text('PROFIL PERSONAL  /  2026'));
-    final darkTheme = Theme.of(darkContext);
-    expect(darkTheme.brightness, Brightness.dark);
-    expect(darkTheme.scaffoldBackgroundColor, const Color(0xff202024));
-    expect(darkTheme.colorScheme.primary, const Color(0xfff1b2ca));
-  });
-
-  testWidgets('availability uses Moru success roles', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await tester.pumpAndSettle();
-
     final labelFinder = find.text('TERBUKA KERJA');
-    final context = tester.element(labelFinder);
-    final success = MoruTokens.colorsFor(Theme.of(context).brightness).success;
+    await tester.ensureVisible(labelFinder);
+    final theme = Theme.of(tester.element(labelFinder));
     final label = tester.widget<Text>(labelFinder);
-    final chipFinder = find
-        .ancestor(of: labelFinder, matching: find.byType(Container))
-        .first;
-    final chip = tester.widget<Container>(chipFinder);
-    final decoration = chip.decoration! as BoxDecoration;
 
-    expect(label.style?.color, success.text);
-    expect(decoration.color, success.surface);
-    expect((decoration.border! as Border).top.color, success.border);
+    expect(label.style?.color, theme.colorScheme.secondary);
   });
 
-  testWidgets('homepage profile is visible before the skills tab content', (
+  testWidgets('single page uses active profile data across sections', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('PROFIL PERSONAL  /  2026'), findsOneWidget);
-    expect(find.text('Muhammad Varian Warrick'), findsWidgets);
-    expect(find.text('Lulusan Sistem Informasi'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Muhammad Varian Warrick')),
+      findsOneWidget,
+    );
+    expect(find.text('VARIAN'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('editorial-section-home')),
+        matching: find.text('Warrick'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Lulusan Sistem Informasi'), findsNWidgets(2));
+    expect(find.text(profileSummary), findsNWidgets(2));
     expect(find.text('TERBUKA KERJA'), findsOneWidget);
-    expect(find.text('Keahlian'), findsOneWidget);
-    expect(find.text('Proyek'), findsWidgets);
-    expect(find.text('Tentang'), findsOneWidget);
-    expect(find.text('Karier'), findsOneWidget);
-    expect(find.byKey(const ValueKey('profile-portrait')), findsOneWidget);
+    expect(find.byKey(const ValueKey('portrait-stage')), findsOneWidget);
     expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.text('TOOLS / KUALIFIKASI TAMBAHAN'), findsNothing);
-    expect(find.text('Tools'), findsOneWidget);
-    expect(find.text('#VSCode'), findsOneWidget);
-    expect(find.text('Profil'), findsNothing);
+    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('editorial-section-projects')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-section-about')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-section-career')),
+      findsOneWidget,
+    );
   });
-  testWidgets('profile tabs replace page content', (tester) async {
+
+  testWidgets('editorial sections remain mounted in the shared scroll page', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1440, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    final scrollView = find.byKey(const ValueKey('portfolio-scroll-view'));
-    final controller = tester
-        .widget<SingleChildScrollView>(scrollView)
-        .controller!;
+    expect(find.text('KARYA PILIHAN'), findsOneWidget);
     expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.text('SKILLS, INTEREST, AND OTHER EXPERIENCE'), findsOneWidget);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsOneWidget);
-    expect(find.text('PROJECT EXPERIENCE'), findsNothing);
-
-    await tester.tap(find.text('Proyek').last);
-    await tester.pumpAndSettle();
-    expect(find.text('PROJECT EXPERIENCE'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsNothing);
-    expect(find.text('Currently Exploring'), findsNothing);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsNothing);
-
-    await tester.tap(find.text('Tentang'));
-    await tester.pumpAndSettle();
-    expect(find.text('TENTANG / PENDEKATAN'), findsOneWidget);
+    expect(find.text('TENTANG'), findsOneWidget);
     expect(find.text('PENDIDIKAN'), findsOneWidget);
-    expect(find.text('SKILLS, INTEREST, AND OTHER EXPERIENCE'), findsNothing);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsNothing);
-
-    await tester.tap(find.text('Karier'));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-quote-bubble')), findsOneWidget);
     expect(find.text('INTERNSHIP EXPERIENCE'), findsOneWidget);
     expect(find.text('VOLUNTEERING EXPERIENCE'), findsOneWidget);
-    expect(find.text('TENTANG / PENDEKATAN'), findsNothing);
-
-    await tester.tap(find.text('Keahlian'));
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
-    expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsNothing);
-    expect(find.text('INTERNSHIP EXPERIENCE'), findsNothing);
-    expect(controller.offset, 0);
+    expect(
+      find.byKey(const ValueKey('editorial-navigation-projects')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-navigation-about')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('editorial-navigation-career')),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('changing profile tab resets the shared scroll view', (
+  testWidgets('menu navigation scrolls the shared editorial page', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    final scrollView = find.byKey(const ValueKey('portfolio-scroll-view'));
-    final controller = tester
-        .widget<SingleChildScrollView>(scrollView)
-        .controller!;
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byKey(const ValueKey('portfolio-scroll-view')),
+    );
+    final controller = scrollView.controller!;
     controller.jumpTo(300);
     await tester.pumpAndSettle();
     expect(controller.offset, greaterThan(0));
-
-    await tester.tap(find.byTooltip('Buka panel samping'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Featured').last);
-    await tester.tap(find.text('Featured').last);
+    controller.jumpTo(0);
     await tester.pumpAndSettle();
 
-    expect(controller.offset, 0);
-    expect(find.text('PROJECT EXPERIENCE'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsNothing);
-    expect(find.text('Currently Exploring'), findsNothing);
-    expect(find.text('Keahlian'), findsWidgets);
-
-    await tester.ensureVisible(find.text('Keahlian').last);
-    await tester.tap(find.text('Keahlian').last);
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
-    expect(controller.offset, 0);
-    expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsOneWidget);
-    expect(find.text('PROJECT EXPERIENCE'), findsNothing);
+    final projects = find.byKey(
+      const ValueKey('editorial-navigation-projects'),
+    );
+    await tester.ensureVisible(projects);
+    await tester.tap(projects);
+    await tester.pumpAndSettle();
+    expect(controller.offset, greaterThan(0));
+    expect(find.text('KARYA PILIHAN'), findsOneWidget);
   });
 
-  testWidgets('homepage renders the social profile and tab-specific content', (
+  testWidgets('featured work links into the full project collection', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('PROFIL PERSONAL  /  2026'), findsOneWidget);
-    expect(find.text('Muhammad Varian Warrick'), findsWidgets);
-    expect(find.text('TERBUKA KERJA'), findsOneWidget);
-    expect(find.text('Keahlian'), findsOneWidget);
-    expect(find.byKey(const ValueKey('profile-portrait')), findsOneWidget);
-    expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsOneWidget);
-    expect(find.text('PROJECT EXPERIENCE'), findsNothing);
-
-    await tester.ensureVisible(find.text('Proyek').last);
-    await tester.tap(find.text('Proyek').last);
+    expect(find.byKey(const ValueKey('editorial-hero')), findsOneWidget);
+    expect(find.byKey(const ValueKey('profile-quote-bubble')), findsOneWidget);
+    final allProjects = find.text('Lihat semua proyek');
+    await tester.ensureVisible(allProjects);
+    await tester.tap(allProjects);
     await tester.pumpAndSettle();
-    expect(find.text('PROJECT EXPERIENCE'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsNothing);
-    expect(find.text('Currently Exploring'), findsNothing);
-
-    await tester.ensureVisible(find.text('Tentang'));
-    await tester.tap(find.text('Tentang'));
-    await tester.pumpAndSettle();
-    expect(find.text('TENTANG / PENDEKATAN'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsOneWidget);
-    expect(find.text('PROJECT EXPERIENCE'), findsNothing);
-    expect(find.text('TOOLKIT / KUALIFIKASI TAMBAHAN'), findsNothing);
-
-    await tester.ensureVisible(find.text('Karier'));
-    await tester.tap(find.text('Karier'));
-    await tester.pumpAndSettle();
-    expect(find.text('INTERNSHIP EXPERIENCE'), findsOneWidget);
-    expect(find.text('VOLUNTEERING EXPERIENCE'), findsOneWidget);
-    expect(find.text('PENDIDIKAN'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('editorial-section-projects')),
+      findsOneWidget,
+    );
+    expect(find.text('KARYA PILIHAN'), findsOneWidget);
   });
 
   testWidgets('project items open a full detail page and can go back', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
-    await tester.ensureVisible(find.text('Proyek').last);
-    await tester.tap(find.text('Proyek').last);
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Necliv Application').first);
-    await tester.tap(find.text('Necliv Application').first);
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+    await tester.pumpAndSettle();
+    final projects = find.byKey(
+      const ValueKey('editorial-navigation-projects'),
+    );
+    await tester.ensureVisible(projects);
+    await tester.tap(projects);
+    await tester.pumpAndSettle();
+    final project = find.text('Necliv Application').first;
+    await tester.ensureVisible(project);
+    await tester.tap(project);
     await tester.pumpAndSettle();
 
     expect(find.text('Detail Proyek'), findsOneWidget);
@@ -324,9 +285,8 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
-
     expect(find.text('Necliv Application'), findsWidgets);
-    expect(find.text('PROJECT EXPERIENCE'), findsOneWidget);
+    expect(find.text('KARYA PILIHAN'), findsOneWidget);
   });
 
   testWidgets('unknown detail route shows a not found state', (tester) async {
@@ -336,85 +296,104 @@ void main() {
     expect(find.textContaining('tidak-ada'), findsOneWidget);
   });
 
-  testWidgets('opening panel blends into the page without a frame or shadow', (
+  testWidgets('editorial menu exposes navigation without legacy panel chrome', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-    await tester.tap(find.byTooltip('Buka panel samping'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
 
-    final panel = tester.widget<Container>(
-      find
-          .ancestor(
-            of: find.text('Daftar isi & tools'),
-            matching: find.byType(Container),
-          )
-          .first,
-    );
-    final decoration = panel.decoration! as BoxDecoration;
+    expect(find.text('NAVIGASI'), findsOneWidget);
+    expect(find.text('Beranda'), findsWidgets);
+    expect(find.text('Keahlian'), findsWidgets);
     expect(
-      decoration.color,
-      Theme.of(
-        tester.element(find.byKey(const ValueKey('portfolio-scroll-view'))),
-      ).scaffoldBackgroundColor,
+      find.byKey(const ValueKey('editorial-project-search')),
+      findsOneWidget,
     );
-    expect(decoration.boxShadow, isNull);
-    expect(decoration.borderRadius, isNull);
+    expect(
+      find.byKey(const ValueKey('editorial-project-filter')),
+      findsOneWidget,
+    );
+    expect(find.text('System'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
-  testWidgets('homepage exposes portfolio polish controls', (tester) async {
+  testWidgets('editorial menu retains access to the Moru admin panel', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+    await tester.pumpAndSettle();
 
-    expect(find.text('Currently Exploring'), findsOneWidget);
-    expect(find.byTooltip('Buka panel samping'), findsOneWidget);
-    await tester.ensureVisible(find.text('Proyek').last);
-    await tester.tap(find.text('Proyek').last);
+    final adminAction = find.text('Panel Admin');
+    expect(adminAction, findsOneWidget);
+    await tester.tap(adminAction);
     await tester.pumpAndSettle();
-    expect(find.text('Featured Projects'), findsOneWidget);
-    await tester.tap(find.byTooltip('Buka panel samping'));
-    await tester.pumpAndSettle();
-    expect(find.text('Search'), findsOneWidget);
-    expect(
-      tester.getCenter(find.text('Navigasi')).dx,
-      greaterThan(
-        tester.view.physicalSize.width / tester.view.devicePixelRatio / 2,
-      ),
-    );
-    expect(find.text('UI/UX'), findsWidgets);
-    expect(find.text('Data'), findsWidgets);
-    expect(find.text('ID'), findsWidgets);
-    expect(find.text('EN'), findsWidgets);
-    expect(find.text('Light'), findsOneWidget);
-    expect(find.text('Dark'), findsOneWidget);
+
     expect(find.text('Edit Panel'), findsOneWidget);
-    expect(find.text('Copy Email'), findsOneWidget);
-    expect(find.text('LinkedIn'), findsWidgets);
-    expect(find.text('Contact'), findsWidgets);
-    expect(find.text('CV / PDF'), findsOneWidget);
+    expect(find.byTooltip('Tutup menu'), findsNothing);
+    expect(
+      Theme.of(
+        tester.element(find.text('Edit Panel')),
+      ).extension<EditorialStyle>(),
+      isNull,
+    );
   });
+
+  testWidgets(
+    'home controls expose language, theme, project search and actions',
+    (tester) async {
+      await tester.pumpWidget(const MyApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bahasa Indonesia'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text('Light'), findsOneWidget);
+      expect(find.text('Dark'), findsOneWidget);
+      expect(find.text('System'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('editorial-project-search')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('editorial-project-filter')),
+        findsOneWidget,
+      );
+      expect(find.text('Kontak'), findsWidgets);
+      expect(find.byTooltip('Tutup menu'), findsOneWidget);
+    },
+  );
 
   testWidgets('search and category filter narrow visible projects', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-
-    await tester.ensureVisible(find.text('Proyek').last);
-    await tester.tap(find.text('Proyek').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Buka panel samping'));
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
     await tester.pumpAndSettle();
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'warehouse');
+    final search = find.byKey(const ValueKey('editorial-project-search'));
+    await tester.ensureVisible(search);
+    await tester.enterText(search, 'warehouse');
     await tester.pumpAndSettle();
 
     expect(find.text('Project Data Warehouse and OLAP'), findsWidgets);
     expect(find.text('Necliv Application'), findsNothing);
 
-    await tester.enterText(find.byType(TextField), '');
-    final dataFilter = find.widgetWithText(NeumorphicChoice, 'Data');
-    await tester.ensureVisible(dataFilter);
+    await tester.enterText(
+      find.byKey(const ValueKey('editorial-project-search')),
+      '',
+    );
+    final filter = find.byKey(const ValueKey('editorial-project-filter'));
+    await tester.ensureVisible(filter);
+    await tester.tap(filter);
     await tester.pumpAndSettle();
-    await tester.tap(dataFilter);
+    final dataOption = find.text('Data').last;
+    await tester.ensureVisible(dataOption);
+    await tester.tap(dataOption);
     await tester.pumpAndSettle();
 
     expect(find.text('Project Data Warehouse and OLAP'), findsWidgets);
@@ -427,35 +406,39 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const MyApp());
-
-    final englishToggle = find
-        .descendant(
-          of: find.byType(SegmentedButton<PortfolioLanguage>).first,
-          matching: find.text('EN'),
-        )
-        .first;
-    await tester.tap(englishToggle);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('ID / EN'));
+    await tester.pumpAndSettle();
     expect(
       find.textContaining('Bachelor of Information Systems graduate'),
-      findsOneWidget,
+      findsNWidgets(2),
     );
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+    await tester.pumpAndSettle();
+    final about = find.byKey(const ValueKey('editorial-navigation-about'));
+    await tester.ensureVisible(about);
+    await tester.tap(about);
+    await tester.pumpAndSettle();
     expect(find.text('EDUCATION'), findsOneWidget);
   });
 
-  testWidgets('language toggle updates profile cover and metric labels', (
+  testWidgets('language toggle updates profile heading and navigation labels', (
     tester,
   ) async {
     await tester.pumpWidget(const MyApp());
-    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ID / EN'));
     await tester.pumpAndSettle();
 
-    expect(find.text('PERSONAL PROFILE  /  2026'), findsOneWidget);
+    expect(
+      find.text('Information Systems graduate | UI/UX & Data'),
+      findsNWidgets(2),
+    );
     expect(find.text('OPEN TO WORK'), findsOneWidget);
-    expect(find.text('Projects'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('editorial-menu')));
+    await tester.pumpAndSettle();
+    expect(find.text('Work'), findsOneWidget);
   });
 
   testWidgets('project route supports readable project deep links', (
@@ -469,7 +452,7 @@ void main() {
     expect(find.text('Necliv Application'), findsWidgets);
   });
 
-  testWidgets('admin route shows email login and editable CV fields', (
+  testWidgets('admin route retains its existing editor and Moru theme', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1199, 900);
@@ -478,11 +461,18 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const MyApp(initialRoute: '/admin'));
+    await tester.pumpAndSettle();
 
     expect(find.text('Edit Panel'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);
     expect(find.text('Password'), findsOneWidget);
     expect(find.text('Masuk dengan Email'), findsOneWidget);
+    expect(
+      Theme.of(
+        tester.element(find.text('Edit Panel')),
+      ).extension<EditorialStyle>(),
+      isNull,
+    );
 
     await tester.enterText(
       find.widgetWithText(TextField, 'Email'),
@@ -520,13 +510,11 @@ void main() {
 
     await tester.tap(find.text('Kontak'));
     await tester.pumpAndSettle();
-
     expect(find.text('Kontak & Action Links'), findsOneWidget);
     expect(find.text('Simpan Kontak Draft'), findsWidgets);
 
     await tester.tap(find.text('Detail Entry'));
     await tester.pumpAndSettle();
-
     expect(find.text('Simpan Draft'), findsOneWidget);
     expect(find.text('OVERVIEW / DETAIL PARAGRAPHS'), findsOneWidget);
   });

@@ -38,13 +38,12 @@ Widget buildPlatformLinkPreview({
       }
 
       final frame = web.HTMLIFrameElement()
-        ..src = source.toString()
         ..title = label
-        ..allow = 'fullscreen'
         ..referrerPolicy = 'no-referrer'
-        ..setAttribute('allowfullscreen', '')
         ..setAttribute('loading', 'lazy');
-      if (info.type != LinkPreviewType.pdf) {
+      if (info.type == LinkPreviewType.website) {
+        frame.setAttribute('sandbox', 'allow-scripts');
+      } else if (info.type != LinkPreviewType.pdf) {
         final trustedDocument =
             info.type == LinkPreviewType.figma ||
             (info.type == LinkPreviewType.document &&
@@ -60,6 +59,12 @@ Widget buildPlatformLinkPreview({
                     'allow-presentation allow-scripts',
         );
       }
+      if (info.type != LinkPreviewType.website) {
+        frame
+          ..allow = 'fullscreen'
+          ..setAttribute('allowfullscreen', '');
+      }
+      frame.src = source.toString();
       frame.style
         ..border = '0'
         ..width = '100%'

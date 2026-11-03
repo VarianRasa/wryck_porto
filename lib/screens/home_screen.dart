@@ -5,10 +5,11 @@ import '../controllers/portfolio_controller.dart';
 import '../data/portfolio_content.dart';
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/editorial_theme.dart';
 import '../utils/link_preview.dart';
 import '../widgets/contact_form_dialog.dart';
 import '../widgets/document_shell.dart';
-import '../widgets/entry_link.dart';
+import '../widgets/editorial/editorial_home.dart';
 import '../widgets/link_preview_dialog.dart';
 import '../widgets/neumorphic_controls.dart';
 import '../widgets/neumorphic_surface.dart';
@@ -28,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _heroPortraitKey = GlobalKey();
   final _scrollController = ScrollController();
   bool _isControlPanelCollapsed = true;
-  String _activeProfileTab = 'skills';
+  String _activeProfileTab = 'home';
 
   PortfolioController get _controller => widget.controller;
   PortfolioLanguage get _language => _controller.language;
@@ -50,6 +51,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _handleControllerChanged() {
+    if (_searchController.text != _controller.query) {
+      _searchController.value = TextEditingValue(
+        text: _controller.query,
+        selection: TextSelection.collapsed(offset: _controller.query.length),
+      );
+    }
     if (mounted) setState(() {});
   }
 
@@ -105,7 +112,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _contactMe() async {
-    await ContactFormDialog.show(context);
+    await ContactFormDialog.show(context, language: _language);
   }
 
   ContactAction? _contactAction(String label) {
@@ -145,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return [...predefinedEntries, ...newEntries];
   }
 
-  Widget _sectionView(PortfolioSection section) {
+  Widget _sectionView(PortfolioSection section, {bool showIntro = true}) {
     final entries = section.id == 'projects'
         ? _controller.visibleProjects
         : _entriesForSection(section);
@@ -155,6 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
         section: section,
         language: _language,
         entriesOverride: entries,
+        showIntro: showIntro,
       ),
     );
   }
@@ -176,6 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final editorial = Theme.of(context).extension<EditorialStyle>() != null;
     final projectCount = _controller.entries
         .where((entry) => entry.kind == PortfolioEntryKind.project)
         .length;
@@ -186,11 +195,40 @@ class _HomeScreenState extends State<HomeScreen> {
     final projectsContent = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _FeaturedProjects(
-          entries: _controller.visibleFeaturedProjects,
-          language: _language,
-        ),
-        if (projectSection.isEmpty)
+        if (_controller.visibleProjects.isEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: MoruSpacing.xl),
+            child: Text(
+              _language == PortfolioLanguage.en
+                  ? (_controller.query.isEmpty &&
+                            _controller.selectedFilterId == 'all'
+                        ? 'No projects are available yet.'
+                        : 'No projects match the current search or filter.')
+                  : (_controller.query.isEmpty &&
+                            _controller.selectedFilterId == 'all'
+                        ? 'Belum ada proyek yang tersedia.'
+                        : 'Tidak ada proyek yang cocok dengan pencarian atau filter saat ini.'),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+          if (_controller.query.isNotEmpty ||
+              _controller.selectedFilterId != 'all')
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                key: const ValueKey('editorial-filter-reset'),
+                onPressed: () {
+                  _controller.setQuery('');
+                  _controller.setFilter('all');
+                },
+                child: Text(
+                  _language == PortfolioLanguage.en
+                      ? 'Clear search and filters'
+                      : 'Hapus pencarian dan filter',
+                ),
+              ),
+            ),
+        ] else if (projectSection.isEmpty)
           PortfolioSectionView.withEntries(
             section: PortfolioSection(
               id: 'projects',
@@ -200,9 +238,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             language: _language,
             entriesOverride: _controller.visibleProjects,
+            showIntro: false,
           )
         else
-          for (final section in projectSection) _sectionView(section),
+          for (final section in projectSection)
+            _sectionView(section, showIntro: false),
       ],
     );
     final aboutSections = sections.where(
@@ -211,8 +251,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final aboutContent = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _LewiusIntroSection(language: _language, onContact: _contactMe),
-        _LewiusProcessSection(language: _language),
+        _LewiusIntroSection(
+          language: _language,
+          headline: _headline,
+          summary: _summary,
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: MoruSpacing.xl),
+          child: ProfileQuoteBubble(language: _language),
+        ),
         for (final section in aboutSections) _sectionView(section),
       ],
     );
@@ -231,14 +278,16 @@ class _HomeScreenState extends State<HomeScreen> {
           (section) => const {'skills', 'extra'}.contains(section.id),
         ))
           _sectionView(section),
-        _LewiusCtaSection(
-          language: _language,
-          onContact: _contactMe,
-          onCopyEmail: _copyEmail,
-        ),
+        if (!editorial)
+          _LewiusCtaSection(
+            language: _language,
+            onContact: _contactMe,
+            onCopyEmail: _copyEmail,
+          ),
       ],
     );
     final activeContent = switch (_activeProfileTab) {
+      'home' => const SizedBox.shrink(),
       'skills' => skillsContent,
       'projects' => projectsContent,
       'about' => aboutContent,
@@ -246,6 +295,31 @@ class _HomeScreenState extends State<HomeScreen> {
       _ => skillsContent,
     };
 
+    if (editorial) {
+      return EditorialHome(
+        controller: _controller,
+        scrollController: _scrollController,
+        searchController: _searchController,
+        headline: _headline,
+        summary: _summary,
+        onOpenCv: _openCv,
+        onContact: _contactMe,
+        onCopyEmail: _copyEmail,
+        onOpenLinkedIn: _openLinkedIn,
+        onOpenSocial: (uri) => _showExternalPreview(uri, title: uri.host),
+        onViewProfile: () => Navigator.of(context).pushNamed(
+          '/detail/profile${_language == PortfolioLanguage.en ? '?lang=en' : ''}',
+        ),
+        contents: {
+          'skills': skillsContent,
+          'projects': projectsContent,
+          'about': aboutContent,
+          'experience': careerContent,
+        },
+      );
+    }
+
+    // Keep the original composition available when HomeScreen is embedded without the public theme.
     return DocumentShell(
       scrollController: _scrollController,
       sideNavigation: _isControlPanelCollapsed
@@ -706,9 +780,9 @@ class _ProfileCover extends StatelessWidget {
             child: _HeroPortrait(key: portraitKey, size: 112),
           ),
           Positioned(
-            left: 150,
+            left: 108,
             right: 20,
-            top: 48,
+            top: 40,
             child: Align(
               alignment: Alignment.topLeft,
               child: ProfileQuoteBubble(language: language),
@@ -1049,10 +1123,15 @@ class _HeroPortrait extends StatelessWidget {
 }
 
 class _LewiusIntroSection extends StatelessWidget {
-  const _LewiusIntroSection({required this.language, required this.onContact});
+  const _LewiusIntroSection({
+    required this.language,
+    required this.headline,
+    required this.summary,
+  });
 
   final PortfolioLanguage language;
-  final VoidCallback onContact;
+  final String headline;
+  final String summary;
 
   @override
   Widget build(BuildContext context) {
@@ -1063,139 +1142,17 @@ class _LewiusIntroSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _EditorialEyebrow(
-            text: language == PortfolioLanguage.en
-                ? 'ABOUT / APPROACH'
-                : 'TENTANG / PENDEKATAN',
+            text: language == PortfolioLanguage.en ? 'PROFILE' : 'PROFIL',
           ),
           const SizedBox(height: MoruSpacing.lg),
-          Text(
-            language == PortfolioLanguage.en
-                ? 'Turning complex needs into clear, useful digital experiences.'
-                : 'Mengubah kebutuhan yang kompleks menjadi pengalaman digital yang jelas dan berguna.',
-            style: theme.textTheme.headlineLarge,
-          ),
+          Text(headline, style: theme.textTheme.headlineLarge),
           const SizedBox(height: MoruSpacing.lg),
           Text(
-            language == PortfolioLanguage.en
-                ? 'I combine information systems thinking, interface design, application development, and data work to shape solutions that people can understand and use.'
-                : 'Saya menggabungkan cara berpikir sistem informasi, desain antarmuka, pengembangan aplikasi, dan pekerjaan data untuk membangun solusi yang mudah dipahami dan digunakan.',
+            summary,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               height: 1.7,
             ),
-          ),
-          const SizedBox(height: MoruSpacing.xl),
-          OutlinedButton.icon(
-            onPressed: onContact,
-            icon: const Icon(Icons.arrow_outward_rounded, size: 16),
-            label: Text(
-              language == PortfolioLanguage.en
-                  ? 'Start a conversation'
-                  : 'Mulai percakapan',
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LewiusProcessSection extends StatelessWidget {
-  const _LewiusProcessSection({required this.language});
-
-  final PortfolioLanguage language;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final steps = language == PortfolioLanguage.en
-        ? const [
-            ('01', 'Understand', 'Research, context, and user needs.'),
-            ('02', 'Shape', 'Flows, structure, and visual direction.'),
-            ('03', 'Build', 'Interfaces, prototypes, and working systems.'),
-            ('04', 'Refine', 'Review, iterate, and prepare the handoff.'),
-          ]
-        : const [
-            ('01', 'Pahami', 'Riset, konteks, dan kebutuhan pengguna.'),
-            ('02', 'Rancang', 'Alur, struktur, dan arah visual.'),
-            ('03', 'Bangun', 'Interface, prototype, dan sistem kerja.'),
-            ('04', 'Sempurnakan', 'Review, iterasi, dan persiapan handoff.'),
-          ];
-    return Padding(
-      padding: const EdgeInsets.only(top: MoruSpacing.xxxxl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _EditorialEyebrow(
-            text: language == PortfolioLanguage.en
-                ? 'PROCESS / 04 STEPS'
-                : 'PROSES / 04 LANGKAH',
-          ),
-          const SizedBox(height: MoruSpacing.lg),
-          Text(
-            language == PortfolioLanguage.en
-                ? 'From direction to delivery.'
-                : 'Dari arah hingga solusi siap digunakan.',
-            style: theme.textTheme.headlineMedium,
-          ),
-          const SizedBox(height: MoruSpacing.xl),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final columns = constraints.maxWidth >= MoruBreakpoint.expanded
-                  ? 4
-                  : 2;
-              final width =
-                  (constraints.maxWidth - (columns - 1) * MoruSpacing.md) /
-                  columns;
-              return Wrap(
-                spacing: MoruSpacing.md,
-                runSpacing: MoruSpacing.md,
-                children: [
-                  for (final step in steps)
-                    SizedBox(
-                      width: width,
-                      child: _ProcessCard(step: step),
-                    ),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProcessCard extends StatelessWidget {
-  const _ProcessCard({required this.step});
-
-  final (String, String, String) step;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(MoruSpacing.lg),
-      decoration: NeumorphicTokens.decoration(
-        context,
-        radius: MoruRadius.control,
-        depth: 4,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            step.$1,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: MoruSpacing.xl),
-          Text(step.$2, style: theme.textTheme.titleMedium),
-          const SizedBox(height: MoruSpacing.sm),
-          Text(
-            step.$3,
-            style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
           ),
         ],
       ),
@@ -2038,6 +1995,7 @@ class _CurrentlyExploring extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final chipForeground = theme.colorScheme.onPrimaryContainer;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2073,14 +2031,18 @@ class _CurrentlyExploring extends StatelessWidget {
                     Icon(
                       Icons.auto_awesome_rounded,
                       size: MoruControlSize.compact / 2,
-                      color: theme.colorScheme.primary,
+                      color: chipForeground,
                     ),
                     const SizedBox(width: MoruSpacing.xs),
-                    Text(
-                      item,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: theme.colorScheme.primary,
+                    Flexible(
+                      child: Text(
+                        item,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: chipForeground,
+                        ),
                       ),
                     ),
                   ],
@@ -2089,90 +2051,6 @@ class _CurrentlyExploring extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _FeaturedProjects extends StatelessWidget {
-  const _FeaturedProjects({required this.entries, required this.language});
-  final List<PortfolioEntry> entries;
-  final PortfolioLanguage language;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(
-            top: MoruSpacing.xxxxl,
-            bottom: MoruSpacing.xl,
-          ),
-          child: Row(
-            children: [
-              Text(
-                'Featured Projects',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.primary,
-                  letterSpacing: 1.8,
-                ),
-              ),
-              const SizedBox(width: MoruSpacing.lg),
-              Expanded(child: Divider(color: theme.dividerColor)),
-            ],
-          ),
-        ),
-        if (entries.isEmpty)
-          Text(
-            'Tidak ada proyek yang cocok dengan pencarian atau filter.',
-            style: Theme.of(context).textTheme.bodyMedium,
-          )
-        else
-          for (var index = 0; index < entries.length; index++)
-            _FeaturedProjectRow(
-              index: index + 1,
-              entry: entries[index],
-              language: language,
-            ),
-      ],
-    );
-  }
-}
-
-class _FeaturedProjectRow extends StatelessWidget {
-  const _FeaturedProjectRow({
-    required this.index,
-    required this.entry,
-    required this.language,
-  });
-
-  final int index;
-  final PortfolioEntry entry;
-  final PortfolioLanguage language;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MoruSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 34,
-            child: Text(
-              index.toString().padLeft(2, '0'),
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          Expanded(
-            child: EntryLink.withLanguage(entry: entry, language: language),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -83,14 +83,30 @@ void main() {
       expect(preview.canOpenExternally, isTrue);
     });
 
-    test('uses a visible fallback for sites that block iframe previews', () {
-      final preview = LinkPreviewInfo.fromUri(
-        Uri.parse('https://www.linkedin.com/in/muhammad-varian-warrick/'),
+    test('allows an explicit preview attempt for plain HTTPS websites', () {
+      final source = Uri.parse(
+        'https://www.linkedin.com/in/muhammad-varian-warrick/',
       );
+      final preview = LinkPreviewInfo.fromUri(source);
 
       expect(preview.type, LinkPreviewType.website);
-      expect(preview.embedUri, isNull);
+      expect(preview.embedUri, source);
       expect(preview.canOpenExternally, isTrue);
+    });
+
+    test('does not embed websites with a query or fragment', () {
+      for (final source in [
+        Uri.parse('https://example.com/portfolio?token=private'),
+        Uri.parse('https://example.com/portfolio#private'),
+        Uri.parse('https://example.com/portfolio?'),
+        Uri.parse('https://example.com/portfolio#'),
+      ]) {
+        final preview = LinkPreviewInfo.fromUri(source);
+
+        expect(preview.type, LinkPreviewType.website);
+        expect(preview.embedUri, isNull);
+        expect(preview.canOpenExternally, isTrue);
+      }
     });
 
     test('does not forward ordinary query strings to a third-party viewer', () {

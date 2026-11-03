@@ -4,11 +4,11 @@ Flutter web portfolio based on Muhammad Varian Warrick's CV.
 
 ## Highlights
 
-- Home tabs show skills (currently exploring, capabilities, certifications, and qualifications), projects, about (approach and education), and career (internship and volunteering).
-- Tab changes return the shared page scroll to the top; the side panel keeps project search, filters, locale, theme, and navigation controls.
+- The public editorial home is one scrollable page with menu-based navigation for home, projects, about, skills, career, and contact.
+- The menu keeps project search, filters, locale, theme, CV, contact, and admin access available without replacing the page with tabs.
 - Featured projects, project search, project filters, and readable project deep links.
-- Side control panel for table of contents, ID/EN language toggle, search, filters, theme, and actions.
-- Light and dark neumorphic themes with a muted blue-gray palette and teal accents.
+- The legacy embedded composition retains its side control panel; public routes use the editorial navigation menu.
+- Editorial light and dark themes on public routes; the `/admin` editor keeps its Moru theme.
 - Quick actions for copying email, opening LinkedIn, contacting by email, and opening the CV PDF.
 - Link attachments and CV links open responsive previews for Figma, PDFs, public documents, images, videos, and websites. Providers may block iframe embedding; the preview keeps an open-in-new-tab fallback.
 - `/admin` edit panel for updating homepage copy, section titles, CV entries,
@@ -20,6 +20,33 @@ Flutter web portfolio based on Muhammad Varian Warrick's CV.
 ## Notes
 
 The CV PDF is available at `web/cv_muhammad_varian_warrick.pdf`.
+
+## Editorial Redesign
+
+The public portfolio has an editorial teal home, redesigned Skills, Projects,
+About, Career, and project-detail views, with the owner-provided portrait and
+local WebGL treatment. Existing portfolio data and Firebase contracts remain in
+place. The approved direction and implementation scope are recorded in the
+[design spec](docs/superpowers/specs/2026-10-27-editorial-portfolio-redesign-design.md).
+
+The [Lando Norris UI/UX study](docs/design/landonorris-ui-ux-study.md) remains
+inspiration, not copied production assets or a reason to change the Flutter
+stack. The latest execution evidence and known QA limits are in the
+[progress ledger](docs/superpowers/plans/2026-10-27-editorial-portfolio-progress.md).
+
+### Local validation
+
+```bash
+flutter test --no-pub
+flutter analyze --no-pub
+flutter build web --release --no-pub --output build/editorial-validation
+```
+
+The current QA record includes a desktop browser smoke at 1904 × 929 and widget
+layout tests at 320, 390, 760, 1024, and 1440 px, plus 200% text scale. This was
+not a complete browser click-through. Mobile browser, screen reader, and browser
+console/network inspection were not available for that run. See the progress
+ledger for exact coverage and remaining checks.
 
 ## Firebase Hosting Release
 

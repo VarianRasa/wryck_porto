@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/editorial_theme.dart';
 import '../utils/link_preview.dart';
 import 'fade_in_widget.dart';
 import 'section_heading.dart';
@@ -43,6 +44,7 @@ class EntryDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = MoruTokens.colorsFor(theme.brightness);
+    final editorial = theme.extension<EditorialStyle>() != null;
     final accent = _accentColor(context);
     final mutedStyle = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
@@ -60,11 +62,17 @@ class EntryDetailView extends StatelessWidget {
               horizontal: MoruSpacing.md,
               vertical: MoruSpacing.xs,
             ),
-            decoration: BoxDecoration(
-              color: colors.brandSoft,
-              border: Border.all(color: colors.border),
-              borderRadius: BorderRadius.circular(MoruRadius.control),
-            ),
+            decoration: editorial
+                ? BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(color: theme.dividerColor),
+                    ),
+                  )
+                : BoxDecoration(
+                    color: colors.brandSoft,
+                    border: Border.all(color: colors.border),
+                    borderRadius: BorderRadius.circular(MoruRadius.control),
+                  ),
             child: Text(
               _detailTitle,
               style: theme.textTheme.bodySmall?.copyWith(color: accent),
@@ -77,10 +85,18 @@ class EntryDetailView extends StatelessWidget {
           delay: const Duration(milliseconds: 200),
           child: Text(
             entry.titleFor(language),
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.3,
-            ),
+            style:
+                (editorial
+                        ? theme.textTheme.displayMedium
+                        : theme.textTheme.headlineMedium)
+                    ?.copyWith(
+                      fontSize: editorial
+                          ? (MediaQuery.sizeOf(context).width < 600 ? 38 : 64)
+                          : null,
+                      height: editorial ? 1.02 : null,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: editorial ? -1.2 : -0.3,
+                    ),
           ),
         ),
         const SizedBox(height: 10),
@@ -98,13 +114,20 @@ class EntryDetailView extends StatelessWidget {
           delay: const Duration(milliseconds: 400),
           child: Container(
             padding: const EdgeInsets.all(MoruSpacing.lg),
-            decoration: NeumorphicTokens.decoration(
-              context,
-              radius: 16,
-              depth: 3,
-              inset: true,
-              showBorder: true,
-            ),
+            decoration: editorial
+                ? BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: theme.dividerColor),
+                      bottom: BorderSide(color: theme.dividerColor),
+                    ),
+                  )
+                : NeumorphicTokens.decoration(
+                    context,
+                    radius: 16,
+                    depth: 3,
+                    inset: true,
+                    showBorder: true,
+                  ),
             child: Text(
               entry.summaryFor(language),
               style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
@@ -113,11 +136,15 @@ class EntryDetailView extends StatelessWidget {
         ),
         if (entry.previewAssetPath != null &&
             entry.previewAssetPath!.isNotEmpty) ...[
-          const SectionHeading(title: 'PROJECT PREVIEW'),
+          SectionHeading(
+            title: language == PortfolioLanguage.en
+                ? 'PROJECT PREVIEW'
+                : 'PRATINJAU PROYEK',
+          ),
           FadeInSlide(
             delay: const Duration(milliseconds: 500),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(editorial ? 3 : 14),
               child: Image.asset(
                 entry.previewAssetPath!,
                 fit: BoxFit.cover,
@@ -223,7 +250,18 @@ class EntryDetailView extends StatelessWidget {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final tag in entry.tags) NeumorphicTag(label: tag)],
+            children: [
+              for (final tag in entry.tags)
+                if (editorial)
+                  Text(
+                    '#${tag.replaceAll(' ', '')}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  )
+                else
+                  NeumorphicTag(label: tag),
+            ],
           ),
         ],
       ],
@@ -278,19 +316,22 @@ class _MediaGallery extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < MoruBreakpoint.medium;
+        final fullWidth = isNarrow || items.length == 1;
+        final editorial = Theme.of(context).extension<EditorialStyle>() != null;
         return Wrap(
           spacing: MoruSpacing.md,
           runSpacing: MoruSpacing.md,
           children: [
             for (final item in items)
               SizedBox(
-                width: isNarrow
+                width: fullWidth
                     ? constraints.maxWidth
                     : (constraints.maxWidth - MoruSpacing.md) / 2,
                 child: _MediaCard(
                   item: item,
                   language: language,
                   accent: accent,
+                  editorial: editorial,
                 ),
               ),
           ],
@@ -305,11 +346,13 @@ class _MediaCard extends StatefulWidget {
     required this.item,
     required this.language,
     required this.accent,
+    required this.editorial,
   });
 
   final PortfolioMediaItem item;
   final PortfolioLanguage language;
   final Color accent;
+  final bool editorial;
 
   @override
   State<_MediaCard> createState() => _MediaCardState();
@@ -354,18 +397,34 @@ class _MediaCardState extends State<_MediaCard> {
       cursor: SystemMouseCursors.click,
       child: InkWell(
         onTap: _open,
-        borderRadius: BorderRadius.circular(MoruRadius.control),
+        borderRadius: BorderRadius.circular(
+          widget.editorial ? 0 : MoruRadius.control,
+        ),
         child: AnimatedContainer(
           duration: MoruMotion.base,
           curve: MoruMotion.standard,
-          decoration: NeumorphicTokens.decoration(
-            context,
-            radius: MoruRadius.control,
-            depth: _hovered ? 7 : 4,
-            color: _hovered
-                ? Color.lerp(theme.scaffoldBackgroundColor, widget.accent, 0.08)
-                : theme.scaffoldBackgroundColor,
-          ),
+          decoration: widget.editorial
+              ? BoxDecoration(
+                  color: _hovered
+                      ? widget.accent.withValues(alpha: .06)
+                      : Colors.transparent,
+                  border: Border(
+                    top: BorderSide(color: theme.dividerColor),
+                    bottom: BorderSide(color: theme.dividerColor),
+                  ),
+                )
+              : NeumorphicTokens.decoration(
+                  context,
+                  radius: MoruRadius.control,
+                  depth: _hovered ? 7 : 4,
+                  color: _hovered
+                      ? Color.lerp(
+                          theme.scaffoldBackgroundColor,
+                          widget.accent,
+                          0.08,
+                        )
+                      : theme.scaffoldBackgroundColor,
+                ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -379,8 +438,12 @@ class _MediaCardState extends State<_MediaCard> {
                       width: MoruControlSize.compact,
                       height: MoruControlSize.compact,
                       decoration: BoxDecoration(
-                        color: MoruTokens.colorsFor(theme.brightness).brandSoft,
-                        borderRadius: BorderRadius.circular(MoruRadius.control),
+                        color: widget.editorial
+                            ? widget.accent.withValues(alpha: .08)
+                            : MoruTokens.colorsFor(theme.brightness).brandSoft,
+                        borderRadius: BorderRadius.circular(
+                          widget.editorial ? 2 : MoruRadius.control,
+                        ),
                       ),
                       child: Icon(
                         _mediaKindIcon(widget.item.kind),

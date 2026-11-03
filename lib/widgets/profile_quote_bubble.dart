@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
 import '../services/profile_quote_service.dart';
+import '../theme/editorial_theme.dart';
 import '../theme/moru_tokens.dart';
 import 'motion.dart';
 import 'neumorphic_surface.dart';
@@ -47,6 +48,7 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
   late final bool _ownsService;
   late List<ProfileQuote> _quotes;
   Timer? _rotationTimer;
+  var _rotationEnabled = false;
   var _index = 0;
   var _hasRemoteQuotes = false;
 
@@ -56,8 +58,21 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
     _ownsService = widget.service == null;
     _service = widget.service ?? ProfileQuoteService();
     _quotes = _fallbackQuotes;
-    _rotationTimer = Timer.periodic(_rotationInterval, (_) => _rotate());
     if (kIsWeb || widget.service != null) unawaited(_loadRemoteQuotes());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final shouldRotate =
+        !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled;
+    if (shouldRotate == _rotationEnabled) return;
+    _rotationEnabled = shouldRotate;
+    _rotationTimer?.cancel();
+    _rotationTimer = shouldRotate
+        ? Timer.periodic(_rotationInterval, (_) => _rotate())
+        : null;
   }
 
   @override
@@ -106,6 +121,10 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
     final theme = Theme.of(context);
     final quote = _quotes[_index];
     final isEnglish = widget.language == PortfolioLanguage.en;
+    final editorial = theme.extension<EditorialStyle>() != null;
+    if (editorial) {
+      return _buildEditorial(context, quote, isEnglish);
+    }
     final shadow = NeumorphicTokens.decoration(
       context,
       radius: MoruRadius.floating,
@@ -123,6 +142,7 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
           clipBehavior: Clip.none,
           children: [
             Container(
+              key: const ValueKey('profile-quote-surface'),
               padding: const EdgeInsets.fromLTRB(
                 MoruSpacing.md,
                 MoruSpacing.sm,
@@ -174,7 +194,7 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
                         if (quote.attribution.isNotEmpty)
                           Expanded(
                             child: Text(
-                              '— ${quote.attribution}',
+                              quote.attribution,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
@@ -229,6 +249,115 @@ class _ProfileQuoteBubbleState extends State<ProfileQuoteBubble> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildEditorial(
+    BuildContext context,
+    ProfileQuote quote,
+    bool isEnglish,
+  ) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<EditorialStyle>()!;
+    final compact = MediaQuery.sizeOf(context).width < 640;
+    final meta = TextStyle(
+      fontSize: 10,
+      height: 1.3,
+      letterSpacing: 1.5,
+      fontWeight: FontWeight.w700,
+      color: colors.muted,
+    );
+    final quoteStyle = TextStyle(
+      fontFamily: 'Instrument Serif',
+      fontStyle: FontStyle.italic,
+      fontSize: compact ? 26 : 36,
+      height: 1.12,
+      letterSpacing: -.3,
+      color: colors.ink,
+    );
+    final source = quote.sourceUri;
+    final attribution = quote.attribution.trim();
+    final rotation = AnimatedSwitcher(
+      duration: motionDuration(context, MoruMotion.fast),
+      child: Text(quote.text, key: ValueKey(quote.text), style: quoteStyle),
+    );
+    final sourceButton = source == null
+        ? null
+        : TextButton.icon(
+            onPressed: () => _openSource(source),
+            style: TextButton.styleFrom(
+              foregroundColor: colors.accent,
+              minimumSize: const Size(44, 44),
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              side: BorderSide.none,
+            ),
+            icon: const Icon(Icons.arrow_outward, size: 15),
+            label: Text(
+              isEnglish ? 'SOURCE' : 'SUMBER',
+              style: meta.copyWith(color: colors.accent),
+            ),
+          );
+
+    return Semantics(
+      key: const ValueKey('profile-quote-bubble'),
+      container: true,
+      liveRegion: true,
+      label: '${isEnglish ? 'Quote' : 'Kutipan'}: ${quote.text}',
+      child: Container(
+        key: const ValueKey('profile-quote-surface'),
+        width: double.infinity,
+        padding: EdgeInsets.fromLTRB(
+          compact ? 18 : 26,
+          compact ? 14 : 18,
+          compact ? 8 : 14,
+          compact ? 14 : 18,
+        ),
+        decoration: BoxDecoration(
+          border: Border(
+            left: BorderSide(color: theme.colorScheme.primary, width: 3),
+          ),
+        ),
+        child: compact
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  rotation,
+                  if (attribution.isNotEmpty || sourceButton != null) ...[
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        if (attribution.isNotEmpty)
+                          Expanded(
+                            child: Text(attribution.toUpperCase(), style: meta),
+                          ),
+                        ?sourceButton,
+                      ],
+                    ),
+                  ],
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        rotation,
+                        if (attribution.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(attribution.toUpperCase(), style: meta),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (sourceButton != null) ...[
+                    const SizedBox(width: 24),
+                    sourceButton,
+                  ],
+                ],
+              ),
       ),
     );
   }

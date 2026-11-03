@@ -207,7 +207,7 @@ class PortfolioController extends ChangeNotifier {
     });
   }
 
-  Future<void> saveEntry(PortfolioEntry updatedEntry) async {
+  Future<bool> saveEntry(PortfolioEntry updatedEntry) async {
     final index = _entries.indexWhere(
       (entry) => entry.slug == updatedEntry.slug,
     );
@@ -223,21 +223,25 @@ class PortfolioController extends ChangeNotifier {
     }
     notifyListeners();
 
-    await _runBusy(() async {
+    return _runBusy(() async {
       if (_backend.isConfigured) {
         await _backend.saveEntries(_entries);
         statusMessage = 'Perubahan disimpan ke Firestore.';
       } else {
         statusMessage = 'Perubahan tersimpan sebagai local draft sesi ini.';
       }
-      await Posthog().capture(
-        eventName: 'portfolio_entry_saved',
-        properties: {
-          'entry_kind': updatedEntry.kind.name,
-          'operation': isNewEntry ? 'created' : 'updated',
-          'storage': _backend.isConfigured ? 'firestore' : 'local_draft',
-        },
-      );
+      try {
+        await Posthog().capture(
+          eventName: 'portfolio_entry_saved',
+          properties: {
+            'entry_kind': updatedEntry.kind.name,
+            'operation': isNewEntry ? 'created' : 'updated',
+            'storage': _backend.isConfigured ? 'firestore' : 'local_draft',
+          },
+        );
+      } catch (_) {
+        debugPrint('PostHog entry-save event failed.');
+      }
     });
   }
 
@@ -335,13 +339,17 @@ class PortfolioController extends ChangeNotifier {
         bytes: bytes,
         contentType: contentType,
       );
-      await Posthog().capture(
-        eventName: 'portfolio_media_uploaded',
-        properties: {
-          'content_type': contentType ?? 'unknown',
-          'storage': _backend.isConfigured ? 'firebase' : 'local_draft',
-        },
-      );
+      try {
+        await Posthog().capture(
+          eventName: 'portfolio_media_uploaded',
+          properties: {
+            'content_type': contentType ?? 'unknown',
+            'storage': _backend.isConfigured ? 'firebase' : 'local_draft',
+          },
+        );
+      } catch (_) {
+        debugPrint('PostHog media-upload event failed.');
+      }
       statusMessage = 'Media berhasil diupload.';
       return url;
     } on PortfolioBackendException catch (error) {
@@ -400,13 +408,15 @@ class PortfolioController extends ChangeNotifier {
         .toList(growable: false);
   }
 
-  Future<void> _runBusy(Future<void> Function() action) async {
+  Future<bool> _runBusy(Future<void> Function() action) async {
     isBusy = true;
     statusMessage = null;
     notifyListeners();
 
+    var succeeded = false;
     try {
       await action();
+      succeeded = true;
     } on PortfolioBackendException catch (error) {
       statusMessage = error.message;
     } catch (error) {
@@ -415,5 +425,6 @@ class PortfolioController extends ChangeNotifier {
       isBusy = false;
       notifyListeners();
     }
+    return succeeded;
   }
 }

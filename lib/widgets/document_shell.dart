@@ -13,6 +13,7 @@ class DocumentShell extends StatelessWidget {
     this.onScrollOffset,
     this.scrollIntroOverlay,
     this.scrollIntroFactor = 0,
+    this.editorial = false,
   });
 
   final Widget child;
@@ -23,6 +24,7 @@ class DocumentShell extends StatelessWidget {
   final ValueChanged<double>? onScrollOffset;
   final Widget? scrollIntroOverlay;
   final double scrollIntroFactor;
+  final bool editorial;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +41,7 @@ class DocumentShell extends StatelessWidget {
                     .toDouble();
           final reduceMotion = MediaQuery.disableAnimationsOf(context);
           final content = _PageContent(
+            editorial: editorial,
             scrollController: scrollController,
             onScrollOffset: onScrollOffset,
             scrollIntroFactor: scrollIntroFactor,
@@ -47,8 +50,10 @@ class DocumentShell extends StatelessWidget {
           final page = Center(
             child: ConstrainedBox(
               key: const ValueKey('moru-outer-container'),
-              constraints: const BoxConstraints(
-                maxWidth: MoruBreakpoint.containerMax,
+              constraints: BoxConstraints(
+                maxWidth: editorial
+                    ? double.infinity
+                    : MoruBreakpoint.containerMax,
               ),
               child: content,
             ),
@@ -168,12 +173,14 @@ class _PageContent extends StatelessWidget {
     this.scrollController,
     this.onScrollOffset,
     this.scrollIntroFactor = 0,
+    this.editorial = false,
   });
 
   final Widget child;
   final ScrollController? scrollController;
   final ValueChanged<double>? onScrollOffset;
   final double scrollIntroFactor;
+  final bool editorial;
 
   @override
   Widget build(BuildContext context) {
@@ -181,9 +188,11 @@ class _PageContent extends StatelessWidget {
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < MoruBreakpoint.medium;
         final horizontalPadding = isNarrow ? MoruSpacing.lg : MoruSpacing.xxl;
-        final contentWidth = (constraints.maxWidth - horizontalPadding * 2)
-            .clamp(0.0, MoruBreakpoint.readingMax)
-            .toDouble();
+        final contentWidth = editorial
+            ? constraints.maxWidth
+            : (constraints.maxWidth - horizontalPadding * 2)
+                  .clamp(0.0, MoruBreakpoint.readingMax)
+                  .toDouble();
         return SizedBox.expand(
           child: NotificationListener<ScrollNotification>(
             onNotification: (notification) {
@@ -201,12 +210,14 @@ class _PageContent extends StatelessWidget {
             child: SingleChildScrollView(
               key: const ValueKey('portfolio-scroll-view'),
               controller: scrollController,
-              padding: EdgeInsets.fromLTRB(
-                isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
-                isNarrow ? MoruSpacing.xl : MoruSpacing.xxl,
-                isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
-                MoruSpacing.xxxxl,
-              ),
+              padding: editorial
+                  ? EdgeInsets.zero
+                  : EdgeInsets.fromLTRB(
+                      isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
+                      isNarrow ? MoruSpacing.xl : MoruSpacing.xxl,
+                      isNarrow ? MoruSpacing.lg : MoruSpacing.xxl,
+                      MoruSpacing.xxxxl,
+                    ),
               child: Align(
                 alignment: Alignment.topCenter,
                 child: SizedBox(

@@ -68,10 +68,32 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  fonts:
+    - family: Mona Sans
+      fonts:
+        - asset: assets/fonts/mona-sans/MonaSansVF-opsz-wght.ttf
+          weight: 400
+    - family: Instrument Serif
+      fonts:
+        - asset: assets/fonts/instrument-serif/InstrumentSerif-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/instrument-serif/InstrumentSerif-Italic.ttf
+          weight: 400
+          style: italic
   assets:
     - assets/images/profile_portrait.png
     - assets/images/profile_line_art.png
+    - assets/images/portfolio-mark.jpeg
+    - assets/images/portfolio-mark-transparent.png
+    - assets/images/jakarta-smart-city.png
+    - assets/animations/warrick_logo_splash.gif
     - assets/fonts/
+    - assets/fonts/mona-sans/OFL-MonaSans.txt
+    - assets/fonts/instrument-serif/OFL.txt
+    - assets/redesign/editorial_teal/portraits/
+    - assets/redesign/editorial_teal/photos/
+    - assets/redesign/editorial_teal/portraits/portrait-color.png
+    - assets/redesign/editorial_teal/depth-study/toga-v4/portrait-toga.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

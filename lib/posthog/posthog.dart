@@ -7,13 +7,11 @@ class PosthogEnv {
 }
 
 Future<void> setupPostHog() async {
-  if (PosthogEnv.projectToken.isEmpty) {
-    _requireConfiguration('POSTHOG_PROJECT_TOKEN');
-    return;
-  }
-
-  if (PosthogEnv.host.isEmpty) {
-    _requireConfiguration('POSTHOG_HOST');
+  if (PosthogEnv.projectToken.isEmpty || PosthogEnv.host.isEmpty) {
+    debugPrint(
+      '[PostHog] Analytics disabled. Set POSTHOG_PROJECT_TOKEN and '
+      'POSTHOG_HOST to enable tracking.',
+    );
     return;
   }
 
@@ -37,15 +35,5 @@ abstract final class PortfolioLog {
 
   static void warn(String body, Map<String, Object> attributes) {
     Posthog().logger.warn(body, attributes);
-  }
-}
-
-void _requireConfiguration(String variableName) {
-  if (kDebugMode) {
-    throw StateError(
-      '$variableName variable required by PostHog is missing or un-configured, '
-      'this causes events to be silently missed. This error stops appearing '
-      'once $variableName is configured',
-    );
   }
 }

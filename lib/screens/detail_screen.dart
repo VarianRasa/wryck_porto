@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../controllers/portfolio_controller.dart';
 import '../models/portfolio_models.dart';
+import '../theme/editorial_theme.dart';
 import '../widgets/document_shell.dart';
 import '../widgets/entry_detail_view.dart';
 import '../widgets/fade_in_widget.dart';
@@ -32,7 +33,11 @@ class DetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final entry = controller.entryBySlug[slug];
     if (entry == null) {
-      return _NotFoundDetail(slug: slug, onBack: () => _goBack(context));
+      return _NotFoundDetail(
+        slug: slug,
+        language: language,
+        onBack: () => _goBack(context),
+      );
     }
     return _EntryDetail(
       entry: entry,
@@ -55,51 +60,101 @@ class _EntryDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final editorial = Theme.of(context).extension<EditorialStyle>() != null;
+    final detail = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FadeInSlide(
+          child: editorial
+              ? OutlinedButton.icon(
+                  onPressed: onBack,
+                  icon: const Icon(Icons.arrow_back),
+                  label: Text(
+                    language == PortfolioLanguage.en ? 'Back' : 'Kembali',
+                  ),
+                )
+              : NeumorphicIconButton(
+                  tooltip: 'Kembali',
+                  onPressed: onBack,
+                  icon: Icons.arrow_back,
+                ),
+        ),
+        const SizedBox(height: 16),
+        EntryDetailView(entry: entry, language: language),
+      ],
+    );
     return DocumentShell(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Back button
-          FadeInSlide(
-            child: NeumorphicIconButton(
-              tooltip: 'Kembali',
-              onPressed: onBack,
-              icon: Icons.arrow_back,
-            ),
-          ),
-          const SizedBox(height: 16),
-          EntryDetailView(entry: entry, language: language),
-        ],
-      ),
+      editorial: editorial,
+      child: editorial
+          ? Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: detail,
+                ),
+              ),
+            )
+          : detail,
     );
   }
 }
 
 class _NotFoundDetail extends StatelessWidget {
-  const _NotFoundDetail({required this.slug, required this.onBack});
+  const _NotFoundDetail({
+    required this.slug,
+    required this.language,
+    required this.onBack,
+  });
   final String slug;
+  final PortfolioLanguage language;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final editorial = theme.extension<EditorialStyle>() != null;
     return DocumentShell(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          NeumorphicIconButton(
-            tooltip: 'Kembali',
-            onPressed: onBack,
-            icon: Icons.arrow_back,
+      editorial: editorial,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                editorial
+                    ? OutlinedButton.icon(
+                        onPressed: onBack,
+                        icon: const Icon(Icons.arrow_back),
+                        label: Text(
+                          language == PortfolioLanguage.en ? 'Back' : 'Kembali',
+                        ),
+                      )
+                    : NeumorphicIconButton(
+                        tooltip: 'Kembali',
+                        onPressed: onBack,
+                        icon: Icons.arrow_back,
+                      ),
+                const SizedBox(height: 24),
+                Text(
+                  language == PortfolioLanguage.en
+                      ? 'Content not found'
+                      : 'Konten tidak ditemukan',
+                  style: theme.textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  language == PortfolioLanguage.en
+                      ? 'No portfolio details are available for "$slug".'
+                      : 'Tidak ada detail portofolio untuk "$slug".',
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 24),
-          Text('Konten tidak ditemukan', style: theme.textTheme.headlineSmall),
-          const SizedBox(height: 10),
-          Text(
-            'Tidak ada detail portofolio untuk "$slug".',
-            style: theme.textTheme.bodyLarge,
-          ),
-        ],
+        ),
       ),
     );
   }

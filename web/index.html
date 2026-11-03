@@ -53,6 +53,56 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script src="portrait/liquid.js"></script>
+  <script src="portrait/renderer.js"></script>
+  <script>
+    (() => {
+      const viewportContent =
+        'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes';
+      const observedScrollers = new WeakSet();
+      let resizeObserver;
+      const applyTouchZoomPolicy = () => {
+        const viewport = document.querySelector('meta[flt-viewport]');
+        if (viewport && viewport.content !== viewportContent) {
+          viewport.content = viewportContent;
+        }
+        if (getComputedStyle(document.body).touchAction !== 'pinch-zoom') {
+          document.body.style.setProperty('touch-action', 'pinch-zoom', 'important');
+        }
+        for (const scroller of document.querySelectorAll(
+          'flt-semantics[role="group"]',
+        )) {
+          if (!observedScrollers.has(scroller)) {
+            observedScrollers.add(scroller);
+            resizeObserver.observe(scroller);
+          }
+          if (
+            scroller.scrollHeight > scroller.clientHeight + 200 &&
+            getComputedStyle(scroller).touchAction !== 'pan-y pinch-zoom'
+          ) {
+            scroller.style.setProperty('touch-action', 'pan-y pinch-zoom', 'important');
+          }
+        }
+      };
+
+      resizeObserver = new ResizeObserver(applyTouchZoomPolicy);
+      new MutationObserver(applyTouchZoomPolicy).observe(document.head, {
+        attributes: true,
+        attributeFilter: ['content'],
+        childList: true,
+        subtree: true,
+      });
+      new MutationObserver(applyTouchZoomPolicy).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      new MutationObserver(applyTouchZoomPolicy).observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+      applyTouchZoomPolicy();
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

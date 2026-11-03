@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/editorial_theme.dart';
 import 'neumorphic_surface.dart';
 
 class PortfolioSectionView extends StatelessWidget {
@@ -10,31 +11,38 @@ class PortfolioSectionView extends StatelessWidget {
     required this.section,
     this.language = PortfolioLanguage.id,
     this.entriesOverride,
+    this.showIntro = true,
   });
 
   final PortfolioSection section;
   final PortfolioLanguage language;
   final List<PortfolioEntry>? entriesOverride;
+  final bool showIntro;
 
   const PortfolioSectionView.withEntries({
     super.key,
     required this.section,
     required this.language,
     required this.entriesOverride,
+    this.showIntro = true,
   });
 
   @override
   Widget build(BuildContext context) {
     final entries = entriesOverride ?? const <PortfolioEntry>[];
+    final editorial = Theme.of(context).extension<EditorialStyle>() != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionIntro(section: section, entries: entries, language: language),
+        if (showIntro)
+          _SectionIntro(section: section, entries: entries, language: language),
         if (entries.isEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              'Belum ada isi pada bagian ini.',
+              language == PortfolioLanguage.en
+                  ? 'No entries are available in this section yet.'
+                  : 'Belum ada isi pada bagian ini.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -45,6 +53,7 @@ class PortfolioSectionView extends StatelessWidget {
             _EditorialEntry(
               entry: entry,
               language: language,
+              editorial: editorial,
               onOpen: () {
                 final prefix = entry.kind == PortfolioEntryKind.project
                     ? '/projects/'
@@ -85,24 +94,12 @@ class _SectionIntro extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  section.titleFor(language).toUpperCase(),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    letterSpacing: 1.8,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _sectionDescription(section.id),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
+            child: Text(
+              section.titleFor(language).toUpperCase(),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.primary,
+                letterSpacing: 1.8,
+              ),
             ),
           ),
           if (entries.isNotEmpty)
@@ -117,23 +114,6 @@ class _SectionIntro extends StatelessWidget {
       ),
     );
   }
-
-  String _sectionDescription(String id) {
-    return switch (id) {
-      'education' =>
-        'Fondasi akademik dan area pembelajaran yang membentuk cara kerja.',
-      'internship' =>
-        'Pengalaman profesional dan kontribusi pada sistem nyata.',
-      'projects' =>
-        'Selected work across product design, applications, and data.',
-      'volunteering' =>
-        'Kolaborasi, koordinasi, dan pengalaman membangun bersama tim.',
-      'skills' =>
-        'Kemampuan inti, minat, dan sertifikasi yang mendukung proses.',
-      'extra' => 'Tools dan bahasa yang digunakan untuk bekerja lebih efektif.',
-      _ => 'A collection of work, experience, and things worth exploring.',
-    };
-  }
 }
 
 class _EditorialEntry extends StatefulWidget {
@@ -141,11 +121,13 @@ class _EditorialEntry extends StatefulWidget {
     required this.entry,
     required this.language,
     required this.onOpen,
+    this.editorial = false,
   });
 
   final PortfolioEntry entry;
   final PortfolioLanguage language;
   final VoidCallback onOpen;
+  final bool editorial;
 
   @override
   State<_EditorialEntry> createState() => _EditorialEntryState();
@@ -170,23 +152,32 @@ class _EditorialEntryState extends State<_EditorialEntry> {
           color: Colors.transparent,
           child: InkWell(
             onTap: widget.onOpen,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(widget.editorial ? 0 : 14),
             child: AnimatedContainer(
               duration: MoruMotion.base,
               padding: const EdgeInsets.all(MoruSpacing.lg),
-              decoration: NeumorphicTokens.decoration(
-                context,
-                radius: 14,
-                depth: _hovered ? 7 : 4,
-                showBorder: true,
-                color: _hovered
-                    ? Color.lerp(
-                        theme.scaffoldBackgroundColor,
-                        accent,
-                        theme.brightness == Brightness.dark ? 0.12 : 0.07,
-                      )
-                    : theme.scaffoldBackgroundColor,
-              ),
+              decoration: widget.editorial
+                  ? BoxDecoration(
+                      color: _hovered
+                          ? accent.withValues(alpha: .07)
+                          : Colors.transparent,
+                      border: Border(
+                        bottom: BorderSide(color: theme.dividerColor),
+                      ),
+                    )
+                  : NeumorphicTokens.decoration(
+                      context,
+                      radius: 14,
+                      depth: _hovered ? 7 : 4,
+                      showBorder: true,
+                      color: _hovered
+                          ? Color.lerp(
+                              theme.scaffoldBackgroundColor,
+                              accent,
+                              theme.brightness == Brightness.dark ? 0.12 : 0.07,
+                            )
+                          : theme.scaffoldBackgroundColor,
+                    ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

@@ -2,18 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 
+import '../models/portfolio_models.dart';
+import '../theme/editorial_theme.dart';
 import '../theme/moru_tokens.dart';
 import 'glass_container.dart';
 import 'neumorphic_surface.dart';
 
 class ContactFormDialog extends StatefulWidget {
-  const ContactFormDialog({super.key});
+  const ContactFormDialog({super.key, this.language = PortfolioLanguage.id});
 
-  static Future<void> show(BuildContext context) {
+  final PortfolioLanguage language;
+
+  static Future<void> show(
+    BuildContext context, {
+    PortfolioLanguage language = PortfolioLanguage.id,
+  }) {
     return showDialog(
       context: context,
       barrierColor: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.7),
-      builder: (_) => const ContactFormDialog(),
+      builder: (_) => ContactFormDialog(language: language),
     );
   }
 
@@ -28,6 +35,10 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
   final _subjectController = TextEditingController();
   final _messageController = TextEditingController();
   bool _isSubmitting = false;
+
+  bool get _isEnglish => widget.language == PortfolioLanguage.en;
+
+  String _text(String id, String en) => _isEnglish ? en : id;
 
   @override
   void dispose() {
@@ -55,37 +66,59 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
       await Posthog().capture(eventName: 'contact_message_sent');
 
       if (!mounted) return;
-      final success = MoruTokens.colorsFor(
-        Theme.of(context).brightness,
-      ).success;
+      final theme = Theme.of(context);
+      final editorial = theme.extension<EditorialStyle>() != null;
+      final success = MoruTokens.colorsFor(theme.brightness).success;
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Message sent successfully!',
-            style: TextStyle(color: success.text),
+            _text('Pesan berhasil dikirim.', 'Message sent successfully.'),
+            style: TextStyle(
+              color: editorial
+                  ? theme.colorScheme.onSecondaryContainer
+                  : success.text,
+            ),
           ),
-          backgroundColor: success.surface,
+          backgroundColor: editorial
+              ? theme.colorScheme.secondaryContainer
+              : success.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
-            side: BorderSide(color: success.border),
+            borderRadius: BorderRadius.circular(
+              editorial ? 3 : MoruRadius.control,
+            ),
+            side: BorderSide(
+              color: editorial ? theme.colorScheme.outline : success.border,
+            ),
           ),
           behavior: SnackBarBehavior.floating,
         ),
       );
     } catch (e) {
       if (!mounted) return;
-      final danger = MoruTokens.colorsFor(Theme.of(context).brightness).danger;
+      final theme = Theme.of(context);
+      final editorial = theme.extension<EditorialStyle>() != null;
+      final danger = MoruTokens.colorsFor(theme.brightness).danger;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Failed to send message: $e',
-            style: TextStyle(color: danger.text),
+            '${_text('Gagal mengirim pesan', 'Failed to send message')}: $e',
+            style: TextStyle(
+              color: editorial
+                  ? theme.colorScheme.onErrorContainer
+                  : danger.text,
+            ),
           ),
-          backgroundColor: danger.surface,
+          backgroundColor: editorial
+              ? theme.colorScheme.errorContainer
+              : danger.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
-            side: BorderSide(color: danger.border),
+            borderRadius: BorderRadius.circular(
+              editorial ? 3 : MoruRadius.control,
+            ),
+            side: BorderSide(
+              color: editorial ? theme.colorScheme.error : danger.border,
+            ),
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -98,6 +131,107 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final editorial = theme.extension<EditorialStyle>() != null;
+    final form = Form(
+      key: _formKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  _text('Kontak langsung', 'Direct contact'),
+                  style: theme.textTheme.headlineSmall,
+                ),
+              ),
+              IconButton(
+                tooltip: _text('Tutup formulir kontak', 'Close contact form'),
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.of(context).pop(),
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+          const SizedBox(height: MoruSpacing.xl),
+          _CustomTextField(
+            controller: _nameController,
+            label: _text('Nama', 'Name'),
+            icon: Icons.person_outline,
+            validator: (value) => value == null || value.isEmpty
+                ? _text('Wajib diisi', 'Required')
+                : null,
+          ),
+          const SizedBox(height: MoruSpacing.lg),
+          _CustomTextField(
+            controller: _emailController,
+            label: 'Email',
+            icon: Icons.email_outlined,
+            keyboardType: TextInputType.emailAddress,
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return _text('Wajib diisi', 'Required');
+              }
+              if (!value.contains('@')) {
+                return _text('Email tidak valid', 'Invalid email');
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: MoruSpacing.lg),
+          _CustomTextField(
+            controller: _subjectController,
+            label: _text('Subjek', 'Subject'),
+            icon: Icons.subject,
+            validator: (value) => value == null || value.isEmpty
+                ? _text('Wajib diisi', 'Required')
+                : null,
+          ),
+          const SizedBox(height: MoruSpacing.lg),
+          _CustomTextField(
+            controller: _messageController,
+            label: _text('Pesan', 'Message'),
+            icon: Icons.message_outlined,
+            maxLines: 5,
+            validator: (value) => value == null || value.isEmpty
+                ? _text('Wajib diisi', 'Required')
+                : null,
+          ),
+          const SizedBox(height: MoruSpacing.xxl),
+          FilledButton(
+            onPressed: _isSubmitting ? null : _submit,
+            child: _isSubmitting
+                ? SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: theme.colorScheme.onPrimary,
+                    ),
+                  )
+                : Text(_text('Kirim pesan', 'Send Message')),
+          ),
+        ],
+      ),
+    );
+    final surface = editorial
+        ? Container(
+            padding: const EdgeInsets.all(MoruSpacing.xxl),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface,
+              border: Border.all(color: theme.dividerColor),
+              borderRadius: BorderRadius.circular(3),
+            ),
+            child: form,
+          )
+        : GlassContainer(
+            neonGlow: true,
+            borderRadius: MoruRadius.panel,
+            padding: const EdgeInsets.all(MoruSpacing.xxl),
+            child: form,
+          );
 
     return Center(
       child: SingleChildScrollView(
@@ -106,88 +240,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
           color: Colors.transparent,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 500),
-            child: GlassContainer(
-              neonGlow: true,
-              borderRadius: MoruRadius.panel,
-              padding: const EdgeInsets.all(MoruSpacing.xxl),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Direct Contact',
-                          style: theme.textTheme.headlineSmall,
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () => Navigator.of(context).pop(),
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: MoruSpacing.xl),
-                    _CustomTextField(
-                      controller: _nameController,
-                      label: 'Name',
-                      icon: Icons.person_outline,
-                      validator: (v) =>
-                          v == null || v.isEmpty ? 'Required' : null,
-                    ),
-                    const SizedBox(height: MoruSpacing.lg),
-                    _CustomTextField(
-                      controller: _emailController,
-                      label: 'Email',
-                      icon: Icons.email_outlined,
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (v) {
-                        if (v == null || v.isEmpty) return 'Required';
-                        if (!v.contains('@')) return 'Invalid email';
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: MoruSpacing.lg),
-                    _CustomTextField(
-                      controller: _subjectController,
-                      label: 'Subject',
-                      icon: Icons.subject,
-                      validator: (v) =>
-                          v == null || v.isEmpty ? 'Required' : null,
-                    ),
-                    const SizedBox(height: MoruSpacing.lg),
-                    _CustomTextField(
-                      controller: _messageController,
-                      label: 'Message',
-                      icon: Icons.message_outlined,
-                      maxLines: 5,
-                      validator: (v) =>
-                          v == null || v.isEmpty ? 'Required' : null,
-                    ),
-                    const SizedBox(height: MoruSpacing.xxl),
-                    FilledButton(
-                      onPressed: _isSubmitting ? null : _submit,
-                      child: _isSubmitting
-                          ? SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: theme.colorScheme.onPrimary,
-                              ),
-                            )
-                          : Text(
-                              'Send Message',
-                              style: theme.textTheme.labelLarge,
-                            ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            child: surface,
           ),
         ),
       ),
@@ -215,7 +268,46 @@ class _CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
+    final editorial = theme.extension<EditorialStyle>() != null;
+    final borderRadius = BorderRadius.circular(
+      editorial ? 3 : MoruRadius.control,
+    );
+    final field = TextFormField(
+      controller: controller,
+      maxLines: maxLines,
+      keyboardType: keyboardType,
+      validator: validator,
+      style: theme.textTheme.bodyMedium,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: editorial
+            ? null
+            : Icon(icon, color: theme.colorScheme.onSurfaceVariant),
+        labelStyle: theme.textTheme.bodySmall,
+        filled: !editorial,
+        fillColor: Colors.transparent,
+        border: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: editorial
+              ? BorderSide(color: theme.dividerColor)
+              : BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: editorial
+              ? BorderSide(color: theme.dividerColor)
+              : BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: borderRadius,
+          borderSide: BorderSide(
+            color: theme.colorScheme.primary,
+            width: editorial ? 3 : 2,
+          ),
+        ),
+      ),
+    );
+    if (editorial) return field;
     return DecoratedBox(
       decoration: NeumorphicTokens.decoration(
         context,
@@ -223,32 +315,7 @@ class _CustomTextField extends StatelessWidget {
         depth: 3,
         inset: true,
       ),
-      child: TextFormField(
-        controller: controller,
-        maxLines: maxLines,
-        keyboardType: keyboardType,
-        validator: validator,
-        style: theme.textTheme.bodyMedium,
-        decoration: InputDecoration(
-          labelText: label,
-          prefixIcon: Icon(icon, color: theme.colorScheme.onSurfaceVariant),
-          labelStyle: theme.textTheme.bodySmall,
-          filled: true,
-          fillColor: Colors.transparent,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
-            borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
-          ),
-        ),
-      ),
+      child: field,
     );
   }
 }

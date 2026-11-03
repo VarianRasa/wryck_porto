@@ -100,7 +100,9 @@ class LinkPreviewInfo {
     return LinkPreviewInfo._(
       sourceUri: sourceUri,
       type: LinkPreviewType.website,
-      embedUri: null,
+      embedUri: !sourceUri.hasQuery && !sourceUri.hasFragment
+          ? sourceUri
+          : null,
       canOpenExternally: true,
     );
   }

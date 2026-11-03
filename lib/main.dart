@@ -10,6 +10,7 @@ import 'screens/home_screen.dart';
 import 'services/firebase_portfolio_backend.dart';
 import 'posthog/posthog.dart';
 import 'theme/moru_theme.dart';
+import 'theme/editorial_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -98,7 +99,8 @@ class _MyAppState extends State<MyApp> {
     if (uri.path == '/') {
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => HomeScreen(controller: _controller),
+        builder: (_) =>
+            EditorialThemeScope(child: HomeScreen(controller: _controller)),
       );
     }
 
@@ -115,17 +117,25 @@ class _MyAppState extends State<MyApp> {
       final slug = uri.pathSegments.last;
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => DetailScreen(
-          slug: slug,
-          language: language,
-          controller: _controller,
+        builder: (_) => EditorialThemeScope(
+          child: DetailScreen(
+            slug: slug,
+            language: language,
+            controller: _controller,
+          ),
         ),
       );
     }
 
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (_) => DetailScreen(slug: name, controller: _controller),
+      builder: (_) => EditorialThemeScope(
+        child: DetailScreen(
+          slug: name,
+          language: language,
+          controller: _controller,
+        ),
+      ),
     );
   }
 }

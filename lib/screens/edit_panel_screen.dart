@@ -71,6 +71,16 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   PortfolioLanguage _editLanguage = PortfolioLanguage.id;
   _EditPanelMode _mode = _EditPanelMode.page;
   bool _isUploadingMedia = false;
+  bool _isSavingEntry = false;
+  bool _isLoadingSelectedEntry = false;
+  bool _hasEditedSelectedEntry = false;
+  bool _isLoadingPageSettings = false;
+  bool _hasEditedPageSettings = false;
+  bool _isSavingPageSettings = false;
+  int _selectedEntryEditRevision = 0;
+  PortfolioEntry? _selectedEntrySnapshot;
+  PortfolioEntry? _profileSnapshot;
+  PortfolioPageSettings? _pageSettingsSnapshot;
 
   PortfolioController get _controller => widget.controller;
 
@@ -86,36 +96,53 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     _loadPageSettings();
 
     // Listeners for Live Preview updates
-    _titleController.addListener(() => setState(() {}));
-    _titleEnController.addListener(() => setState(() {}));
-    _subtitleController.addListener(() => setState(() {}));
-    _subtitleEnController.addListener(() => setState(() {}));
-    _periodController.addListener(() => setState(() {}));
-    _locationController.addListener(() => setState(() {}));
-    _summaryController.addListener(() => setState(() {}));
-    _summaryEnController.addListener(() => setState(() {}));
-    _previewAssetPathController.addListener(() => setState(() {}));
-    _bulletsController.addListener(() => setState(() {}));
-    _bulletsEnController.addListener(() => setState(() {}));
-    _detailsController.addListener(() => setState(() {}));
-    _detailsEnController.addListener(() => setState(() {}));
-    _tagsController.addListener(() => setState(() {}));
-    _categoriesController.addListener(() => setState(() {}));
-    _outcomesController.addListener(() => setState(() {}));
-    _learningsController.addListener(() => setState(() {}));
+    for (final controller in [
+      _titleController,
+      _titleEnController,
+      _subtitleController,
+      _subtitleEnController,
+      _periodController,
+      _locationController,
+      _summaryController,
+      _summaryEnController,
+      _previewAssetPathController,
+      _bulletsController,
+      _bulletsEnController,
+      _detailsController,
+      _detailsEnController,
+      _tagsController,
+      _categoriesController,
+      _outcomesController,
+      _learningsController,
+    ]) {
+      controller.addListener(() {
+        if (_isLoadingSelectedEntry) return;
+        _hasEditedSelectedEntry = true;
+        _selectedEntryEditRevision++;
+        setState(() {});
+      });
+    }
     _contactLocationController.addListener(() => setState(() {}));
     _contactPhoneController.addListener(() => setState(() {}));
     _contactEmailController.addListener(() => setState(() {}));
     _contactLinkedInController.addListener(() => setState(() {}));
     _contactCvUriController.addListener(() => setState(() {}));
-    _profileTitleController.addListener(() => setState(() {}));
-    _profileTitleEnController.addListener(() => setState(() {}));
-    _profileSubtitleController.addListener(() => setState(() {}));
-    _profileSubtitleEnController.addListener(() => setState(() {}));
-    _profileSummaryController.addListener(() => setState(() {}));
-    _profileSummaryEnController.addListener(() => setState(() {}));
-    _currentlyExploringController.addListener(() => setState(() {}));
-    _featuredProjectsController.addListener(() => setState(() {}));
+    for (final controller in [
+      _profileTitleController,
+      _profileTitleEnController,
+      _profileSubtitleController,
+      _profileSubtitleEnController,
+      _profileSummaryController,
+      _profileSummaryEnController,
+      _currentlyExploringController,
+      _featuredProjectsController,
+    ]) {
+      controller.addListener(() {
+        if (_isLoadingPageSettings) return;
+        _hasEditedPageSettings = true;
+        setState(() {});
+      });
+    }
   }
 
   @override
@@ -161,20 +188,27 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   void _handleControllerChanged() {
     if (!mounted) return;
 
-    var reloadEntry = false;
-    var reloadSection = false;
-    if (_selectedSlug != null &&
-        _controller.entryBySlug[_selectedSlug] == null) {
+    final selectedEntry = _selectedSlug == null
+        ? null
+        : _controller.entryBySlug[_selectedSlug];
+    if (selectedEntry == null) {
       _selectedSlug = _controller.entries.firstOrNull?.slug;
-      reloadEntry = true;
+      _loadSelectedEntry();
+    } else if (!_hasEditedSelectedEntry &&
+        selectedEntry != _selectedEntrySnapshot) {
+      _loadSelectedEntry();
     }
+
     if (_selectedSectionId != null &&
         _controller.sectionById[_selectedSectionId] == null) {
       _selectedSectionId = _controller.sections.firstOrNull?.id;
-      reloadSection = true;
+      _loadSelectedSection();
     }
-    if (reloadEntry) _loadSelectedEntry();
-    if (reloadSection) _loadSelectedSection();
+    if (!_hasEditedPageSettings &&
+        (_pageSettingsSnapshot != _controller.pageSettings ||
+            _profileSnapshot != _controller.entryBySlug['profile'])) {
+      _loadPageSettings();
+    }
     setState(() {});
   }
 
@@ -195,24 +229,31 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     final entry = _controller.entryBySlug[_selectedSlug];
     if (entry == null) return;
 
-    _titleController.text = entry.title;
-    _titleEnController.text = entry.titleEn ?? '';
-    _subtitleController.text = entry.subtitle ?? '';
-    _subtitleEnController.text = entry.subtitleEn ?? '';
-    _periodController.text = entry.period ?? '';
-    _locationController.text = entry.location ?? '';
-    _summaryController.text = entry.summary;
-    _summaryEnController.text = entry.summaryEn ?? '';
-    _previewAssetPathController.text = entry.previewAssetPath ?? '';
-    _bulletsController.text = entry.bullets.join('\n');
-    _bulletsEnController.text = entry.bulletsEn.join('\n');
-    _detailsController.text = entry.detailParagraphs.join('\n\n');
-    _detailsEnController.text = entry.detailParagraphsEn.join('\n\n');
-    _tagsController.text = entry.tags.join('\n');
-    _categoriesController.text = entry.categories.join('\n');
-    _outcomesController.text = entry.outcomes.join('\n');
-    _learningsController.text = entry.learnings.join('\n');
-    _mediaItems = List<PortfolioMediaItem>.of(entry.mediaItems);
+    _isLoadingSelectedEntry = true;
+    try {
+      _titleController.text = entry.title;
+      _titleEnController.text = entry.titleEn ?? '';
+      _subtitleController.text = entry.subtitle ?? '';
+      _subtitleEnController.text = entry.subtitleEn ?? '';
+      _periodController.text = entry.period ?? '';
+      _locationController.text = entry.location ?? '';
+      _summaryController.text = entry.summary;
+      _summaryEnController.text = entry.summaryEn ?? '';
+      _previewAssetPathController.text = entry.previewAssetPath ?? '';
+      _bulletsController.text = entry.bullets.join('\n');
+      _bulletsEnController.text = entry.bulletsEn.join('\n');
+      _detailsController.text = entry.detailParagraphs.join('\n\n');
+      _detailsEnController.text = entry.detailParagraphsEn.join('\n\n');
+      _tagsController.text = entry.tags.join('\n');
+      _categoriesController.text = entry.categories.join('\n');
+      _outcomesController.text = entry.outcomes.join('\n');
+      _learningsController.text = entry.learnings.join('\n');
+      _mediaItems = List<PortfolioMediaItem>.of(entry.mediaItems);
+      _selectedEntrySnapshot = entry;
+      _hasEditedSelectedEntry = false;
+    } finally {
+      _isLoadingSelectedEntry = false;
+    }
   }
 
   void _loadContactActions() {
@@ -252,23 +293,31 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
 
   void _loadPageSettings() {
     final profile = _controller.entryBySlug['profile'];
-    if (profile != null) {
-      _profileTitleController.text = profile.title;
-      _profileTitleEnController.text = profile.titleEn ?? '';
-      _profileSubtitleController.text = profile.subtitle ?? '';
-      _profileSubtitleEnController.text = profile.subtitleEn ?? '';
-      _profileSummaryController.text = profile.summary;
-      _profileSummaryEnController.text = profile.summaryEn ?? '';
-    }
+    _isLoadingPageSettings = true;
+    try {
+      if (profile != null) {
+        _profileTitleController.text = profile.title;
+        _profileTitleEnController.text = profile.titleEn ?? '';
+        _profileSubtitleController.text = profile.subtitle ?? '';
+        _profileSubtitleEnController.text = profile.subtitleEn ?? '';
+        _profileSummaryController.text = profile.summary;
+        _profileSummaryEnController.text = profile.summaryEn ?? '';
+      }
 
-    _currentlyExploringController.text = _controller
-        .pageSettings
-        .currentlyExploring
-        .join('\n');
-    _featuredProjectsController.text = _controller
-        .pageSettings
-        .featuredProjectSlugs
-        .join('\n');
+      _currentlyExploringController.text = _controller
+          .pageSettings
+          .currentlyExploring
+          .join('\n');
+      _featuredProjectsController.text = _controller
+          .pageSettings
+          .featuredProjectSlugs
+          .join('\n');
+      _hasEditedPageSettings = false;
+      _profileSnapshot = profile;
+      _pageSettingsSnapshot = _controller.pageSettings;
+    } finally {
+      _isLoadingPageSettings = false;
+    }
   }
 
   PortfolioEntry? _getCurrentEditedEntry() {
@@ -301,10 +350,27 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     );
   }
 
-  Future<void> _saveSelectedEntry() async {
+  Future<bool> _saveSelectedEntry() async {
     final entry = _getCurrentEditedEntry();
-    if (entry == null) return;
-    await _controller.saveEntry(entry);
+    if (entry == null) return false;
+    return _persistEntry(entry);
+  }
+
+  Future<bool> _persistEntry(PortfolioEntry entry) async {
+    final editRevision = _selectedEntryEditRevision;
+    setState(() => _isSavingEntry = true);
+    try {
+      final saved = await _controller.saveEntry(entry);
+      if (saved &&
+          _selectedSlug == entry.slug &&
+          _selectedEntryEditRevision == editRevision) {
+        _selectedEntrySnapshot = entry;
+        _hasEditedSelectedEntry = false;
+      }
+      return saved;
+    } finally {
+      if (mounted) setState(() => _isSavingEntry = false);
+    }
   }
 
   Future<void> _saveSelectedSection() async {
@@ -322,6 +388,21 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   }
 
   Future<void> _savePageSettings() async {
+    if (_isSavingPageSettings) return;
+    setState(() => _isSavingPageSettings = true);
+    final profile = _controller.entryBySlug['profile'];
+    try {
+      await _savePageSettingsChanges();
+      if (!_hasEditedPageSettings) {
+        _profileSnapshot = _controller.entryBySlug['profile'] ?? profile;
+        _pageSettingsSnapshot = _controller.pageSettings;
+      }
+    } finally {
+      if (mounted) setState(() => _isSavingPageSettings = false);
+    }
+  }
+
+  Future<void> _savePageSettingsChanges() async {
     final profile = _controller.entryBySlug['profile'];
     if (profile != null) {
       await _controller.saveEntry(
@@ -517,6 +598,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
 
     setState(() {
       _mediaItems = [..._mediaItems, item];
+      _hasEditedSelectedEntry = true;
+      _selectedEntryEditRevision++;
     });
   }
 
@@ -534,6 +617,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         item,
         ..._mediaItems.skip(index + 1),
       ];
+      _hasEditedSelectedEntry = true;
+      _selectedEntryEditRevision++;
     });
   }
 
@@ -543,6 +628,8 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         ..._mediaItems.take(index),
         ..._mediaItems.skip(index + 1),
       ];
+      _hasEditedSelectedEntry = true;
+      _selectedEntryEditRevision++;
     });
   }
 
@@ -558,6 +645,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       return;
     }
 
+    setState(() => _isUploadingMedia = true);
     FilePickerResult? result;
     try {
       result = await FilePicker.pickFiles(
@@ -593,16 +681,22 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       );
     } catch (error) {
       if (!mounted) return;
+      setState(() => _isUploadingMedia = false);
       _showSnack('Gagal membuka file picker: $error', isError: true);
       return;
     }
 
-    if (result == null || result.files.isEmpty) return;
+    if (!mounted) return;
+    if (result == null || result.files.isEmpty) {
+      setState(() => _isUploadingMedia = false);
+      return;
+    }
 
     final file = result.files.single;
     final bytes = file.bytes;
 
     if (bytes == null || bytes.isEmpty) {
+      setState(() => _isUploadingMedia = false);
       _showSnack(
         'Isi file tidak bisa dibaca. Pastikan browser mengizinkan akses file atau coba file lain.',
         isError: true,
@@ -613,6 +707,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     // Validasi ukuran file (batas 25 MB).
     const maxBytes = 25 * 1024 * 1024;
     if (bytes.length > maxBytes) {
+      setState(() => _isUploadingMedia = false);
       _showSnack(
         'Ukuran file ${_formatBytes(bytes.length)} melebihi batas 25 MB. '
         'Silakan kompres atau pilih file yang lebih kecil.',
@@ -621,54 +716,73 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       return;
     }
 
-    setState(() => _isUploadingMedia = true);
     _showSnack('Mengunggah ${file.name}...');
 
-    final url = await _controller.uploadEntryMedia(
-      entrySlug: slug,
-      fileName: file.name,
-      bytes: Uint8List.fromList(bytes),
-      contentType: _contentTypeForFile(file.name),
-    );
-
-    if (!mounted) return;
-    setState(() => _isUploadingMedia = false);
-
-    if (url == null) {
-      _showSnack(
-        _controller.statusMessage ?? 'Upload gagal. Coba lagi.',
-        isError: true,
-      );
+    final entrySlug = slug;
+    final originalEntry = _controller.entryBySlug[entrySlug];
+    if (originalEntry == null) {
+      if (mounted) setState(() => _isUploadingMedia = false);
       return;
     }
 
-    final title = file.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
-    setState(() {
-      _mediaItems = [
-        ..._mediaItems,
-        PortfolioMediaItem(
-          kind: _mediaKindFromFileName(file.name),
-          title: title.isEmpty ? file.name : title,
-          url: url,
-          fileName: file.name,
-          contentType: _contentTypeForFile(file.name),
-        ),
-      ];
-    });
-
-    // Auto-save entry agar URL media langsung ter-persist ke Firestore
-    // dan tidak hilang jika user lupa menekan tombol simpan.
     try {
-      await _saveSelectedEntry();
-      if (!mounted) return;
-      _showSnack('File "${file.name}" berhasil diupload & entry tersimpan.');
-    } catch (error) {
-      if (!mounted) return;
-      _showSnack(
-        'Upload sukses tapi auto-save gagal: $error. '
-        'Silakan tekan tombol Simpan.',
-        isError: true,
+      final url = await _controller.uploadEntryMedia(
+        entrySlug: slug,
+        fileName: file.name,
+        bytes: Uint8List.fromList(bytes),
+        contentType: _contentTypeForFile(file.name),
       );
+
+      if (!mounted) return;
+      setState(() => _isUploadingMedia = false);
+      if (url == null) {
+        _showSnack(
+          _controller.statusMessage ?? 'Upload gagal. Coba lagi.',
+          isError: true,
+        );
+        return;
+      }
+
+      final title = file.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
+      final mediaItem = PortfolioMediaItem(
+        kind: _mediaKindFromFileName(file.name),
+        title: title.isEmpty ? file.name : title,
+        url: url,
+        fileName: file.name,
+        contentType: _contentTypeForFile(file.name),
+      );
+      final draftEntry = _selectedSlug == entrySlug
+          ? _getCurrentEditedEntry()
+          : null;
+      final entryToSave = draftEntry ?? originalEntry;
+      final updatedEntry = entryToSave.copyWith(
+        mediaItems: [...entryToSave.mediaItems, mediaItem],
+      );
+      if (_selectedSlug == entrySlug) {
+        setState(() {
+          _mediaItems = [..._mediaItems, mediaItem];
+          _hasEditedSelectedEntry = true;
+          _selectedEntryEditRevision++;
+        });
+      }
+
+      // Auto-save uploaded media against original entry, even if selection changes.
+      setState(() => _isUploadingMedia = true);
+      final saved = _selectedSlug == entrySlug
+          ? await _persistEntry(updatedEntry)
+          : await _controller.saveEntry(updatedEntry);
+      if (!mounted) return;
+      if (saved) {
+        _showSnack('File "${file.name}" berhasil diupload & entry tersimpan.');
+      } else {
+        _showSnack(
+          'File "${file.name}" berhasil diupload, tetapi entry belum tersimpan. '
+          'Silakan tekan tombol Simpan.',
+          isError: true,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isUploadingMedia = false);
     }
   }
 
@@ -1040,7 +1154,13 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               ),
               const Spacer(),
               FilledButton.icon(
-                onPressed: _controller.isBusy ? null : saveAction,
+                onPressed:
+                    _controller.isBusy ||
+                        _isUploadingMedia ||
+                        _isSavingEntry ||
+                        _isSavingPageSettings
+                    ? null
+                    : saveAction,
                 icon: const Icon(Icons.save_outlined, size: 18),
                 label: Text(saveLabel),
               ),
@@ -1083,11 +1203,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                   ),
                 ],
                 selected: {_mode},
-                onSelectionChanged: (selection) {
-                  setState(() {
-                    _mode = selection.first;
-                  });
-                },
+                onSelectionChanged:
+                    _isUploadingMedia || _isSavingEntry || _isSavingPageSettings
+                    ? null
+                    : (selection) {
+                        setState(() {
+                          _mode = selection.first;
+                        });
+                      },
               ),
             ),
           ),
@@ -1122,21 +1245,28 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                               ),
                             ),
                         ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            setState(() {
-                              _selectedSlug = value;
-                              _loadSelectedEntry();
-                            });
-                          }
-                        },
+                        onChanged:
+                            _isUploadingMedia ||
+                                _isSavingEntry ||
+                                _isSavingPageSettings
+                            ? null
+                            : (value) {
+                                if (value != null) {
+                                  setState(() {
+                                    _selectedSlug = value;
+                                    _loadSelectedEntry();
+                                  });
+                                }
+                              },
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(width: MoruSpacing.sm),
                 IconButton.filledTonal(
-                  onPressed: _createNewEntry,
+                  onPressed: _isUploadingMedia || _isSavingEntry
+                      ? null
+                      : _createNewEntry,
                   icon: const Icon(Icons.add),
                   tooltip: 'Tambah Baru',
                 ),
@@ -1149,7 +1279,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                         context,
                       ).colorScheme.errorContainer.withValues(alpha: 0.5),
                     ),
-                    onPressed: _deleteEntry,
+                    onPressed: _isUploadingMedia || _isSavingEntry
+                        ? null
+                        : _deleteEntry,
                     icon: const Icon(Icons.delete_outline),
                     tooltip: 'Hapus',
                   ),
