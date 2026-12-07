@@ -1,0 +1,64 @@
+{
+  "light": {
+    "bg": "#fdfdfc",
+    ".qe-bio": {
+      "fg": "#111111",
+      "ratio": 18.55
+    },
+    ".qe-role": {
+      "fg": "#4f504d",
+      "ratio": 7.98
+    },
+    ".qe-aside-label": {
+      "fg": "#4f504d",
+      "ratio": 7.98
+    },
+    ".qe-link": {
+      "fg": "#1b65be",
+      "ratio": 5.65
+    },
+    ".qe-provisional": {
+      "fg": "#4f504d",
+      "ratio": 7.98
+    },
+    ".qe-meta": {
+      "fg": "#656660",
+      "ratio": 5.7
+    },
+    ".qe-action": {
+      "fg": "#111111",
+      "ratio": 18.55
+    }
+  },
+  "dark": {
+    "bg": "#fdfdfc",
+    ".qe-bio": {
+      "fg": "#111111",
+      "ratio": 18.55
+    },
+    ".qe-role": {
+      "fg": "#d0d1cb",
+      "ratio": 1.51
+    },
+    ".qe-aside-label": {
+      "fg": "#d0d1cb",
+      "ratio": 1.51
+    },
+    ".qe-link": {
+      "fg": "#a9c0ff",
+      "ratio": 1.77
+    },
+    ".qe-provisional": {
+      "fg": "#d0d1cb",
+      "ratio": 1.51
+    },
+    ".qe-meta": {
+      "fg": "#b1b3aa",
+      "ratio": 2.08
+    },
+    ".qe-action": {
+      "fg": "#f5f4ef",
+      "ratio": 1.08
+    }
+  }
+}

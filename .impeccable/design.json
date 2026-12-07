@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T04:56:30Z",
+  "title": "Design System: Muhammad Varian Warrick Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Cobalt",
+        "canonical": "#315ddb",
+        "tonalRamp": ["#111f4d", "#1a3075", "#24439e", "#315ddb", "#577ce3", "#84a0eb", "#b8c9f5", "#e8eefc"]
+      },
+      "focus-dark": {
+        "role": "primary",
+        "displayName": "Focus Periwinkle (Dark)",
+        "canonical": "#9ab8ff",
+        "tonalRamp": ["#182542", "#263b6b", "#375599", "#4f75cc", "#7496eb", "#9ab8ff", "#c4d7ff", "#edf3ff"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fdfdfc",
+        "tonalRamp": ["#242422", "#474744", "#6e6e6a", "#969691", "#bdbdb8", "#ddddda", "#f2f2ef", "#fdfdfc"]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Paper (Dark)",
+        "canonical": "#151515",
+        "tonalRamp": ["#0a0a0a", "#151515", "#242424", "#3b3b3b", "#5c5c5c", "#858585", "#b8b8b8", "#ebebeb"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Pure Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#262626", "#4a4a4a", "#707070", "#999999", "#bfbfbf", "#dedede", "#f2f2f2", "#ffffff"]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Elevated Charcoal (Dark)",
+        "canonical": "#202020",
+        "tonalRamp": ["#0f0f0f", "#202020", "#333333", "#4d4d4d", "#6e6e6e", "#969696", "#c4c4c4", "#ededed"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#111111",
+        "tonalRamp": ["#080808", "#111111", "#2b2b2b", "#4a4a4a", "#6e6e6e", "#969696", "#c4c4c4", "#ededed"]
+      },
+      "text-primary-dark": {
+        "role": "neutral",
+        "displayName": "Warm Alabaster Ink (Dark)",
+        "canonical": "#f4f4f2",
+        "tonalRamp": ["#242422", "#474744", "#6e6e6a", "#94948e", "#b8b8b2", "#d4d4cf", "#e8e8e4", "#f4f4f2"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#5e5e5e",
+        "tonalRamp": ["#1f1f1f", "#383838", "#4d4d4d", "#5e5e5e", "#7d7d7d", "#a3a3a3", "#cccccc", "#ededed"]
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ash Ink (Dark)",
+        "canonical": "#c6c6c2",
+        "tonalRamp": ["#242422", "#454541", "#666661", "#8a8a84", "#aaaaa4", "#c6c6c2", "#dededb", "#f2f2ef"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate Ink",
+        "canonical": "#737373",
+        "tonalRamp": ["#212121", "#3d3d3d", "#595959", "#737373", "#8f8f8f", "#b0b0b0", "#d4d4d4", "#efefef"]
+      },
+      "text-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ash Ink (Dark)",
+        "canonical": "#b1b1ad",
+        "tonalRamp": ["#242422", "#454541", "#63635e", "#878782", "#9e9e99", "#b1b1ad", "#d4d4d0", "#ededeb"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Hairline Mist",
+        "canonical": "#ebebea",
+        "tonalRamp": ["#262625", "#4a4a48", "#6e6e6b", "#969692", "#b8b8b4", "#d6d6d3", "#ebebea", "#f7f7f6"]
+      },
+      "border-subtle-dark": {
+        "role": "neutral",
+        "displayName": "Dark Hairline Rule (Dark)",
+        "canonical": "#555550",
+        "tonalRamp": ["#1c1c1a", "#33332f", "#454540", "#555550", "#75756f", "#999993", "#c2c2bc", "#e6e6e2"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Rule Slate",
+        "canonical": "#737373",
+        "tonalRamp": ["#212121", "#3d3d3d", "#595959", "#737373", "#8f8f8f", "#b0b0b0", "#d4d4d4", "#efefef"]
+      },
+      "border-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Ash Rule (Dark)",
+        "canonical": "#b1b1ad",
+        "tonalRamp": ["#242422", "#454541", "#63635e", "#878782", "#9e9e99", "#b1b1ad", "#d4d4d0", "#ededeb"]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Paper Hover",
+        "canonical": "#f3f3f1",
+        "tonalRamp": ["#242422", "#454541", "#6b6b66", "#91918c", "#b5b5b0", "#d4d4d0", "#e6e6e3", "#f3f3f1"]
+      },
+      "hover-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Hover (Dark)",
+        "canonical": "#292927",
+        "tonalRamp": ["#141413", "#292927", "#3d3d3a", "#575753", "#787873", "#9e9e99", "#c4c4bf", "#e8e8e4"]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Paper Selection",
+        "canonical": "#e8e8e4",
+        "tonalRamp": ["#242422", "#454541", "#686862", "#8f8f88", "#b3b3ac", "#cfcfc9", "#e8e8e4", "#f5f5f2"]
+      },
+      "selection-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Selection (Dark)",
+        "canonical": "#474742",
+        "tonalRamp": ["#1a1a18", "#2f2f2b", "#474742", "#61615a", "#82827a", "#a6a69e", "#c9c9c2", "#e8e8e2"]
+      },
+      "code-surface": {
+        "role": "neutral",
+        "displayName": "Tonal Code Paper",
+        "canonical": "#f4f4f2",
+        "tonalRamp": ["#242422", "#454541", "#6b6b66", "#91918c", "#b5b5b0", "#d4d4d0", "#e8e8e5", "#f4f4f2"]
+      },
+      "code-surface-dark": {
+        "role": "neutral",
+        "displayName": "Dark Code Paper (Dark)",
+        "canonical": "#242422",
+        "tonalRamp": ["#121211", "#242422", "#383835", "#545450", "#757570", "#9c9c96", "#c2c2bc", "#e6e6e2"]
+      },
+      "success-text": {
+        "role": "status",
+        "displayName": "Success Ink",
+        "canonical": "#216447",
+        "tonalRamp": ["#0d291d", "#164531", "#216447", "#2f855f", "#4ca37b", "#77bf9c", "#aad9c1", "#e4f1e9"]
+      },
+      "success-surface": {
+        "role": "status",
+        "displayName": "Success Wash",
+        "canonical": "#e4f1e9",
+        "tonalRamp": ["#172e21", "#264d37", "#397051", "#52946e", "#76b38f", "#a3cfb4", "#cde6d6", "#e4f1e9"]
+      },
+      "success-border": {
+        "role": "status",
+        "displayName": "Success Rule",
+        "canonical": "#6c9c80",
+        "tonalRamp": ["#1d3326", "#2f523d", "#457357", "#5a8e6b", "#6c9c80", "#8fb89f", "#bad6c5", "#e4f1e9"]
+      },
+      "warning-text": {
+        "role": "status",
+        "displayName": "Warning Ink",
+        "canonical": "#795011",
+        "tonalRamp": ["#332005", "#54360a", "#795011", "#9e6b1c", "#bd8a36", "#d6ad63", "#ebd09b", "#f5ecd9"]
+      },
+      "warning-surface": {
+        "role": "status",
+        "displayName": "Warning Wash",
+        "canonical": "#f5ecd9",
+        "tonalRamp": ["#332813", "#52401f", "#735a2d", "#96763e", "#b5965d", "#d1b988", "#e6d7b5", "#f5ecd9"]
+      },
+      "warning-border": {
+        "role": "status",
+        "displayName": "Warning Rule",
+        "canonical": "#ac8a4b",
+        "tonalRamp": ["#362a14", "#574421", "#785f30", "#94753d", "#ac8a4b", "#c4a770", "#dec89d", "#f5ecd9"]
+      },
+      "danger-text": {
+        "role": "status",
+        "displayName": "Danger Ink",
+        "canonical": "#ab2f45",
+        "tonalRamp": ["#450f19", "#6e1b2a", "#8f2437", "#ab2f45", "#c75266", "#de8392", "#f0b9c2", "#f8e6eb"]
+      },
+      "danger-surface": {
+        "role": "status",
+        "displayName": "Danger Wash",
+        "canonical": "#f8e6eb",
+        "tonalRamp": ["#3b1d25", "#5c2e3b", "#804253", "#a35b6f", "#c27c8f", "#dba3b2", "#edd0d8", "#f8e6eb"]
+      },
+      "danger-border": {
+        "role": "status",
+        "displayName": "Danger Rule",
+        "canonical": "#c17587",
+        "tonalRamp": ["#3d1e26", "#5e303c", "#824555", "#a35b6e", "#c17587", "#d698a6", "#eac0ca", "#f8e6eb"]
+      },
+      "info-text": {
+        "role": "status",
+        "displayName": "Info Ink",
+        "canonical": "#245b9b",
+        "tonalRamp": ["#0d233d", "#153861", "#1d497d", "#245b9b", "#4479b8", "#739fd1", "#abcaeb", "#e4edf8"]
+      },
+      "info-surface": {
+        "role": "status",
+        "displayName": "Info Wash",
+        "canonical": "#e4edf8",
+        "tonalRamp": ["#192738", "#29405c", "#3c5b82", "#5279a8", "#7498c4", "#9ebae0", "#c7daf0", "#e4edf8"]
+      },
+      "info-border": {
+        "role": "status",
+        "displayName": "Info Rule",
+        "canonical": "#7093bc",
+        "tonalRamp": ["#1c2a3b", "#2e445e", "#426085", "#587ba6", "#7093bc", "#93b0d1", "#bcd0e6", "#e4edf8"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Large editorial display headings (30px / 24px / 18px steps)." },
+      "headline": { "displayName": "Headline", "purpose": "Admin preview and modal headline scale (20px w600)." },
+      "detail-title": { "displayName": "Detail Article Title", "purpose": "Entry title on DetailScreen and EntryDetailView (20px desktop / 18px mobile, w500)." },
+      "title": { "displayName": "Title", "purpose": "Sentence-cased detail SectionHeading and index row title scale (14px w500)." },
+      "body": { "displayName": "Body", "purpose": "Primary bio prose, index descriptions, and article copy (14px w400, 20px line height)." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Footer Jakarta clock, metadata separators, and quiet action links (12px w400)." },
+      "label": { "displayName": "Label", "purpose": "Language toggles, TOC labels, and tag chips (12px w500)." }
+    },
+    "shadows": [
+      {
+        "name": "popover-menu",
+        "value": "0 6px 16px rgba(17, 17, 17, 0.12)",
+        "purpose": "Single floating shadow exception for the _ProjectsColumn MenuAnchor filter dropdown."
+      }
+    ],
+    "motion": [
+      {
+        "name": "index-dimming",
+        "value": "160ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Dims non-active sibling index rows to 0.45 opacity on hover or keyboard focus (0ms when disableAnimations)."
+      },
+      {
+        "name": "filter-chevron",
+        "value": "140ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Animates filter label color and 180deg chevron rotation on open/close."
+      },
+      {
+        "name": "anchor-scroll",
+        "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Smooth-scrolls DetailScreen viewport to clicked TOC anchor."
+      },
+      {
+        "name": "doodle-entrance",
+        "value": "1600ms linear",
+        "purpose": "Single-play sinusoidal sway, arm wave, and eye blink for WarrickDoodle on mount."
+      },
+      {
+        "name": "doodle-walk",
+        "value": "14000ms cubic-bezier(0.37, 0, 0.63, 1) alternating",
+        "purpose": "Continuous bidirectional HairlineDoodleWalker traverse across the header rule with click-to-pause and reduced-motion park."
+      }
+    ],
+    "breakpoints": [
+      { "name": "stacked-controls", "value": "330px" },
+      { "name": "compact", "value": "350px" },
+      { "name": "detail-compact", "value": "480px" },
+      { "name": "two-column-index", "value": "520px" },
+      { "name": "narrow", "value": "640px" },
+      { "name": "desktop-toc-split", "value": "1200px" },
+      { "name": "max-reading-home", "value": "550px" },
+      { "name": "max-reading-detail", "value": "580px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast monochrome ink button used for primary save and form submission actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Send Message</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 4px 14px; background: #111111; color: #fdfdfc; border: none; border-radius: 2px; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.38; cursor: pointer; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: 1.5px solid #315ddb; outline-offset: 2px; } .ds-btn-primary:active { opacity: 0.82; }"
+    },
+    {
+      "name": "Quiet Text Link",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Unboxed inline action link used in the bio action strip and detail back navigation.",
+      "html": "<button type=\"button\" class=\"ds-text-link\">Open CV</button>",
+      "css": ".ds-text-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; background: transparent; color: #5e5e5e; border: none; border-radius: 2px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.5; text-decoration: none; cursor: pointer; } .ds-text-link:hover, .ds-text-link:active { color: #111111; text-decoration: underline; text-decoration-thickness: 0.55px; text-underline-offset: 3px; } .ds-text-link:focus-visible { color: #111111; text-decoration: underline; outline: 1.5px solid #315ddb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Tag",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Minimal 2px hairline tag used in the admin preview for skills and currently exploring items.",
+      "html": "<span class=\"ds-tag\">Flutter Web</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 4px 8px; background: #ffffff; color: #111111; border: 1px solid #ebebea; border-radius: 2px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 400; line-height: 1.42; }"
+    },
+    {
+      "name": "Surface Container",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat 1px hairline surface container used in /admin and modal forms.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Homepage Preview</h3><p class=\"ds-card-body\">Flat tonal container with a 1px hairline border and zero drop shadow.</p></div>",
+      "css": ".ds-card { padding: 16px; background: #ffffff; color: #111111; border: 1px solid #ebebea; border-radius: 2px; font-family: Inter, sans-serif; } .ds-card-title { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.43; color: #111111; } .ds-card-body { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.43; color: #5e5e5e; }"
+    },
+    {
+      "name": "Underline Input",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "Borderless-top underline field with focus cobalt indicator used across QuietEditorialTheme forms.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-name\">Search or label</label><input id=\"ds-name\" class=\"ds-input\" type=\"text\" placeholder=\"Search projects\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: Inter, sans-serif; } .ds-field-label { font-size: 12px; font-weight: 500; color: #5e5e5e; } .ds-input { width: 100%; padding: 10px 0; background: transparent; color: #111111; border: none; border-bottom: 1px solid #737373; border-radius: 0; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.43; outline: none; } .ds-input::placeholder { color: #737373; } .ds-input:focus { border-bottom: 2px solid #315ddb; padding-bottom: 9px; }"
+    },
+    {
+      "name": "Header & Navigation Controls",
+      "kind": "nav",
+      "description": "Single-row identity header with ID/EN toggles, theme switcher icon, and bottom hairline rule.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-bar\"><span class=\"ds-header-name\">Muhammad Varian Warrick</span><div class=\"ds-header-actions\"><button type=\"button\" class=\"ds-lang-btn ds-lang-active\">ID</button><button type=\"button\" class=\"ds-lang-btn\">EN</button><button type=\"button\" class=\"ds-theme-btn\" aria-label=\"Display theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M8 1.5A6.5 6.5 0 0 1 8 14.5V1.5Z\" fill=\"currentColor\"/></svg></button></div></div><div class=\"ds-header-rule\"></div></header>",
+      "css": ".ds-header { width: 100%; max-width: 550px; font-family: Inter, sans-serif; } .ds-header-bar { display: flex; align-items: center; gap: 8px; } .ds-header-name { flex: 1; font-size: 14px; font-weight: 500; line-height: 1.43; color: #111111; } .ds-header-actions { display: inline-flex; align-items: center; } .ds-lang-btn { min-width: 36px; min-height: 44px; padding: 0 4px; background: transparent; border: none; border-radius: 2px; font-size: 12px; font-weight: 400; color: #737373; cursor: pointer; } .ds-lang-active { font-weight: 600; color: #111111; } .ds-lang-btn:hover, .ds-theme-btn:hover { color: #111111; } .ds-theme-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: transparent; border: none; border-radius: 2px; color: #737373; cursor: pointer; } .ds-lang-btn:focus-visible, .ds-theme-btn:focus-visible { outline: 2px solid #315ddb; outline-offset: -2px; color: #111111; } .ds-header-rule { height: 30px; border-bottom: 1px solid #ebebea; }"
+    },
+    {
+      "name": "Two-Column Index Row",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "Scannable editorial index block with a 108px left category rail, single-line Title, description pairs, tabular year, sibling dimming, and 1.5px focus outline.",
+      "html": "<div class=\"ds-section\"><div class=\"ds-rail\">Selected work</div><div class=\"ds-rows\"><button type=\"button\" class=\"ds-index-row\"><span class=\"ds-row-main\"><span class=\"ds-row-title\">Varian Canvas</span><span class=\"ds-row-desc\">, Interactive spatial studio</span><span class=\"ds-row-badge\">New</span></span><span class=\"ds-row-year\">2026 – Present</span></button><button type=\"button\" class=\"ds-index-row\"><span class=\"ds-row-main\"><span class=\"ds-row-title\">Smart Employee</span><span class=\"ds-row-desc\">, UX evaluation &amp; web redesign</span></span><span class=\"ds-row-year\">2024–25</span></button></div></div>",
+      "css": ".ds-section { display: flex; align-items: flex-start; max-width: 550px; font-family: Inter, sans-serif; } .ds-rail { width: 108px; flex-shrink: 0; padding-top: 6px; font-size: 14px; font-weight: 400; line-height: 1.43; color: #737373; } .ds-rows { flex: 1; display: flex; flex-direction: column; } .ds-index-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 5px 2px; background: transparent; border: 1.5px solid transparent; border-radius: 3px; text-align: left; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.43; cursor: pointer; transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-rows:has(.ds-index-row:hover) .ds-index-row:not(:hover), .ds-rows:has(.ds-index-row:focus-visible) .ds-index-row:not(:focus-visible) { opacity: 0.45; } .ds-row-main { min-width: 0; } .ds-row-title { font-weight: 500; color: #111111; } .ds-row-desc { font-weight: 400; color: #737373; } .ds-index-row:hover .ds-row-desc, .ds-index-row:focus-visible .ds-row-desc { color: #5e5e5e; } .ds-index-row:focus-visible { border-color: #315ddb; outline: none; } .ds-row-badge { margin-left: 6px; font-size: 11px; color: #737373; } .ds-row-year { flex-shrink: 0; font-size: 14px; font-variant-numeric: tabular-nums; color: #737373; }"
+    },
+    {
+      "name": "Realtime Jakarta Footer",
+      "kind": "custom",
+      "description": "Minimal 48px hairline rule and live tabular-numeral Jakarta local time caption.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-rule\"></div><p class=\"ds-footer-time\">10:15 WIB · Jakarta, Indonesia</p></footer>",
+      "css": ".ds-footer { display: flex; flex-direction: column; align-items: flex-start; font-family: Inter, sans-serif; } .ds-footer-rule { width: 48px; height: 1px; background: #ebebea; margin-bottom: 12px; } .ds-footer-time { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums; color: #737373; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Editorial Index",
+    "overview": "This system strips away card chrome, decorative containers, and multi-panel clutter in favor of a calm, ink-on-paper reading surface. Inspired by the structural restraint of live `benji.org`, all hierarchy on the public portfolio (`QuietEditorialHome`) and detail articles (`DetailScreen` / `EntryDetailView`) is carried by Inter variable typography, a narrow `550px`–`580px` reading measure, hairline `1px` rules, and generous breathing room.\n\nInteractive elements announce themselves through ink-weight shifts, hairline underlines (`0.55px`), and sibling dimming (`0.45` opacity) rather than background fills or drop shadows. The same monochrome paper-and-ink token foundation (`QuietEditorialTokens`) extends cleanly into the `/admin` workspace (`EditPanelScreen`), pairing operational clarity with zero decorative noise.",
+    "keyCharacteristics": [
+      "Warm near-white paper canvas (`#fdfdfc`) and charcoal dark canvas (`#151515`) paired with deep ink (`#111111` / `#f4f4f2`).",
+      "Single keyboard-focus cobalt/periwinkle accent (`#315ddb` light / `#9ab8ff` dark) reserved strictly for focus outlines and text selection handles.",
+      "Variable `Inter` typography with clamped optical sizing (`opsz` 14–32) and tabular numerals for dates and clocks.",
+      "Two-column category-rail index (`108px` left label + `Expanded` rows) on wide screens, collapsing to stacked sections below `520px`.",
+      "Zero-elevation flat surfaces with `1px` hairline dividers and `2px`–`3px` micro-radii on controls and focus frames."
+    ],
+    "rules": [
+      {
+        "name": "The Monochrome Ink Rule",
+        "body": "Interactive links and filled buttons rely on foreground/background ink inversion (`#111111` / `#fdfdfc` light; `#f4f4f2` / `#151515` dark) rather than chromatic fills. Accent color (`#315ddb` / `#9ab8ff`) appears solely for keyboard focus rings and selection handles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Weight Rule",
+        "body": "Avoid heavy `700`/`800` weights and all-caps kickers on public surfaces; establish contrast between title and description using `500` (`textPrimary`) against `400` (`textMuted`), and normalize detail `SectionHeading` labels to sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numeral Rule",
+        "body": "Every date range (`2024 – 2025`, `2022 – 2026`, `2026 – Present` / `2026 – Kini`) and live clock timestamp (`JakartaRealtimeFooter`) uses `FontFeature.tabularFigures()` so right-aligned columns remain vertically aligned.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces never carry ambient drop shadows or Material surface tinting at rest; structural separation comes strictly from `1px` `borderSubtle` rules and tonal `canvas`/`surface` contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use `QuietEditorialTokens.of(context)` and `QuietEditorialTheme.withWeight(...)` so typography optical sizing (`opsz`) and dark/light tokens stay synchronized.",
+      "Do keep public portfolio content within the `550px` (`QuietEditorialHome`) or `580px` (`_QuietDetailPage`) reading column with `28px` section spacing.",
+      "Do enforce `44×44px` minimum interactive targets (`36×44px` compact language switches) and `NoSplash.splashFactory` on all buttons and links.",
+      "Do apply `FontFeature.tabularFigures()` to every year range, date column, and live clock readout.",
+      "Do respect `MediaQuery.disableAnimationsOf(context)` on all transitions, rotations, opacity fades, and `WarrickDoodle` painting."
+    ],
+    "donts": [
+      "Don't wrap public index rows in cards, borders, pill chips, or drop shadows; let spacing, `500`/`400` weights, and `0.45` sibling dimming create hierarchy.",
+      "Don't apply `#315ddb` / `#9ab8ff` as a decorative background, button fill, or badge color; reserve it strictly for keyboard focus and selection handles.",
+      "Don't introduce heavy `700`/`800` display weights, all-caps eyebrows, or high-radius (`14px`–`28px`) legacy Moru/Material containers onto Quiet Editorial views.",
+      "Don't render raw Material `Icons.*` on public editorial surfaces when an equivalent exists in `QuietEditorialIcons` (`CupertinoIcons`)."
+    ]
+  }
+}

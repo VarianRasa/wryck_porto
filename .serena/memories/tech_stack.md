@@ -1,0 +1,7 @@
+# Tech stack
+- Source checked 2026-10-28: Flutter/Dart app `wryck_porto`, Dart SDK constraint `^3.11.4`; `pubspec.lock` checked in.
+- Firebase Auth, Firestore, Storage, file_picker, http, url_launcher, Google Fonts, `web`, pointer_interceptor, flutter_neumorphic_studio, PostHog packages; no direct Three/Rive dependency at the time inspected.
+- Flutter web portrait renderer is isolated behind conditional import in `lib/widgets/editorial/portrait_renderer.dart`; web JS assets live under `web/portrait/`; Flutter image fallback is used on unsupported/failed/reduced-motion paths.
+- Locally bundled fonts include Nunito and JetBrains Mono (`assets/fonts/`); editorial theme currently uses Arial. No package installation/network fonts needed for baseline commands.
+- Platform dirs: android, ios, linux, macos, windows, web; Firebase config/rules are part of the repo. Do not alter credentials/Firebase project or release setup as side effects of a visual redesign.
+- Useful local checks: `flutter test --no-pub`, `flutter analyze --no-pub`, `flutter build web --release --no-pub --output build/<unique-validation-dir>`. See README for expected commands. Avoid overwriting existing build outputs, especially existing validation snapshots, without authorization.

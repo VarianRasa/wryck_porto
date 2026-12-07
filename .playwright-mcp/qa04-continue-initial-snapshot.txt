@@ -1,0 +1,5 @@
+uid=63_0 RootWebArea "Muhammad Varian Warrick Portfolio" url="http://127.0.0.1:8799/?qa=contrast-audit-continue-20261030"
+  uid=63_1 button "Enable accessibility" live="polite" relevant="additions text"
+  uid=63_2 generic live="polite" relevant="additions text"
+  uid=63_3 generic live="assertive" relevant="additions text"
+  uid=63_4 generic focusable focused

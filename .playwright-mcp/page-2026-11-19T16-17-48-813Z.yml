@@ -1,0 +1,545 @@
+- generic [active] [ref=f19e1]:
+  - generic [ref=f19e3]:
+    - complementary [ref=f19e4]:
+      - link "Index" [ref=f19e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f19e9]:
+        - heading [level=2] [ref=f19e10] [cursor=pointer]: Honkish
+        - list [ref=f19e11]:
+          - listitem [ref=f19e12]:
+            - link [ref=f19e13] [cursor=pointer]:
+              - /url: "#making-presence-feel-real"
+              - text: Making presence feel real
+          - listitem [ref=f19e14]:
+            - link [ref=f19e15] [cursor=pointer]:
+              - /url: "#messaging-as-play"
+              - text: Messaging as play
+          - listitem [ref=f19e16]:
+            - link [ref=f19e17] [cursor=pointer]:
+              - /url: "#little-big-details"
+              - text: Little big details
+          - listitem [ref=f19e18]:
+            - link [ref=f19e19] [cursor=pointer]:
+              - /url: "#embracing-honkishness"
+              - text: Embracing honkishness
+          - listitem [ref=f19e20]:
+            - link [ref=f19e21] [cursor=pointer]:
+              - /url: "#acknowledgements"
+              - text: Acknowledgements
+    - main [ref=f19e22]:
+      - article [ref=f19e23]:
+        - generic [ref=f19e24]:
+          - heading "Honkish" [level=1] [ref=f19e25]
+          - time [ref=f19e26]: 23 May, 2025
+        - paragraph [ref=f19e27]:
+          - text: Before pivoting to build
+          - link "Family" [ref=f19e28] [cursor=pointer]:
+            - /url: https://family.co
+          - text: ", I worked with many of the same talented people on"
+          - link "Honk" [ref=f19e29] [cursor=pointer]:
+            - /url: https://honk.me
+          - text: ", a real-time messaging app. We discontinued Honk when we shifted our focus to Family, and when we were eventually acquired, the Honk IP was transferred over along with everything else."
+        - paragraph [ref=f19e30]:
+          - text: This post isn’t a deep dive into why Honk itself didn’t last
+          - superscript [ref=f19e31]:
+            - link "1" [ref=f19e32] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+          - text: — many ambitious apps never find product-market fit, and Honk was (unfortunately) no exception. Instead, I want to highlight the small interactions, playful details, and random experiments that made Honk feel uniquely ‘honkish’
+          - superscript [ref=f19e33]:
+            - link "2" [ref=f19e34] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+          - text: .
+        - paragraph [ref=f19e35]: Consider it a little love letter to the first app I ever created.
+        - generic [ref=f19e37]:
+          - separator
+        - generic [ref=f19e39]:
+          - generic [ref=f19e42]:
+            - generic [ref=f19e43]:
+              - button [ref=f19e44] [cursor=pointer]
+              - generic [ref=f19e51]:
+                - heading "honkish" [level=4] [ref=f19e52]
+                - paragraph [ref=f19e53]: hɒŋkɪʃ]
+            - generic [ref=f19e54]:
+              - paragraph [ref=f19e55]: adjective
+              - paragraph [ref=f19e56]:
+                - emphasis [ref=f19e57]: Of or relating to the design philosophy of Honk, a messaging app known for its playfulness, experimentation, and delight.
+          - generic [ref=f19e58]: a very real word of course
+        - generic [ref=f19e60]:
+          - separator
+        - paragraph [ref=f19e62]: "Most messaging apps follow a predictable rhythm: you type, send, and wait. Messages stack neatly over time, building an ever-growing conversation. It's practical and effective, but also pretty boring."
+        - paragraph [ref=f19e65]: Honk took a completely different approach. It had two chat bubbles, no send button, no chat history, and no drafts.
+        - generic [ref=f19e66]:
+          - generic [ref=f19e67]:
+            - button "1x 0.5x" [ref=f19e69] [cursor=pointer]:
+              - generic [ref=f19e70]: 1x
+              - generic [ref=f19e71]: 0.5x
+            - generic [ref=f19e73]:
+              - generic:
+                - img "Phone"
+          - generic [ref=f19e74]: Honk Bot was an interactive way for users to learn how to use the app.
+        - paragraph [ref=f19e75]: Each character appeared instantly on your friend’s screen — every typo, hesitation, and edit unfolding live.
+        - generic [ref=f19e77]:
+          - button "1x 0.5x" [ref=f19e79] [cursor=pointer]:
+            - generic [ref=f19e80]: 1x
+            - generic [ref=f19e81]: 0.5x
+          - generic [ref=f19e83]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e85]: When you wanted to say something else, you just tapped to clear the screen, like wiping a whiteboard clean.
+        - generic [ref=f19e87]:
+          - button "1x 0.5x" [ref=f19e89] [cursor=pointer]:
+            - generic [ref=f19e90]: 1x
+            - generic [ref=f19e91]: 0.5x
+          - generic [ref=f19e93]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e95]:
+          - text: Some found Honk overwhelming; others found it liberating. Either way, it made an impression.
+          - superscript [ref=f19e96]:
+            - link "3" [ref=f19e97] [cursor=pointer]:
+              - /url: "#user-content-fn-3"
+        - generic [ref=f19e98]:
+          - generic [ref=f19e99]:
+            - separator
+          - heading "Making presence feel real" [level=1] [ref=f19e102]
+        - paragraph [ref=f19e103]: Chat interfaces typically feel pretty static. Messages rarely move beyond scrolling upwards, and aside from simple read receipts or typing indicators, there’s usually no indication of whether your friend is actively present in the chat with you or not.
+        - generic [ref=f19e105]:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - strong: Read
+                      - text: 11:17pm
+        - paragraph [ref=f19e106]: In contrast, Honk continuously explored how presence was displayed, shaping many of our design decisions.
+        - paragraph [ref=f19e107]: When your friend entered a chat, a border around their avatar filled up to announce their arrival along with a sound.
+        - generic [ref=f19e109]:
+          - button "1x 0.5x" [ref=f19e111] [cursor=pointer]:
+            - generic [ref=f19e112]: 1x
+            - generic [ref=f19e113]: 0.5x
+          - generic [ref=f19e115]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e117]: When they left, a contextual burst of waving emojis appeared briefly as a goodbye along with a sound effect. These visual and audible details made your friend’s presence feel more tangible and meaningful, creating a kind of ‘snap-to-attention’ effect.
+        - generic [ref=f19e118]:
+          - generic [ref=f19e119]:
+            - button "1x 0.5x" [ref=f19e121] [cursor=pointer]:
+              - generic [ref=f19e122]: 1x
+              - generic [ref=f19e123]: 0.5x
+            - generic [ref=f19e125]:
+              - generic:
+                - img "Phone"
+          - generic [ref=f19e126]: The emoji skin tone would automatically reflect the user’s profile customisation.
+        - paragraph [ref=f19e127]: As you typed, your chat bubble dynamically resized; when you paused, it shrank back down. If both people typed simultaneously, the screen dynamically split 50/50, mirroring the natural back-and-forth of a real conversation.
+        - generic [ref=f19e129]:
+          - button "1x 0.5x" [ref=f19e131] [cursor=pointer]:
+            - generic [ref=f19e132]: 1x
+            - generic [ref=f19e133]: 0.5x
+          - generic [ref=f19e135]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e137]: If your friend looked elsewhere in the app, their avatar became a dashed outline, signalling partial attention without being fully present.
+        - generic [ref=f19e139]:
+          - button "1x 0.5x" [ref=f19e141] [cursor=pointer]:
+            - generic [ref=f19e142]: 1x
+            - generic [ref=f19e143]: 0.5x
+          - generic [ref=f19e145]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e147]: Presence also extended beyond simple typing into features like reactions. Double-tapping a friend's chat bubble placed a heart exactly where you tapped, along with a faint animated circle and a simultaneous haptic felt by both users. This visually (and physically) pinpointed precisely what you were reacting to and when, creating the sense of a truly shared space.
+        - generic [ref=f19e148]:
+          - generic [ref=f19e149]:
+            - button "1x 0.5x" [ref=f19e151] [cursor=pointer]:
+              - generic [ref=f19e152]: 1x
+              - generic [ref=f19e153]: 0.5x
+            - generic [ref=f19e155]:
+              - generic:
+                - img "Phone"
+          - generic [ref=f19e156]: We used relative coordinates (eg. "10% X, 20% Y") for precise placement across varying screen sizes.
+        - paragraph [ref=f19e157]: Like many Honk interactions, the double-tap reaction emoji itself was customisable, with a little testing tray included.
+        - generic [ref=f19e159]:
+          - button "1x 0.5x" [ref=f19e161] [cursor=pointer]:
+            - generic [ref=f19e162]: 1x
+            - generic [ref=f19e163]: 0.5x
+          - generic [ref=f19e165]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e167]: As Honk grew, we continued expanding its feature set with presence top of mind, including a set of mini games.
+        - paragraph [ref=f19e168]: Trivia was fast and competitive, designed as a best-of-five to keep things quick and engaging.
+        - generic [ref=f19e170]:
+          - button "1x 0.5x" [ref=f19e172] [cursor=pointer]:
+            - generic [ref=f19e173]: 1x
+            - generic [ref=f19e174]: 0.5x
+          - generic [ref=f19e176]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e178]: Tic-Tac-Toe felt familiar but became more entertaining with its instant play-by-play results.
+        - generic [ref=f19e180]:
+          - button "1x 0.5x" [ref=f19e182] [cursor=pointer]:
+            - generic [ref=f19e183]: 1x
+            - generic [ref=f19e184]: 0.5x
+          - generic [ref=f19e186]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e188]: True or False was straightforward multiple-choice, but immediate feedback made the game feel lively.
+        - generic [ref=f19e190]:
+          - button "1x 0.5x" [ref=f19e192] [cursor=pointer]:
+            - generic [ref=f19e193]: 1x
+            - generic [ref=f19e194]: 0.5x
+          - generic [ref=f19e196]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e198]: Four-in-a-Row clearly highlighted winning moves by placing the Honk face logo in the winning row and dropping an emoji crown onto the winner’s avatar.
+        - generic [ref=f19e200]:
+          - button "1x 0.5x" [ref=f19e202] [cursor=pointer]:
+            - generic [ref=f19e203]: 1x
+            - generic [ref=f19e204]: 0.5x
+          - generic [ref=f19e206]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e208]: Rock-Paper-Scissors leveraged matching emojis to indicate each round’s winner, using collisions to make outcomes clear and satisfying.
+        - generic [ref=f19e210]:
+          - button "1x 0.5x" [ref=f19e212] [cursor=pointer]:
+            - generic [ref=f19e213]: 1x
+            - generic [ref=f19e214]: 0.5x
+          - generic [ref=f19e216]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f19e218]:
+          - paragraph [ref=f19e221]: Icebreakers offered hundreds of questions designed to keep conversations moving and mentally stimulating.
+          - generic [ref=f19e222]: thanks to my friend Sedona for writing these
+        - generic [ref=f19e224]:
+          - button "1x 0.5x" [ref=f19e226] [cursor=pointer]:
+            - generic [ref=f19e227]: 1x
+            - generic [ref=f19e228]: 0.5x
+          - generic [ref=f19e230]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e232]: Every real-time game required both users to be fully present — if one person left, the game was paused, reinforcing the need for active engagement.
+        - generic [ref=f19e234]:
+          - button "1x 0.5x" [ref=f19e236] [cursor=pointer]:
+            - generic [ref=f19e237]: 1x
+            - generic [ref=f19e238]: 0.5x
+          - generic [ref=f19e240]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e242]: Designing every feature around presence was both rewarding and tricky. It forced us to rethink what a messaging app could be, but that challenge is ultimately what made Honk feel alive and unique.
+        - generic [ref=f19e243]:
+          - generic [ref=f19e244]:
+            - button "1x 0.5x" [ref=f19e246] [cursor=pointer]:
+              - generic [ref=f19e247]: 1x
+              - generic [ref=f19e248]: 0.5x
+            - generic [ref=f19e250]:
+              - generic:
+                - img "Phone"
+          - generic [ref=f19e251]: Image captions in Honk appeared in real time, just like other messages.
+        - generic [ref=f19e252]:
+          - generic [ref=f19e253]:
+            - separator
+          - heading "Messaging as play" [level=1] [ref=f19e256]
+        - paragraph [ref=f19e257]: Honk was designed as much for play as it was for conversation. Every interaction was an experiment in creating something engaging — both for users and our team.
+        - paragraph [ref=f19e258]:
+          - text: The Honk button itself turned standard notifications into fun moments. You
+          - emphasis [ref=f19e259]: “honked”
+          - text: friends by sending bursts of emojis or stickers toward their avatar, accompanied by matching sounds.
+        - generic [ref=f19e261]:
+          - button "1x 0.5x" [ref=f19e263] [cursor=pointer]:
+            - generic [ref=f19e264]: 1x
+            - generic [ref=f19e265]: 0.5x
+          - generic [ref=f19e267]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e269]: Rapid tapping quickly filled the screen with delightful chaos.
+        - generic [ref=f19e271]:
+          - button "1x 0.5x" [ref=f19e273] [cursor=pointer]:
+            - generic [ref=f19e274]: 1x
+            - generic [ref=f19e275]: 0.5x
+          - generic [ref=f19e277]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e279]: Users could even customise their Honk buttons, reflecting their personality and preferences.
+        - generic [ref=f19e281]:
+          - button "1x 0.5x" [ref=f19e283] [cursor=pointer]:
+            - generic [ref=f19e284]: 1x
+            - generic [ref=f19e285]: 0.5x
+          - generic [ref=f19e287]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e289]: Clearing a message was one of my favourite little moments. As you typed, a tiny trash can at the bottom slowly filled, shaking when the chat bubble was full, and emptying when cleared.
+        - paragraph [ref=f19e300]: Similar to our approach for double-tap reactions, emojis weren’t static symbols that were simply added into messages. Instead, they flew across the screen in real-time. Users could send (or more commonly spam) as many emojis as they wanted, in any order, even if this made the conversation briefly unreadable for both people.
+        - generic [ref=f19e302]:
+          - button "1x 0.5x" [ref=f19e304] [cursor=pointer]:
+            - generic [ref=f19e305]: 1x
+            - generic [ref=f19e306]: 0.5x
+          - generic [ref=f19e308]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f19e310]:
+          - paragraph [ref=f19e313]:
+            - text: This approach to reactions led users to discover
+            - emphasis [ref=f19e314]: ‘emoji battles’
+            - text: ", a spontaneous game hidden as a fun easter egg. If both people sent emojis at the same time, the emojis collided on-screen, driven by a tiny physics engine we built. Friends intentionally caused these collisions, transforming reactions into something totally different."
+          - generic [ref=f19e315]: still can’t believe we made this
+        - generic [ref=f19e316]:
+          - generic [ref=f19e317]:
+            - button "1x 0.5x" [ref=f19e319] [cursor=pointer]:
+              - generic [ref=f19e320]: 1x
+              - generic [ref=f19e321]: 0.5x
+            - generic [ref=f19e323]:
+              - generic:
+                - img "Phone"
+          - generic [ref=f19e324]: (This also inspired the approach to Rock-Paper-Scissors).
+        - paragraph [ref=f19e325]:
+          - text: Magic Words let users further personalise their chats by configuring words or phrases to trigger mini emoji bursts that animated in place when (and also where) typed.
+          - emphasis [ref=f19e326]: “Thankssss”
+          - text: might trigger smiley heart faces, like in the example below. In practice, friends customised these for personal inside jokes, creating their own individual experience for each chat.
+        - generic [ref=f19e328]:
+          - button "1x 0.5x" [ref=f19e330] [cursor=pointer]:
+            - generic [ref=f19e331]: 1x
+            - generic [ref=f19e332]: 0.5x
+          - generic [ref=f19e334]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f19e336]:
+          - paragraph [ref=f19e339]:
+            - text: Leaning into play made Honk unpredictable in the best way. It encouraged discovery, surprise, and plenty of
+            - emphasis [ref=f19e340]: chaotic-good
+            - text: moments. Not everything needed a purpose. Sometimes, the fun was in just seeing what would happen.
+          - generic [ref=f19e341]: c'est la vie
+        - generic [ref=f19e342]:
+          - generic [ref=f19e343]:
+            - separator
+          - heading "Little big details" [level=1] [ref=f19e346]
+        - paragraph [ref=f19e347]: I’m a believer that great software is defined by the sum of all its thoughtful small details, and Honk had quite a few that deserve an honourable mention here.
+        - paragraph [ref=f19e348]: In-app notifications had animated borders visibly counting down how long they’d stay visible, clearly showing urgency when your friend was actively trying to get your attention.
+        - generic [ref=f19e350]:
+          - button "1x 0.5x" [ref=f19e352] [cursor=pointer]:
+            - generic [ref=f19e353]: 1x
+            - generic [ref=f19e354]: 0.5x
+          - generic [ref=f19e356]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e358]: We used background tray colours to subtly reinforce the meaning behind actions. Destructive actions, like deleting your account, turned the background red, emphasising the seriousness of the action.
+        - generic [ref=f19e360]:
+          - button "1x 0.5x" [ref=f19e362] [cursor=pointer]:
+            - generic [ref=f19e363]: 1x
+            - generic [ref=f19e364]: 0.5x
+          - generic [ref=f19e366]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e368]: This colour coding extended throughout the app, such as into chat themes.
+        - generic [ref=f19e370]:
+          - button "1x 0.5x" [ref=f19e372] [cursor=pointer]:
+            - generic [ref=f19e373]: 1x
+            - generic [ref=f19e374]: 0.5x
+          - generic [ref=f19e376]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e378]: For all of our emphasis on real-time interaction, several details actually created deliberate pauses or moments of friction — creating a contrast between the immediacy within chats and the slower-paced moments outside of them.
+        - paragraph [ref=f19e379]:
+          - text: For example, finding new people was full of anticipation.
+          - generic "I’m Feeling Lucky" [ref=f19e381]:
+            - generic [ref=f19e382]: I
+            - generic [ref=f19e385]: ’
+            - generic [ref=f19e388]: m
+            - generic [ref=f19e394]: F
+            - generic [ref=f19e397]: e
+            - generic [ref=f19e400]: e
+            - generic [ref=f19e403]: l
+            - generic [ref=f19e406]: i
+            - generic [ref=f19e409]: "n"
+            - generic [ref=f19e412]: g
+            - generic [ref=f19e418]: L
+            - generic [ref=f19e421]: u
+            - generic [ref=f19e424]: c
+            - generic [ref=f19e427]: k
+            - generic [ref=f19e430]: "y"
+          - text: animated like a slot machine, making discovering new friends just a little more exciting.
+        - generic [ref=f19e434]:
+          - button "1x 0.5x" [ref=f19e436] [cursor=pointer]:
+            - generic [ref=f19e437]: 1x
+            - generic [ref=f19e438]: 0.5x
+          - generic [ref=f19e440]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e442]:
+          - generic "Top Picks" [ref=f19e444]:
+            - generic [ref=f19e445]: T
+            - generic [ref=f19e448]: o
+            - generic [ref=f19e451]: p
+            - generic [ref=f19e457]: P
+            - generic [ref=f19e460]: i
+            - generic [ref=f19e463]: c
+            - generic [ref=f19e466]: k
+            - generic [ref=f19e469]: s
+          - text: cycled through a series of icons before suggesting new friends in a card stack.
+        - generic [ref=f19e473]:
+          - button "1x 0.5x" [ref=f19e475] [cursor=pointer]:
+            - generic [ref=f19e476]: 1x
+            - generic [ref=f19e477]: 0.5x
+          - generic [ref=f19e479]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e481]: Before chatting with strangers, we had users sign their names directly onscreen. It wasn’t legally binding, but this gesture noticeably reduced bad behaviour in random chats by making users pause and adding a sense of personal accountability.
+        - generic [ref=f19e483]:
+          - button "1x 0.5x" [ref=f19e485] [cursor=pointer]:
+            - generic [ref=f19e486]: 1x
+            - generic [ref=f19e487]: 0.5x
+          - generic [ref=f19e489]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e491]:
+          - text: When matching users to each other through our
+          - generic "Find" [ref=f19e493]:
+            - generic [ref=f19e494]: F
+            - generic [ref=f19e497]: i
+            - generic [ref=f19e500]: "n"
+            - generic [ref=f19e503]: d
+          - text: feature, a star field animation played in the background to represent a universe of people out there to find. Tapping the button sped up the star field, smoothly transitioning into a slideshow of someone’s profile when a match was found.
+        - generic [ref=f19e507]:
+          - button "1x 0.5x" [ref=f19e509] [cursor=pointer]:
+            - generic [ref=f19e510]: 1x
+            - generic [ref=f19e511]: 0.5x
+          - generic [ref=f19e513]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e515]: After conversations with strangers, users rated their experience using a slider shaped like the Honk logo, whose facial expression animated based on your feedback, making ratings tactile and expressive.
+        - generic [ref=f19e517]:
+          - button "1x 0.5x" [ref=f19e519] [cursor=pointer]:
+            - generic [ref=f19e520]: 1x
+            - generic [ref=f19e521]: 0.5x
+          - generic [ref=f19e523]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e525]:
+          - text: Honk was also where we first began to explore fluid transitions, whether it was editing pronouns or ending a conversation after meeting someone. This principle was heavily expanded on when we started working on Family, which I talk about
+          - link "here" [ref=f19e526] [cursor=pointer]:
+            - /url: /family-values#fluidity-through-seamless-transitions
+          - text: .
+        - generic [ref=f19e528]:
+          - button "1x 0.5x" [ref=f19e530] [cursor=pointer]:
+            - generic [ref=f19e531]: 1x
+            - generic [ref=f19e532]: 0.5x
+          - generic [ref=f19e533]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f19e534]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e536]:
+          - text: "One defining detail was our custom typeface. Early on, we realised that creating the exact look we wanted required the perfect font, so we collaborated with Seb McLauchlan to design two bespoke typefaces:"
+          - generic [ref=f19e537]: Honk Sans
+          - text: for the app's UI, and
+          - generic [ref=f19e540]: Honk Chat
+          - text: ", exclusively for the two message bubbles. These fonts gave Honk a personality you couldn't find anywhere else."
+        - generic [ref=f19e543]:
+          - generic [ref=f19e545]:
+            - generic [ref=f19e546]:
+              - button "Honk Chat" [ref=f19e547] [cursor=pointer]
+              - button "Honk Sans" [ref=f19e548] [cursor=pointer]
+            - generic [ref=f19e549]:
+              - generic [ref=f19e551]: A
+              - generic [ref=f19e552]: B
+              - generic [ref=f19e553]: C
+              - generic [ref=f19e554]: a
+              - generic [ref=f19e555]: b
+              - generic [ref=f19e556]: c
+          - paragraph [ref=f19e557]: © Seb McLauchlan, All Rights Reserved
+        - paragraph [ref=f19e558]: Sound design also ended up becoming a significant part of the overall Honk experience, from the Honk sound itself, which went through countless iterations, to details like the typing sounds. We collaborated with Ethan Mueller to craft custom sounds used across the app, often designing a feature first and then having Ethan compose audio to precisely match the timing of each interaction.
+        - generic [ref=f19e559]:
+          - generic [ref=f19e560]:
+            - heading "Honk Sounds" [level=2] [ref=f19e563]
+            - generic [ref=f19e564]:
+              - generic [ref=f19e565]:
+                - button "Adding Friends" [ref=f19e567] [cursor=pointer]
+                - button "Alerts" [ref=f19e569] [cursor=pointer]
+                - button "Block & Report" [ref=f19e571] [cursor=pointer]
+                - button "Chat" [ref=f19e573] [cursor=pointer]
+                - button "Compliments" [ref=f19e575] [cursor=pointer]
+                - button "Games" [ref=f19e577] [cursor=pointer]
+                - button "Gems" [ref=f19e579] [cursor=pointer]
+                - button "Navigation/Toggles" [ref=f19e581] [cursor=pointer]
+                - button "Search" [ref=f19e583] [cursor=pointer]
+                - button "Talk" [ref=f19e585] [cursor=pointer]
+              - generic [ref=f19e587]:
+                - button "Accept Request" [ref=f19e590]
+                - button "Decline Request" [ref=f19e603]
+                - button "Request Sent" [ref=f19e616]
+                - button "Request Accepted" [ref=f19e629]
+                - button "Request Declined" [ref=f19e642]
+          - paragraph [ref=f19e653]: © Aave Labs, All Rights Reserved
+        - paragraph [ref=f19e654]: Building Honk as a team felt a lot like using the app itself — constantly playing, experimenting, and discovering unexpected results. The more we leaned into that mindset, the more we uncovered ways to make routine actions feel unique.
+        - generic [ref=f19e655]:
+          - generic [ref=f19e656]:
+            - separator
+          - heading "Embracing honkishness" [level=1] [ref=f19e659]
+        - generic [ref=f19e660]:
+          - paragraph [ref=f19e663]: In the end, Honk felt as much like a toy as it did a utility. Every action was tactically satisfying, visually rewarding, and encouraged experimentation.
+          - generic [ref=f19e664]: ‘toyful’?
+        - generic [ref=f19e666]:
+          - button "1x 0.5x" [ref=f19e668] [cursor=pointer]:
+            - generic [ref=f19e669]: 1x
+            - generic [ref=f19e670]: 0.5x
+          - generic [ref=f19e671]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f19e672]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e674]: These little touches weren’t strictly necessary, but they made the simplest moments enjoyable.
+        - generic [ref=f19e676]:
+          - button "1x 0.5x" [ref=f19e678] [cursor=pointer]:
+            - generic [ref=f19e679]: 1x
+            - generic [ref=f19e680]: 0.5x
+          - generic [ref=f19e681]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f19e682]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f19e684]:
+          - text: Honk never reached mainstream success, but the people who loved it really loved it.
+          - superscript [ref=f19e685]:
+            - link "4" [ref=f19e686] [cursor=pointer]:
+              - /url: "#user-content-fn-4"
+          - text: It resonated because it felt human and expressive in ways traditional messaging rarely is. Before it was sunset, Honk facilitated over 2.6 billion characters typed, 170 million Honks sent, and hundreds of millions of images, audio, and videos exchanged.
+        - paragraph [ref=f19e687]: Today, whenever I see apps crafted with thoughtful micro-interactions, playful animations, or unexpected surprises, I’m reminded of Honk and my continued desire for more interfaces that take having fun seriously.
+        - paragraph [ref=f19e688]:
+          - text: Honk itself might be gone, but
+          - emphasis [ref=f19e689]: ‘honkish’
+          - text: design — software that embraces playfulness, experimentation, and delight — will hopefully continue.
+        - figure [ref=f19e690]
+        - generic [ref=f19e691]:
+          - heading "Acknowledgements" [level=1] [ref=f19e692]
+          - paragraph [ref=f19e693]: Honk was made by many talented individuals. The interactions in this post are the work of Alex Vanderzon, Miles Vinson, Chris Lang, Benjamin Mayo, Austin Valleskey, Lochie Axon, Aaron Williams, Kyle Howells, Daniel Gauthier, Ethan Mueller, Seb McLauchlan, and Joseph Smith.
+          - paragraph [ref=f19e694]: Special thanks to all the investors who made Honk a reality, despite its short life.
+          - paragraph [ref=f19e695]: Thanks to Alex Vanderzon, Dennis Jin, Miles Vinson, Lochie Axon, Austin Valleskey, Benjamin Mayo, Jordan Borth, Jeremy Grinberg, Gavin Atkinson, Jake Dow-Smith and Jordan Singer for reading early drafts of this.
+        - generic [ref=f19e696]:
+          - heading "Footnotes" [level=2] [ref=f19e697]
+          - list [ref=f19e698]:
+            - listitem [ref=f19e699]:
+              - paragraph [ref=f19e700]:
+                - text: I have my own thoughts on why Honk didn’t ultimately succeed — real-time-only messaging was impractical, we lacked group chats or an Android app, etc. With that said, any founder who’s built in consumer social will tell you it’s a brutal space, and lasting success is generally a black swan event. That doesn’t mean it’s not worth trying, but it’s also important to know when to stop. I’m glad we knew when to shift gears.
+                - link "Back to reference 1" [ref=f19e701] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f19e702]:
+              - paragraph [ref=f19e703]:
+                - text: Putting this together after Honk had already been sunset was fairly tedious, especially when it came to pulling together high-quality videos of the app. I strongly recommend documenting things thoroughly while they’re still alive, so you don’t end up wishing you had when they’re gone.
+                - link "Back to reference 2" [ref=f19e704] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+            - listitem [ref=f19e705]:
+              - paragraph [ref=f19e706]:
+                - text: From day one, Honk was fairly divisive among tech and design folks — some saw its playful interactions as a waste of time, while others loved them. Both takes are valid. The product had its shortcomings, but there was also plenty to love, which is why I think it’s worth revisiting some of the details that made it special.
+                - link "Back to reference 3" [ref=f19e707] [cursor=pointer]:
+                  - /url: "#user-content-fnref-3"
+                  - text: ↩
+            - listitem [ref=f19e708]:
+              - paragraph [ref=f19e709]:
+                - text: To this day, I still get messages from former users who met their best friend or partner through Honk, or who hope the app will be revived someday. Those messages remind me that even “failed” products can still be a success in their own way. (Or is that just me coping? Perhaps a mix of both.)
+                - link "Back to reference 4" [ref=f19e710] [cursor=pointer]:
+                  - /url: "#user-content-fnref-4"
+                  - text: ↩
+  - alert [ref=f19e711]

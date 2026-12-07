@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "jobId": "7ca7fc57-0d07-4793-8f8a-c9a0e5a1b6c8",
+  "sessionId": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+  "scopeKey": "0709b44e8c06265fe3b33845a4f094cb0040ea767847932f5ad7ef12db1f267d",
+  "revision": 70,
+  "createdAt": "2026-10-27T13:55:15.148Z",
+  "updatedAt": "2026-10-27T13:55:49.170Z",
+  "producerGraceExpiresAt": "2026-10-27T13:55:45.149Z",
+  "bestEffortDeadlineAt": "2026-10-27T13:56:38.149Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "d12706058eca996954e4ff1caa8c9e0339faaa5ed82c6ec97078ff1e35b28c65",
+      "payloadDigest": "d12706058eca996954e4ff1caa8c9e0339faaa5ed82c6ec97078ff1e35b28c65",
+      "sealedAt": "2026-10-27T13:55:46.301Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-10-27T13:55:15.220Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "e92a655bd5a121e30e90685e2948c729705021d180bb7bfd81f1d76424489d15",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-10-27T13:55:45.391Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "e012d497-6c5e-4036-a96d-df856aabf56d",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:46.292Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "b1ffefc8efba27b6b293891e2316ab3686b4aeab183d31ceae217bef58038ea9",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-10-27T13:55:15.220Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "cb3750c33541efe5678e8cd96dae02a98d6e2247f98dc37f927ba28b03fd9951",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-10-27T13:55:46.338Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "9dd4d56c-cd0b-4415-b8ec-916ada847246",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:46.711Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "a99fbbf4c8f47b31f4f747b612218da2c4b0dd10e3434f0594d32d086ffcd112",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-10-27T13:55:46.732Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "64a8e5f0-9892-44fb-a2d1-dbb98f561678",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:47.117Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "01a81e5e76d6dead618ad1e2dae757c00a981199233bb46c050ba1ccb063a1b1",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-10-27T13:55:47.135Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b0f7856b-c654-4aa3-99fe-47c6572c5f09",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:47.538Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "36ab2af53c522c8248953f3c74501e8312fb6beeb964da956cd7299e295bc3ac",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-10-27T13:55:47.557Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "108b7f0f-b639-41e4-909a-20b2fea27889",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:47.925Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "d0cc0281ab35a9b3c696c31cdbca555c88f1a197f158f2f5e85dffaf6683ae4a",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-10-27T13:55:47.945Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "f5d4841f-464d-481b-b322-54555c9d1150",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:48.338Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "8ef282f52792fe8bd0b1c9d1bac50d346d69e55e3bee499dc5ff38ea4882ec00",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "ended_at": "2026-10-27T13:55:45.752Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-10-27T13:55:48.365Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "4533d5bc-1d77-409f-a33e-b35592c74bbf",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:48.709Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "13480a122ef1abbc174d87cef1840ab66ed3114d07ec6b3c8557f35438ac7636",
+      "payload": {
+        "transcriptPath": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+        "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+        "reason": "other",
+        "input": {
+          "session_id": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+          "transcript_path": "C:\\Users\\MP2N2\\.claude\\projects\\C--Users-MP2N2-Flutter-Projek-wryck-porto\\62c288dc-ef31-4c26-ac58-30330bcebcf2.jsonl",
+          "cwd": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+          "prompt_id": "67cf5de8-1ed3-4c27-856e-6976b4dc4cc2",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-10-27T13:55:48.728Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "47540297-e81b-4161-8e5f-bbab323792cc",
+        "phase": "terminal",
+        "deadlineAt": "2026-10-27T13:55:55.152Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-10-27T13:55:49.116Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-10-27T13:55:49.147Z",
+    "ownerNonce": "92c40c7e-898e-4cfc-a8f1-d6e805f0ba2d"
+  },
+  "completion": {
+    "completedAt": "2026-10-27T13:55:49.147Z",
+    "terminalDigest": "60606114146029a431c4c9c9c231add6d3c6d2e84b40634ad8a211e785ef298d",
+    "terminalRevision": 69
+  }
+}

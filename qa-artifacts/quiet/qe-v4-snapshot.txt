@@ -1,0 +1,105 @@
+- generic [ref=f36e10] [box=32,74,311,2546]:
+  - banner [ref=f36e11] [box=56,106,263,112]:
+    - generic [ref=f36e12] [box=56,106,125,104]:
+      - heading "Muhammad Varian Warrick" [level=1] [ref=f36e13] [box=56,106,125,40]
+      - generic [ref=f36e14] [box=56,150,125,60]: UI/UX & Product Designer · Jakarta Selatan
+    - group "Color theme" [ref=f36e15] [box=191,106,128,44]:
+      - button "Light" [pressed] [ref=f36e16] [cursor=pointer] [box=195,110,40,36]
+      - button "Dark" [ref=f36e17] [cursor=pointer] [box=237,110,38,36]
+      - button "Auto" [ref=f36e18] [cursor=pointer] [box=277,110,39,36]
+  - main [ref=f36e19] [box=56,234,263,2179]:
+    - region "About" [ref=f36e20] [box=56,234,263,372]:
+      - paragraph [ref=f36e21] [box=56,234,263,160]: Saya lulusan Sistem Informasi dari Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat kuat pada UI/UX dan Product Design. Pengalaman saya mencakup desain antarmuka, evaluasi usability, dan pengembangan produk digital melalui internship, proyek akademik, serta proyek mandiri.
+      - paragraph [ref=f36e22] [box=56,410,263,140]: Saya terbiasa merumuskan kebutuhan produk, merancang antarmuka berpusat pada pengguna, dan mengarahkan pengembangan aplikasi berbantuan AI. Saya senang menyatukan riset, desain, dan pemahaman teknis dalam proses kolaboratif.
+      - paragraph [ref=f36e23] [box=56,566,263,40]:
+        - text: Lihat
+        - link "proyek pilihan" [ref=f36e24] [cursor=pointer] [box=89,566,86,19]:
+          - /url: "#selected-work"
+        - text: ", pengalaman, pendidikan, atau"
+        - link "hubungi saya" [ref=f36e25] [cursor=pointer] [box=161,586,81,19]:
+          - /url: mailto:m.varianwarrick04@gmail.com
+        - text: .
+    - region "Selected work" [ref=f36e26] [box=56,638,263,613]:
+      - heading "Selected work" [level=2] [ref=f36e27] [box=56,638,263,29]
+      - generic [ref=f36e28] [box=56,675,263,264]:
+        - generic [ref=f36e29] [box=56,675,40,255]: "2026"
+        - generic [ref=f36e30] [box=104,675,215,255]:
+          - link "Var · Calendar-Based Productivity App Personal project · Calendar, tasks, kanban & mind maps May–present" [ref=f36e31] [cursor=pointer] [box=104,675,215,128]:
+            - /url: "#var-calendar"
+            - generic [ref=f36e32] [box=104,686,139,105]
+            - time [ref=f36e34] [box=251,686,68,19]: May–present
+          - link "Varian · Creative Canvas Workspace Personal project · Multimedia & capture workflows Aug–present" [ref=f36e35] [cursor=pointer] [box=104,803,215,127]:
+            - /url: "#varian-canvas"
+            - generic [ref=f36e36] [box=104,814,140,105]
+            - time [ref=f36e38] [box=252,814,67,19]: Aug–present
+      - generic [ref=f36e39] [box=56,939,263,124]:
+        - generic [ref=f36e40] [box=56,939,40,115]: 2024–25
+        - link "Smart Employee · UX Evaluation & Web Redevelopment Jakarta Smart City · Figma Sep–Jan" [ref=f36e42] [cursor=pointer] [box=104,939,215,115]:
+          - /url: "#smart-employee"
+          - generic [ref=f36e43] [box=104,950,164,93]:
+            - text: Smart Employee · UX Evaluation & Web Redevelopment
+            - generic [ref=f36e44] [box=104,1025,164,18]: Jakarta Smart City · Figma
+          - time [ref=f36e45] [box=276,950,43,19]: Sep–Jan
+      - generic [ref=f36e46] [box=56,1063,263,94]:
+        - generic [ref=f36e47] [box=56,1063,40,85]: "2023"
+        - link "Necliv Application HACKFEST · Interface design in FlutterFlow Feb" [ref=f36e49] [cursor=pointer] [box=104,1063,215,85]:
+          - /url: "#necliv"
+          - generic [ref=f36e50] [box=104,1074,188,63]:
+            - text: Necliv Application
+            - generic [ref=f36e51] [box=104,1101,188,36]: HACKFEST · Interface design in FlutterFlow
+          - time [ref=f36e52] [box=300,1074,19,19]: Feb
+      - generic [ref=f36e53] [box=56,1157,263,94]:
+        - generic [ref=f36e54] [box=56,1157,40,85]: "2022"
+        - link "ChemTwist Application UPNVJ · Login, registration & play flows May–Jun" [ref=f36e56] [cursor=pointer] [box=104,1157,215,85]:
+          - /url: "#chemtwist"
+          - generic [ref=f36e57] [box=104,1168,160,63]:
+            - text: ChemTwist Application
+            - generic [ref=f36e58] [box=104,1195,160,36]: UPNVJ · Login, registration & play flows
+          - time [ref=f36e59] [box=272,1168,47,19]: May–Jun
+    - region "Experience" [ref=f36e60] [box=56,1283,263,185]:
+      - heading "Experience" [level=2] [ref=f36e61] [box=56,1283,263,29]
+      - generic [ref=f36e62] [box=56,1320,263,148]:
+        - generic [ref=f36e63] [box=56,1320,40,139]: 2024–25
+        - generic [ref=f36e65] [box=104,1320,215,139]:
+          - generic [ref=f36e66] [box=104,1331,164,117]:
+            - text: Intern · Jakarta Smart City
+            - generic [ref=f36e67] [box=104,1358,164,90]: Reviewed and redesigned Smart Employee JSC; improved usability through responsive design and cross-functional collaboration.
+          - time [ref=f36e68] [box=276,1331,43,19]: Sep–Jan
+    - region "Education" [ref=f36e69] [box=56,1500,263,279]:
+      - heading "Education" [level=2] [ref=f36e70] [box=56,1500,263,29]
+      - generic [ref=f36e71] [box=56,1537,263,130]:
+        - generic [ref=f36e72] [box=56,1537,40,121]: 2022–26
+        - generic [ref=f36e74] [box=104,1537,215,121]:
+          - generic [ref=f36e75] [box=104,1548,160,99]:
+            - text: BSc Information Systems
+            - generic [ref=f36e76] [box=104,1575,160,72]: UPN Veteran Jakarta · Faculty of Computer ScienceGPA 3.89 / 4.00 · DKI Jakarta, Indonesia
+          - time [ref=f36e77] [box=272,1548,47,19]: Aug–Sep
+      - paragraph [ref=f36e79] [box=56,1679,263,100]: "Relevant study: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures & Algorithms, Web Programming, and Mobile Development."
+    - region "Skills & interests" [ref=f36e80] [box=56,1811,263,149]:
+      - heading "Skills & interests" [level=2] [ref=f36e81] [box=56,1811,263,29]
+      - generic [ref=f36e82] [box=56,1852,263,108]:
+        - paragraph [ref=f36e83] [box=56,1852,263,60]: UI/UX design · Product design · Figma · Python · HTML · CSS · JavaScript · Dart · Flutter
+        - paragraph [ref=f36e84] [box=56,1920,263,40]: Teamwork · Adaptability · Problem-solving · Communication
+    - region "Additional experience" [ref=f36e85] [box=56,1992,263,421]:
+      - heading "Additional experience" [level=2] [ref=f36e86] [box=56,1992,263,29]
+      - generic [ref=f36e87] [box=56,2029,263,136]:
+        - generic [ref=f36e88] [box=56,2029,40,127]: "2022"
+        - generic [ref=f36e90] [box=104,2029,215,127]:
+          - generic [ref=f36e91] [box=104,2040,188,105]:
+            - text: Event Committee · Mabim FIK UPNVJ
+            - generic [ref=f36e92] [box=104,2091,188,54]: Organized activities for 150+ participants and coordinated staff responsibilities.
+          - time [ref=f36e93] [box=300,2040,19,19]: Oct
+      - generic [ref=f36e94] [box=56,2177,263,236]:
+        - paragraph [ref=f36e95] [box=56,2177,263,80]: "Certifications: Code Generation & Optimization · Generative AI for Software Development · IBM Granite · Junior Web Programmer."
+        - paragraph [ref=f36e96] [box=56,2265,263,100]: "Tools: VS Code, Figma, Canva, Draw.io, Lucidchart, Adobe, CapCut, Microsoft Office, Google Workspace, Zoom, Trello, Notion, Claude Code, Codex, and Opencode."
+        - paragraph [ref=f36e97] [box=56,2373,263,40]: "Languages: Indonesian (native) · English (intermediate)"
+  - contentinfo [ref=f36e98] [box=56,2453,263,127]:
+    - text: Jakarta Selatan · Indonesia
+    - generic [ref=f36e99] [box=56,2500,263,18]:
+      - link "Email" [ref=f36e100] [cursor=pointer] [box=56,2500,31,18]:
+        - /url: mailto:m.varianwarrick04@gmail.com
+      - link "+62 817-7415-8611" [ref=f36e101] [cursor=pointer] [box=101,2500,114,18]:
+        - /url: tel:+6281774158611
+      - link "LinkedIn" [ref=f36e102] [cursor=pointer] [box=229,2500,48,18]:
+        - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
+    - generic [ref=f36e103] [box=56,2526,263,54]: CV details transcribed from the latest CV provided. Final wording and selected project order can still be reviewed.

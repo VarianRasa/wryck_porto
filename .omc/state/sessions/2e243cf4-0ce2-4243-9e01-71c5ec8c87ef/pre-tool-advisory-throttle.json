@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+      "last_emitted_at_ms": 1794423253900,
+      "message": "Read multiple files in parallel when possible for faster analysis."
+    },
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1794423221543,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
+    "984392023f52bb11ebf46ba7c15377d53b2f3d04d4251d0d590a10ca53841ade": {
+      "last_emitted_at_ms": 1794421868578,
+      "message": "Spawning agent: Explore (sonnet) [BACKGROUND] | Task: Audit Firebase and tests"
+    },
+    "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
+      "last_emitted_at_ms": 1794421850136,
+      "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
+    },
+    "61182aedba5f37092eccc0c32683324d2f97f71de4e8e1afc8134ed34cfd4a0b": {
+      "last_emitted_at_ms": 1794421837318,
+      "message": "Spawning agent: feature-dev:code-explorer (sonnet) [BACKGROUND] | Task: Map Flutter architecture"
+    }
+  },
+  "updated_at": "2026-11-11T18:54:13.900Z"
+}

@@ -1,0 +1,14 @@
+Total messages: 12 (Errors: 0, Warnings: 2)
+
+[DEBUG] Injecting <script> tag. Using callback. @ http://127.0.0.1:7357/flutter_bootstrap.js:0
+[INFO] DDC is about to load 1/2 scripts with pool size = 1000 @ http://127.0.0.1:7357/ddc_module_loader.js:1014
+[INFO] DDC is about to load 760/760 scripts with pool size = 1000 @ http://127.0.0.1:7357/ddc_module_loader.js:1014
+[LOG] Starting application from main method in: org-dartlang-app:/web_entrypoint.dart. @ http://127.0.0.1:7357/ddc_module_loader.js:1585
+[WARNING] Found an existing <meta name="viewport"> tag. Flutter Web uses its own viewport configuration for better compatibility with Flutter. This tag will be replaced. @ http://127.0.0.1:7357/dart_sdk.js:243935
+[LOG] [PostHog] Analytics disabled. Set POSTHOG_PROJECT_TOKEN and POSTHOG_HOST to enable tracking. @ http://127.0.0.1:7357/dart_sdk.js:26325
+[DEBUG] Injecting <script> tag. Using callback. @ http://127.0.0.1:7357/flutter_bootstrap.js:0
+[INFO] DDC is about to load 1/2 scripts with pool size = 1000 @ http://127.0.0.1:7357/ddc_module_loader.js:1014
+[INFO] DDC is about to load 760/760 scripts with pool size = 1000 @ http://127.0.0.1:7357/ddc_module_loader.js:1014
+[LOG] Starting application from main method in: org-dartlang-app:/web_entrypoint.dart. @ http://127.0.0.1:7357/ddc_module_loader.js:1585
+[WARNING] Found an existing <meta name="viewport"> tag. Flutter Web uses its own viewport configuration for better compatibility with Flutter. This tag will be replaced. @ http://127.0.0.1:7357/dart_sdk.js:243935
+[LOG] [PostHog] Analytics disabled. Set POSTHOG_PROJECT_TOKEN and POSTHOG_HOST to enable tracking. @ http://127.0.0.1:7357/dart_sdk.js:26325

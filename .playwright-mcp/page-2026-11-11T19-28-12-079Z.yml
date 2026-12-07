@@ -1,0 +1,116 @@
+- generic [active] [ref=f42e1]:
+  - generic [ref=f42e2]:
+    - link "Prime Radiant Superpowers vunknown" [ref=f42e4] [cursor=pointer]:
+      - /url: https://github.com/obra/superpowers
+      - img "Prime Radiant" [ref=f42e5]
+      - generic [ref=f42e6]: Superpowers vunknown
+    - generic [ref=f42e7]: Connected
+  - generic [ref=f42e10]:
+    - banner [ref=f42e11]:
+      - generic [ref=f42e12]:
+        - heading "Muhammad Varian Warrick" [level=1] [ref=f42e13]
+        - generic [ref=f42e14]: UI/UX & Product Designer · Jakarta Selatan
+      - group "Color theme" [ref=f42e15]:
+        - button "Light" [pressed] [ref=f42e16] [cursor=pointer]
+        - button "Dark" [ref=f42e17] [cursor=pointer]
+        - button "Auto" [ref=f42e18] [cursor=pointer]
+    - main [ref=f42e19]:
+      - region "About" [ref=f42e20]:
+        - paragraph [ref=f42e21]: Saya lulusan Sistem Informasi dari Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat kuat pada UI/UX dan Product Design. Pengalaman saya mencakup desain antarmuka, evaluasi usability, dan pengembangan produk digital melalui internship, proyek akademik, serta proyek mandiri.
+        - paragraph [ref=f42e22]: Saya terbiasa merumuskan kebutuhan produk, merancang antarmuka berpusat pada pengguna, dan mengarahkan pengembangan aplikasi berbantuan AI. Saya senang menyatukan riset, desain, dan pemahaman teknis dalam proses kolaboratif.
+        - paragraph [ref=f42e23]:
+          - text: Lihat
+          - link "proyek pilihan" [ref=f42e24] [cursor=pointer]:
+            - /url: "#selected-work"
+          - text: ", pengalaman, pendidikan, atau"
+          - link "hubungi saya" [ref=f42e25] [cursor=pointer]:
+            - /url: mailto:m.varianwarrick04@gmail.com
+          - text: .
+      - region "Selected work" [ref=f42e26]:
+        - heading "Selected work" [level=2] [ref=f42e27]
+        - generic [ref=f42e28]:
+          - generic [ref=f42e29]: "2026"
+          - generic [ref=f42e30]:
+            - link "Var · Calendar-Based Productivity App Personal project · Calendar, tasks, kanban & mind maps May–present" [ref=f42e31] [cursor=pointer]:
+              - /url: "#var-calendar"
+              - generic [ref=f42e32]:
+                - text: Var · Calendar-Based Productivity App
+                - generic [ref=f42e33]: Personal project · Calendar, tasks, kanban & mind maps
+              - time [ref=f42e34]: May–present
+            - link "Varian · Creative Canvas Workspace Personal project · Multimedia & capture workflows Aug–present" [ref=f42e35] [cursor=pointer]:
+              - /url: "#varian-canvas"
+              - generic [ref=f42e36]:
+                - text: Varian · Creative Canvas Workspace
+                - generic [ref=f42e37]: Personal project · Multimedia & capture workflows
+              - time [ref=f42e38]: Aug–present
+        - generic [ref=f42e39]:
+          - generic [ref=f42e40]: 2024–25
+          - link "Smart Employee · UX Evaluation & Web Redevelopment Jakarta Smart City · Figma Sep–Jan" [ref=f42e42] [cursor=pointer]:
+            - /url: "#smart-employee"
+            - generic [ref=f42e43]:
+              - text: Smart Employee · UX Evaluation & Web Redevelopment
+              - generic [ref=f42e44]: Jakarta Smart City · Figma
+            - time [ref=f42e45]: Sep–Jan
+        - generic [ref=f42e46]:
+          - generic [ref=f42e47]: "2023"
+          - link "Necliv Application HACKFEST · Interface design in FlutterFlow Feb" [ref=f42e49] [cursor=pointer]:
+            - /url: "#necliv"
+            - generic [ref=f42e50]:
+              - text: Necliv Application
+              - generic [ref=f42e51]: HACKFEST · Interface design in FlutterFlow
+            - time [ref=f42e52]: Feb
+        - generic [ref=f42e53]:
+          - generic [ref=f42e54]: "2022"
+          - link "ChemTwist Application UPNVJ · Login, registration & play flows May–Jun" [ref=f42e56] [cursor=pointer]:
+            - /url: "#chemtwist"
+            - generic [ref=f42e57]:
+              - text: ChemTwist Application
+              - generic [ref=f42e58]: UPNVJ · Login, registration & play flows
+            - time [ref=f42e59]: May–Jun
+      - region "Experience" [ref=f42e60]:
+        - heading "Experience" [level=2] [ref=f42e61]
+        - generic [ref=f42e62]:
+          - generic [ref=f42e63]: 2024–25
+          - generic [ref=f42e65]:
+            - generic [ref=f42e66]:
+              - text: Intern · Jakarta Smart City
+              - generic [ref=f42e67]: Reviewed and redesigned Smart Employee JSC; improved usability through responsive design and cross-functional collaboration.
+            - time [ref=f42e68]: Sep–Jan
+      - region "Education" [ref=f42e69]:
+        - heading "Education" [level=2] [ref=f42e70]
+        - generic [ref=f42e71]:
+          - generic [ref=f42e72]: 2022–26
+          - generic [ref=f42e74]:
+            - generic [ref=f42e75]:
+              - text: BSc Information Systems
+              - generic [ref=f42e76]: UPN Veteran Jakarta · Faculty of Computer ScienceGPA 3.89 / 4.00 · DKI Jakarta, Indonesia
+            - time [ref=f42e77]: Aug–Sep
+        - paragraph [ref=f42e79]: "Relevant study: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures & Algorithms, Web Programming, and Mobile Development."
+      - region "Skills & interests" [ref=f42e80]:
+        - heading "Skills & interests" [level=2] [ref=f42e81]
+        - generic [ref=f42e82]:
+          - paragraph [ref=f42e83]: UI/UX design · Product design · Figma · Python · HTML · CSS · JavaScript · Dart · Flutter
+          - paragraph [ref=f42e84]: Teamwork · Adaptability · Problem-solving · Communication
+      - region "Additional experience" [ref=f42e85]:
+        - heading "Additional experience" [level=2] [ref=f42e86]
+        - generic [ref=f42e87]:
+          - generic [ref=f42e88]: "2022"
+          - generic [ref=f42e90]:
+            - generic [ref=f42e91]:
+              - text: Event Committee · Mabim FIK UPNVJ
+              - generic [ref=f42e92]: Organized activities for 150+ participants and coordinated staff responsibilities.
+            - time [ref=f42e93]: Oct
+        - generic [ref=f42e94]:
+          - paragraph [ref=f42e95]: "Certifications: Code Generation & Optimization · Generative AI for Software Development · IBM Granite · Junior Web Programmer."
+          - paragraph [ref=f42e96]: "Tools: VS Code, Figma, Canva, Draw.io, Lucidchart, Adobe, CapCut, Microsoft Office, Google Workspace, Zoom, Trello, Notion, Claude Code, Codex, and Opencode."
+          - paragraph [ref=f42e97]: "Languages: Indonesian (native) · English (intermediate)"
+    - contentinfo [ref=f42e98]:
+      - text: Jakarta Selatan · Indonesia
+      - generic [ref=f42e99]:
+        - link "Email" [ref=f42e100] [cursor=pointer]:
+          - /url: mailto:m.varianwarrick04@gmail.com
+        - link "+62 817-7415-8611" [ref=f42e101] [cursor=pointer]:
+          - /url: tel:+6281774158611
+        - link "LinkedIn" [ref=f42e102] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
+      - generic [ref=f42e103]: CV details transcribed from the latest CV provided. Final wording and selected project order can still be reviewed.

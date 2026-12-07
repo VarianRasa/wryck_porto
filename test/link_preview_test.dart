@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wryck_porto/models/portfolio_models.dart';
 import 'package:wryck_porto/utils/link_preview.dart';
 
 void main() {
@@ -63,6 +64,21 @@ void main() {
       expect(preview.embedUri!.queryParameters['usp'], isNull);
     });
 
+    test('uses Google Drive embeddedfolderview for shared folders', () {
+      final preview = LinkPreviewInfo.fromUri(
+        Uri.parse(
+          'https://drive.google.com/drive/folders/folder123?usp=sharing',
+        ),
+      );
+
+      expect(preview.type, LinkPreviewType.document);
+      expect(preview.embedUri!.host, 'drive.google.com');
+      expect(preview.embedUri!.path, '/embeddedfolderview');
+      expect(preview.embedUri!.queryParameters['id'], 'folder123');
+      expect(preview.embedUri!.queryParameters['usp'], isNull);
+      expect(preview.embedUri!.fragment, 'list');
+    });
+
     test('wraps Office documents in Microsoft Office Web Viewer', () {
       final source = Uri.parse('https://cdn.example.com/portfolio.pptx');
       final preview = LinkPreviewInfo.fromUri(source);
@@ -92,6 +108,38 @@ void main() {
       expect(preview.type, LinkPreviewType.website);
       expect(preview.embedUri, source);
       expect(preview.canOpenExternally, isTrue);
+    });
+
+    test('keeps X-Frame-Options denied hosts out of website embed frames', () {
+      for (final blocked in [
+        Uri.parse('https://github.com/VarianRasa/FocusBro'),
+      ]) {
+        final preview = LinkPreviewInfo.fromUri(blocked);
+        expect(preview.type, LinkPreviewType.website);
+        expect(preview.canEmbed, isFalse);
+        expect(preview.canOpenExternally, isTrue);
+      }
+
+      for (final embeddable in [
+        Uri.parse('https://varian.web.app/'),
+        Uri.parse('https://var-lifeos.web.app/app/'),
+        Uri.parse('https://varianwarrick.web.app/'),
+        Uri.parse('https://warrieck-timer.web.app/'),
+        Uri.parse('https://warrieck-c7d03.web.app/'),
+        Uri.parse('https://smartemployee-app-59c4f.web.app/'),
+        Uri.parse('https://focusbro-workspace.web.app/'),
+      ]) {
+        final preview = LinkPreviewInfo.fromUri(embeddable);
+        expect(preview.type, LinkPreviewType.website);
+        expect(preview.canEmbed, isTrue);
+      }
+
+      final videoPreview = LinkPreviewInfo.fromUri(
+        Uri.parse('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
+        mediaKind: PortfolioMediaKind.video,
+      );
+      expect(videoPreview.type, LinkPreviewType.video);
+      expect(videoPreview.canEmbed, isTrue);
     });
 
     test('does not embed websites with a query or fragment', () {

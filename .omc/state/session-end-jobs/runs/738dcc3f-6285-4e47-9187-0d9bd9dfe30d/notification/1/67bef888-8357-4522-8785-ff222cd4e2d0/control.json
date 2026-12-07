@@ -1,0 +1,13 @@
+{
+  "jobId": "738dcc3f-6285-4e47-9187-0d9bd9dfe30d",
+  "action": "notification",
+  "attempt": 1,
+  "runnerNonce": "67bef888-8357-4522-8785-ff222cd4e2d0",
+  "ownerNonce": "83c1f4da-0d3f-478b-b694-39762ff59dd4",
+  "runner": {
+    "pid": 26676,
+    "processStartIdentity": "ticks:639286999777383193"
+  },
+  "deadlineAt": "2026-10-27T12:12:59.733Z",
+  "idempotencyKey": "3b6f2135eaa93cbe867cca8201512173c9d619d92bee8f117a25f8cad50b0810"
+}

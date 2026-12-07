@@ -1,0 +1,18 @@
+- application [active]:
+  - iframe [aria-hidden] [ref=e1]
+  - generic "Menunjukkan penampil." [ref=e4]:
+    - generic "Menampilkan IMG_20260426_0001_compressed.pdf."
+    - main [ref=e8]:
+      - generic [ref=e9]:
+        - textbox [aria-hidden] [ref=e10]
+        - generic [ref=e11]:
+          - document [ref=e12]
+          - status "Memuat" [ref=e14]
+        - generic [aria-hidden] [ref=e46]:
+          - textbox [ref=e49]:
+            - /placeholder: Cari dalam dokumen
+          - button [ref=e52] [cursor=pointer]
+          - button [ref=e54] [cursor=pointer]
+          - button [ref=e56] [cursor=pointer]
+    - button "Lepas" [ref=e60] [cursor=pointer]
+  - region

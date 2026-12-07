@@ -1,0 +1,8 @@
+{
+  "url": "http://127.0.0.1:8778/#/projects/wryck-porto",
+  "width": 390,
+  "height": 844,
+  "scrollWidth": 390,
+  "scrollHeight": 844,
+  "text": "Kembali\nDi halaman ini\nMedia, dokumen dan tautan\nRingkasan\nKontribusi dan catatan\nHasil\nHal yang dipelajari\nKeahlian dan alat terkait\nDetail Proyek\nWryck Porto\nPortofolio Web | Flutter\nPortofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.\nMEDIA, DOKUMEN DAN LINK\nLink Live Portfolio\nLink GitHub Repository\nRINGKASAN\nWryck Porto adalah proyek portofolio web berbasis Flutter untuk menampilkan profil, pengalaman, dan karya dengan konten yang dikelola melalui panel admin.\nPencarian dan filter proyek, rute detail yang dapat dibagikan, tema terang dan gelap, bahasa Indonesia dan Inggris, serta pratinjau lampiran membantu pengunjung menemukan informasi relevan.\nKONTRIBUSI DAN CATATAN\nMenyusun Featured Projects, pencarian, filter proyek, dan tautan detail yang mudah dibagikan.\nMenyediakan pilihan Bahasa Indonesia dan Inggris serta tema terang dan gelap.\nMembangun panel admin untuk memperbarui konten portofolio dan lampiran media.\nHASIL / OUTCOMES\nInformasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.\nKonten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.\nHAL YANG DIPELAJARI\nMengelola konten portofolio melalui backend Firebase.\nMembangun navigasi dan kontrol responsif untuk pengalaman Flutter Web.\nSKILL / TOOLS TERKAIT\n#Flutter\n#Dart\n#Firebase\n#Portfolio\n#ResponsiveWeb\n← Kembali ke indeks"
+}

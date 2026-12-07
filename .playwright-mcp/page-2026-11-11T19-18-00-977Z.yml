@@ -1,0 +1,80 @@
+- generic [active] [ref=f23e1]:
+  - generic [ref=f23e2]:
+    - link "Prime Radiant Superpowers vunknown" [ref=f23e4] [cursor=pointer]:
+      - /url: https://github.com/obra/superpowers
+      - img "Prime Radiant" [ref=f23e5]
+      - generic [ref=f23e6]: Superpowers vunknown
+    - generic [ref=f23e7]: Connected
+  - generic [ref=f23e10]:
+    - banner [ref=f23e11]:
+      - generic [ref=f23e12]:
+        - text: Muhammad Varian Warrick
+        - generic [ref=f23e13]: UI/UX & Product Design · Jakarta Selatan
+      - group "Pilih mode warna" [ref=f23e14]:
+        - button "Light" [pressed] [ref=f23e15] [cursor=pointer]
+        - button "Dark" [ref=f23e16] [cursor=pointer]
+        - button "System" [ref=f23e17] [cursor=pointer]
+    - main [ref=f23e18]:
+      - generic [ref=f23e19]:
+        - generic [ref=f23e20]: Muhammad Varian Warrick
+        - generic [ref=f23e21]: Information Systems graduate · UI/UX & Product Designer
+        - generic [ref=f23e22]:
+          - paragraph [ref=f23e23]: Saya lulusan Sistem Informasi dari UPN Veteran Jakarta dengan minat pada desain produk digital, pengembangan mobile dan web, serta analisis data.
+          - paragraph [ref=f23e24]: Saya senang memahami kebutuhan pengguna, merancang alur yang jelas, dan bekerja bersama tim untuk membangun solusi yang berguna.
+          - paragraph [ref=f23e25]:
+            - text: Lihat
+            - link "proyek pilihan" [ref=f23e26] [cursor=pointer]:
+              - /url: "#selected-work"
+            - text: ", baca"
+            - link "pengalaman saya" [ref=f23e27] [cursor=pointer]:
+              - /url: "#experience"
+            - text: ", atau"
+            - link "hubungi saya" [ref=f23e28] [cursor=pointer]:
+              - /url: mailto:m.varianwarrick04@gmail.com
+            - text: .
+        - region "Selected work" [ref=f23e29]:
+          - heading "Selected work" [level=2] [ref=f23e30]
+          - generic [ref=f23e31]:
+            - link "Review/Redesign Smart Employee JSCJakarta Smart City · 2024–2025 Product design" [ref=f23e32] [cursor=pointer]:
+              - /url: "#smart-employee"
+              - generic [ref=f23e33]: Review/Redesign Smart Employee JSCJakarta Smart City · 2024–2025
+              - generic [ref=f23e34]: Product design
+            - link "Necliv ApplicationHACKFEST · 2023 Mobile" [ref=f23e35] [cursor=pointer]:
+              - /url: "#necliv"
+              - generic [ref=f23e36]: Necliv ApplicationHACKFEST · 2023
+              - generic [ref=f23e37]: Mobile
+            - link "Project Data Warehouse and OLAPUPNVJ · 2023 Data" [ref=f23e38] [cursor=pointer]:
+              - /url: "#warehouse"
+              - generic [ref=f23e39]: Project Data Warehouse and OLAPUPNVJ · 2023
+              - generic [ref=f23e40]: Data
+            - link "ChemTwist Application UIUPNVJ · 2022 UI/UX" [ref=f23e41] [cursor=pointer]:
+              - /url: "#chemtwist"
+              - generic [ref=f23e42]: ChemTwist Application UIUPNVJ · 2022
+              - generic [ref=f23e43]: UI/UX
+      - complementary "Profile details" [ref=f23e44]:
+        - generic [ref=f23e45]:
+          - text: Experience & education
+          - generic [ref=f23e46]: CV check pending
+        - generic [ref=f23e48]:
+          - generic [ref=f23e49]: Sep 2024–Jan 2025
+          - generic [ref=f23e50]: Intern · Jakarta Smart City
+        - generic [ref=f23e51]:
+          - generic [ref=f23e52]: Jul 2022–Sep 2026
+          - generic [ref=f23e53]: Information Systems · UPNVJ
+        - generic [ref=f23e55]: Focus
+        - paragraph [ref=f23e56]: UI/UX design · Product thinking · Mobile & web · Data analytics
+        - generic [ref=f23e57]:
+          - link "Email me" [ref=f23e58] [cursor=pointer]:
+            - /url: mailto:m.varianwarrick04@gmail.com
+          - link "Open CV" [ref=f23e59] [cursor=pointer]:
+            - /url: cv_muhammad_varian_warrick.pdf
+        - paragraph [ref=f23e60]: Dates, role, skills, and selected projects are based on current repository content, not yet reconciled with the newer CV.
+    - contentinfo [ref=f23e61]:
+      - generic [ref=f23e62]: Jakarta Selatan, Indonesia
+      - navigation "Contact links" [ref=f23e63]:
+        - link "Email" [ref=f23e64] [cursor=pointer]:
+          - /url: mailto:m.varianwarrick04@gmail.com
+        - link "LinkedIn" [ref=f23e65] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
+        - link "CV" [ref=f23e66] [cursor=pointer]:
+          - /url: cv_muhammad_varian_warrick.pdf

@@ -1,0 +1,7 @@
+# Code conventions
+- Dart/Flutter, typed portfolio models; presentation receives shared `PortfolioController` instead of duplicating portfolio data. Prefer current controller getters (`visibleProjects`, `visibleFeaturedProjects`) and existing localized ID/EN data.
+- Public editorial route is wrapped in `EditorialThemeScope`; `/admin` is intentionally kept on Moru theme. `EditorialTheme` tokens are off-white/charcoal/teal and have both brightness variants. Avoid global shell/theme changes that affect admin or details unintentionally.
+- `EditorialHome` builds one public scroll page; anchor navigation is keyed sections. Menu includes locale/theme/search/filter, CV/contact and admin access. Keep keyboard focus restoration and Escape close behavior; reduced motion uses `MediaQuery.disableAnimationsOf`.
+- Web-only APIs are isolated by conditional imports. Keep renderer behavior behind platform adapter; static Flutter portrait is fallback. Do not inject prototype HTML/UI or trust a canvas as sole source of meaningful text.
+- `PortfolioSectionView` and `EntryDetailView` render entries by model and can apply an editorial theme marker; preserve their fallback/route behavior. Public project-detail routes use `/projects/:slug` (other entry kinds use `/detail/:slug`).
+- Read the whole target source before editing; keep unrelated uncommitted edits. UI tests under `test/` use Flutter widget tests and key-based assertions; maintain behavior coverage when changing visual expectations.

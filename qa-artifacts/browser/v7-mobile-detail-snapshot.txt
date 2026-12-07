@@ -1,0 +1,50 @@
+- generic [active] [ref=f27e1] [box=0,0,375,995]:
+  - link "Lewati ke konten" [ref=f27e2] [cursor=pointer] [box=-9999,0,110,20]:
+    - /url: "#main"
+  - main [ref=f27e112] [box=0,0,375,995]:
+    - generic [ref=f27e113] [box=0,0,375,995]:
+      - complementary [ref=f27e114] [box=24,32,327,139]:
+        - navigation [ref=f27e115] [box=24,34,327,20]:
+          - link "← Index" [ref=f27e116] [cursor=pointer] [box=24,35,53,17]:
+            - /url: "#/"
+        - generic [ref=f27e117] [box=24,80,327,91]:
+          - paragraph [ref=f27e118] [box=24,104,327,18]: On this page
+          - navigation "Table of contents" [ref=f27e119] [box=24,130,327,41]:
+            - link "Product direction" [ref=f27e120] [cursor=pointer] [box=24,130,96,18]:
+              - /url: "#article-section-0"
+            - link "Design & implementation" [ref=f27e121] [cursor=pointer] [box=134,130,139,18]:
+              - /url: "#article-section-1"
+            - link "Focus areas" [ref=f27e122] [cursor=pointer] [box=24,153,68,18]:
+              - /url: "#article-section-2"
+      - article [ref=f27e123] [box=24,199,327,756]:
+        - heading "Var · Calendar-Based Productivity App" [level=1] [ref=f27e124] [box=24,199,327,20]
+        - generic [ref=f27e125] [box=24,223,327,20]: Personal project · May 2026–present
+        - paragraph [ref=f27e126] [box=24,263,327,60]: A calendar-first productivity app that brings daily planning, tasks, kanban, and mind-map workspaces into one connected flow.
+        - generic [ref=f27e127] [box=24,353,327,330]:
+          - generic [ref=f27e128] [box=24,353,327,90]:
+            - heading "Product direction" [level=2] [ref=f27e129] [box=24,353,327,20]
+            - paragraph [ref=f27e130] [box=24,383,327,60]: Defined the calendar-first product concept, user flows, and interactions for daily planning, tasks, kanban, and mind-map workspaces.
+          - generic [ref=f27e131] [box=24,473,327,90]:
+            - heading "Design & implementation" [level=2] [ref=f27e132] [box=24,473,327,20]
+            - paragraph [ref=f27e133] [box=24,503,327,60]: Directed AI-assisted implementation and reviewed iterative builds; documented a public beta for web, Windows, and Android.
+          - generic [ref=f27e134] [box=24,593,327,90]:
+            - heading "Focus areas" [level=2] [ref=f27e135] [box=24,593,327,20]
+            - paragraph [ref=f27e136] [box=24,623,327,60]: Month, week, and agenda views; daily mind maps; tasks, plans, habits, goals, and cross-day links; local-first storage with optional sync.
+        - generic [ref=f27e137] [box=24,709,327,54]:
+          - generic [ref=f27e138] [box=24,709,43,23]: "#Flutter"
+          - generic [ref=f27e139] [box=81,709,31,23]: "#Dart"
+          - generic [ref=f27e140] [box=126,709,58,23]: "#Riverpod"
+          - generic [ref=f27e141] [box=198,709,57,23]: "#Sembast"
+          - generic [ref=f27e142] [box=269,709,65,23]: "#Local-first"
+          - generic [ref=f27e143] [box=24,740,60,23]: "#Mindmap"
+        - generic [ref=f27e144] [box=24,787,327,91]:
+          - link "Live web app var-lifeos.web.app ↗" [ref=f27e145] [cursor=pointer] [box=24,788,327,45]:
+            - /url: https://var-lifeos.web.app/app/
+            - generic [ref=f27e146] [box=24,800,87,20]: Live web app
+            - generic [ref=f27e147] [box=234,800,117,20]: var-lifeos.web.app ↗
+          - link "GitHub repository github.com ↗" [ref=f27e148] [cursor=pointer] [box=24,833,327,45]:
+            - /url: https://github.com/VarianRasa/var-lifeos
+            - generic [ref=f27e149] [box=24,845,115,20]: GitHub repository
+            - generic [ref=f27e150] [box=276,845,75,20]: github.com ↗
+        - link "← Kembali ke indeks" [ref=f27e152] [cursor=pointer] [box=24,936,135,17]:
+          - /url: "#/"

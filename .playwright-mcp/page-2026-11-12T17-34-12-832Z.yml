@@ -1,0 +1,14 @@
+- generic [active] [ref=f2e4]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Kembali ke indeks" [ref=f2e6]
+              - generic [ref=f2e7]: Edit Panel
+              - generic [ref=f2e8]: MASUK ADMIN
+              - generic [ref=f2e9]: Masuk memakai Firebase Authentication dengan email dan password.
+              - textbox "Email" [ref=f2e11]
+              - textbox "Password" [ref=f2e13]
+              - button "Masuk dengan Email" [ref=f2e14]

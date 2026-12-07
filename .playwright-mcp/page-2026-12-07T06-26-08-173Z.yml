@@ -1,0 +1,4 @@
+- generic [ref=f2e1]:
+  - button "Enable accessibility" [ref=f2e2]
+  - iframe [ref=f2e9]:
+    - button "Enable accessibility" [ref=f3e2]

@@ -1,0 +1,411 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e3]:
+    - complementary [ref=f14e4]:
+      - link "Index" [ref=f14e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f14e9]:
+        - heading [level=2] [ref=f14e10] [cursor=pointer]: Drawesome
+        - list [ref=f14e11]:
+          - listitem [ref=f14e12]:
+            - link [ref=f14e13] [cursor=pointer]:
+              - /url: "#getting-started"
+              - text: Getting started
+          - listitem [ref=f14e14]:
+            - link [ref=f14e15] [cursor=pointer]:
+              - /url: "#the-tools"
+              - text: The tools
+          - listitem [ref=f14e16]:
+            - link [ref=f14e17] [cursor=pointer]:
+              - /url: "#making-it-yours"
+              - text: Making it yours
+          - listitem [ref=f14e18]:
+            - link [ref=f14e19] [cursor=pointer]:
+              - /url: "#props"
+              - text: Props
+          - listitem [ref=f14e20]:
+            - link [ref=f14e21] [cursor=pointer]:
+              - /url: "#potentially-awesome"
+              - text: Potentially awesome
+    - main [ref=f14e22]:
+      - article [ref=f14e23]:
+        - generic [ref=f14e24]:
+          - heading "Drawesome" [level=1] [ref=f14e25]
+          - time [ref=f14e26]: 29 July, 2026
+        - paragraph [ref=f14e27]:
+          - text: Drawesome is a drawing toolbar for React. Seven pens, an eraser, SVG and PNG export, no dependencies beyond React.
+          - generic [ref=f14e28]: Two lines to drop into an app
+          - text: .
+        - button "Save Masterpiece" [disabled]
+        - paragraph [ref=f14e30]: I work on a lot of creative tools, and many of them benefit from the ability to draw. Annotating a screenshot, marking up a frame, circling the bit that's wrong. I kept building the same thing over and over, so I finally made it a package.
+        - paragraph [ref=f14e31]:
+          - text: Most of the work went into the toolbar.
+          - superscript [ref=f14e32]:
+            - link "1" [ref=f14e33] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+          - text: "It changes shape rather than swapping panels: pick a colour and the row of pens becomes the palette, open the size controls and it becomes two sliders, minimise it and it rolls up into a disc with the tool you're holding still in it. Every state morphs smoothly into the next."
+        - generic [ref=f14e34]:
+          - generic [ref=f14e35]:
+            - separator
+          - heading "Getting started" [level=1] [ref=f14e38]
+        - generic [ref=f14e50]:
+          - figure [ref=f14e51]:
+            - code [ref=f14e53]:
+              - generic [ref=f14e54]: npm install drawesome
+          - button "Copy to clipboard" [ref=f14e55] [cursor=pointer]
+        - paragraph [ref=f14e61]: It fills its parent container. Set a height on the wrapper.
+        - figure [ref=f14e62]:
+          - code [ref=f14e64]:
+            - generic [ref=f14e65]: "import { Draw } from 'drawesome'"
+            - generic [ref=f14e66]: import 'drawesome/styles.css'
+            - generic [ref=f14e68]: "<div style={{ height: 480 }}>"
+            - generic [ref=f14e69]: <Draw />
+            - generic [ref=f14e70]: </div>
+        - generic [ref=f14e71]:
+          - generic [ref=f14e72]:
+            - separator
+          - heading "The tools" [level=1] [ref=f14e75]
+        - generic [ref=f14e76]:
+          - generic [ref=f14e77]: Pencil
+          - generic [ref=f14e95]: Pen
+          - generic [ref=f14e110]: Fineliner
+          - generic [ref=f14e127]: Marker
+          - generic [ref=f14e141]: Highlighter
+          - generic [ref=f14e155]: Brush
+          - generic [ref=f14e170]: Fountain Pen
+          - generic [ref=f14e185]: Eraser
+        - paragraph [ref=f14e197]: "Each pen behaves like the thing it's named after. The pencil, pen and brush thin out the faster you move, while the fineliner and highlighter keep a constant width. The fountain pen responds to direction instead: thick one way, hairline the other. No two strokes come out quite the same."
+        - paragraph [ref=f14e203]: The eraser takes away area rather than whole strokes, so you can rub out part of a line and keep the rest.
+        - generic [ref=f14e204]:
+          - generic [ref=f14e205]:
+            - separator
+          - heading "Making it yours" [level=1] [ref=f14e208]
+        - paragraph [ref=f14e209]:
+          - text: Drawesome is opinionated on purpose. I wanted the defaults to be the version you actually ship, so getting something that feels right doesn't require tuning anything at all. Everything below is for turning things off or moving them around.
+          - superscript [ref=f14e210]:
+            - link "2" [ref=f14e211] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+        - paragraph [ref=f14e217]: "You can pick the tools and the order they sit in, and switch off anything you don't want:"
+        - figure [ref=f14e218]:
+          - code [ref=f14e220]:
+            - generic [ref=f14e221]: <Draw
+            - generic [ref=f14e222]: "tools={['pencil', 'marker', 'highlighter']}"
+            - generic [ref=f14e223]: "controls={{ undo: false, clear: false }}"
+            - generic [ref=f14e224]: />
+        - paragraph [ref=f14e225]:
+          - code [ref=f14e226]: theme
+          - text: takes
+          - code [ref=f14e227]: light
+          - text: ","
+          - code [ref=f14e228]: dark
+          - text: or
+          - code [ref=f14e229]: auto
+          - text: ", which follows the reader's system setting. The bar above is on"
+          - code [ref=f14e230]: auto
+          - text: ", so if your system is set to dark mode, the bar will be too."
+        - paragraph [ref=f14e231]:
+          - code [ref=f14e232]: placement
+          - text: puts the bar on an edge, and
+          - code [ref=f14e233]: inset
+          - text: and
+          - code [ref=f14e234]: align
+          - text: control exactly where it sits.
+          - code [ref=f14e235]: motion
+          - text: is how it arrives and leaves, coming in off whichever edge it's on.
+          - code [ref=f14e236]: draggable
+          - text: lets people pick it up and move it themselves.
+          - code [ref=f14e237]: swatches
+          - text: replaces the palette with your own colours.
+        - paragraph [ref=f14e238]:
+          - text: "Two props change how it's drawn:"
+          - code [ref=f14e239]: look="studio"
+          - text: lights the tools as objects instead of shading them flat, and
+          - code [ref=f14e240]: depth
+          - text: sets how much shadow and sheen the bar gets. The demo above uses
+          - code [ref=f14e241]: studio
+          - text: .
+        - paragraph [ref=f14e242]:
+          - text: The canvas is up to you. Give
+          - code [ref=f14e243]: background
+          - text: a colour, or set it to
+          - code [ref=f14e244]: transparent
+          - text: "and the component paints nothing at all, so whatever is behind it shows through. That's how the demo above sits on graph paper: the paper is just CSS on this page."
+        - figure [ref=f14e245]:
+          - code [ref=f14e247]:
+            - generic [ref=f14e248]: <div className="your-paper">
+            - generic [ref=f14e249]: <Draw background="transparent" />
+            - generic [ref=f14e250]: </div>
+        - paragraph [ref=f14e251]: "The bar is only as wide as the tools in it, so on a phone the default set runs off both sides of the screen. A phone has far more height than width though, so under 680px the demo stands the bar up on the left edge and trims the toolset:"
+        - figure [ref=f14e252]:
+          - code [ref=f14e254]:
+            - generic [ref=f14e255]: <Draw
+            - generic [ref=f14e256]: "placement={narrow ? 'left' : 'bottom'}"
+            - generic [ref=f14e257]: "tools={narrow ? ['pencil', 'pen', 'marker', 'highlighter', 'brush'] : undefined}"
+            - generic [ref=f14e258]: "controls={narrow ? { undo: false, clear: false, opacity: false, custom: false } : undefined}"
+            - generic [ref=f14e259]: />
+        - paragraph [ref=f14e260]:
+          - code [ref=f14e261]: controls
+          - text: lets you switch
+          - code [ref=f14e262]: size
+          - text: and
+          - code [ref=f14e263]: opacity
+          - text: off separately. That matters on the vertical rail, where two sliders stacked on top of each other end up taller than the canvas, so the phone demo keeps size and drops opacity. Turn both off and the button that opens them goes too.
+        - paragraph [ref=f14e264]:
+          - code [ref=f14e265]: "chrome={false}"
+          - text: removes the toolbar entirely and leaves you the surface.
+          - code [ref=f14e266]: DrawSurface
+          - text: ","
+          - code [ref=f14e267]: Toolbar
+          - text: and the
+          - code [ref=f14e268]: useDrawing
+          - text: hook are all exported separately if you'd rather lay the pieces out yourself.
+        - paragraph [ref=f14e269]:
+          - text: To get the drawing out, put a ref on it.
+          - code [ref=f14e270]: toSvg()
+          - text: returns a string,
+          - code [ref=f14e271]: toPng()
+          - text: returns a file, and
+          - code [ref=f14e272]: download()
+          - text: saves either. What you get back matches exactly what was on screen, erasing included.
+        - figure [ref=f14e273]:
+          - code [ref=f14e275]:
+            - generic [ref=f14e276]: await draw.current.download('sketch', 'png', 2)
+        - generic [ref=f14e277]:
+          - generic [ref=f14e278]:
+            - separator
+          - heading "Props" [level=1] [ref=f14e281]
+        - generic [ref=f14e296]:
+          - heading "Surface" [level=4] [ref=f14e297]
+          - generic [ref=f14e298]:
+            - generic [ref=f14e299]:
+              - generic [ref=f14e300]:
+                - code [ref=f14e301]: board
+                - generic [ref=f14e302]: "{ w, h }"
+                - generic [ref=f14e303]: element size
+              - generic [ref=f14e304]: A fixed drawing area, in board units. Left off, the drawing is whatever size the element is.
+            - generic [ref=f14e305]:
+              - generic [ref=f14e306]:
+                - code [ref=f14e307]: background
+                - generic [ref=f14e308]: string
+                - generic [ref=f14e309]: "\"#ffffff\""
+              - generic [ref=f14e310]: Any CSS colour, "transparent" to paint nothing so whatever is behind shows through, or "checker".
+            - generic [ref=f14e311]:
+              - generic [ref=f14e312]:
+                - code [ref=f14e313]: initialStrokes
+                - generic [ref=f14e314]: Stroke[]
+                - generic [ref=f14e315]: "[]"
+              - generic [ref=f14e316]: What to open with, for restoring something saved earlier.
+            - generic [ref=f14e317]:
+              - generic [ref=f14e318]:
+                - code [ref=f14e319]: onChange
+                - generic [ref=f14e320]: (strokes) => void
+              - generic [ref=f14e321]: Fires on every finished stroke and every erase. Strokes are plain data, so you can store them as they are.
+            - generic [ref=f14e322]:
+              - generic [ref=f14e323]:
+                - code [ref=f14e324]: className
+                - generic [ref=f14e325]: string
+              - generic [ref=f14e326]: Passed to the root element, along with style.
+            - generic [ref=f14e328]:
+              - code [ref=f14e329]: style
+              - generic [ref=f14e330]: CSSProperties
+        - generic [ref=f14e331]:
+          - heading "Tools" [level=4] [ref=f14e332]
+          - generic [ref=f14e333]:
+            - generic [ref=f14e334]:
+              - generic [ref=f14e335]:
+                - code [ref=f14e336]: tools
+                - generic [ref=f14e337]: PenId[]
+                - generic [ref=f14e338]: all seven
+              - generic [ref=f14e339]: Which pens appear, and in what order.
+            - generic [ref=f14e341]:
+              - code [ref=f14e342]: eraser
+              - generic [ref=f14e343]: boolean
+              - generic [ref=f14e344]: "true"
+            - generic [ref=f14e345]:
+              - generic [ref=f14e346]:
+                - code [ref=f14e347]: ink
+                - generic [ref=f14e348]: "\"auto\" | \"shared\" | \"per-tool\""
+                - generic [ref=f14e349]: "\"auto\""
+              - generic [ref=f14e350]: Whether picking a colour changes every tool or only the one in hand. "auto" keeps the highlighter on its own and shares the rest.
+            - generic [ref=f14e351]:
+              - generic [ref=f14e352]:
+                - code [ref=f14e353]: swatches
+                - generic [ref=f14e354]: string[]
+                - generic [ref=f14e355]: 18 built-in
+              - generic [ref=f14e356]: Your own palette, clamped to what the bar can hold.
+            - generic [ref=f14e357]:
+              - generic [ref=f14e358]:
+                - code [ref=f14e359]: look
+                - generic [ref=f14e360]: "\"classic\" | \"studio\""
+                - generic [ref=f14e361]: "\"classic\""
+              - generic [ref=f14e362]: "How the tools are drawn: shaded flat, or lit as objects."
+            - generic [ref=f14e363]:
+              - generic [ref=f14e364]:
+                - code [ref=f14e365]: gauge
+                - generic [ref=f14e366]: boolean
+                - generic [ref=f14e367]: "false"
+              - generic [ref=f14e368]: Print the current size on the barrel.
+        - generic [ref=f14e369]:
+          - heading "Chrome" [level=4] [ref=f14e370]
+          - generic [ref=f14e371]:
+            - generic [ref=f14e372]:
+              - generic [ref=f14e373]:
+                - code [ref=f14e374]: chrome
+                - generic [ref=f14e375]: boolean
+                - generic [ref=f14e376]: "true"
+              - generic [ref=f14e377]: false leaves the surface and no toolbar, for bringing your own.
+            - generic [ref=f14e379]:
+              - code [ref=f14e380]: placement
+              - generic [ref=f14e381]: "\"bottom\" | \"left\" | \"right\""
+              - generic [ref=f14e382]: "\"bottom\""
+            - generic [ref=f14e383]:
+              - generic [ref=f14e384]:
+                - code [ref=f14e385]: inset
+                - generic [ref=f14e386]: number | string
+                - generic [ref=f14e387]: "20"
+              - generic [ref=f14e388]: How far the bar sits off its edge.
+            - generic [ref=f14e389]:
+              - generic [ref=f14e390]:
+                - code [ref=f14e391]: align
+                - generic [ref=f14e392]: "\"start\" | \"center\" | \"end\""
+                - generic [ref=f14e393]: "\"center\""
+              - generic [ref=f14e394]: Where along that edge it sits.
+            - generic [ref=f14e395]:
+              - generic [ref=f14e396]:
+                - code [ref=f14e397]: draggable
+                - generic [ref=f14e398]: boolean
+                - generic [ref=f14e399]: "false"
+              - generic [ref=f14e400]: Let people pick the bar up and put it somewhere else.
+            - generic [ref=f14e401]:
+              - generic [ref=f14e402]:
+                - code [ref=f14e403]: settings
+                - generic [ref=f14e404]: "\"bar\" | \"tool\""
+                - generic [ref=f14e405]: "\"bar\""
+              - generic [ref=f14e406]: Where size and opacity live.
+            - generic [ref=f14e407]:
+              - generic [ref=f14e408]:
+                - code [ref=f14e409]: controls
+                - generic [ref=f14e410]: "{ color, size, opacity, undo, clear, custom, minimize }"
+                - generic [ref=f14e411]: all true
+              - generic [ref=f14e412]: size and opacity are separate; turn both off and the control goes. custom is the swatch that opens the hex field and spectrum, worth dropping on a phone.
+            - generic [ref=f14e413]:
+              - generic [ref=f14e414]:
+                - code [ref=f14e415]: depth
+                - generic [ref=f14e416]: "\"flat\" | \"soft\" | \"regular\" | \"strong\""
+                - generic [ref=f14e417]: "\"regular\""
+              - generic [ref=f14e418]: "How physical the bar looks: shadow, the light down its face, and the sheen on its top edge, all stepped together."
+            - generic [ref=f14e419]:
+              - generic [ref=f14e420]:
+                - code [ref=f14e421]: motion
+                - generic [ref=f14e422]: "\"rise\" | \"none\" | { in, out, duration }"
+                - generic [ref=f14e423]: "\"rise\""
+              - generic [ref=f14e424]: How the bar arrives and leaves when chrome is switched. It comes in off whichever edge it is on.
+            - generic [ref=f14e425]:
+              - generic [ref=f14e426]:
+                - code [ref=f14e427]: theme
+                - generic [ref=f14e428]: "\"light\" | \"dark\" | \"auto\""
+                - generic [ref=f14e429]: "\"light\""
+              - generic [ref=f14e430]: "\"auto\" follows the reader's system setting."
+            - generic [ref=f14e432]:
+              - code [ref=f14e433]: tooltips
+              - generic [ref=f14e434]: boolean | TooltipOptions
+              - generic [ref=f14e435]: "true"
+            - generic [ref=f14e436]:
+              - generic [ref=f14e437]:
+                - code [ref=f14e438]: shortcuts
+                - generic [ref=f14e439]: boolean
+                - generic [ref=f14e440]: "true"
+              - generic [ref=f14e441]: Single-key shortcuts. Turn them off where the page has its own.
+            - generic [ref=f14e442]:
+              - generic [ref=f14e443]:
+                - code [ref=f14e444]: startMinimized
+                - generic [ref=f14e445]: boolean
+                - generic [ref=f14e446]: "false"
+              - generic [ref=f14e447]: Start collapsed. Good for pages where drawing is optional.
+            - generic [ref=f14e448]:
+              - generic [ref=f14e449]:
+                - code [ref=f14e450]: drawWhenMinimized
+                - generic [ref=f14e451]: boolean
+                - generic [ref=f14e452]: "false"
+              - generic [ref=f14e453]: Keep the canvas live while the bar is a disc.
+        - generic [ref=f14e454]:
+          - heading "Ref handle" [level=4] [ref=f14e455]
+          - generic [ref=f14e456]:
+            - generic [ref=f14e457]:
+              - generic [ref=f14e458]:
+                - code [ref=f14e459]: toSvg
+                - generic [ref=f14e460]: () => string
+              - generic [ref=f14e461]: Exactly what is on screen, erasing and all.
+            - generic [ref=f14e462]:
+              - generic [ref=f14e463]:
+                - code [ref=f14e464]: toPng
+                - generic [ref=f14e465]: (scale?) => Promise<Blob>
+              - generic [ref=f14e466]: "scale multiplies the resolution: 2 or 3 for print."
+            - generic [ref=f14e468]:
+              - code [ref=f14e469]: download
+              - generic [ref=f14e470]: (name?, format?, scale?) => Promise<void>
+            - generic [ref=f14e472]:
+              - code [ref=f14e473]: getStrokes
+              - generic [ref=f14e474]: () => Stroke[]
+            - generic [ref=f14e475]:
+              - generic [ref=f14e476]:
+                - code [ref=f14e477]: setStrokes
+                - generic [ref=f14e478]: (strokes) => void
+              - generic [ref=f14e479]: Replaces the drawing. Undo history goes with it.
+            - generic [ref=f14e481]:
+              - code [ref=f14e482]: undo
+              - generic [ref=f14e483]: () => void
+            - generic [ref=f14e485]:
+              - code [ref=f14e486]: redo
+              - generic [ref=f14e487]: () => void
+            - generic [ref=f14e489]:
+              - code [ref=f14e490]: clear
+              - generic [ref=f14e491]: () => void
+            - generic [ref=f14e492]:
+              - generic [ref=f14e493]:
+                - code [ref=f14e494]: getSize
+                - generic [ref=f14e495]: () => Board
+              - generic [ref=f14e496]: The surface size the drawing is being made at.
+        - paragraph [ref=f14e506]:
+          - text: Every pen has a keyboard shortcut, shown in its tooltip.
+          - code [ref=f14e507]: E
+          - text: for the eraser,
+          - code [ref=f14e508]: "["
+          - text: and
+          - code [ref=f14e509]: "]"
+          - text: for size,
+          - code [ref=f14e510]: ⌘Z
+          - text: and
+          - code [ref=f14e511]: ⇧⌘Z
+          - text: for undo and redo. Hold
+          - code [ref=f14e512]: Shift
+          - text: while drawing and the stroke locks to the nearest of eight directions.
+        - generic [ref=f14e513]:
+          - generic [ref=f14e514]:
+            - separator
+          - heading "Potentially awesome" [level=1] [ref=f14e517]
+        - paragraph [ref=f14e518]: "It's called Drawesome, which is a lot to live up to. For now it does the thing I made it for: the next time something I'm building needs drawing, I just drop it in."
+        - generic [ref=f14e519]:
+          - paragraph [ref=f14e522]: I'll let you draw your own conclusions.
+          - generic [ref=f14e523]: See what I did there
+        - generic [ref=f14e524]:
+          - heading "Footnotes" [level=2] [ref=f14e525]
+          - list [ref=f14e526]:
+            - listitem [ref=f14e527]:
+              - paragraph [ref=f14e528]:
+                - text: Inspired by Apple's markup tools, and how far they take the skeuomorphism. Pens in a tray beat a row of icons.
+                - link "Back to reference 1" [ref=f14e529] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f14e530]:
+              - paragraph [ref=f14e531]:
+                - text: If you want to assemble a drawing tool from parts instead,
+                - link "tldraw" [ref=f14e532] [cursor=pointer]:
+                  - /url: https://tldraw.dev
+                - text: or
+                - link "Excalidraw" [ref=f14e537] [cursor=pointer]:
+                  - /url: https://excalidraw.com
+                - text: will suit you better.
+                - link "Back to reference 2" [ref=f14e542] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+  - alert [ref=f14e543]

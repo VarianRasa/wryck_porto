@@ -1,0 +1,492 @@
+- generic [ref=e1]:
+  - link [aria-hidden] [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+    - text: Skip to main content
+  - banner [aria-hidden] [ref=e3]:
+    - navigation [ref=e4]:
+      - link [ref=e5] [cursor=pointer]:
+        - /url: /?trk=public_profile_nav-header-logo
+        - generic [ref=e6]: LinkedIn
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link [ref=e10] [cursor=pointer]:
+            - /url: https://www.linkedin.com/top-content?trk=public_profile_guest_nav_menu_topContent
+            - generic [ref=e12]: Top Content
+        - listitem [ref=e13]:
+          - link [ref=e14] [cursor=pointer]:
+            - /url: https://www.linkedin.com/pub/dir/+/+?trk=public_profile_guest_nav_menu_people
+            - generic [ref=e16]: People
+        - listitem [ref=e17]:
+          - link [ref=e18] [cursor=pointer]:
+            - /url: https://www.linkedin.com/learning/search?trk=public_profile_guest_nav_menu_learning
+            - generic [ref=e20]: Learning
+        - listitem [ref=e21]:
+          - link [ref=e22] [cursor=pointer]:
+            - /url: https://www.linkedin.com/jobs/jobs-in-gambir?trk=public_profile_guest_nav_menu_jobs
+            - generic [ref=e24]: Jobs
+        - listitem [ref=e25]:
+          - link [ref=e26] [cursor=pointer]:
+            - /url: https://www.linkedin.com/games?trk=public_profile_guest_nav_menu_games
+            - generic [ref=e28]: Games
+        - listitem [ref=e29]:
+          - link [ref=e30] [cursor=pointer]:
+            - /url: ms-windows-store://pdp/?ProductId=9WZDNCRFJ4Q7&mode=mini&cid=guest_nav_upsell&trk=public_profile_guest_nav_menu_windows
+            - generic [ref=e32]: Get the app
+      - generic [ref=e33]:
+        - link [ref=e34] [cursor=pointer]:
+          - /url: https://www.linkedin.com/login?session_redirect=https%3A%2F%2Fid%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick&fromSignIn=true&trk=public_profile_nav-header-signin
+          - text: Sign in
+        - link [ref=e35] [cursor=pointer]:
+          - /url: https://www.linkedin.com/signup/public-profile-join?vieweeVanityName=muhammad-varian-warrick&session_redirect=https%3A%2F%2Fid.linkedin.com%2Fin%2Fmuhammad-varian-warrick&trk=public_profile_nav-header-join
+          - text: Join now
+  - main [aria-hidden] [ref=e36]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - figure [ref=e41]
+        - generic [ref=e44]:
+          - button [ref=e46] [cursor=pointer]
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - button [ref=e52] [cursor=pointer]:
+                - heading [level=1] [ref=e53]: Muhammad Warrick
+              - heading [level=2] [ref=e54]: UI/UX Designer | Former UI/UX Designer Intern @ Jakarta Smart City | Information Systems Graduate | UX Research • Usability Evaluation • Prototyping
+              - heading [level=3] [ref=e55]:
+                - generic [ref=e56]:
+                  - text: South Jakarta, Jakarta, Indonesia
+                  - generic [ref=e57]: ·
+                  - button [ref=e58] [cursor=pointer]: Contact Info
+                  - generic [ref=e59]: 44 followers · 43 connections
+              - heading [level=4] [ref=e60]:
+                - button [ref=e67] [cursor=pointer]: See your mutual connections
+              - generic [ref=e68]:
+                - link [ref=e69] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/signup/public-profile-join?vieweeVanityName=muhammad-varian-warrick&trk=public_profile_top-card-primary-button-join-to-view-profile
+                  - text: Join to view profile
+                - button [ref=e71] [cursor=pointer]: Message
+            - link [ref=e75] [cursor=pointer]:
+              - /url: https://id.linkedin.com/school/universitas-pembangunan-nasional-veteran-jakarta/?trk=public_profile_topcard-school
+              - generic [ref=e77]: Universitas Pembangunan Nasional Veteran Jakarta
+          - button [ref=e80] [cursor=pointer]
+      - generic [ref=e81]:
+        - heading [level=2] [ref=e82]: Activity
+        - heading [level=3] [ref=e83]: 44 followers
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - tablist [ref=e86]:
+              - tab [selected] [ref=e87] [cursor=pointer]: Posts
+              - tab [ref=e88] [cursor=pointer]: Reactions
+            - tabpanel [ref=e89]:
+              - generic [ref=e90]:
+                - list [ref=e92]:
+                  - listitem [ref=e93]:
+                    - generic [ref=e94]:
+                      - generic [ref=e96]:
+                        - generic [ref=e97]:
+                          - link [ref=e98] [cursor=pointer]:
+                            - /url: https://id.linkedin.com/in/muhammad-varian-warrick
+                            - generic [ref=e99]: Muhammad Warrick
+                          - generic [ref=e101]:
+                            - heading [level=3] [ref=e102]: Muhammad Warrick
+                            - generic [ref=e103]: 1y
+                        - button [ref=e106] [cursor=pointer]
+                      - generic [ref=e107]:
+                        - link [ref=e108] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_data-classification-and-summarization-using-activity-7386323310973943808-qm2_
+                          - generic [ref=e109]: Muhammad Warrick shared this
+                        - generic [ref=e110]: View my verified achievement from IBM SkillsBuild.
+                        - generic [ref=e111]:
+                          - link [ref=e112] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Ecredly%2Ecom%2Fbadges%2Fe79e3c90-3cba-425d-b888-a6d46d343aae&urlhash=AJH5
+                            - generic [ref=e113]: Data Classification and Summarization Using IBM Granite was issued by IBM SkillsBuild to M. Varian Warrick.
+                          - generic [ref=e118]: Data Classification and Summarization Using IBM Granite was issued by IBM SkillsBuild to M. Varian Warrick.
+                      - generic [ref=e120]:
+                        - link [ref=e122] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_social-actions-reactions
+                          - generic [aria-hidden] [ref=e123]: "4"
+                        - generic [ref=e124]:
+                          - link [ref=e126] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_like-cta
+                          - link [ref=e129] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_comment-cta
+                          - button [ref=e132] [cursor=pointer]
+                  - listitem [aria-hidden] [ref=e133]:
+                    - generic [ref=e134]:
+                      - generic [ref=e136]:
+                        - generic [ref=e137]:
+                          - link [ref=e138] [cursor=pointer]:
+                            - /url: https://id.linkedin.com/in/muhammad-varian-warrick
+                            - generic [ref=e139]: Muhammad Warrick
+                          - generic [ref=e141]:
+                            - heading [level=3] [ref=e142]: Muhammad Warrick
+                            - generic [ref=e143]: 1y
+                        - button [ref=e146] [cursor=pointer]
+                      - generic [ref=e147]:
+                        - link [ref=e148] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_code-generation-and-optimization-using-ibm-activity-7366026367248855041-dswo
+                          - generic [ref=e149]: Muhammad Warrick shared this
+                        - generic [ref=e150]: View my verified achievement from IBM SkillsBuild.
+                        - generic [ref=e151]:
+                          - link [ref=e152] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Ecredly%2Ecom%2Fbadges%2F3e235a5e-5395-4d56-9b48-fa82edb08035&urlhash=nvcq
+                            - generic [ref=e153]: Code Generation and Optimization Using IBM Granite was issued by IBM SkillsBuild to M. Varian Warrick.
+                          - generic [ref=e158]: Code Generation and Optimization Using IBM Granite was issued by IBM SkillsBuild to M. Varian Warrick.
+                      - generic [ref=e160]:
+                        - link [ref=e162] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_social-actions-reactions
+                          - generic [aria-hidden] [ref=e163]: "2"
+                        - generic [ref=e164]:
+                          - link [ref=e166] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_like-cta
+                          - link [ref=e169] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_comment-cta
+                          - button [ref=e172] [cursor=pointer]
+                  - listitem [aria-hidden] [ref=e173]:
+                    - generic [ref=e174]:
+                      - generic [ref=e176]:
+                        - generic [ref=e177]:
+                          - link [ref=e178] [cursor=pointer]:
+                            - /url: https://id.linkedin.com/in/muhammad-varian-warrick
+                            - generic [ref=e179]: Muhammad Warrick
+                          - generic [ref=e181]:
+                            - heading [level=3] [ref=e182]: Muhammad Warrick
+                            - generic [ref=e183]: 2y
+                        - button [ref=e186] [cursor=pointer]
+                      - generic [ref=e187]:
+                        - link [ref=e188] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_infobeasiswa-beasiswainternasional-alibabacloud-activity-7171125450386104321-M3Ho
+                          - generic [ref=e189]: Muhammad Warrick shared this
+                        - generic [ref=e190]:
+                          - text: 📣DevHandal Kembali Hadir📣 Program Beasiswa Belajar Coding 1 Tahun Bersertifikasi Internasional. Ayo ikut jadi Developer Handal yang Tersertifikasi dengan daftarkan diri kamu disini 👇
+                          - link [ref=e191] [cursor=pointer]:
+                            - /url: https://lnkd.in/gUzDK-jY?trk=public_profile__posts-text
+                            - text: https://lnkd.in/gUzDK-jY
+                          - text: "Benefit: ✅ Beasiswa Belajar Coding 1 Tahun ✅ Materi Fullstack MEVN atau Fullstack Laravel ✅ Mendapat Kesempatan 2 Sertifikasi Internasional ✅ Forum diskusi dan tanya jawab ✅ Kesempatan mendapat hadiah dari Challenge Blog Terbaik ✅ Kesempatan mendapatkan Lucky Draw Dan masih banyak benefit lainnya! Ayo daftarkan dirimu pada DevHandal Batch 3 dalam program"
+                          - link [ref=e192] [cursor=pointer]:
+                            - /url: http://KodeBisat.id?trk=public_profile__posts-text
+                            - text: KodeBisat.id
+                          - text: ", Tuntaskan semua misinya dan Jadilah Developer Handal yang Tersertifikasi Internasional😎 Jangan lupa kunjungi dan follow: Instagram:"
+                          - link [ref=e193] [cursor=pointer]:
+                            - /url: https://id.linkedin.com/company/codepolitan?trk=public_profile__posts-text
+                            - text: CODEPOLITAN
+                          - text: "@devhandal@‌"
+                          - link [ref=e194] [cursor=pointer]:
+                            - /url: http://alibaba.cloud?trk=public_profile__posts-text
+                            - text: alibaba.cloud
+                          - text: "LinkedIn:"
+                          - link [ref=e195] [cursor=pointer]:
+                            - /url: https://lnkd.in/gZ3zrZ33?trk=public_profile__posts-text
+                            - text: https://lnkd.in/gZ3zrZ33
+                          - link [ref=e196] [cursor=pointer]:
+                            - /url: https://lnkd.in/g-rEGAf8?trk=public_profile__posts-text
+                            - text: https://lnkd.in/g-rEGAf8
+                          - text: Sampai jumpa di
+                          - link [ref=e197] [cursor=pointer]:
+                            - /url: http://KodeBisat.id?trk=public_profile__posts-text
+                            - text: KodeBisat.id
+                          - text: 😉
+                          - link [ref=e198] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Finfobeasiswa&trk=public_profile__posts-text
+                            - text: "#infobeasiswa"
+                          - link [ref=e199] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Fbeasiswainternasional&trk=public_profile__posts-text
+                            - text: "#beasiswainternasional"
+                          - link [ref=e200] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Falibabacloud&trk=public_profile__posts-text
+                            - text: "#alibabacloud"
+                          - link [ref=e201] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Fbeasiswacodepolitan&trk=public_profile__posts-text
+                            - text: "#beasiswacodepolitan"
+                          - link [ref=e202] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Fbeasiswadevhandal&trk=public_profile__posts-text
+                            - text: "#beasiswadevhandal"
+                          - link [ref=e203] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Fbelajarpemrograman&trk=public_profile__posts-text
+                            - text: "#belajarpemrograman"
+                          - link [ref=e204] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Ffullstackmevn&trk=public_profile__posts-text
+                            - text: "#fullstackmevn"
+                          - link [ref=e205] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2Fhashtag%2Ffullstacklaravel&trk=public_profile__posts-text
+                            - text: "#fullstacklaravel"
+                          - link [ref=e206] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_infobeasiswa-beasiswainternasional-alibabacloud-activity-7171125450386104321-M3Ho
+                            - text: ...more
+                        - link [ref=e208] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_infobeasiswa-beasiswainternasional-alibabacloud-activity-7171125450386104321-M3Ho
+                          - generic [ref=e209]: public_profile__posts
+                      - generic [ref=e215]:
+                        - link [ref=e217] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_like-cta
+                        - link [ref=e220] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_comment-cta
+                        - button [ref=e223] [cursor=pointer]
+                  - listitem [aria-hidden] [ref=e224]:
+                    - generic [ref=e225]:
+                      - generic [ref=e227]:
+                        - generic [ref=e228]:
+                          - link [ref=e229] [cursor=pointer]:
+                            - /url: https://id.linkedin.com/in/muhammad-varian-warrick
+                            - generic [ref=e230]: Muhammad Warrick
+                          - generic [ref=e232]:
+                            - heading [level=3] [ref=e233]: Muhammad Warrick
+                            - generic [ref=e234]: 3y
+                        - button [ref=e237] [cursor=pointer]
+                      - generic [ref=e238]:
+                        - link [ref=e239] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/posts/muhammad-varian-warrick_attendee-io-23-google-developer-program-activity-7053740790560231427-VW5N
+                          - generic [ref=e240]: Muhammad Warrick shared this
+                        - generic [ref=e241]:
+                          - link [ref=e242] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fdevelopers%2Egoogle%2Ecom%2Fprofile%2Fbadges%2Fevents%2Fio%2F2023%2Fattendee&urlhash=4jw-
+                            - generic [ref=e243]: Attendee I/O '23 | Google Developer Program | Google for Developers
+                          - generic [ref=e248]: Attendee I/O '23 | Google Developer Program | Google for Developers
+                      - generic [ref=e250]:
+                        - link [ref=e252] [cursor=pointer]:
+                          - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_social-actions-reactions
+                          - generic [aria-hidden] [ref=e253]: "1"
+                        - generic [ref=e254]:
+                          - link [ref=e256] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_like-cta
+                          - link [ref=e259] [cursor=pointer]:
+                            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile__posts_comment-cta
+                          - button [ref=e262] [cursor=pointer]
+                - button [ref=e264] [cursor=pointer]
+            - text: ·
+          - link [ref=e265] [cursor=pointer]:
+            - /url: https://www.linkedin.com/signup/cold-join?session_redirect=https%3A%2F%2Fwww%2Elinkedin%2Ecom%2Fin%2Fmuhammad-varian-warrick%2Frecent-activity%2F&trk=public_profile
+            - text: See all activities
+      - generic [ref=e266]:
+        - heading [level=2] [ref=e267]: Experience
+        - list [ref=e269]:
+          - listitem [ref=e270]:
+            - link [ref=e271] [cursor=pointer]:
+              - /url: https://id.linkedin.com/company/jakartasmartcity?trk=public_profile_experience-item_profile-section-card_image-click
+            - generic [ref=e273]:
+              - heading [level=3] [ref=e274]: UI/UX Designer
+              - heading [level=4] [ref=e275]:
+                - link [ref=e276] [cursor=pointer]:
+                  - /url: https://id.linkedin.com/company/jakartasmartcity?trk=public_profile_experience-item_profile-section-card_subtitle-click
+                  - text: Jakarta Smart City
+              - generic [ref=e277]:
+                - paragraph [ref=e278]:
+                  - generic [ref=e279]:
+                    - time [ref=e280]: Sep 2024
+                    - text: "-"
+                    - time [ref=e281]: Jan 2025
+                    - text: ·5 months
+                - paragraph [ref=e282]: Central Jakarta, Jakarta, Indonesia
+                - paragraph [ref=e285]:
+                  - text: • Analyzed the user flow and usability of the Smart Employee internal employee management system. • Identified usability issues related to interface consistency, system feedback, input validation, account control, task management, and overall user experience. • Applied usability and heuristic evaluation principles to assess the existing interface and provide recommendations for improvement. • Contributed to the evaluation and improvement of employee administration workflows, including…
+                  - button [ref=e286] [cursor=pointer]: Show more
+      - generic [ref=e288]:
+        - heading [level=2] [ref=e289]: Education
+        - list [ref=e291]:
+          - listitem [ref=e292]:
+            - link [ref=e293] [cursor=pointer]:
+              - /url: https://id.linkedin.com/school/universitas-pembangunan-nasional-veteran-jakarta/?trk=public_profile_school_profile-section-card_image-click
+            - generic [ref=e295]:
+              - heading [level=3] [ref=e296]:
+                - link [ref=e297] [cursor=pointer]:
+                  - /url: https://id.linkedin.com/school/universitas-pembangunan-nasional-veteran-jakarta/?trk=public_profile_school
+                  - text: Universitas Pembangunan Nasional Veteran Jakarta
+              - heading [level=4] [ref=e298]: Bachelor's Degree ·Information System ·3.89
+              - paragraph [ref=e300]:
+                - generic [ref=e301]:
+                  - time [ref=e302]: "2022"
+                  - text: "-"
+                  - time [ref=e303]: "2026"
+          - listitem [ref=e304]:
+            - link [ref=e305] [cursor=pointer]:
+              - /url: https://id.linkedin.com/school/sma-negeri-60-jkt/?trk=public_profile_school_profile-section-card_image-click
+            - generic [ref=e307]:
+              - heading [level=3] [ref=e308]:
+                - link [ref=e309] [cursor=pointer]:
+                  - /url: https://id.linkedin.com/school/sma-negeri-60-jkt/?trk=public_profile_school
+                  - text: SMA Negeri 60 Jakarta
+              - heading [level=4] [ref=e310]: Associate of Science - AS ·Computer Science
+              - paragraph [ref=e312]:
+                - generic [ref=e313]:
+                  - time [ref=e314]: "2009"
+                  - text: "-"
+                  - time [ref=e315]: "2026"
+      - generic [ref=e316]:
+        - heading [level=2] [ref=e317]: Licenses & Certifications
+        - list [ref=e319]:
+          - listitem [ref=e320]:
+            - link [ref=e321] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/ibm?trk=public_profile_profile-section-card_image-click
+            - generic [ref=e323]:
+              - heading [level=3] [ref=e324]:
+                - link [ref=e325] [cursor=pointer]:
+                  - /url: https://www.credly.com/badges/e79e3c90-3cba-425d-b888-a6d46d343aae/linked_in_profile?trk=public_profile_certification-title
+                  - text: Data Classification and Summarization Using IBM Granite
+              - heading [level=4] [ref=e326]:
+                - link [ref=e327] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/ibm?trk=public_profile_profile-section-card_subtitle-click
+                  - text: IBM
+              - generic [ref=e328]:
+                - generic [ref=e330]:
+                  - text: Issued
+                  - time [ref=e331]: Oct 2025
+                - link [ref=e333] [cursor=pointer]:
+                  - /url: https://www.credly.com/badges/e79e3c90-3cba-425d-b888-a6d46d343aae/linked_in_profile?trk=public_profile_see-credential
+                  - text: See credential
+          - listitem [ref=e334]:
+            - link [ref=e335] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/ibm?trk=public_profile_profile-section-card_image-click
+            - generic [ref=e337]:
+              - heading [level=3] [ref=e338]:
+                - link [ref=e339] [cursor=pointer]:
+                  - /url: https://www.credly.com/badges/3e235a5e-5395-4d56-9b48-fa82edb08035/linked_in_profile?trk=public_profile_certification-title
+                  - text: Code Generation and Optimization Using IBM Granite
+              - heading [level=4] [ref=e340]:
+                - link [ref=e341] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/ibm?trk=public_profile_profile-section-card_subtitle-click
+                  - text: IBM
+              - generic [ref=e342]:
+                - generic [ref=e344]:
+                  - text: Issued
+                  - time [ref=e345]: Aug 2025
+                - link [ref=e347] [cursor=pointer]:
+                  - /url: https://www.credly.com/badges/3e235a5e-5395-4d56-9b48-fa82edb08035/linked_in_profile?trk=public_profile_see-credential
+                  - text: See credential
+      - generic [ref=e350]:
+        - heading [level=2] [ref=e351]: View Muhammad’s full profile
+        - list [ref=e352]:
+          - listitem [ref=e353]:
+            - generic [ref=e356]: See who you know in common
+          - listitem [ref=e357]:
+            - generic [ref=e360]: Get introduced
+          - listitem [ref=e361]:
+            - generic [ref=e364]: Contact Muhammad directly
+        - link [ref=e365] [cursor=pointer]:
+          - /url: https://www.linkedin.com/signup/public-profile-join?vieweeVanityName=muhammad-varian-warrick&trk=public_profile_bottom-cta-banner
+          - text: Join to view full profile
+    - generic [ref=e366]:
+      - generic [ref=e367]:
+        - heading [level=2] [ref=e368]: Explore more posts
+        - list [ref=e370]:
+          - listitem [ref=e371]:
+            - generic [ref=e372]:
+              - link [ref=e373] [cursor=pointer]:
+                - /url: https://id.linkedin.com/in/andhika-meidzak-prawibowo-21a123220?trk=public_profile_relatedPosts_face-pile-cta
+                - generic [ref=e376]:
+                  - paragraph [ref=e377]: Andhika Meidzak Prawibowo
+                  - paragraph [ref=e378]: Universitas Indraprasta PGRI… • 42 followers
+              - link [ref=e379] [cursor=pointer]:
+                - /url: https://www.linkedin.com/posts/andhika-meidzak-prawibowo-21a123220_exciting-news-my-first-ui-design-case-study-activity-7435721637611585536-gRbb?trk=public_profile_relatedPosts
+                - generic [ref=e380]:
+                  - paragraph [ref=e381]: "Exciting News! My First UI Design Case Study 🚀📱🍔 Hi everyone! I’m excited to share my First UI design project : McDonald's Mobile App Redesign Concept. In this project, I explored how a modern and visually engaging interface could improve the food ordering experience on mobile devices. The goal was to create a cleaner, more intuitive design while maintaining the strong and recognizable brand identity. Key highlights of this project: -Designing a structured and intuitive menu navigation for easier browsing. -Building a consistent design system and UI components. -Creating a smooth ordering flow from menu selection to checkout. This project includes wireframes, user flows, high-fidelity UI screens, and a clickable prototype to demonstrate the complete user journey. I’d truly appreciate any feedback, thoughts, or support from the design community. Visit my behance an: https://lnkd.in/gCuks8V6"
+                  - generic [aria-hidden] [ref=e385]: "4"
+          - listitem [ref=e388]:
+            - generic [ref=e389]:
+              - link [ref=e390] [cursor=pointer]:
+                - /url: https://et.linkedin.com/company/nexus-tutorial6?trk=public_profile_relatedPosts_face-pile-cta
+                - generic [ref=e393]:
+                  - paragraph [ref=e394]: Nexus Tutorial
+                  - paragraph [ref=e395]: 379 followers
+              - link [ref=e396] [cursor=pointer]:
+                - /url: https://www.linkedin.com/posts/nexus-tutorial6_special-session-for-batch-4-front-end-activity-7408491011938828288-2sXX?trk=public_profile_relatedPosts
+                - generic [ref=e397]:
+                  - paragraph [ref=e398]: "🎉 Special Session For – Batch-4 Front-End Team 🎉 At Nexus Tutorial, we believe that inviting experienced seniors to share their knowledge and insights is just as important as learning from tutorials. Yesterday, our Front-End Team had a special session focused on the design side of development. As you know, being a front-end developer isn't just about converting designs into code—it's also about understanding design principles to create interfaces that are functional, user-friendly, and visually appealing. We were honored to host Eden Gelan, a seasoned Software Engineer and UI/UX Designer with over 2 years of experience, who shared invaluable insights across the following key topics: 👉 Core Design Principles 👉 Building a Design System 👉 Wireframing Techniques 👉 Introduction to Figma 👉 Where and How to Find Design Inspiration 🙏 A big thank you to Eden Gelan for taking the time to share her experience and knowledge with our team. Your insights were truly valuable and inspiring!"
+                  - generic [ref=e400]:
+                    - generic [aria-hidden] [ref=e402]: "54"
+                    - generic [ref=e403]: · 2 Comments
+      - generic [ref=e408]:
+        - heading [level=2] [ref=e410]: Explore top content on LinkedIn
+        - paragraph [ref=e411]: Find curated posts and insights for relevant topics all in one place.
+        - link [ref=e412] [cursor=pointer]:
+          - /url: https://www.linkedin.com/top-content/
+          - text: View top content
+      - generic [ref=e413]:
+        - heading [level=2] [ref=e414]: Add new skills with these courses
+        - generic [ref=e415]:
+          - list [ref=e416]:
+            - listitem [ref=e417]:
+              - link [ref=e418] [cursor=pointer]:
+                - /url: https://www.linkedin.com/learning/ux-foundations-prototyping-23479952?trk=public_profile_recommended-course
+                - generic [ref=e419]: 41m
+                - heading [level=3] [ref=e423]: "UX Foundations: Prototyping"
+            - listitem [ref=e424]:
+              - link [ref=e425] [cursor=pointer]:
+                - /url: https://www.linkedin.com/learning/adobe-express-creating-marketing-materials?trk=public_profile_recommended-course
+                - generic [ref=e426]: 33m
+                - heading [level=3] [ref=e430]: "Adobe Express: Creating Marketing Materials"
+            - listitem [ref=e431]:
+              - link [ref=e432] [cursor=pointer]:
+                - /url: https://www.linkedin.com/learning/complete-guide-to-analytics-engineering?trk=public_profile_recommended-course
+                - generic [ref=e433]: 4h
+                - heading [level=3] [ref=e437]: Complete Guide to Analytics Engineering
+          - link [ref=e438] [cursor=pointer]:
+            - /url: https://www.linkedin.com/learning/?trk=seo_pp_d_cymbii_more_m015_learning
+            - text: See all courses
+  - contentinfo [aria-hidden] [ref=e439]:
+    - list [ref=e440]:
+      - generic [ref=e441]: LinkedIn
+      - generic [ref=e443]: © 2026
+      - listitem [ref=e444]:
+        - link [ref=e445] [cursor=pointer]:
+          - /url: https://about.linkedin.com?trk=public_profile_v3_desktop_footer-about
+          - text: About
+      - listitem [ref=e446]:
+        - link [ref=e447] [cursor=pointer]:
+          - /url: https://www.linkedin.com/accessibility?trk=public_profile_v3_desktop_footer-accessibility
+          - text: Accessibility
+      - listitem [ref=e448]:
+        - link [ref=e449] [cursor=pointer]:
+          - /url: https://www.linkedin.com/legal/user-agreement?trk=public_profile_v3_desktop_footer-user-agreement
+          - text: User Agreement
+      - listitem [ref=e450]:
+        - link [ref=e451] [cursor=pointer]:
+          - /url: https://www.linkedin.com/legal/privacy-policy?trk=public_profile_v3_desktop_footer-privacy-policy
+          - text: Privacy Policy
+      - listitem [ref=e452]:
+        - link [ref=e453] [cursor=pointer]:
+          - /url: https://www.linkedin.com/legal/cookie-policy?trk=public_profile_v3_desktop_footer-cookie-policy
+          - text: Cookie Policy
+      - listitem [ref=e454]:
+        - link [ref=e455] [cursor=pointer]:
+          - /url: https://www.linkedin.com/legal/copyright-policy?trk=public_profile_v3_desktop_footer-copyright-policy
+          - text: Copyright Policy
+      - listitem [ref=e456]:
+        - link [ref=e457] [cursor=pointer]:
+          - /url: https://brand.linkedin.com/policies?trk=public_profile_v3_desktop_footer-brand-policy
+          - text: Brand Policy
+      - listitem [ref=e458]:
+        - link [ref=e459] [cursor=pointer]:
+          - /url: https://www.linkedin.com/psettings/guest-controls?trk=public_profile_v3_desktop_footer-guest-controls
+          - text: Guest Controls
+      - listitem [ref=e460]:
+        - link [ref=e461] [cursor=pointer]:
+          - /url: https://www.linkedin.com/legal/professional-community-policies?trk=public_profile_v3_desktop_footer-community-guide
+          - text: Community Guidelines
+      - listitem [ref=e462]:
+        - button [ref=e464]: Language
+  - dialog [active] [ref=e467]:
+    - button "Dismiss" [ref=e468] [cursor=pointer]
+    - generic [ref=e470]:
+      - heading "View Muhammad’s full profile" [level=2] [ref=e473]
+      - generic [ref=e474]:
+        - generic:
+          - generic:
+            - button "Continue with google"
+        - button "Sign in with Email" [ref=e475] [cursor=pointer]
+        - paragraph [ref=e479]: or
+        - generic:
+          - generic:
+            - button "Continue with google"
+        - paragraph [ref=e480]:
+          - text: New to LinkedIn?
+          - link "Join now" [ref=e481] [cursor=pointer]:
+            - /url: https://www.linkedin.com/signup/public-profile-join?vieweeVanityName=muhammad-varian-warrick&trk=public_profile_contextual-sign-in-modal_join-link
+        - paragraph [ref=e482]:
+          - text: By clicking Continue to join or sign in, you agree to LinkedIn’s
+          - link "User Agreement" [ref=e483] [cursor=pointer]:
+            - /url: /legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement
+          - text: ","
+          - link "Privacy Policy" [ref=e484] [cursor=pointer]:
+            - /url: /legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy
+          - text: ", and"
+          - link "Cookie Policy" [ref=e485] [cursor=pointer]:
+            - /url: /legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy
+          - text: .

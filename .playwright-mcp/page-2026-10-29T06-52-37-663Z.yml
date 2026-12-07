@@ -1,0 +1,15 @@
+- generic [ref=f1e4] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - menu "Popup menu":
+            - generic:
+              - group:
+                - menuitem "All" [active] [ref=f1e169]
+                - menuitem "UI/UX" [ref=f1e170]
+                - menuitem "Data" [ref=f1e171]
+                - menuitem "Mobile/Web" [ref=f1e172]
+                - menuitem "Internship" [ref=f1e173]
+                - menuitem "Fitness" [ref=f1e174]
+                - menuitem "Creative Tools" [ref=f1e175]

@@ -1,0 +1,521 @@
+- generic [active] [ref=f9e1]:
+  - generic:
+    - generic:
+      - generic [ref=f9e2]:
+        - link "Store" [ref=f9e3] [cursor=pointer]:
+          - /url: https://store.landonorris.com/
+        - button "Open / Close Menu" [ref=f9e11] [cursor=pointer]
+      - link "Go to home" [ref=f9e14] [cursor=pointer]:
+        - /url: /
+  - link "Load Norris" [ref=f9e22] [cursor=pointer]:
+    - /url: "#"
+  - main [ref=f9e27]:
+    - generic [ref=f9e28]:
+      - generic [ref=f9e30]:
+        - generic [ref=f9e32]:
+          - heading "On Track" [level=1] [ref=f9e34]
+          - generic [ref=f9e35]:
+            - generic [ref=f9e36]: TRACK
+            - generic [ref=f9e41]:
+              - generic [ref=f9e42]: 26 y.o
+              - generic [ref=f9e43]:
+                - generic [ref=f9e44]: Bristol, UK
+                - img "UK Flag" [ref=f9e46]
+            - generic [ref=f9e49]:
+              - generic [ref=f9e50]: bringing the fight
+              - heading "Since his F1 debut with McLaren in 2019, Lando Norris has been all in – pushing limits, chasing wins, and bringing the fight to every race." [level=2] [ref=f9e53]
+              - generic [ref=f9e54]:
+                - generic:
+                  - list:
+                    - listitem
+                - list [ref=f9e56]:
+                  - listitem [ref=f9e57]:
+                    - generic [ref=f9e58]:
+                      - generic [ref=f9e59]: Next
+                      - generic [ref=f9e62]:
+                        - generic [ref=f9e63]:
+                          - generic [ref=f9e64]:
+                            - generic [ref=f9e65]: Rnd.
+                            - generic [ref=f9e66]: "19"
+                          - generic [ref=f9e68]: Mexico
+                        - generic [ref=f9e71]: mclaren f1 since 2019
+                - list [ref=f9e79]:
+                  - listitem [ref=f9e80]:
+                    - generic [ref=f9e87]:
+                      - generic [ref=f9e88]: Mexico
+                      - generic [ref=f9e90]:
+                        - generic [ref=f9e91]: 30-01
+                        - generic [ref=f9e92]: Nov
+        - generic [ref=f9e105]:
+          - generic [ref=f9e106]: mclaren f1 since 2019
+          - generic [ref=f9e114]:
+            - text: Challengingthe
+            - strong [ref=f9e115]: limits
+            - text: ","
+            - strong [ref=f9e116]: winning
+            - text: races. Bringing
+            - strong [ref=f9e117]: it all
+            - text: each and every weekend.
+      - generic [ref=f9e123]:
+        - generic [ref=f9e125]:
+          - generic [ref=f9e127]:
+            - list [ref=f9e129]:
+              - listitem [ref=f9e130]:
+                - generic: "49"
+            - generic [ref=f9e131]: podiums
+          - generic [ref=f9e134]:
+            - generic [ref=f9e135]:
+              - heading "f1 career ‍since 2019" [level=2] [ref=f9e136]: f1 career‍since 2019
+              - img "Lando in F1 car" [ref=f9e138]
+            - generic [ref=f9e139]:
+              - generic [ref=f9e140]:
+                - heading "formula 1 wins" [level=3] [ref=f9e142]
+                - list [ref=f9e145]:
+                  - listitem [ref=f9e146]:
+                    - generic [ref=f9e147]: "13"
+              - generic [ref=f9e148]:
+                - heading "pole positions" [level=3] [ref=f9e150]
+                - list [ref=f9e153]:
+                  - listitem [ref=f9e154]:
+                    - generic [ref=f9e155]: "19"
+              - generic [ref=f9e156]:
+                - heading "average finish" [level=3] [ref=f9e158]
+                - generic [ref=f9e159]:
+                  - generic [ref=f9e160]: "6"
+                  - generic [ref=f9e161]:
+                    - generic [ref=f9e162]: .
+                    - generic [ref=f9e163]: "28"
+              - generic [ref=f9e164]:
+                - heading "fastest laps" [level=3] [ref=f9e166]
+                - list [ref=f9e169]:
+                  - listitem [ref=f9e170]:
+                    - generic [ref=f9e171]: "18"
+              - generic [ref=f9e172]:
+                - heading "F1 Seasons" [level=3] [ref=f9e174]
+                - generic [ref=f9e175]:
+                  - generic [ref=f9e176]: Year
+                  - generic [ref=f9e179]: Finish
+                  - generic [ref=f9e182]: Podiums
+                - generic [ref=f9e185]:
+                  - generic [ref=f9e186]:
+                    - heading "2024" [level=3] [ref=f9e188]
+                    - generic [ref=f9e189]:
+                      - generic [ref=f9e190]: "2"
+                      - heading "nd" [level=3] [ref=f9e191]
+                    - generic [ref=f9e192]: "13"
+                  - generic [ref=f9e194]:
+                    - heading "2023" [level=3] [ref=f9e196]
+                    - generic [ref=f9e197]:
+                      - generic [ref=f9e198]: "6"
+                      - heading "th" [level=3] [ref=f9e199]
+                    - generic [ref=f9e200]: "7"
+                  - generic [ref=f9e202]:
+                    - heading "2022" [level=3] [ref=f9e204]
+                    - generic [ref=f9e205]:
+                      - generic [ref=f9e206]: "7"
+                      - heading "th" [level=3] [ref=f9e207]
+                    - generic [ref=f9e208]: "1"
+                  - generic [ref=f9e210]:
+                    - heading "2021" [level=3] [ref=f9e212]
+                    - generic [ref=f9e213]:
+                      - generic [ref=f9e214]: "6"
+                      - heading "th" [level=3] [ref=f9e215]
+                    - generic [ref=f9e216]: "4"
+                  - generic [ref=f9e218]:
+                    - heading "2020" [level=3] [ref=f9e220]
+                    - generic [ref=f9e221]:
+                      - generic [ref=f9e222]: "9"
+                      - heading "th" [level=3] [ref=f9e223]
+                    - generic [ref=f9e224]: "1"
+                  - generic [ref=f9e226]:
+                    - heading "2019" [level=3] [ref=f9e228]
+                    - generic [ref=f9e229]:
+                      - generic [ref=f9e230]: "11"
+                      - heading "th" [level=3] [ref=f9e231]
+                    - generic [ref=f9e232]: "0"
+                - link "full schedule & results" [ref=f9e234] [cursor=pointer]:
+                  - /url: /calendar
+        - generic [ref=f9e242]:
+          - generic [ref=f9e245]:
+            - heading "f1 result highlights" [level=2] [ref=f9e247]:
+              - generic [ref=f9e248]: f1 result
+              - generic [ref=f9e249]: highlights
+            - paragraph [ref=f9e251]: Throughout his seven seasons in Formula 1, Lando has achieved a range of memorable results on tracks across the world.
+          - generic:
+            - generic: Name
+            - generic: When
+            - generic: Finish
+          - list [ref=f9e254]:
+            - listitem [ref=f9e255]:
+              - generic [ref=f9e256]: Brazil
+              - generic [ref=f9e259]: 9 Nov
+              - generic [ref=f9e261]: 1st
+            - listitem [ref=f9e266]:
+              - generic [ref=f9e267]: United Kingdom
+              - generic [ref=f9e270]: 6 Jul
+              - generic [ref=f9e272]: 1st
+            - listitem [ref=f9e277]:
+              - generic [ref=f9e278]: Monaco
+              - generic [ref=f9e281]: 25 May
+              - generic [ref=f9e283]: 1st
+            - listitem [ref=f9e288]:
+              - generic [ref=f9e289]: Australia
+              - generic [ref=f9e292]: 16 Mar
+              - generic [ref=f9e294]: 1st
+            - listitem [ref=f9e299]:
+              - generic [ref=f9e300]: Abu Dhabi
+              - generic [ref=f9e303]: 8 Dec
+              - generic [ref=f9e305]: 1st
+            - listitem [ref=f9e310]:
+              - generic [ref=f9e311]: Singapore
+              - generic [ref=f9e314]: 22 Sep
+              - generic [ref=f9e316]: 1st
+            - listitem [ref=f9e321]:
+              - generic [ref=f9e322]: Miami
+              - generic [ref=f9e325]: 5 May
+              - generic [ref=f9e327]: 1st
+        - generic [ref=f9e338]:
+          - generic [ref=f9e339]:
+            - generic [ref=f9e341]:
+              - generic [ref=f9e342]: Miami, 2024
+              - generic [ref=f9e344]:
+                - img "Lando lifting trophy"
+            - generic [ref=f9e346]:
+              - generic [ref=f9e347]: netherlands, 2024
+              - generic [ref=f9e349]:
+                - img "Lando in F1 car"
+          - generic [ref=f9e350]:
+            - generic [ref=f9e353]:
+              - generic [ref=f9e354]: It doesn’t matter where you start, it’s how you progress from there.
+              - img "Lando's signature in lime color" [ref=f9e356]
+            - generic [ref=f9e358]:
+              - generic [ref=f9e359]: miami, 2024
+              - generic [ref=f9e361]:
+                - img "Lando drenching self in champagne"
+          - generic [ref=f9e362]:
+            - generic [ref=f9e364]:
+              - generic [ref=f9e365]: US GP, 2024
+              - generic [ref=f9e367]:
+                - img "Lando in F1 helmet"
+            - generic [ref=f9e369]:
+              - generic [ref=f9e370]: Abu Dhabi GP, 2024
+              - generic [ref=f9e372]:
+                - img "Lando lifting Abu Dhabi trophy"
+              - generic [ref=f9e374]:
+                - generic [ref=f9e375]: "1"
+                - generic [ref=f9e377]:
+                  - img "checkered flags icon"
+        - generic [ref=f9e379]:
+          - img "Lando spraying champagne" [ref=f9e382]
+          - generic [ref=f9e383]:
+            - heading "pre-f1 career 2007-2019" [level=2] [ref=f9e385]:
+              - generic [ref=f9e386]: pre-f1 career
+              - generic [ref=f9e387]: 2007-2019
+            - paragraph [ref=f9e389]: Prior to starting his Formula 1 career, Lando had an illustrious junior career in karting and junior formulae, winning multiple titles on his way to the pinnacle of motorsport.
+          - generic [ref=f9e393]:
+            - generic [ref=f9e397]:
+              - generic [ref=f9e398]: fia formula 3 eu champion
+              - generic [ref=f9e399]: "2017"
+            - generic [ref=f9e404]:
+              - generic [ref=f9e405]: formula 2 2nd place
+              - generic [ref=f9e406]: "2018"
+            - generic [ref=f9e411]:
+              - generic [ref=f9e412]: renault 2.0 nec champion
+              - generic [ref=f9e413]: "2016"
+            - generic [ref=f9e418]:
+              - generic [ref=f9e419]: renault 2.0 eurocup champion
+              - generic [ref=f9e420]: "2016"
+            - generic [ref=f9e425]:
+              - generic [ref=f9e426]: toyota series champion
+              - generic [ref=f9e427]: "2016"
+            - generic [ref=f9e432]:
+              - generic [ref=f9e433]: cik-fia karting world champion
+              - generic [ref=f9e434]: "2014"
+            - generic [ref=f9e439]:
+              - generic [ref=f9e440]: MSA Formula (british f4) champion
+              - generic [ref=f9e441]: "2015"
+            - generic [ref=f9e446]:
+              - generic [ref=f9e447]: World Karting (KFJ) champion
+              - generic [ref=f9e448]: "2013"
+        - generic [ref=f9e454]:
+          - list [ref=f9e457]:
+            - listitem [ref=f9e458]:
+              - generic [ref=f9e462]: next race begins in...
+          - generic [ref=f9e464]:
+            - generic [ref=f9e466]:
+              - generic [ref=f9e467]: "00"
+              - generic [ref=f9e468]: D
+            - generic [ref=f9e469]:
+              - generic [ref=f9e470]: "00"
+              - generic [ref=f9e471]: h
+            - generic [ref=f9e472]:
+              - generic [ref=f9e473]: "00"
+              - generic [ref=f9e474]: m
+            - generic [ref=f9e475]:
+              - generic [ref=f9e476]: "00"
+              - generic [ref=f9e477]: s
+        - generic [ref=f9e478]:
+          - generic [ref=f9e479]:
+            - generic [ref=f9e481]:
+              - generic [ref=f9e483]:
+                - generic:
+                  - generic:
+                    - generic [ref=f9e484]:
+                      - generic [ref=f9e485]: When
+                      - generic [ref=f9e487]:
+                        - generic [ref=f9e488]: 04-06
+                        - generic [ref=f9e489]: July
+                    - generic:
+                      - generic [ref=f9e490]:
+                        - generic [ref=f9e491]: Length
+                        - generic [ref=f9e494]:
+                          - generic [ref=f9e495]: "5.891"
+                          - generic [ref=f9e496]: km
+                      - generic [ref=f9e497]:
+                        - generic [ref=f9e498]: First Competed
+                        - generic [ref=f9e500]: "2019"
+                    - generic:
+                      - generic [ref=f9e503]:
+                        - generic [ref=f9e504]: Distance
+                        - generic [ref=f9e507]:
+                          - generic [ref=f9e508]: "306.198"
+                          - generic [ref=f9e509]: km
+                      - generic [ref=f9e510]:
+                        - generic [ref=f9e511]: Laps
+                        - generic [ref=f9e513]: "52"
+                  - generic:
+                    - generic [ref=f9e516]:
+                      - generic [ref=f9e517]:
+                        - generic [ref=f9e518]: lando at
+                        - generic [ref=f9e519]: silverstone
+                      - paragraph [ref=f9e524]: First held in 1926, Lando Norris has had podium finishes in the last two Silverstone races, with an average finish of 5.71.
+                    - generic [ref=f9e525]:
+                      - generic [ref=f9e526]:
+                        - generic [ref=f9e527]: Schedule
+                        - generic [ref=f9e529]: Result
+                        - generic [ref=f9e531]: Time/Gap
+                      - generic [ref=f9e533]:
+                        - generic [ref=f9e534]:
+                          - generic [ref=f9e535]: Practice 1
+                          - generic [ref=f9e536]: 4 July
+                          - generic [ref=f9e538]: "12.30"
+                        - generic [ref=f9e540]:
+                          - generic [ref=f9e541]: Practice 2
+                          - generic [ref=f9e542]: 4 July
+                          - generic [ref=f9e544]: "12.30"
+                        - generic [ref=f9e546]:
+                          - generic [ref=f9e547]: Practice 3
+                          - generic [ref=f9e548]: 4 July
+                          - generic [ref=f9e550]: "12.30"
+                        - generic [ref=f9e552]:
+                          - generic [ref=f9e553]: Qualifying
+                          - generic [ref=f9e554]: 4 July
+                          - generic [ref=f9e556]: "12.30"
+                        - generic [ref=f9e558]:
+                          - generic [ref=f9e559]: Race
+                          - generic [ref=f9e560]: 4 July
+                          - generic [ref=f9e562]: "15.30"
+                        - generic [ref=f9e564]: "*uk time"
+              - generic [ref=f9e570]:
+                - generic [ref=f9e571]: Silverstone
+                - img "Australian flag" [ref=f9e573]
+              - generic [ref=f9e574]:
+                - link "next item" [ref=f9e576] [cursor=pointer]:
+                  - /url: "#"
+                - link "previous item" [ref=f9e581] [cursor=pointer]:
+                  - /url: "#"
+            - generic [ref=f9e585]:
+              - heading "upcominG 2026 schedule" [level=2] [ref=f9e587]:
+                - generic [ref=f9e588]: upcominG
+                - generic [ref=f9e589]: 2026 schedule
+              - generic [ref=f9e591]:
+                - paragraph [ref=f9e592]: Lando's upcoming racing schedule, as he takes on the 2025 Formula 1 season.
+                - generic [ref=f9e593]:
+                  - generic [ref=f9e594]:
+                    - generic [ref=f9e595]: Standing
+                    - generic [ref=f9e599]:
+                      - list [ref=f9e601]:
+                        - listitem [ref=f9e602]:
+                          - generic [ref=f9e603]: "6"
+                      - generic [ref=f9e604]: th
+                  - generic [ref=f9e605]:
+                    - generic [ref=f9e606]: Round
+                    - list [ref=f9e611]:
+                      - listitem [ref=f9e612]:
+                        - generic [ref=f9e613]: "19"
+          - generic [ref=f9e615]:
+            - generic:
+              - generic: Rnd
+              - generic: Location
+              - generic: When
+              - generic: Laps
+            - generic:
+              - list [ref=f9e617]:
+                - listitem "View this track" [ref=f9e618] [cursor=pointer]:
+                  - generic [ref=f9e619]: "19"
+                  - generic [ref=f9e621]: Mexico
+                  - generic [ref=f9e624]:
+                    - generic [ref=f9e625]: 30-01
+                    - generic [ref=f9e626]: Nov
+                  - generic [ref=f9e627]: "71"
+                - listitem "View this track" [ref=f9e631] [cursor=pointer]:
+                  - generic [ref=f9e632]: "20"
+                  - generic [ref=f9e634]: Brazil
+                  - generic [ref=f9e637]:
+                    - generic [ref=f9e638]: 06-08
+                    - generic [ref=f9e639]: Nov
+                  - generic [ref=f9e640]: "71"
+                - listitem "View this track" [ref=f9e644] [cursor=pointer]:
+                  - generic [ref=f9e645]: "21"
+                  - generic [ref=f9e647]: Las Vegas
+                  - generic [ref=f9e650]:
+                    - generic [ref=f9e651]: 19-21
+                    - generic [ref=f9e652]: Nov
+                  - generic [ref=f9e653]: "50"
+                - listitem "View this track" [ref=f9e657] [cursor=pointer]:
+                  - generic [ref=f9e658]: "22"
+                  - generic [ref=f9e660]: Qatar
+                  - generic [ref=f9e663]:
+                    - generic [ref=f9e664]: 27-29
+                    - generic [ref=f9e665]: Nov
+                  - generic [ref=f9e666]: "57"
+                - listitem "View this track" [ref=f9e670] [cursor=pointer]:
+                  - generic [ref=f9e671]: "23"
+                  - generic [ref=f9e673]: Abu Dhabi
+                  - generic [ref=f9e676]:
+                    - generic [ref=f9e677]: 04-06
+                    - generic [ref=f9e678]: Dec
+                  - generic [ref=f9e679]: "58"
+              - link "view full schedule" [ref=f9e684] [cursor=pointer]:
+                - /url: /calendar
+        - img "Lando Norris hodling up a helmet with flight cases in the background" [ref=f9e694]
+        - generic [ref=f9e695]:
+          - generic [ref=f9e697]:
+            - generic [ref=f9e698]:
+              - heading "Helmets Hall of Fame" [level=2] [ref=f9e700]:
+                - generic [ref=f9e701]: Helmets
+                - generic [ref=f9e702]: Hall of Fame
+              - paragraph [ref=f9e704]: From his iconic blobs to innovative one-off designs, Lando has always been passionate about designing innovative and memorable helmets.
+            - list [ref=f9e707]:
+              - listitem [ref=f9e708]:
+                - generic [ref=f9e712]:
+                  - heading "Season" [level=3] [ref=f9e713]
+                  - generic [ref=f9e714]: "2025"
+              - listitem [ref=f9e716]:
+                - generic [ref=f9e720]:
+                  - heading "Discoball" [level=3] [ref=f9e721]
+                  - generic [ref=f9e722]: "2025"
+              - listitem [ref=f9e724]:
+                - generic [ref=f9e728]:
+                  - heading "Dark Glitter" [level=3] [ref=f9e729]
+                  - generic [ref=f9e730]: "2025"
+              - listitem [ref=f9e732]:
+                - generic [ref=f9e736]:
+                  - heading "Season" [level=3] [ref=f9e737]
+                  - generic [ref=f9e738]: "2024"
+              - listitem [ref=f9e740]:
+                - generic [ref=f9e744]:
+                  - heading "Porcelain" [level=3] [ref=f9e745]
+                  - generic [ref=f9e746]: "2024"
+              - listitem [ref=f9e748]:
+                - generic [ref=f9e752]:
+                  - heading "Japan" [level=3] [ref=f9e753]
+                  - generic [ref=f9e754]: "2024"
+              - listitem [ref=f9e756]:
+                - generic [ref=f9e760]:
+                  - heading "GIF" [level=3] [ref=f9e761]
+                  - generic [ref=f9e762]: "2024"
+              - listitem [ref=f9e764]:
+                - generic [ref=f9e768]:
+                  - heading "Dark Mode" [level=3] [ref=f9e769]
+                  - generic [ref=f9e770]: "2024"
+              - listitem [ref=f9e772]:
+                - generic [ref=f9e776]:
+                  - heading "Race" [level=3] [ref=f9e777]
+                  - generic [ref=f9e778]: "2023"
+              - listitem [ref=f9e780]:
+                - generic [ref=f9e784]:
+                  - heading "Las Vegas" [level=3] [ref=f9e785]
+                  - generic [ref=f9e786]: "2023"
+              - listitem [ref=f9e788]:
+                - generic [ref=f9e792]:
+                  - heading "Chrome" [level=3] [ref=f9e793]
+                  - generic [ref=f9e794]: "2023"
+              - listitem [ref=f9e796]:
+                - generic [ref=f9e800]:
+                  - heading "Beachball" [level=3] [ref=f9e801]
+                  - generic [ref=f9e802]: "2023"
+              - listitem [ref=f9e804]:
+                - generic [ref=f9e808]:
+                  - heading "Basketball" [level=3] [ref=f9e809]
+                  - generic [ref=f9e810]: "2022"
+              - listitem [ref=f9e812]:
+                - generic [ref=f9e816]:
+                  - heading "Season" [level=3] [ref=f9e817]
+                  - generic [ref=f9e818]: "2021"
+              - listitem [ref=f9e820]:
+                - generic [ref=f9e824]:
+                  - heading "Silverstone" [level=3] [ref=f9e825]
+                  - generic [ref=f9e826]: "2020"
+              - listitem [ref=f9e828]:
+                - generic [ref=f9e832]:
+                  - heading "Season" [level=3] [ref=f9e833]
+                  - generic [ref=f9e834]: "2019"
+          - generic [ref=f9e840]:
+            - heading "what’s up On Socials" [level=2] [ref=f9e844]:
+              - generic [ref=f9e845]: what’s up
+              - generic [ref=f9e846]: On Socials
+            - img "Lando lifting Abu Dhabi trophy" [ref=f9e862]
+            - generic [ref=f9e863]: Follow Lando on social media
+            - generic [ref=f9e865]:
+              - link "tiktok" [ref=f9e866] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@landonorris
+              - link "instagram" [ref=f9e869] [cursor=pointer]:
+                - /url: https://www.instagram.com/lando
+              - link "Youtube" [ref=f9e872] [cursor=pointer]:
+                - /url: https://www.youtube.com/@LandoNorris
+              - link "Twitch" [ref=f9e875] [cursor=pointer]:
+                - /url: https://www.twitch.tv/landonorris
+          - generic [ref=f9e880]:
+            - generic [ref=f9e884]: Explore the exclusive collection of 1:2 and 1:5 scale replicas
+            - link "buy minis" [ref=f9e886] [cursor=pointer]:
+              - /url: https://store.landonorris.com/
+        - generic [ref=f9e896]:
+          - generic [ref=f9e898]:
+            - generic [ref=f9e899]:
+              - generic [ref=f9e900]:
+                - generic [ref=f9e901]: pages
+                - generic [ref=f9e903]:
+                  - link "Home" [ref=f9e904] [cursor=pointer]:
+                    - /url: /
+                  - link "On Track" [ref=f9e907] [cursor=pointer]:
+                    - /url: /on-track
+                  - link "Off Track" [ref=f9e910] [cursor=pointer]:
+                    - /url: /off-track
+                  - link "Calendar" [ref=f9e913] [cursor=pointer]:
+                    - /url: /calendar
+                - link "Store" [ref=f9e916] [cursor=pointer]:
+                  - /url: https://store.landonorris.com/
+              - generic [ref=f9e919]:
+                - generic [ref=f9e920]: Follow On
+                - generic [ref=f9e922]:
+                  - link "Tiktok" [ref=f9e923] [cursor=pointer]:
+                    - /url: https://www.tiktok.com/@landonorris
+                  - link "Instagram" [ref=f9e926] [cursor=pointer]:
+                    - /url: https://www.instagram.com/lando
+                  - link "Youtube" [ref=f9e929] [cursor=pointer]:
+                    - /url: https://www.youtube.com/@LandoNorris
+                  - link "Twitch" [ref=f9e932] [cursor=pointer]:
+                    - /url: https://www.twitch.tv/landonorris
+                - link "Sign Up":
+                  - /url: "#"
+            - heading "Always bringing the fight." [level=2] [ref=f9e940]
+            - link "business enquiries" [ref=f9e942] [cursor=pointer]:
+              - /url: mailto:business@landonorris.com
+          - generic [ref=f9e1001]:
+            - generic [ref=f9e1002]: © 2026 Lando Norris. All rights reserved
+            - generic [ref=f9e1004]:
+              - link "Privacy Policy" [ref=f9e1005] [cursor=pointer]:
+                - /url: /legal/privacy-policy
+              - link "Terms" [ref=f9e1008] [cursor=pointer]:
+                - /url: /legal/terms-conditions

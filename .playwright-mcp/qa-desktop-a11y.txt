@@ -1,0 +1,13 @@
+uid=31_0 RootWebArea "Muhammad Varian Warrick Portfolio" url="http://127.0.0.1:9419/"
+  uid=32_0 ignored
+    uid=32_1 generic
+      uid=31_1 button "Enable accessibility" live="polite" relevant="additions text"
+      uid=31_2 generic live="polite" relevant="additions text"
+      uid=31_3 generic live="assertive" relevant="additions text"
+      uid=31_4 generic focusable focused
+        uid=32_2 ignored
+          uid=32_3 generic
+            uid=32_4 generic
+              uid=32_5 generic
+                uid=32_6 ignored
+        uid=32_7 generic

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1448" viewBox="0 0 1086 1448">
+  <title>Artist-authored approximate depth, not a facial scan</title>
+  <defs>
+    <radialGradient id="body"><stop stop-color="#727272"/><stop offset="1" stop-color="#303030"/></radialGradient>
+    <radialGradient id="head"><stop stop-color="#c6c6c6"/><stop offset=".58" stop-color="#b0b0b0"/><stop offset="1" stop-color="#555"/></radialGradient>
+    <radialGradient id="nose"><stop stop-color="#ededed"/><stop offset=".42" stop-color="#dadada"/><stop offset="1" stop-color="#b4b4b4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cheek"><stop stop-color="#cacaca"/><stop offset="1" stop-color="#b0b0b0" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1086" height="1448" fill="#000"/>
+  <g filter="url(#soft)">
+    <path d="M0 1448V1080Q45 1010 230 959L398 870H675L856 960Q1030 1000 1086 1080V1448Z" fill="url(#body)"/>
+    <ellipse cx="542" cy="900" rx="139" ry="150" fill="#858585"/>
+    <ellipse cx="543" cy="616" rx="242" ry="296" fill="url(#head)"/>
+    <ellipse cx="543" cy="365" rx="242" ry="132" fill="#777"/>
+    <ellipse cx="540" cy="490" rx="172" ry="112" fill="url(#cheek)"/>
+    <ellipse cx="442" cy="655" rx="91" ry="97" fill="url(#cheek)"/>
+    <ellipse cx="645" cy="655" rx="91" ry="97" fill="url(#cheek)"/>
+    <ellipse cx="544" cy="633" rx="65" ry="119" fill="url(#nose)"/>
+    <ellipse cx="544" cy="765" rx="118" ry="66" fill="url(#cheek)"/>
+    <ellipse cx="544" cy="845" rx="97" ry="55" fill="url(#cheek)"/>
+  </g>
+</svg>

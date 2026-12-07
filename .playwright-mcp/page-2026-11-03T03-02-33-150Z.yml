@@ -1,0 +1,37 @@
+- generic [ref=e5] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button "CV" [active] [ref=e139]
+              - button [ref=e140]:
+                - text: Tutup menu
+                - generic: Tutup menu
+              - group:
+                - generic [ref=e142]: NAVIGASI
+                - button "Beranda 01 Beranda" [ref=e143]
+                - button "Proyek 02 Proyek" [ref=e144]
+                - button "Tentang 03 Tentang" [ref=e145]
+                - button "Keahlian 04 Keahlian" [ref=e146]
+                - button "Karier 05 Karier" [ref=e147]
+                - button "Kontak 06 Kontak" [ref=e148]
+                - button "Panel Admin" [ref=e149]
+                - button "Kirim pesan" [ref=e150]
+                - button "Buka CV" [ref=e151]
+                - generic [ref=e152]: FILTER & PENGATURAN
+                - textbox "Judul, ringkasan, atau tag" [ref=e154]
+                - group "Tampilkan toga Kunci portrait toga hasil edit." [ref=e155]:
+                  - switch [ref=e156]
+                - switch "Gerak portrait Nonaktif karena reduced motion" [disabled] [ref=e157]
+                - switch "Efek liquid Liquid aktif" [disabled] [ref=e158]
+                - button "Saring proyek All" [ref=e159]
+                - generic [ref=e160]: BAHASA
+                - button "Bahasa Indonesia" [ref=e161]
+                - button "English" [ref=e162]
+                - generic [ref=e163]: TEMA
+                - button "System" [ref=e164]
+                - button "Light" [ref=e165]
+                - button "Dark" [ref=e166]
+                - generic [ref=e167]: Konten dimuat dari Firestore.

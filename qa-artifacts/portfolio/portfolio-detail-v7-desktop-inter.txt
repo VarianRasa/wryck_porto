@@ -1,0 +1,59 @@
+- generic [active] [ref=f20e1] [box=0,0,375,1219]:
+  - link "Lewati ke konten" [ref=f20e2] [cursor=pointer] [box=-9999,0,110,20]:
+    - /url: "#main"
+  - generic [ref=f20e3] [box=0,0,375,1219]:
+    - banner [ref=f20e4] [box=24,32,327,72]:
+      - generic [ref=f20e5] [box=24,32,186,64]:
+        - generic [ref=f20e6] [box=24,32,186,20]: Muhammad Varian Warrick
+        - generic [ref=f20e7] [box=24,56,186,40]: UI/UX & Product Designer · Jakarta Selatan
+      - group "Tema warna" [ref=f20e8] [box=220,32,131,44]:
+        - button "Light" [pressed] [ref=f20e9] [cursor=pointer] [box=224,36,41,36]
+        - button "Dark" [ref=f20e10] [cursor=pointer] [box=267,36,39,36]
+        - button "Auto" [ref=f20e11] [cursor=pointer] [box=308,36,39,36]
+    - main [ref=f20e112] [box=24,104,327,1075]:
+      - generic [ref=f20e113] [box=24,104,327,1075]:
+        - complementary [ref=f20e114] [box=48,136,279,139]:
+          - navigation [ref=f20e115] [box=48,138,279,20]:
+            - link "← Index" [ref=f20e116] [cursor=pointer] [box=48,139,53,17]:
+              - /url: "#/"
+          - generic [ref=f20e117] [box=48,184,279,91]:
+            - paragraph [ref=f20e118] [box=48,208,279,18]: On this page
+            - navigation "Table of contents" [ref=f20e119] [box=48,234,279,41]:
+              - link "Product direction" [ref=f20e120] [cursor=pointer] [box=48,234,96,18]:
+                - /url: "#article-section-0"
+              - link "Design & implementation" [ref=f20e121] [cursor=pointer] [box=158,234,139,18]:
+                - /url: "#article-section-1"
+              - link "Focus areas" [ref=f20e122] [cursor=pointer] [box=48,257,68,18]:
+                - /url: "#article-section-2"
+        - article [ref=f20e123] [box=48,303,279,836]:
+          - heading "Var · Calendar-Based Productivity App" [level=1] [ref=f20e124] [box=48,303,279,20]
+          - generic [ref=f20e125] [box=48,327,279,20]: Personal project · May 2026–present
+          - paragraph [ref=f20e126] [box=48,367,279,80]: A calendar-first productivity app that brings daily planning, tasks, kanban, and mind-map workspaces into one connected flow.
+          - generic [ref=f20e127] [box=48,477,279,390]:
+            - generic [ref=f20e128] [box=48,477,279,110]:
+              - heading "Product direction" [level=2] [ref=f20e129] [box=48,477,279,20]
+              - paragraph [ref=f20e130] [box=48,507,279,80]: Defined the calendar-first product concept, user flows, and interactions for daily planning, tasks, kanban, and mind-map workspaces.
+            - generic [ref=f20e131] [box=48,617,279,110]:
+              - heading "Design & implementation" [level=2] [ref=f20e132] [box=48,617,279,20]
+              - paragraph [ref=f20e133] [box=48,647,279,80]: Directed AI-assisted implementation and reviewed iterative builds; documented a public beta for web, Windows, and Android.
+            - generic [ref=f20e134] [box=48,757,279,110]:
+              - heading "Focus areas" [level=2] [ref=f20e135] [box=48,757,279,20]
+              - paragraph [ref=f20e136] [box=48,787,279,80]: Month, week, and agenda views; daily mind maps; tasks, plans, habits, goals, and cross-day links; local-first storage with optional sync.
+          - generic [ref=f20e137] [box=48,893,279,54]:
+            - generic [ref=f20e138] [box=48,893,43,23]: "#Flutter"
+            - generic [ref=f20e139] [box=105,893,31,23]: "#Dart"
+            - generic [ref=f20e140] [box=150,893,58,23]: "#Riverpod"
+            - generic [ref=f20e141] [box=222,893,57,23]: "#Sembast"
+            - generic [ref=f20e142] [box=48,924,65,23]: "#Local-first"
+            - generic [ref=f20e143] [box=127,924,60,23]: "#Mindmap"
+          - generic [ref=f20e144] [box=48,971,279,91]:
+            - link "Live web app var-lifeos.web.app ↗" [ref=f20e145] [cursor=pointer] [box=48,972,279,45]:
+              - /url: https://var-lifeos.web.app/app/
+              - generic [ref=f20e146] [box=48,984,87,20]: Live web app
+              - generic [ref=f20e147] [box=210,984,117,20]: var-lifeos.web.app ↗
+            - link "GitHub repository github.com ↗" [ref=f20e148] [cursor=pointer] [box=48,1017,279,45]:
+              - /url: https://github.com/VarianRasa/var-lifeos
+              - generic [ref=f20e149] [box=48,1029,115,20]: GitHub repository
+              - generic [ref=f20e150] [box=252,1029,75,20]: github.com ↗
+          - link "← Kembali ke indeks" [ref=f20e152] [cursor=pointer] [box=48,1120,135,17]:
+            - /url: "#/"

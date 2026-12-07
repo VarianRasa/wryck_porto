@@ -61,14 +61,21 @@ class PortfolioController extends ChangeNotifier {
       orElse: () => content.projectFilters.first,
     );
     final allowedSlugs = selectedFilter.projectSlugs.toSet();
+    final normalizedFilterLabel = selectedFilter.label.trim().toLowerCase();
     final normalizedQuery = query.trim().toLowerCase();
 
     return _entries.where((entry) {
       if (entry.kind != PortfolioEntryKind.project) {
         return false;
       }
-      if (selectedFilter.id != 'all' && !allowedSlugs.contains(entry.slug)) {
-        return false;
+      if (selectedFilter.id != 'all') {
+        final matchesSlug = allowedSlugs.contains(entry.slug);
+        final matchesCategory = entry.categories.any(
+          (category) => category.trim().toLowerCase() == normalizedFilterLabel,
+        );
+        if (!matchesSlug && !matchesCategory) {
+          return false;
+        }
       }
       if (normalizedQuery.isEmpty) {
         return true;
@@ -77,6 +84,8 @@ class PortfolioController extends ChangeNotifier {
       final searchable = [
         entry.title,
         entry.titleEn,
+        entry.subtitle,
+        entry.subtitleEn,
         entry.summary,
         entry.summaryEn,
         ...entry.tags,
@@ -385,9 +394,73 @@ class PortfolioController extends ChangeNotifier {
 
   List<PortfolioEntry> _mergeEntries(List<PortfolioEntry> remoteEntries) {
     final remoteBySlug = {for (final entry in remoteEntries) entry.slug: entry};
-    return _entries
-        .map((entry) => remoteBySlug[entry.slug] ?? entry)
-        .toList(growable: false);
+    final localSlugs = _entries.map((entry) => entry.slug).toSet();
+    final mergedLocal = _entries.map((local) {
+      final remote = remoteBySlug[local.slug];
+      if (remote == null) return local;
+      final isStaleLegacySeed =
+          (local.slug == 'profile' &&
+              (remote.summary.contains('rekayasa data') ||
+                  remote.summary.contains('sains data') ||
+                  (remote.summaryEn ?? '').contains('data science') ||
+                  (remote.subtitleEn ?? '') ==
+                      'Fresh Graduate in Information Systems')) ||
+          (local.slug == 'skills' && remote.summary.contains('PHP')) ||
+          (local.slug == 'interests' &&
+              remote.summary.contains('Data Scientist')) ||
+          (local.slug == 'tools' &&
+              remote.summary.startsWith('VS Code, Figma, Microsoft Office')) ||
+          (local.slug == 'languages' &&
+              (remote.summary.contains('Basic') ||
+                  (remote.summaryEn ?? '').contains('Basic')));
+      var merged = isStaleLegacySeed ? local : remote;
+      if ((merged.previewAssetPath == null ||
+              merged.previewAssetPath!.isEmpty) &&
+          local.previewAssetPath != null &&
+          local.previewAssetPath!.isNotEmpty) {
+        merged = merged.copyWith(previewAssetPath: local.previewAssetPath);
+      }
+      if (merged.mediaItems.isEmpty && local.mediaItems.isNotEmpty) {
+        merged = merged.copyWith(mediaItems: local.mediaItems);
+      } else if (local.slug == 'smart-employee-jsc-redesign' &&
+          !merged.mediaItems.any(
+            (item) => item.url.contains('smartemployee-app-59c4f.web.app'),
+          )) {
+        merged = merged.copyWith(
+          mediaItems: [
+            local.mediaItems.first,
+            ...merged.mediaItems,
+          ],
+        );
+      } else if (local.mediaItems.isNotEmpty &&
+          _needsProjectMediaSync(local.slug, merged.mediaItems)) {
+        merged = merged.copyWith(mediaItems: local.mediaItems);
+      }
+      if (remote.mediaItems.isNotEmpty && merged.mediaItems.isEmpty) {
+        merged = merged.copyWith(mediaItems: remote.mediaItems);
+      }
+      return merged;
+    }).toList();
+    final remoteOnly = remoteEntries
+        .where((entry) => !localSlugs.contains(entry.slug))
+        .toList();
+    return List<PortfolioEntry>.unmodifiable([...mergedLocal, ...remoteOnly]);
+  }
+
+  bool _needsProjectMediaSync(
+    String slug,
+    List<PortfolioMediaItem> remoteItems,
+  ) {
+    final urls = remoteItems.map((item) => item.url).toSet();
+    return switch (slug) {
+      'wryck-porto' => urls.contains('https://wryck-porto.web.app/'),
+      'varian-canvas' => !urls.contains('https://varian.web.app/'),
+      'var-lifeos' => !urls.contains('https://var-lifeos.web.app/'),
+      'focusbro' =>
+        !urls.contains('https://focusbro-workspace.web.app/') ||
+        !urls.contains('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
+      _ => false,
+    };
   }
 
   List<ContactAction> _mergeContactActions(List<ContactAction> remoteActions) {

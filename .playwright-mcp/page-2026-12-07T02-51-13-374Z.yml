@@ -1,0 +1,1390 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - link "Skip to content" [ref=f19e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f19e9]:
+      - heading "Navigation Menu" [level=2] [ref=f19e10]
+      - generic [ref=f19e11]:
+        - link "Homepage" [ref=f19e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f19e17]:
+          - navigation "Global" [ref=f19e18]:
+            - list [ref=f19e19]:
+              - listitem [ref=f19e20]:
+                - button "Products" [ref=f19e22] [cursor=pointer]
+              - listitem [ref=f19e25]:
+                - button "Developers" [ref=f19e27] [cursor=pointer]
+              - listitem [ref=f19e30]:
+                - button "Businesses" [ref=f19e32] [cursor=pointer]
+              - listitem [ref=f19e35]:
+                - button "Resources" [ref=f19e37] [cursor=pointer]
+              - listitem [ref=f19e40]:
+                - link "Pricing" [ref=f19e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f19e42]:
+            - button "Search or jump to, type / to search" [ref=f19e44] [cursor=pointer]:
+              - generic [ref=f19e47]:
+                - generic [ref=f19e48]: Search
+                - generic [aria-hidden] [ref=f19e49]: /
+            - generic [ref=f19e50]:
+              - link "Sign in" [ref=f19e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%2Fvarian
+              - link "Sign up" [ref=f19e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=VarianRasa%2Fvarian
+              - button "Appearance settings" [ref=f19e58] [cursor=pointer]
+  - main [ref=f19e65]:
+    - generic "Global navigation menu" [ref=f19e68]:
+      - navigation "Breadcrumbs" [ref=f19e71]:
+        - list [ref=f19e72]:
+          - listitem [ref=f19e73]:
+            - link "VarianRasa" [ref=f19e74] [cursor=pointer]:
+              - /url: /VarianRasa
+          - listitem [ref=f19e76]:
+            - link "varian" [ref=f19e77] [cursor=pointer]:
+              - /url: /VarianRasa/varian
+      - heading "Repository navigation" [level=2] [ref=f19e80]
+      - navigation "Repository" [ref=f19e81]:
+        - list [ref=f19e82]:
+          - listitem [ref=f19e83]:
+            - link "Code" [ref=f19e84] [cursor=pointer]:
+              - /url: /VarianRasa/varian
+          - listitem [ref=f19e89]:
+            - link "Issues" [ref=f19e90] [cursor=pointer]:
+              - /url: /VarianRasa/varian/issues
+          - listitem [ref=f19e96]:
+            - link "Pull requests (14)" [ref=f19e97] [cursor=pointer]:
+              - /url: /VarianRasa/varian/pulls
+              - generic [ref=f19e101]: Pull requests
+              - generic [ref=f19e102]:
+                - generic [aria-hidden] [ref=f19e103]: "14"
+                - generic [ref=f19e104]: (14)
+          - listitem [ref=f19e105]:
+            - link "Actions" [ref=f19e106] [cursor=pointer]:
+              - /url: /VarianRasa/varian/actions
+          - listitem [ref=f19e111]:
+            - link "Projects" [ref=f19e112] [cursor=pointer]:
+              - /url: /VarianRasa/varian/projects
+          - listitem [ref=f19e117]:
+            - link "Security and quality" [ref=f19e118] [cursor=pointer]:
+              - /url: /VarianRasa/varian/security
+          - listitem [ref=f19e123]:
+            - link "Insights" [ref=f19e124] [cursor=pointer]:
+              - /url: /VarianRasa/varian/pulse
+    - generic [ref=f19e141]:
+      - generic [ref=f19e145]:
+        - generic [ref=f19e148]:
+          - img "VarianRasa" [ref=f19e149]
+          - generic "varian" [ref=f19e150]:
+            - strong [ref=f19e151]:
+              - link "varian" [ref=f19e152] [cursor=pointer]:
+                - /url: /VarianRasa/varian
+          - generic [ref=f19e153]: Public
+        - list [ref=f19e155]:
+          - listitem [ref=f19e156]:
+            - link "You must be signed in to change notification settings" [ref=f19e157] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian
+              - generic [ref=f19e158]: Notifications
+          - listitem [ref=f19e160]:
+            - link "You must be signed in to fork a repository" [ref=f19e161] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian
+              - generic [ref=f19e163]:
+                - text: Fork
+                - generic [aria-hidden] [ref=f19e164]: "0"
+                - generic [ref=f19e165]: (0)
+          - listitem [ref=f19e166]:
+            - link "Star (1)" [ref=f19e167] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian
+              - generic [ref=f19e169]:
+                - text: Star
+                - generic [aria-hidden] [ref=f19e170]: "1"
+                - generic [ref=f19e171]: (1)
+      - generic [ref=f19e172]:
+        - generic [ref=f19e175]:
+          - generic [ref=f19e176]:
+            - generic [ref=f19e177]:
+              - button "main branch" [ref=f19e179] [cursor=pointer]:
+                - generic [ref=f19e180]: main
+              - generic [ref=f19e184]:
+                - link "Branches" [ref=f19e185] [cursor=pointer]:
+                  - /url: /VarianRasa/varian/branches
+                - link "Tags" [ref=f19e188] [cursor=pointer]:
+                  - /url: /VarianRasa/varian/tags
+            - generic [ref=f19e191]:
+              - combobox "Go to file" [ref=f19e199]
+              - button "Code" [ref=f19e200] [cursor=pointer]
+          - generic [ref=f19e203]:
+            - generic [ref=f19e204]:
+              - generic [ref=f19e206]:
+                - heading "Latest commit" [level=2] [ref=f19e207]
+                - generic [ref=f19e210]:
+                  - heading "History" [level=2] [ref=f19e211]
+                  - link "10 Commits" [ref=f19e212] [cursor=pointer]:
+                    - /url: /VarianRasa/varian/commits/main/
+              - heading "Folders and files" [level=2] [ref=f19e215]
+              - table "Folders and files" [ref=f19e217]:
+                - rowgroup:
+                  - row "Name Last commit message Last commit date":
+                    - columnheader "Name"
+                    - columnheader "Last commit message"
+                    - columnheader "Last commit date"
+                - rowgroup [ref=f19e218]:
+                  - row [ref=f19e219]:
+                    - cell [ref=f19e220]:
+                      - link ".github, (Directory)" [ref=f19e227] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/.github
+                        - text: .github
+                    - cell [ref=f19e228]
+                    - cell [ref=f19e230]
+                  - row [ref=f19e233]:
+                    - cell [ref=f19e234]:
+                      - link "android, (Directory)" [ref=f19e241] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/android
+                        - text: android
+                    - cell [ref=f19e242]
+                    - cell [ref=f19e244]
+                  - row [ref=f19e247]:
+                    - cell [ref=f19e248]:
+                      - link "assets, (Directory)" [ref=f19e255] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/assets
+                        - text: assets
+                    - cell [ref=f19e256]
+                    - cell [ref=f19e258]
+                  - row [ref=f19e261]:
+                    - cell [ref=f19e262]:
+                      - link "docs, (Directory)" [ref=f19e269] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/docs
+                        - text: docs
+                    - cell [ref=f19e270]
+                    - cell [ref=f19e272]
+                  - row [ref=f19e275]:
+                    - cell [ref=f19e276]:
+                      - link "ios, (Directory)" [ref=f19e283] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/ios
+                        - text: ios
+                    - cell [ref=f19e284]
+                    - cell [ref=f19e286]
+                  - row [ref=f19e289]:
+                    - cell [ref=f19e290]:
+                      - link "lib, (Directory)" [ref=f19e297] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/lib
+                        - text: lib
+                    - cell [ref=f19e298]
+                    - cell [ref=f19e300]
+                  - row [ref=f19e303]:
+                    - cell [ref=f19e304]:
+                      - link "linux, (Directory)" [ref=f19e311] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/linux
+                        - text: linux
+                    - cell [ref=f19e312]
+                    - cell [ref=f19e314]
+                  - row [ref=f19e317]:
+                    - cell [ref=f19e318]:
+                      - link "macos, (Directory)" [ref=f19e325] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/macos
+                        - text: macos
+                    - cell [ref=f19e326]
+                    - cell [ref=f19e328]
+                  - row [ref=f19e331]:
+                    - cell [ref=f19e332]:
+                      - link "scripts, (Directory)" [ref=f19e339] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/scripts
+                        - text: scripts
+                    - cell [ref=f19e340]
+                    - cell [ref=f19e342]
+                  - row [ref=f19e345]:
+                    - cell [ref=f19e346]:
+                      - link "supabase, (Directory)" [ref=f19e353] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/supabase
+                        - text: supabase
+                    - cell [ref=f19e354]
+                    - cell [ref=f19e356]
+                  - row [ref=f19e359]:
+                    - cell [ref=f19e360]:
+                      - link "tasks, (Directory)" [ref=f19e367] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/tasks
+                        - text: tasks
+                    - cell [ref=f19e368]
+                    - cell [ref=f19e370]
+                  - row [ref=f19e373]:
+                    - cell [ref=f19e374]:
+                      - link "test, (Directory)" [ref=f19e381] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/test
+                        - text: test
+                    - cell [ref=f19e382]
+                    - cell [ref=f19e384]
+                  - row [ref=f19e387]:
+                    - cell [ref=f19e388]:
+                      - link "tool, (Directory)" [ref=f19e395] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/tool
+                        - text: tool
+                    - cell [ref=f19e396]
+                    - cell [ref=f19e398]
+                  - row [ref=f19e401]:
+                    - cell [ref=f19e402]:
+                      - link "web, (Directory)" [ref=f19e409] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/web
+                        - text: web
+                    - cell [ref=f19e410]
+                    - cell [ref=f19e412]
+                  - row [ref=f19e415]:
+                    - cell [ref=f19e416]:
+                      - link "windows, (Directory)" [ref=f19e423] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/tree/main/windows
+                        - text: windows
+                    - cell [ref=f19e424]
+                    - cell [ref=f19e426]
+                  - row [ref=f19e429]:
+                    - cell [ref=f19e430]:
+                      - link ".dockerignore, (File)" [ref=f19e437] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.dockerignore
+                        - text: .dockerignore
+                    - cell [ref=f19e438]
+                    - cell [ref=f19e440]
+                  - row [ref=f19e443]:
+                    - cell [ref=f19e444]:
+                      - link ".env.cloudflare.example, (File)" [ref=f19e451] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.env.cloudflare.example
+                        - text: .env.cloudflare.example
+                    - cell [ref=f19e452]
+                    - cell [ref=f19e454]
+                  - row [ref=f19e457]:
+                    - cell [ref=f19e458]:
+                      - link ".gitattributes, (File)" [ref=f19e465] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.gitattributes
+                        - text: .gitattributes
+                    - cell [ref=f19e466]
+                    - cell [ref=f19e468]
+                  - row [ref=f19e471]:
+                    - cell [ref=f19e472]:
+                      - link ".gitignore, (File)" [ref=f19e479] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.gitignore
+                        - text: .gitignore
+                    - cell [ref=f19e480]
+                    - cell [ref=f19e482]
+                  - row [ref=f19e485]:
+                    - cell [ref=f19e486]:
+                      - link ".gitleaksignore, (File)" [ref=f19e493] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.gitleaksignore
+                        - text: .gitleaksignore
+                    - cell [ref=f19e494]
+                    - cell [ref=f19e496]
+                  - row [ref=f19e499]:
+                    - cell [ref=f19e500]:
+                      - link ".metadata, (File)" [ref=f19e507] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.metadata
+                        - text: .metadata
+                    - cell [ref=f19e508]
+                    - cell [ref=f19e510]
+                  - row [ref=f19e513]:
+                    - cell [ref=f19e514]:
+                      - link ".pre-commit-config.yaml, (File)" [ref=f19e521] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/.pre-commit-config.yaml
+                        - text: .pre-commit-config.yaml
+                    - cell [ref=f19e522]
+                    - cell [ref=f19e524]
+                  - row [ref=f19e527]:
+                    - cell [ref=f19e528]:
+                      - link "AGENTS.md, (File)" [ref=f19e535] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/AGENTS.md
+                        - text: AGENTS.md
+                    - cell [ref=f19e536]
+                    - cell [ref=f19e538]
+                  - row [ref=f19e541]:
+                    - cell [ref=f19e542]:
+                      - link "LICENSE, (File)" [ref=f19e549] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/LICENSE
+                        - text: LICENSE
+                    - cell [ref=f19e550]
+                    - cell [ref=f19e552]
+                  - row [ref=f19e555]:
+                    - cell [ref=f19e556]:
+                      - link "MVP.md, (File)" [ref=f19e563] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/MVP.md
+                        - text: MVP.md
+                    - cell [ref=f19e564]
+                    - cell [ref=f19e566]
+                  - row [ref=f19e569]:
+                    - cell [ref=f19e570]:
+                      - link "PRD.md, (File)" [ref=f19e577] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/PRD.md
+                        - text: PRD.md
+                    - cell [ref=f19e578]
+                    - cell [ref=f19e580]
+                  - row [ref=f19e583]:
+                    - cell [ref=f19e584]:
+                      - link "README.md, (File)" [ref=f19e591] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/README.md
+                        - text: README.md
+                    - cell [ref=f19e592]
+                    - cell [ref=f19e594]
+                  - row [ref=f19e597]:
+                    - cell [ref=f19e598]:
+                      - link "analysis_options.yaml, (File)" [ref=f19e605] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/analysis_options.yaml
+                        - text: analysis_options.yaml
+                    - cell [ref=f19e606]
+                    - cell [ref=f19e608]
+                  - row [ref=f19e611]:
+                    - cell [ref=f19e612]:
+                      - link "deno.lock, (File)" [ref=f19e619] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/deno.lock
+                        - text: deno.lock
+                    - cell [ref=f19e620]
+                    - cell [ref=f19e622]
+                  - row [ref=f19e625]:
+                    - cell [ref=f19e626]:
+                      - link "pubspec.lock, (File)" [ref=f19e633] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/pubspec.lock
+                        - text: pubspec.lock
+                    - cell [ref=f19e634]
+                    - cell [ref=f19e636]
+                  - row [ref=f19e639]:
+                    - cell [ref=f19e640]:
+                      - link "pubspec.yaml, (File)" [ref=f19e647] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/pubspec.yaml
+                        - text: pubspec.yaml
+                    - cell [ref=f19e648]
+                    - cell [ref=f19e650]
+                  - row [ref=f19e653]:
+                    - cell [ref=f19e654]:
+                      - link "ruff.toml, (File)" [ref=f19e661] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/ruff.toml
+                        - text: ruff.toml
+                    - cell [ref=f19e662]
+                    - cell [ref=f19e664]
+                  - row [ref=f19e667]:
+                    - cell [ref=f19e668]:
+                      - link "web_dev_config.yaml, (File)" [ref=f19e675] [cursor=pointer]:
+                        - /url: /VarianRasa/varian/blob/main/web_dev_config.yaml
+                        - text: web_dev_config.yaml
+                    - cell [ref=f19e676]
+                    - cell [ref=f19e678]
+            - generic [ref=f19e682]:
+              - generic [ref=f19e683]:
+                - heading "Repository files navigation" [level=2] [ref=f19e684]
+                - navigation "Repository files" [ref=f19e685]:
+                  - list [ref=f19e686]:
+                    - listitem [ref=f19e687]:
+                      - link "README" [ref=f19e688] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f19e693]:
+                      - link "MIT license" [ref=f19e694] [cursor=pointer]:
+                        - /url: "#"
+                - button "Outline" [ref=f19e699] [cursor=pointer]
+              - article [ref=f19e703]:
+                - generic [ref=f19e704]:
+                  - heading "varian" [level=1] [ref=f19e705]
+                  - 'link "Permalink: varian" [ref=f19e706] [cursor=pointer]':
+                    - /url: "#varian"
+                - paragraph [ref=f19e709]: A Flutter canvas application.
+                - generic [ref=f19e710]:
+                  - heading "Local development and QA" [level=2] [ref=f19e711]
+                  - 'link "Permalink: Local development and QA" [ref=f19e712] [cursor=pointer]':
+                    - /url: "#local-development-and-qa"
+                - paragraph [ref=f19e715]:
+                  - text: Read
+                  - link [ref=f19e716] [cursor=pointer]:
+                    - /url: /VarianRasa/varian/blob/main/AGENTS.md
+                    - code [ref=f19e717]: AGENTS.md
+                  - text: "for the project map, development conventions, safety boundaries, and focused validation commands. From a fresh checkout with Flutter installed, install dependencies and launch the interactive Web app:"
+                - generic [ref=f19e718]:
+                  - generic [ref=f19e719]: .\tool\run_flutter_web.ps1
+                  - button "Copy code to clipboard" [ref=f19e721] [cursor=pointer]
+                - paragraph [ref=f19e725]: "The script installs dependencies and launches the Web app in Chrome. This uses the app's existing Supabase Auth flow and checked-in public client configuration. Sign in with a dedicated test account on a disposable Supabase project for authenticated cloud workflows; do not use production accounts or credentials in automated tests. The Flutter widget and service tests use local fakes/mocked HTTP clients and do not require a Supabase login. Run the app boot and interactive auth-screen smoke tests with:"
+                - generic [ref=f19e726]:
+                  - generic [ref=f19e727]: flutter test --no-pub test/widget_test.dart test/features/auth/auth_screen_test.dart
+                  - button "Copy code to clipboard" [ref=f19e729] [cursor=pointer]
+                - paragraph [ref=f19e733]: The auth-screen tests use an overridden null Supabase client and exercise a built-in template selection; they do not bypass authentication or make a remote login request.
+                - paragraph [ref=f19e734]:
+                  - text: The AI 3D worker has an isolated end-to-end API smoke test. It exercises the health/job/artifact flow with an in-process ASGI client, temporary files, and the deterministic
+                  - code [ref=f19e735]: demo
+                  - text: "provider, without Supabase, external AI services, or credentials:"
+                - generic [ref=f19e736]:
+                  - generic [ref=f19e737]: python -m pip install -r tool/ai_3d_worker/requirements.txt python -m unittest tool.ai_3d_worker.test_worker.WorkerTest.test_job_lifecycle_returns_a_bounded_artifact
+                  - button "Copy code to clipboard" [ref=f19e739] [cursor=pointer]
+                - paragraph [ref=f19e743]:
+                  - text: CI runs Dart formatting,
+                  - code [ref=f19e744]: flutter analyze
+                  - text: ", the Flutter suite with coverage output, the worker suite, and Gitleaks secret scanning."
+                  - code [ref=f19e745]: flutter test --list-tests
+                  - text: is unsupported by the Flutter CLI used here; use actual test commands instead.
+                - generic [ref=f19e746]:
+                  - heading "Interface appearance" [level=2] [ref=f19e747]
+                  - 'link "Permalink: Interface appearance" [ref=f19e748] [cursor=pointer]':
+                    - /url: "#interface-appearance"
+                - paragraph [ref=f19e751]: Application chrome uses the shared Material 3 tokens and responsive UI primitives. Canvas, chart, media, and 3D authored content keeps its own colors, separate from the surrounding interface.
+                - paragraph [ref=f19e752]:
+                  - text: The shared chrome standard is an ongoing migration, not a claim that every feature surface has been audited. Feature dialogs and editor panels are being aligned with
+                  - code [ref=f19e753]: AppTokens
+                  - text: ","
+                  - code [ref=f19e754]: AppSpacing
+                  - text: ","
+                  - code [ref=f19e755]: AppResponsive
+                  - text: ", and"
+                  - code [ref=f19e756]: Ui*
+                  - text: primitives; authored canvas, drawing, media, chart, and model content retains its own visual language. Validation for the current migration slice is recorded in
+                  - code [ref=f19e757]: docs/creative-studio-migration-2026-09-14.md
+                  - text: .
+                - generic [ref=f19e758]:
+                  - heading "Capture Inbox" [level=2] [ref=f19e759]
+                  - 'link "Permalink: Capture Inbox" [ref=f19e760] [cursor=pointer]':
+                    - /url: "#capture-inbox"
+                - paragraph [ref=f19e763]:
+                  - text: Capture Inbox keeps text, links, images, audio, and files in local device storage.
+                  - strong [ref=f19e764]: Add to canvas
+                  - text: copies a capture into a selected active local project; collaboration rooms and read-only sessions are rejected. The Inbox item remains independent, so deleting or undoing the canvas node does not remove the capture, and purging a capture removes only its local Inbox record and file—not any copied canvas artifact or cloud data.
+                - generic [ref=f19e765]:
+                  - heading "GLB 3D model nodes" [level=2] [ref=f19e766]
+                  - 'link "Permalink: GLB 3D model nodes" [ref=f19e767] [cursor=pointer]':
+                    - /url: "#glb-3d-model-nodes"
+                - paragraph [ref=f19e770]:
+                  - text: The canvas accepts
+                  - code [ref=f19e771]: .glb
+                  - text: files only. Use
+                  - strong [ref=f19e772]: Media & Cards → 3D Model (GLB)
+                  - text: to upload a model, or drag one from the operating system file manager onto the canvas. Files are validated before import and limited to 100 MB. Imported bytes are stored locally first, while Supabase storage receives an optional copy when cloud sync is configured. Canvas JSON stores model metadata and durable artifact references, not large runtime byte buffers.
+                - paragraph [ref=f19e773]:
+                  - text: Model nodes show the real GLB preview as soon as they are visible. The selected node enables orbit, zoom, pan, auto-rotate, and animation controls; unselected nodes use a lighter one-shot renderer and remain selectable without moving the canvas node. Drag the selected model header to move the canvas node. Inside a selected viewer, left-drag orbits, middle-drag and wheel zoom, right-drag or
+                  - code [ref=f19e774]: Shift + drag
+                  - text: pans, and the compact control dock provides zoom, pan, four-way orbit, reset, and auto-rotate actions. The selection box follows the full GLB card, including its header and footer. If the renderer cannot initialize, including the current Linux
+                  - code [ref=f19e775]: three_js
+                  - text: /Angle compatibility limitation, the model remains as a usable fallback card with retry and metadata controls.
+                - paragraph [ref=f19e776]:
+                  - text: The model inspector also provides Sketchfab-style wireframe colors, single/double-sided rendering,
+                  - code [ref=f19e777]: 3D
+                  - text: ","
+                  - code [ref=f19e778]: 3D + 2D
+                  - text: ", and"
+                  - code [ref=f19e779]: 2D
+                  - text: UV views, final/no-post-processing render modes, material-channel previews, matcap/wireframe/vertex-normal geometry overlays, and a UV checker.
+                  - code [ref=f19e780]: finalRender
+                  - text: uses an app-owned studio light rig and ACES tone mapping to keep metallic and textured materials readable; it does not promise pixel-identical Sketchfab output because Sketchfab supplies its own HDR environment and post-processing. Render, material, geometry, wireframe, and UV display modes share one global selection, so choosing one automatically clears the others; viewport, background, sidedness, and auto-rotate remain independent.
+                  - code [ref=f19e781]: Transparent background
+                  - text: keeps the viewer RGBA and removes the card fill so the model can sit directly on the canvas; Windows uses the ANGLE D3D surface-producer path to keep the renderer and Flutter on a shared surface without incomplete FBO attachments, and preview/overlay colors follow the active light or dark canvas tokens. These display choices are persisted with the canvas node; texture-backed channels use the GLB's actual maps and scalar channels show an explicit fallback when the asset has no map. ANGLE previews disable texture mipmap generation and transmission passes when necessary to avoid unsupported framebuffer formats.
+                - generic [ref=f19e782]:
+                  - heading "AI Creative Engine on Web" [level=2] [ref=f19e783]
+                  - 'link "Permalink: AI Creative Engine on Web" [ref=f19e784] [cursor=pointer]':
+                    - /url: "#ai-creative-engine-on-web"
+                - paragraph [ref=f19e787]:
+                  - text: The Web build sends AI requests through the browser. Configure an HTTPS OpenAI-compatible endpoint or a same-origin
+                  - code [ref=f19e788]: /v1
+                  - text: proxy.
+                  - code [ref=f19e789]: Image Generation API Mode
+                  - text: controls text-to-image requests;
+                  - code [ref=f19e790]: Image Editing API Route
+                  - text: independently controls image-to-image and sketch/reference edits. Edit
+                  - code [ref=f19e791]: Auto
+                  - text: tries
+                  - code [ref=f19e792]: /images/edits
+                  - text: ","
+                  - code [ref=f19e793]: /responses
+                  - text: ", then"
+                  - code [ref=f19e794]: /chat/completions
+                  - text: ", and advances only after an explicit unsupported-route/model response. An HTTP 2xx response without an image ends the attempt to avoid duplicate billable requests. The edit route selector can pin one route. Configure"
+                  - code [ref=f19e795]: Image Model
+                  - text: independently from the chat model; the image model ID is passed through as entered, including custom provider model names. Model discovery is only a
+                  - code [ref=f19e796]: /models
+                  - text: name heuristic, not an image-capability check.
+                  - code [ref=f19e797]: Test AI API
+                  - text: checks connectivity, not image generation/edit capability. OpenAI-compatible protocol labels do not guarantee route/model support; confirm the provider's documented request and response contract. The server must support
+                  - code [ref=f19e798]: OPTIONS
+                  - text: and
+                  - code [ref=f19e799]: POST
+                  - text: "for:"
+                - list [ref=f19e800]:
+                  - listitem [ref=f19e801]:
+                    - code [ref=f19e802]: /v1/images/generations
+                  - listitem [ref=f19e803]:
+                    - code [ref=f19e804]: /v1/images/edits
+                    - text: (multipart image edits)
+                  - listitem [ref=f19e805]:
+                    - code [ref=f19e806]: /v1/responses
+                    - text: with the
+                    - code [ref=f19e807]: image_generation
+                    - text: tool (image edits and configured generation mode)
+                  - listitem [ref=f19e808]:
+                    - code [ref=f19e809]: /v1/chat/completions
+                    - text: (chat-backed image generation/editing and assistant text)
+                - paragraph [ref=f19e810]:
+                  - text: On Web, remote source images and URL-based generation results use the Supabase
+                  - code [ref=f19e811]: link-preview
+                  - text: asset proxy when Supabase is configured. Deploy that function and allow the app origin through
+                  - code [ref=f19e812]: ALLOWED_ORIGINS
+                  - text: ; without the proxy, the image host must permit browser CORS. Desktop downloads remote images directly after destination validation.
+                - paragraph [ref=f19e813]:
+                  - text: The AI panel uses one prompt composer. The plus menu selects image creation, image editing, sketch/reference-to-image, image-to-video, 3D, or canvas questions; it also supports image file attachments and the selected canvas image. Uploaded PNG/JPEG/WebP files are signature-checked, limited to 20 MB by default, kept in transient UI memory, and take precedence over a selected canvas image until removed. Choosing
+                  - strong [ref=f19e814]: Use selected canvas image
+                  - text: in the plus menu clears the upload; image-edit submissions without either source are blocked locally. Text-to-image and text-to-3D need no image source; video currently requires one.
+                - paragraph [ref=f19e815]:
+                  - text: Completed image, video, and 3D outputs are placed directly on the canvas using the selected
+                  - code [ref=f19e816]: OUTPUT SEMANTICS
+                  - text: mode (
+                  - code [ref=f19e817]: Insert as new node
+                  - text: or
+                  - code [ref=f19e818]: Replace selected source
+                  - text: ), with no insertion confirmation in the AI panel. If no compatible source is selected, or it disappears while generation is running,
+                  - code [ref=f19e819]: Replace
+                  - text: falls back to insertion. Read-only collaboration sessions cannot open the AI panel or apply canvas mutations. File attachments are transient and are not linked as canvas variants; canvas image inputs retain their source link and placement behavior.
+                - paragraph [ref=f19e820]:
+                  - text: Image-to-Image, Sketch-to-Image, Reference-to-Image, and composition edits send the selected source image with the prompt through the route chosen by
+                  - code [ref=f19e821]: Image Editing API Route
+                  - text: .
+                  - code [ref=f19e822]: Auto
+                  - text: tries
+                  - code [ref=f19e823]: /v1/images/edits
+                  - text: ","
+                  - code [ref=f19e824]: /v1/responses
+                  - text: with an image-generation edit tool, and
+                  - code [ref=f19e825]: /v1/chat/completions
+                  - text: ", but only retries after explicit route/model rejection. A successful text-only response or an unrecognized image response shape is reported as a failure and is not retried; choose a documented image-output route/model or check its response contract. Failures include sanitized route, model, HTTP status, content type, and response shape, never the provider's raw body or image bytes. Operation-specific intent and selected material, lighting, style, or entourage settings are included in the prompt. These request shapes do not guarantee that every OpenAI-compatible provider supports the operation or produces the requested result. Video requires a configured compatible image-to-video provider; 3D uses its configured worker/provider. Tests use mock endpoints and validate client behavior only; live provider and platform verification is still required."
+                - paragraph [ref=f19e826]:
+                  - text: Dedicated upscaling, denoising, sharpening, restoration, and detail enhancement are not implemented and are hidden from the panel. Canvas Assistant exposes only text questions about the canvas or selection through
+                  - code [ref=f19e827]: /v1/chat/completions
+                  - text: ; it does not propose or apply canvas actions. Autonomous tools, agent generation/edit/layout, and prompt-to-diagram have no provider contract and fail without sending a request. The video provider currently implements
+                  - code [ref=f19e828]: Image → Video
+                  - text: only; other video operations are unsupported. For the AI endpoint, allow the app origin,
+                  - code [ref=f19e829]: OPTIONS
+                  - text: and
+                  - code [ref=f19e830]: POST
+                  - text: ", and the headers"
+                  - code [ref=f19e831]: Authorization
+                  - text: ","
+                  - code [ref=f19e832]: Content-Type
+                  - text: ", and"
+                  - code [ref=f19e833]: Accept
+                  - text: . Do not use
+                  - code [ref=f19e834]: "Access-Control-Allow-Origin: *"
+                  - text: for a production credentialed setup. The
+                  - code [ref=f19e835]: link-preview
+                  - text: asset proxy must also allow the app origin; without it, source and result image hosts must permit browser CORS.
+                - generic [ref=f19e836]:
+                  - heading "Link Card preview on Web" [level=3] [ref=f19e837]
+                  - 'link "Permalink: Link Card preview on Web" [ref=f19e838] [cursor=pointer]':
+                    - /url: "#link-card-preview-on-web"
+                - paragraph [ref=f19e841]:
+                  - text: The Web build uses the anonymous Supabase Edge Function at
+                  - code [ref=f19e842]: supabase/functions/link-preview
+                  - text: to avoid third-party CORS restrictions. Desktop keeps the direct network path. The function supports HTML pages, redirects, direct images, favicons, and
+                  - code [ref=f19e843]: og:image
+                  - text: assets.
+                - paragraph [ref=f19e844]: "Deploy after linking the Supabase project:"
+                - generic [ref=f19e845]:
+                  - generic [ref=f19e846]: supabase link --project-ref YOUR_PROJECT_REF supabase db push --linked --yes supabase functions deploy link-preview --use-api
+                  - button "Copy code to clipboard" [ref=f19e848] [cursor=pointer]
+                - paragraph [ref=f19e852]:
+                  - text: Run
+                  - code [ref=f19e853]: dart run tool/media_codec_probe.dart
+                  - text: to check the configured or bundled native video encoder. Set
+                  - code [ref=f19e854]: VARIAN_VIDEO_ENCODER
+                  - text: to an approved encoder path when the target does not expose
+                  - code [ref=f19e855]: ffmpeg
+                  - text: "on"
+                  - code [ref=f19e856]: PATH
+                  - text: .
+                - paragraph [ref=f19e857]:
+                  - text: The database migrations create
+                  - code [ref=f19e858]: projects
+                  - text: ","
+                  - code [ref=f19e859]: canvas_snapshots
+                  - text: ","
+                  - code [ref=f19e860]: comments
+                  - text: ", collaboration state, and immutable"
+                  - code [ref=f19e861]: published_snapshots
+                  - text: . Cloud autosave and publishing require an authenticated project owner. Anonymous viewers use only the token-hashed
+                  - code [ref=f19e862]: read_canvas_share
+                  - text: RPC; direct table access remains restricted by RLS.
+                - paragraph [ref=f19e863]:
+                  - text: Publishing a snapshot stores the exact document version instead of exposing the live canvas. Password-protected snapshots receive a challenge in the share route, disabled downloads hide the export surface, and private publishing revokes active viewer links. When
+                  - code [ref=f19e864]: Allow embed
+                  - text: is enabled, the dialog provides an embed URL using
+                  - code [ref=f19e865]: "?embed=1"
+                  - text: ; the route rejects that mode for snapshots that do not allow embedding.
+                - paragraph [ref=f19e866]:
+                  - text: The collaboration assets migration creates the public
+                  - code [ref=f19e867]: assets
+                  - text: Storage bucket and project-scoped policies used by AI Creative Engine image nodes. Ensure the
+                  - code [ref=f19e868]: supabase db push --linked --yes
+                  - text: step above has been run before testing cross-client AI output.
+                - paragraph [ref=f19e869]:
+                  - text: Set the function secret
+                  - code [ref=f19e870]: ALLOWED_ORIGINS
+                  - text: to a comma-separated list of allowed Web origins, for example
+                  - code [ref=f19e871]: https://app.example.com,http://localhost:3000
+                  - text: . Leave it unset only for local development; an unset value allows all origins. The function rejects local/private destinations, limits redirects to 3, limits upstream responses to 2 MB, times out upstream requests after 8 seconds, and rate-limits each client bucket to 30 requests per minute.
+                - paragraph [ref=f19e872]:
+                  - code [ref=f19e873]: http://localhost:20128
+                  - text: refers to the computer running the browser, not the computer hosting the desktop application. Use localhost only for local development with the AI server running on the same machine and configured for CORS. If the Web app is served over HTTPS, an HTTP remote endpoint can be blocked as mixed content; use HTTPS or a same-origin proxy.
+                - paragraph [ref=f19e874]: Provider API keys are visible to browser users when entered directly in the Web client. For production, use an authenticated same-origin server proxy that keeps provider keys server-side, restricts upstreams and origins, limits request size/rate, and redacts logs.
+                - generic [ref=f19e875]:
+                  - heading "Asset Library Openverse proxy" [level=3] [ref=f19e876]
+                  - 'link "Permalink: Asset Library Openverse proxy" [ref=f19e877] [cursor=pointer]':
+                    - /url: "#asset-library-openverse-proxy"
+                - paragraph [ref=f19e880]:
+                  - text: Asset Library uses the public Openverse API by default. For production Web builds, its optional
+                  - code [ref=f19e881]: supabase/functions/asset-library
+                  - text: proxy keeps the upstream route fixed to
+                  - code [ref=f19e882]: api.openverse.org/v1/images
+                  - text: or
+                  - code [ref=f19e883]: /v1/audio
+                  - text: ; it validates query bounds, requires an authenticated-user Supabase JWT (the public anon role is rejected), rejects unsafe redirects, caps responses at 2 MB, and rate-limits requests. Deploy it with the database migrations and configure the function secret
+                  - code [ref=f19e884]: ALLOWED_ORIGINS
+                  - text: "with exact application origins:"
+                - generic [ref=f19e885]:
+                  - generic [ref=f19e886]: supabase functions deploy asset-library --use-api supabase secrets set ALLOWED_ORIGINS=https://app.example.com
+                  - button "Copy code to clipboard" [ref=f19e888] [cursor=pointer]
+                - paragraph [ref=f19e892]: "Enable the proxy at build time only after deployment:"
+                - generic [ref=f19e893]:
+                  - generic [ref=f19e894]: flutter build web --dart-define=ASSET_LIBRARY_PROVIDER_PROXY=true
+                  - button "Copy code to clipboard" [ref=f19e896] [cursor=pointer]
+                - paragraph [ref=f19e900]:
+                  - text: An explicit HTTPS proxy URL can be supplied with
+                  - code [ref=f19e901]: ASSET_LIBRARY_PROVIDER_URL
+                  - text: . No Openverse or provider secret belongs in the Flutter bundle; attribution, creator, license, and source URLs remain part of the catalog record. The package selection, license allow-list, provenance requirements, and portable-package loss report are documented in
+                  - link [ref=f19e902] [cursor=pointer]:
+                    - /url: /VarianRasa/varian/blob/main/docs/asset-library-export.md
+                    - code [ref=f19e903]: docs/asset-library-export.md
+                  - text: .
+                - generic [ref=f19e904]:
+                  - heading "AI text/image-to-3D generation" [level=2] [ref=f19e905]
+                  - 'link "Permalink: AI text/image-to-3D generation" [ref=f19e906] [cursor=pointer]':
+                    - /url: "#ai-textimage-to-3d-generation"
+                - paragraph [ref=f19e909]:
+                  - text: The canvas now supports
+                  - code [ref=f19e910]: Text → 3D
+                  - text: and
+                  - code [ref=f19e911]: Image → 3D
+                  - text: . Flutter does not load model checkpoints. It submits an asynchronous job to
+                  - code [ref=f19e912]: tool/ai_3d_worker
+                  - text: ", polls the status, validates the returned GLB, stores a durable artifact reference, and adds a"
+                  - code [ref=f19e913]: Model3D
+                  - text: node to the canvas. Supabase Edge Function deployment is the recommended production path; direct local-worker mode is useful for development.
+                - generic [ref=f19e914]:
+                  - heading "Open-source stack decision" [level=3] [ref=f19e915]
+                  - 'link "Permalink: Open-source stack decision" [ref=f19e916] [cursor=pointer]':
+                    - /url: "#open-source-stack-decision"
+                - list [ref=f19e919]:
+                  - listitem [ref=f19e920]:
+                    - strong [ref=f19e921]: TripoSR
+                    - text: is the MVP provider for single-image reconstruction. Its upstream implementation is MIT-licensed and targets a roughly 6 GB VRAM class setup.
+                    - code [ref=f19e922]: Text → 3D
+                    - text: uses the configured text-to-image endpoint to create a reference image before running TripoSR.
+                  - listitem [ref=f19e923]:
+                    - strong [ref=f19e924]: TRELLIS.2
+                    - text: is the current high-fidelity image-to-3D candidate. Its upstream code is MIT-licensed, Linux-tested, and requires at least 24 GB of NVIDIA GPU memory, so keep it on a remote Linux GPU worker. The bundled
+                    - code [ref=f19e925]: trellis
+                    - text: adapter supports the current
+                    - code [ref=f19e926]: Trellis2ImageTo3DPipeline
+                    - text: and
+                    - code [ref=f19e927]: o_voxel.postprocess.to_glb
+                    - text: API when
+                    - code [ref=f19e928]: TRELLIS2_ROOT
+                    - text: is set to a pinned checkout. The provider remains image-only and
+                    - code [ref=f19e929]: Text → 3D
+                    - text: uses the reference-image stage. Keep this provider on a remote Linux GPU worker.
+                  - listitem [ref=f19e930]:
+                    - strong [ref=f19e931]: Hosted FAL TRELLIS.2
+                    - text: is an optional
+                    - code [ref=f19e932]: fal-trellis2
+                    - text: fallback when a dedicated Linux GPU is unavailable. It keeps
+                    - code [ref=f19e933]: FAL_KEY
+                    - text: server-side, validates the returned GLB before Storage handoff, and is disabled by default because hosted inference is metered. It supports image-to-3D; text-to-3D still needs a reference-image stage.
+                  - listitem [ref=f19e934]:
+                    - strong [ref=f19e935]: Hunyuan3D-2.1
+                    - text: is an optional image-to-3D provider in this adapter. The official Tencent Hunyuan 3D 2.1 Community License is expressly limited to the worldwide territory excluding the European Union, United Kingdom, and South Korea. It also requires territory-limited use, agreement and notice handling for distribution, prominent notices for modified files, and compliance with its Acceptable Use Policy. The legal review decision is to keep this provider out of production until deployment geography, model weights, dependencies, and counsel approval are recorded.
+                  - listitem [ref=f19e936]:
+                    - strong [ref=f19e937]: Blender
+                    - text: "is the headless post-processing tool: normalize scale/origin, enforce the triangle budget, and export a self-contained GLB. It is not the generator itself."
+                  - listitem [ref=f19e938]:
+                    - strong [ref=f19e939]: ComfyUI
+                    - text: can be added as an optional orchestration layer for versioned workflows. It is not required by the Flutter client or the direct worker API.
+                - paragraph [ref=f19e940]:
+                  - text: "Official projects:"
+                  - link "TripoSR" [ref=f19e941] [cursor=pointer]:
+                    - /url: https://github.com/VAST-AI-Research/TripoSR
+                  - text: ","
+                  - link "TRELLIS.2" [ref=f19e942] [cursor=pointer]:
+                    - /url: https://github.com/microsoft/TRELLIS.2
+                  - text: ","
+                  - link "Hunyuan3D-2.1" [ref=f19e943] [cursor=pointer]:
+                    - /url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1
+                  - text: ","
+                  - link "Blender" [ref=f19e944] [cursor=pointer]:
+                    - /url: https://www.blender.org/about/license/
+                  - text: ", and"
+                  - link "ComfyUI" [ref=f19e945] [cursor=pointer]:
+                    - /url: https://github.com/Comfy-Org/ComfyUI
+                  - text: .
+                - generic [ref=f19e946]:
+                  - heading "Local worker" [level=3] [ref=f19e947]
+                  - 'link "Permalink: Local worker" [ref=f19e948] [cursor=pointer]':
+                    - /url: "#local-worker"
+                - paragraph [ref=f19e951]: "Run the smoke-test provider from the repository root:"
+                - generic [ref=f19e952]:
+                  - generic [ref=f19e953]:
+                    - text: python -m venv .venv .\.venv\Scripts\Activate.ps1 pip install -r tool\ai_3d_worker\requirements.txt
+                    - generic [ref=f19e954]: $env:AI_3D_DEFAULT_PROVIDER
+                    - text: =
+                    - generic [ref=f19e955]: "\"demo\""
+                    - text: python -m uvicorn tool.ai_3d_worker.app:app --host 127.0.0.1 --port 20130
+                  - button "Copy code to clipboard" [ref=f19e957] [cursor=pointer]
+                - paragraph [ref=f19e961]:
+                  - text: The
+                  - code [ref=f19e962]: demo
+                  - text: provider only produces a deterministic cube for transport and GLB tests; it is not exposed as a production provider in the Flutter UI. For a real local setup, install the optional TripoSR stack separately, then configure the pinned checkout and checkpoint before selecting
+                  - code [ref=f19e963]: triposr
+                  - text: "in Backend Settings:"
+                - generic [ref=f19e964]:
+                  - generic [ref=f19e965]:
+                    - generic [ref=f19e966]: $env:TRIPOSR_ROOT
+                    - text: =
+                    - generic [ref=f19e967]: "\"C:\\ai-models\\TripoSR\""
+                    - generic [ref=f19e968]: $env:TRIPOSR_MODEL
+                    - text: =
+                    - generic [ref=f19e969]: "\"C:\\ai-models\\TripoSR-checkpoint\""
+                    - generic [ref=f19e970]: $env:TRIPOSR_CONFIG
+                    - text: =
+                    - generic [ref=f19e971]: "\"config.yaml\""
+                    - generic [ref=f19e972]: $env:TRIPOSR_WEIGHTS
+                    - text: =
+                    - generic [ref=f19e973]: "\"model.ckpt\""
+                    - generic [ref=f19e974]: $env:TRIPOSR_DEVICE
+                    - text: =
+                    - generic [ref=f19e975]: "\"cuda\""
+                    - generic [ref=f19e976]: $env:TRIPOSR_CHUNK_SIZE
+                    - text: =
+                    - generic [ref=f19e977]: "\"4096\""
+                    - generic [ref=f19e978]: $env:BLENDER_BIN
+                    - text: =
+                    - generic [ref=f19e979]: "\"C:\\Program Files\\Blender Foundation\\Blender\\blender.exe\""
+                    - text: .\tool\ai_3d_worker\start_worker.ps1 -Provider triposr
+                  - button "Copy code to clipboard" [ref=f19e981] [cursor=pointer]
+                - paragraph [ref=f19e985]:
+                  - text: The adapter expects TripoSR revision
+                  - code [ref=f19e986]: 107cefdc244c39106fa830359024f6a2f1c78871
+                  - text: and the upstream checkpoint files
+                  - code [ref=f19e987]: config.yaml
+                  - text: and
+                  - code [ref=f19e988]: model.ckpt
+                  - text: .
+                  - code [ref=f19e989]: TRIPOSR_ROOT
+                  - text: is required when the checkout is not already on
+                  - code [ref=f19e990]: PYTHONPATH
+                  - text: . The worker pins NumPy below 2 because the selected TripoSR/trimesh combination uses the removed
+                  - code [ref=f19e991]: ndarray.ptp
+                  - text: API. If the machine has no CUDA Toolkit, a CPU-only
+                  - code [ref=f19e992]: torchmcubes
+                  - text: build still works; neural inference remains on the GPU and marching-cubes extraction falls back to CPU.
+                - paragraph [ref=f19e993]:
+                  - code [ref=f19e994]: imageTo3D
+                  - text: is fully local with this setup.
+                  - code [ref=f19e995]: textTo3D
+                  - text: first asks the configured OpenAI-compatible image endpoint for a centered reference image, then sends that image through TripoSR; configure an image-capable AI endpoint for that mode.
+                - paragraph [ref=f19e996]:
+                  - text: For development, use the launcher below instead of calling
+                  - code [ref=f19e997]: flutter run
+                  - text: directly. It starts the local worker, waits for
+                  - code [ref=f19e998]: /health
+                  - text: ", runs the selected Flutter target, and stops the worker when Flutter exits:"
+                - generic [ref=f19e999]:
+                  - generic [ref=f19e1000]: .\tool\run_ai_3d_dev.ps1 -Target windows .\tool\run_ai_3d_dev.ps1 -Target web -WebDevice chrome
+                  - button "Copy code to clipboard" [ref=f19e1002] [cursor=pointer]
+                - paragraph [ref=f19e1006]:
+                  - text: Pass
+                  - code [ref=f19e1007]: "-KeepWorker"
+                  - text: to leave the worker running after Flutter exits. The launcher starts the current TripoSR Python worker, not Docker; the repository's Docker Compose bundle is for the separate TRELLIS.2 deployment. A hosted Web site cannot start Docker on a user's computer, so production Web requires a stable remote worker URL configured in Backend Settings or through the Supabase Edge Function.
+                - paragraph [ref=f19e1008]:
+                  - text: When
+                  - code [ref=f19e1009]: output\ai-3d-triposr-runtime
+                  - text: is present, the launcher automatically uses its
+                  - code [ref=f19e1010]: .venv
+                  - text: and pinned
+                  - code [ref=f19e1011]: TripoSR
+                  - text: checkout. Otherwise pass
+                  - code [ref=f19e1012]: "-PythonExecutable"
+                  - text: and
+                  - code [ref=f19e1013]: "-TripoSRRoot"
+                  - text: explicitly.
+                - paragraph [ref=f19e1014]:
+                  - text: ComfyUI can be used as an additional direct provider when a pinned ComfyUI workflow and a 3D custom node are installed. Configure the worker with
+                  - code [ref=f19e1015]: COMFYUI_BASE_URL
+                  - text: ","
+                  - code [ref=f19e1016]: COMFYUI_WORKFLOW_FILE
+                  - text: ", and optionally"
+                  - code [ref=f19e1017]: COMFYUI_OUTPUT_NODE_ID
+                  - text: ; the workflow must produce a
+                  - code [ref=f19e1018]: .glb
+                  - text: artifact.
+                - generic [ref=f19e1019]:
+                  - heading "Supabase worker proxy" [level=3] [ref=f19e1020]
+                  - 'link "Permalink: Supabase worker proxy" [ref=f19e1021] [cursor=pointer]':
+                    - /url: "#supabase-worker-proxy"
+                - paragraph [ref=f19e1024]: "Deploy the migration and authenticated Edge Function after linking Supabase:"
+                - generic [ref=f19e1025]:
+                  - generic [ref=f19e1026]: "supabase link --project-ref YOUR_PROJECT_REF supabase db push --linked --yes supabase functions deploy ai-3d --use-api supabase secrets set ` AI_3D_WORKER_BASE_URL=https://worker.example.com/v1 ` AI_3D_WORKER_TOKEN=YOUR_WORKER_TOKEN ` AI_3D_ALLOWED_PROVIDERS=triposr,trellis,comfyui,fal-trellis2 ` ALLOWED_ORIGINS=https://app.example.com"
+                  - button "Copy code to clipboard" [ref=f19e1028] [cursor=pointer]
+                - paragraph [ref=f19e1032]:
+                  - text: The Edge Function accepts authenticated
+                  - code [ref=f19e1033]: create
+                  - text: ","
+                  - code [ref=f19e1034]: poll
+                  - text: ","
+                  - code [ref=f19e1035]: cancel
+                  - text: ", and"
+                  - code [ref=f19e1036]: health
+                  - text: requests, enforces project edit access and rate limits, validates GLB magic/header/chunks and size, and saves the final artifact to Supabase Storage. Configure
+                  - code [ref=f19e1037]: AI_3D_ALLOWED_SOURCE_HOSTS
+                  - text: when image-to-3D jobs use remote image URLs. Keep worker and provider credentials server-side in production. To enable the hosted TRELLIS.2 fallback explicitly, add
+                  - code [ref=f19e1038]: FAL_KEY
+                  - text: and set
+                  - code [ref=f19e1039]: AI_3D_ENABLE_FAL_TRELLIS2=true
+                  - text: plus
+                  - code [ref=f19e1040]: FAL_3D_MODEL=fal-ai/trellis-2
+                  - text: . Keep
+                  - code [ref=f19e1041]: AI_3D_DEFAULT_PROVIDER=triposr
+                  - text: ; the UI labels hosted generation as metered.
+                  - code [ref=f19e1042]: hunyuan3d
+                  - text: "is removed from the default provider allow-list. Enable it only after legal approval with all four server-side gates:"
+                  - code [ref=f19e1043]: AI_3D_ENABLE_HUNYUAN=true
+                  - text: ","
+                  - code [ref=f19e1044]: AI_3D_HUNYUAN_LEGAL_APPROVED=true
+                  - text: ","
+                  - code [ref=f19e1045]: AI_3D_HUNYUAN_TERRITORY_CONFIRMED=true
+                  - text: ", and"
+                  - code [ref=f19e1046]: AI_3D_HUNYUAN_AUP_CONFIRMED=true
+                  - text: . The deployment must also carry the reviewed model/dependency bill of materials and required user-facing notices.
+                - generic [ref=f19e1047]:
+                  - heading "Implementation status" [level=3] [ref=f19e1048]
+                  - 'link "Permalink: Implementation status" [ref=f19e1049] [cursor=pointer]':
+                    - /url: "#implementation-status"
+                - paragraph [ref=f19e1052]:
+                  - text: The transport, typed job/artifact contract, local worker, GLB validation, storage handoff, canvas insertion, cancellation, retry, preview artifact, ComfyUI API adapter, provider security tests, and fake-worker integration tests are implemented. The Supabase migration is applied to project
+                  - code [ref=f19e1053]: jnpxpylzzskaukgwhuzg
+                  - text: ", and the authenticated"
+                  - code [ref=f19e1054]: ai-3d
+                  - text: "Edge Function is deployed. TripoSR image-to-3D was also verified locally through the HTTP worker with Blender 5.2.1: the draft fixture completed in about 12 seconds, exported a 3.1 MB self-contained GLB with 25,980 triangles, and produced a 512×512 PNG preview. TripoSR image-to-3D was subsequently verified through the HTTP worker and imported into the canvas on both Windows and Web as a"
+                  - code [ref=f19e1055]: Model3D
+                  - text: node. The worker security suite, Supabase helper suite, all Flutter tests, and static analysis pass.
+                - paragraph [ref=f19e1056]:
+                  - text: "The authenticated staging path was verified on 2026-09-11 through a token-protected HTTPS quick tunnel to the local TripoSR worker. The full Supabase flow completed: health, create, poll, GLB download, Storage handoff, and preview validation. The quick tunnel is temporary and has no uptime guarantee; durable production still requires a dedicated HTTPS Linux GPU worker and stable"
+                  - code [ref=f19e1057]: AI_3D_WORKER_BASE_URL
+                  - text: /
+                  - code [ref=f19e1058]: AI_3D_WORKER_TOKEN
+                  - text: secrets.
+                - paragraph [ref=f19e1059]:
+                  - text: The hosted
+                  - code [ref=f19e1060]: fal-trellis2
+                  - text: queue adapter and its security contract tests are now deployed in Edge Function version 14. One explicitly requested live draft smoke test reached the hosted provider on 2026-09-11, but FAL returned HTTP 403 before returning a request ID or artifact. Rotate
+                  - code [ref=f19e1061]: FAL_KEY
+                  - text: or verify account/model access before retrying; the production path remains TripoSR until that check passes.
+                - paragraph [ref=f19e1062]:
+                  - text: TRELLIS.2 inference reached the preview stage on the official remote Linux GPU Space with the same fixture, but its GLB extraction was rejected by the anonymous ZeroGPU quota. A Hugging Face token with available quota or a dedicated Linux GPU worker is required to seal the TRELLIS.2 artifact benchmark. The reproducible dedicated-worker image and pinned dependency manifest are available under
+                  - code [ref=f19e1063]: tool/ai_3d_worker/deployment/trellis2
+                  - text: ; the remote build and end-to-end artifact check remain pending GPU access. Hunyuan3D-2.1 shape generation was completed remotely and its GLB passed the worker validator and Blender post-processing, but the provider remains disabled by the license gate above.
+                - generic [ref=f19e1064]:
+                  - heading "Image-to-video provider" [level=2] [ref=f19e1065]
+                  - 'link "Permalink: Image-to-video provider" [ref=f19e1066] [cursor=pointer]':
+                    - /url: "#image-to-video-provider"
+                - paragraph [ref=f19e1069]: Image-to-video uses the user's OpenAI-compatible Videos API for automatic generation. The public Hugging Face Wan2.1 Fast Space remains available only as an explicit manual mode; it is not used as a silent fallback because its GPU queue and quota are shared and can fail without detail.
+                - paragraph [ref=f19e1070]: "The primary provider must support:"
+                - generic [ref=f19e1071]:
+                  - code [ref=f19e1073]: "POST /v1/videos GET /v1/videos/{id} GET /v1/videos/{id}/content"
+                  - button "Copy code to clipboard" [ref=f19e1075] [cursor=pointer]
+                - paragraph [ref=f19e1079]:
+                  - text: The create request is multipart and sends
+                  - code [ref=f19e1080]: model
+                  - text: ","
+                  - code [ref=f19e1081]: prompt
+                  - text: ","
+                  - code [ref=f19e1082]: seconds
+                  - text: ","
+                  - code [ref=f19e1083]: size
+                  - text: ", and one"
+                  - code [ref=f19e1084]: input_reference
+                  - text: image. The client polls every two seconds for up to five minutes, downloads the completed MP4, displays it as a canvas video card, and provides a Download action.
+                - paragraph [ref=f19e1085]: "Configure the provider in Backend Settings:"
+                - list [ref=f19e1086]:
+                  - listitem [ref=f19e1087]:
+                    - code [ref=f19e1088]: Video Provider Mode
+                    - text: ": OpenAI-compatible Videos API (automatic) or Wan2.1 Fast (public/manual)."
+                  - listitem [ref=f19e1089]:
+                    - code [ref=f19e1090]: Video API Key
+                    - text: ": optional override; empty uses the general AI key."
+                  - listitem [ref=f19e1091]:
+                    - code [ref=f19e1092]: Video API Base URL
+                    - text: ": optional override; empty uses the general AI base URL."
+                  - listitem [ref=f19e1093]:
+                    - code [ref=f19e1094]: Video Model Identifier
+                    - text: ": required for primary video generation."
+                - paragraph [ref=f19e1095]:
+                  - text: The
+                  - code [ref=f19e1096]: Test Video API
+                  - text: action checks the selected provider's availability without creating a paid video job. For the OpenAI-compatible provider, it first probes
+                  - code [ref=f19e1097]: /videos
+                  - text: and then queries
+                  - code [ref=f19e1098]: /models
+                  - text: when available. For Wan2.1, it queries the Gradio info endpoint. OpenAI-compatible is a protocol shape, not a guarantee that a provider supports video; an unsupported or incomplete endpoint returns a configuration error instead of silently sending the image to a public Space.
+                - paragraph [ref=f19e1099]: Native video API keys use secure storage. Web keeps the video key only for the current session; browser users can inspect credentials entered directly in the Web app. Use an authenticated same-origin proxy when the key must remain server-side. Provider pricing, credits, and rate limits belong to the configured provider. Wan2.1 manual mode does not require an API key, but it still uses the public shared Space.
+                - paragraph [ref=f19e1100]: Wan2.1 uses a public shared GPU queue. Generation can take 60–90 seconds or fail without a provider detail when the Space is busy, out of quota, or rejects an input. The client allows up to 120 seconds per Gradio request and reports a safe generic message when the Space returns an empty error event. This build does not bundle a local video model or GPU runtime; a 6 GB laptop GPU is not a reliable target for Wan2.1 14B.
+                - paragraph [ref=f19e1101]: Generated MP4 files are cached locally on Windows and Android and can be downloaded to a user-selected location. Web uses an in-memory session artifact. API keys are never stored in canvas data, cloud sync, job history, logs, or video URLs.
+                - paragraph [ref=f19e1102]: A deterministic FFmpeg still-image fallback is not bundled in this build. It does not provide semantic AI animation.
+                - generic [ref=f19e1103]:
+                  - heading "Import and media portability" [level=2] [ref=f19e1104]
+                  - 'link "Permalink: Import and media portability" [ref=f19e1105] [cursor=pointer]':
+                    - /url: "#import-and-media-portability"
+                - paragraph [ref=f19e1108]: "The import service keeps a loss report with every non-native format so users can review what became editable canvas content and what remains attached to the original file:"
+                - list [ref=f19e1109]:
+                  - listitem [ref=f19e1110]:
+                    - code [ref=f19e1111]: PDF
+                    - text: ": page frames, literal text operators, basic filled/stroked rectangles, transformed line/cubic paths, common"
+                    - code [ref=f19e1112]: q/Q
+                    - text: graphics state,
+                    - code [ref=f19e1113]: cm
+                    - text: ","
+                    - code [ref=f19e1114]: ca/CA
+                    - text: ","
+                    - code [ref=f19e1115]: ExtGState
+                    - text: alpha, fill rules, caps, joins, dashes, embedded JPEG images, supported Flate RGB/Gray images, and simple form widgets become editable nodes. Full vector fidelity, clipping, blend modes, unsupported image filters/colorspaces, annotations other than supported widgets, advanced AcroForm appearance streams, font metrics, and exact layout remain in the loss report.
+                  - listitem [ref=f19e1116]:
+                    - code [ref=f19e1117]: PPTX
+                    - text: ": slide frames plus supported shape geometry, rotation, stroke width, text styling, and embedded raster images become editable nodes. Theme/master inheritance, exact font fidelity, tables, charts, animations, and timings remain listed in the loss report."
+                  - listitem [ref=f19e1118]:
+                    - text: Invalid or unsupported documents remain auditable
+                    - code [ref=f19e1119]: fileCard
+                    - text: attachments instead of being silently discarded.
+                  - listitem [ref=f19e1120]: The import preview must be reviewed before applying a lossy result to the canvas. Keep the original source available when exact PDF/PPTX fidelity, forms, annotations, themes, or animation timing must be preserved.
+                - paragraph [ref=f19e1121]:
+                  - text: Video proxy encoding is process-backed on native platforms and uses
+                  - code [ref=f19e1122]: ffmpeg
+                  - text: when it is available on
+                  - code [ref=f19e1123]: PATH
+                  - text: . The adapter supports bounded trim, multi-clip concat, H.264/AAC output for MP4/MOV/MKV, and VP9/Opus output for WebM. If
+                  - code [ref=f19e1124]: ffmpeg
+                  - text: is missing, times out, is cancelled, or returns an error, the app exposes an explicit unavailable/failed state and never treats the source bytes as an encoded proxy. Web and unsupported native targets keep the same explicit unavailable state until a target codec boundary is provided.
+                - paragraph [ref=f19e1125]: "Run local checks:"
+                - generic [ref=f19e1126]:
+                  - generic [ref=f19e1127]: flutter test test/features/ai test/features/backend_sync_test.dart flutter analyze flutter build web --release flutter build windows --release
+                  - button "Copy code to clipboard" [ref=f19e1129] [cursor=pointer]
+                - paragraph [ref=f19e1133]: "Run the cross-runtime collaboration preflight without creating accounts or using a personal browser profile:"
+                - generic [ref=f19e1134]:
+                  - generic [ref=f19e1135]: powershell -ExecutionPolicy Bypass -File tool/collaboration_platform_matrix.ps1
+                  - button "Copy code to clipboard" [ref=f19e1137] [cursor=pointer]
+                - paragraph [ref=f19e1141]:
+                  - text: The command runs the two-client Realtime transport suite on Chrome and Windows and writes logs plus a Markdown/JSON report under
+                  - code [ref=f19e1142]: output/collaboration-matrix/<run-id>/
+                  - text: . This is target-runtime evidence only; the report keeps the Windows-host/Chrome-guest and Chrome-host/Windows-guest production matrix pending until two authorized Supabase sessions complete the manual room, edit, reconnect, revoke, duplicate-operation, and presence checks.
+                - paragraph [ref=f19e1143]: "Run the deterministic empty/loading/error/unavailable/cancel/retry/offline, health, accessibility, and recovery state gate across VM, Chrome, and Windows:"
+                - generic [ref=f19e1144]:
+                  - generic [ref=f19e1145]: powershell -ExecutionPolicy Bypass -File tool/creative_studio_state_matrix.ps1
+                  - button "Copy code to clipboard" [ref=f19e1147] [cursor=pointer]
+                - paragraph [ref=f19e1151]:
+                  - text: The report is written under
+                  - code [ref=f19e1152]: output/state-matrix/<run-id>/
+                  - text: and lists native platform gates that still require an iOS runtime or a real codec backend.
+                - paragraph [ref=f19e1153]:
+                  - text: Workspace operability is available through the authenticated Supabase migration
+                  - code [ref=f19e1154]: 20260914000000_create_workspace_operability.sql
+                  - text: . The canvas Governance dialog uses the workspace health RPC, can submit a SHA-256 checked redacted support bundle, and can read or update the workspace release channel when the user has the required role. The public
+                  - code [ref=f19e1155]: workspace-health
+                  - text: Edge Function probes Supabase Auth and the release-policy table for uptime monitoring; configure
+                  - code [ref=f19e1156]: APP_VERSION
+                  - text: ","
+                  - code [ref=f19e1157]: SUPABASE_ANON_KEY
+                  - text: ", and"
+                  - code [ref=f19e1158]: SUPABASE_SERVICE_ROLE_KEY
+                  - text: only in the Supabase Function environment. Apply the migration and deploy the function before treating these checks as production evidence.
+                - paragraph [ref=f19e1159]: "Run the repeatable health probe from the repository root. It exits non-zero when the endpoint is unavailable, reports an unhealthy check, or returns an unexpected application version:"
+                - generic [ref=f19e1160]:
+                  - generic [ref=f19e1161]: "powershell -ExecutionPolicy Bypass -File tool/workspace_health_probe.ps1 ` -Url https://<project-ref>.supabase.co/functions/v1/workspace-health ` -ExpectedVersion 1.0.0+1 ` -OutputPath output/workspace-health/latest.json"
+                  - button "Copy code to clipboard" [ref=f19e1163] [cursor=pointer]
+                - paragraph [ref=f19e1167]:
+                  - text: Billing entitlement sync is available through migration
+                  - code [ref=f19e1168]: 20260914010000_create_workspace_billing_entitlements.sql
+                  - text: and the signed
+                  - code [ref=f19e1169]: billing-webhook
+                  - text: Edge Function. The function accepts a bounded provider event, requires an HMAC-SHA256 signature using
+                  - code [ref=f19e1170]: x-billing-timestamp
+                  - text: and
+                  - code [ref=f19e1171]: x-billing-signature
+                  - text: ", rejects timestamps older than five minutes, strips raw provider fields before persistence, and applies each provider/event ID once. Configure"
+                  - code [ref=f19e1172]: BILLING_WEBHOOK_SECRET
+                  - text: with at least 16 characters and optionally
+                  - code [ref=f19e1173]: BILLING_PROVIDER
+                  - text: "; keep both values in the Supabase Function environment. Deploy the migration and function before enabling a real billing provider:"
+                - generic [ref=f19e1174]:
+                  - generic [ref=f19e1175]: supabase db push --workdir . supabase functions deploy billing-webhook --workdir . --no-verify-jwt
+                  - button "Copy code to clipboard" [ref=f19e1177] [cursor=pointer]
+                - paragraph [ref=f19e1181]: The Flutter client reads the authenticated entitlement RPC and displays the provider, plan, status, revision, and key limits in Workspace Governance. A provider account, live webhook secret, metering reconciliation, and external monitor are still required for production billing evidence.
+                - paragraph [ref=f19e1182]:
+                  - text: Workspace retention maintenance is available through migrations
+                  - code [ref=f19e1183]: 20260914030000_create_workspace_retention_job.sql
+                  - text: and
+                  - code [ref=f19e1184]: 20260914030100_harden_workspace_retention_job.sql
+                  - text: ", plus the service-role-only"
+                  - code [ref=f19e1185]: workspace-retention
+                  - text: Edge Function. The function requires the deployment-owned
+                  - code [ref=f19e1186]: RETENTION_JOB_SECRET
+                  - text: "; keep it only in the Supabase Function environment or a local process environment and never commit it. Run an operator probe from the repository root after configuring the secret:"
+                - generic [ref=f19e1187]:
+                  - generic [ref=f19e1188]:
+                    - generic [ref=f19e1189]: $env:RETENTION_JOB_SECRET
+                    - text: =
+                    - generic [ref=f19e1190]: "'<deployment-secret>'"
+                    - text: "powershell -ExecutionPolicy Bypass -File tool/workspace_retention_probe.ps1 ` -Url https://<project-ref>.supabase.co/functions/v1/workspace-retention ` -ProjectId <project-id> ` -OutputPath output/workspace-retention/latest.json"
+                  - button "Copy code to clipboard" [ref=f19e1192] [cursor=pointer]
+                - paragraph [ref=f19e1196]:
+                  - text: The probe exits non-zero unless the function returns the requested project ID and bounded audit/export deletion counts. Requests without the operator secret are rejected with
+                  - code [ref=f19e1197]: 401 INVALID_SECRET
+                  - text: .
+                - paragraph [ref=f19e1198]:
+                  - text: Plugin registry synchronization is available through migration
+                  - code [ref=f19e1199]: 20260914020000_create_workspace_plugin_registry.sql
+                  - text: . Owner-only RPCs validate the manifest/API version, require exact permission approval before enablement, persist state transitions, and authorize node/export commands for enabled plugins. Governance keeps a local-first fallback when the registry migration is not deployed. The app runtime applies command, storage, event, network, and execution budgets and exposes cooperative cancellation to plugin handlers; a real production sandbox still requires isolated untrusted-code execution and deployment policy.
+                - generic [ref=f19e1200]:
+                  - heading "Collaboration rooms" [level=2] [ref=f19e1201]
+                  - 'link "Permalink: Collaboration rooms" [ref=f19e1202] [cursor=pointer]':
+                    - /url: "#collaboration-rooms"
+                - paragraph [ref=f19e1205]:
+                  - text: Collaboration uses a six-digit Room ID instead of a share URL. The host opens
+                  - strong [ref=f19e1206]: Collaboration Room
+                  - text: ", chooses a lifetime, and shares the ID. Other users open"
+                  - strong [ref=f19e1207]: Join Room
+                  - text: ", enter the six digits, and sign in before joining the workspace. The host must also be signed in before creating or rotating a room; local-only documents remain available without an account, but cloud snapshots and room membership are deliberately protected by the authenticated Supabase session."
+                - paragraph [ref=f19e1208]:
+                  - text: Collaborative asset changes are staged through the authenticated
+                  - code [ref=f19e1209]: assets
+                  - text: bucket. Embedded data URLs and external HTTP media are promoted to a durable project-scoped storage URL before the CRDT asset operation is broadcast when possible; local-only fallback remains explicit when storage is unavailable. The host can revoke the room; the cached Room ID is retained until it is revoked or expires.
+                - paragraph [ref=f19e1210]:
+                  - text: Open
+                  - strong [ref=f19e1211]: Collaboration members
+                  - text: to see the persistent roster, online status, cursor activity, role, and last-seen information. The host can assign
+                  - code [ref=f19e1212]: editor
+                  - text: ","
+                  - code [ref=f19e1213]: commenter
+                  - text: ", or"
+                  - code [ref=f19e1214]: viewer
+                  - text: ", and remove guests. Role changes are applied to the active canvas session without restarting the app; the backend RLS/RPC policies remain the final enforcement layer."
+                - paragraph [ref=f19e1215]:
+                  - strong [ref=f19e1216]: Follow viewport
+                  - text: shares the target user's canvas position, zoom, selection, and active node after the target approves the request.
+                  - strong [ref=f19e1217]: Screen tracking
+                  - text: "is a separate WebRTC feature: the target must approve the in-app request and the browser or Windows OS consent prompt. Either side can stop it, and leaving, revoking, removing a member, or disposing the session closes the peer and media tracks. The client uses a public STUN server by default; production deployments behind restrictive NATs should provide a TURN service through backend configuration, never by shipping a service secret in Flutter."
+                - generic [ref=f19e1218]:
+                  - heading "Video meetings (LiveKit)" [level=2] [ref=f19e1219]
+                  - 'link "Permalink: Video meetings (LiveKit)" [ref=f19e1220] [cursor=pointer]':
+                    - /url: "#video-meetings-livekit"
+                - paragraph [ref=f19e1223]:
+                  - text: "Video meetings use LiveKit for the media plane and Supabase Auth, PostgreSQL, Realtime, and two Supabase Edge Functions:"
+                  - code [ref=f19e1224]: meeting-token
+                  - text: issues join/refresh tokens, while
+                  - code [ref=f19e1225]: meeting-remove-participant
+                  - text: authorizes host removal and calls the LiveKit server API. The supported release targets are Flutter Web in Chrome and Flutter Windows. Meeting routes require an authenticated Supabase session and an active project membership; the public share routes are unchanged.
+                - generic [ref=f19e1226]:
+                  - heading "Configure the server" [level=3] [ref=f19e1227]
+                  - 'link "Permalink: Configure the server" [ref=f19e1228] [cursor=pointer]':
+                    - /url: "#configure-the-server"
+                - paragraph [ref=f19e1231]: "Both meeting functions must have these deployment-owned environment names:"
+                - generic [ref=f19e1232]:
+                  - code [ref=f19e1234]: LIVEKIT_URL LIVEKIT_API_KEY LIVEKIT_API_SECRET ALLOWED_ORIGINS
+                  - button "Copy code to clipboard" [ref=f19e1236] [cursor=pointer]
+                - paragraph [ref=f19e1240]:
+                  - text: Keep the LiveKit API key and secret in the Supabase Edge Function environment only. Do not put them in Flutter
+                  - code [ref=f19e1241]: "--dart-define"
+                  - text: values, assets, URLs, logs, or source control.
+                  - code [ref=f19e1242]: LIVEKIT_URL
+                  - text: is an endpoint, not a credential. Supabase provides the function's
+                  - code [ref=f19e1243]: SUPABASE_URL
+                  - text: and
+                  - code [ref=f19e1244]: SUPABASE_ANON_KEY
+                  - text: runtime values; they are not client meeting secrets and should not be copied into this config.
+                - paragraph [ref=f19e1245]:
+                  - code [ref=f19e1246]: ALLOWED_ORIGINS
+                  - text: is a comma-separated exact-origin allowlist with no paths or wildcards, for example
+                  - code [ref=f19e1247]: https://app.example.com,http://localhost:3000
+                  - text: . Include the hosted Web origin and every local Chrome origin used for testing. A browser request with an origin not in this list is rejected. An omitted
+                  - code [ref=f19e1248]: Origin
+                  - text: is accepted for native Windows clients after the remaining authentication and configuration checks pass. Leaving
+                  - code [ref=f19e1249]: ALLOWED_ORIGINS
+                  - text: empty therefore fails closed for browser clients; it does not enable all origins.
+                - paragraph [ref=f19e1250]: "Link the project, apply the meeting migration, deploy both exact function names, then set their shared values through the Supabase secret store. Supply the values from a deployment secret manager or already-exported process environment variables; never replace them with committed literals:"
+                - generic [ref=f19e1251]:
+                  - generic [ref=f19e1252]:
+                    - text: "supabase link --project-ref YOUR_PROJECT_REF supabase db push --linked --yes supabase functions deploy meeting-token --use-api supabase functions deploy meeting-remove-participant --use-api supabase secrets set ` LIVEKIT_URL="
+                    - generic [ref=f19e1253]: $env:LIVEKIT_URL
+                    - text: "` LIVEKIT_API_KEY="
+                    - generic [ref=f19e1254]: $env:LIVEKIT_API_KEY
+                    - text: "` LIVEKIT_API_SECRET="
+                    - generic [ref=f19e1255]: $env:LIVEKIT_API_SECRET
+                    - text: "` ALLOWED_ORIGINS="
+                    - generic [ref=f19e1256]: $env:ALLOWED_ORIGINS
+                  - button "Copy code to clipboard" [ref=f19e1258] [cursor=pointer]
+                - paragraph [ref=f19e1262]:
+                  - code [ref=f19e1263]: supabase/config.toml
+                  - text: declares both functions with
+                  - code [ref=f19e1264]: verify_jwt = false
+                  - text: ; each function validates the Supabase Bearer token itself. Bearer authentication for participant removal is manually verified during release testing.
+                - paragraph [ref=f19e1265]:
+                  - text: The deployed token endpoint is
+                  - code [ref=f19e1266]: https://YOUR_PROJECT_REF.supabase.co/functions/v1/meeting-token
+                  - text: . It accepts an authenticated
+                  - code [ref=f19e1267]: POST
+                  - text: containing
+                  - code [ref=f19e1268]: "{ \"meetingId\": \"<uuid>\" }"
+                  - text: ; the function issues a short-lived LiveKit token only after membership, role, active-session, and provider-capacity checks. Missing or malformed server configuration returns an unavailable response and never issues a token.
+                - paragraph [ref=f19e1269]:
+                  - text: The deployed removal endpoint is
+                  - code [ref=f19e1270]: https://YOUR_PROJECT_REF.supabase.co/functions/v1/meeting-remove-participant
+                  - text: . It accepts an authenticated
+                  - code [ref=f19e1271]: POST
+                  - text: containing
+                  - code [ref=f19e1272]: "{ \"meetingId\": \"<uuid>\", \"identity\": \"<uuid>\" }"
+                  - text: and returns
+                  - code [ref=f19e1273]: "{ \"removed\": true }"
+                  - text: or
+                  - code [ref=f19e1274]: "{ \"removed\": false }"
+                  - text: ; false is an idempotent no-op. It uses the same server-only LiveKit credentials and never exposes provider errors or credential details.
+                - generic [ref=f19e1275]:
+                  - heading "Configure the client safely" [level=3] [ref=f19e1276]
+                  - 'link "Permalink: Configure the client safely" [ref=f19e1277] [cursor=pointer]':
+                    - /url: "#configure-the-client-safely"
+                - paragraph [ref=f19e1280]: "The implemented client-safe compile-time defines are:"
+                - table [ref=f19e1282]:
+                  - rowgroup [ref=f19e1283]:
+                    - row [ref=f19e1284]:
+                      - columnheader "Define" [ref=f19e1285]
+                      - columnheader "Default" [ref=f19e1286]
+                      - columnheader "Purpose" [ref=f19e1287]
+                  - rowgroup [ref=f19e1288]:
+                    - row [ref=f19e1289]:
+                      - cell [ref=f19e1290]:
+                        - code [ref=f19e1291]: VIDEO_MEETING_ENABLED
+                      - cell [ref=f19e1292]:
+                        - code [ref=f19e1293]: "false"
+                      - cell [ref=f19e1294]:
+                        - text: Rollout flag; only
+                        - code [ref=f19e1295]: "true"
+                        - text: enables the feature.
+                    - row [ref=f19e1296]:
+                      - cell [ref=f19e1297]:
+                        - code [ref=f19e1298]: LIVEKIT_URL
+                      - cell "empty" [ref=f19e1299]
+                      - cell "Public provider endpoint used by the availability guard." [ref=f19e1300]
+                    - row [ref=f19e1301]:
+                      - cell [ref=f19e1302]:
+                        - code [ref=f19e1303]: VIDEO_MEETING_MAX_PARTICIPANTS
+                      - cell [ref=f19e1304]:
+                        - code [ref=f19e1305]: "8"
+                      - cell [ref=f19e1306]:
+                        - text: Client request limit, normalized to
+                        - code [ref=f19e1307]: 2..8
+                        - text: .
+                - paragraph [ref=f19e1308]:
+                  - text: The client is unavailable unless both
+                  - code [ref=f19e1309]: VIDEO_MEETING_ENABLED=true
+                  - text: and a non-empty
+                  - code [ref=f19e1310]: LIVEKIT_URL
+                  - text: are supplied. This is a fail-closed rollout default; the server-issued URL and token remain authoritative. The client defines may contain the public provider URL, but never
+                  - code [ref=f19e1311]: LIVEKIT_API_KEY
+                  - text: or
+                  - code [ref=f19e1312]: LIVEKIT_API_SECRET
+                  - text: ":"
+                - generic [ref=f19e1313]:
+                  - generic [ref=f19e1314]: "flutter run -d chrome ` --dart-define=VIDEO_MEETING_ENABLED=true ` --dart-define=LIVEKIT_URL=wss://YOUR_LIVEKIT_HOST flutter run -d windows ` --dart-define=VIDEO_MEETING_ENABLED=true ` --dart-define=LIVEKIT_URL=wss://YOUR_LIVEKIT_HOST"
+                  - button "Copy code to clipboard" [ref=f19e1316] [cursor=pointer]
+                - paragraph [ref=f19e1320]: Use the same defines for release builds only after the function is deployed and its exact Web origins are allowlisted. The meeting feature is disabled by default; keep the flag off (or omit the defines) until the manual matrix below passes.
+                - generic [ref=f19e1321]:
+                  - heading "Lifecycle and manual release matrix" [level=3] [ref=f19e1322]
+                  - 'link "Permalink: Lifecycle and manual release matrix" [ref=f19e1323] [cursor=pointer]':
+                    - /url: "#lifecycle-and-manual-release-matrix"
+                - paragraph [ref=f19e1326]:
+                  - text: Leave, route disposal, provider disconnect, an ended session, participant removal, and room revocation must stop local media, disconnect the LiveKit adapter, cancel the meeting session stream, clear participant state, and ignore late provider events.
+                  - strong [ref=f19e1327]: End for everyone
+                  - text: additionally records the durable Supabase session transition; ordinary
+                  - strong [ref=f19e1328]: Leave
+                  - text: only disconnects the local participant. No meeting cleanup owns or stops the separate canvas screen- tracking session.
+                - paragraph [ref=f19e1329]: "Run both directions with two signed-in users and record an absolute UTC date, build revision, target versions, and evidence path. Do not mark the release gate passed from a unit test alone: Run the repository release-gate script in safe flag-off mode before enabling the feature; it checks configuration without printing environment values:"
+                - generic [ref=f19e1330]:
+                  - generic [ref=f19e1331]: powershell -ExecutionPolicy Bypass -File tool/video_meeting_platform_matrix.ps1
+                  - button "Copy code to clipboard" [ref=f19e1333] [cursor=pointer]
+                - paragraph [ref=f19e1337]: "Use the configured server check only after the deployment environment has been populated. It validates the same names without printing values:"
+                - generic [ref=f19e1338]:
+                  - generic [ref=f19e1339]: "powershell -ExecutionPolicy Bypass -File tool/video_meeting_platform_matrix.ps1 ` -RequireServerConfiguration"
+                  - button "Copy code to clipboard" [ref=f19e1341] [cursor=pointer]
+                - paragraph [ref=f19e1345]:
+                  - text: Keep
+                  - code [ref=f19e1346]: VIDEO_MEETING_ENABLED
+                  - text: off until the two-client checks pass.
+                - table [ref=f19e1348]:
+                  - rowgroup [ref=f19e1349]:
+                    - row [ref=f19e1350]:
+                      - columnheader "Direction" [ref=f19e1351]
+                      - columnheader "Required checks" [ref=f19e1352]
+                  - rowgroup [ref=f19e1353]:
+                    - row [ref=f19e1354]:
+                      - cell "Windows host ↔ Chrome guest" [ref=f19e1355]
+                      - cell "Start and join the active room; verify roster, two-way camera/microphone, Windows and Chrome screen share, mute/camera-off states, reconnect after a temporary network interruption, guest leave, host remove, host end, and collaboration-room revoke." [ref=f19e1356]
+                    - row [ref=f19e1357]:
+                      - cell "Chrome host ↔ Windows guest" [ref=f19e1358]
+                      - cell "Repeat the same checks with host and guest reversed, including browser permission denial followed by retry and Windows device permission denial followed by retry." [ref=f19e1359]
+                - paragraph [ref=f19e1360]: Also verify an unauthenticated or non-member user receives no token, a viewer can subscribe but cannot publish, and an unavailable or misconfigured backend leaves the feature disabled without exposing credential details.
+                - generic [ref=f19e1361]:
+                  - heading "Public authentication" [level=2] [ref=f19e1362]
+                  - 'link "Permalink: Public authentication" [ref=f19e1363] [cursor=pointer]':
+                    - /url: "#public-authentication"
+                - paragraph [ref=f19e1366]:
+                  - text: Users authenticate from the full-page
+                  - code [ref=f19e1367]: /auth
+                  - text: "canvas screen with email/password, signup, password reset, or Google OAuth. They never enter a Supabase URL or key. This build includes the connected project's public Supabase URL and publishable key, so local runs work without flags:"
+                - generic [ref=f19e1368]:
+                  - generic [ref=f19e1369]: flutter run -d chrome flutter run -d windows
+                  - button "Copy code to clipboard" [ref=f19e1371] [cursor=pointer]
+                - paragraph [ref=f19e1375]:
+                  - text: The project keeps the Web development server on
+                  - code [ref=f19e1376]: http://localhost:3000
+                  - text: via
+                  - code [ref=f19e1377]: web_dev_config.yaml
+                  - text: ", so"
+                  - code [ref=f19e1378]: "--web-port 3000"
+                  - text: is not required. This is only a local development setting and does not affect hosted Web builds.
+                - paragraph [ref=f19e1379]: "Publisher builds can override those defaults for another project or a rotated key:"
+                - generic [ref=f19e1380]:
+                  - generic [ref=f19e1381]: "flutter build web --release ` --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co ` --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY flutter build windows --release ` --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co ` --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY ` --dart-define=SUPABASE_AUTH_REDIRECT_URL=io.canvascreative://auth/callback"
+                  - button "Copy code to clipboard" [ref=f19e1383] [cursor=pointer]
+                - paragraph [ref=f19e1387]: The publishable key is intended for client applications. Never ship a Supabase service-role key. The app uses PKCE and does not log passwords, OAuth tokens, or connection keys.
+                - paragraph [ref=f19e1388]: "In Supabase Auth, enable the Google provider and allow these redirect URLs:"
+                - list [ref=f19e1389]:
+                  - listitem [ref=f19e1390]:
+                    - code [ref=f19e1391]: http://localhost:3000
+                    - text: for the local
+                    - code [ref=f19e1392]: flutter run -d chrome
+                    - text: Web build.
+                  - listitem [ref=f19e1393]:
+                    - code [ref=f19e1394]: http://localhost:8080
+                    - text: only if the development port is overridden.
+                  - listitem [ref=f19e1395]:
+                    - code [ref=f19e1396]: https://YOUR_WEB_ORIGIN
+                    - text: for the hosted Web build.
+                  - listitem [ref=f19e1397]:
+                    - code [ref=f19e1398]: io.canvascreative://auth/callback
+                    - text: for desktop builds.
+                - paragraph [ref=f19e1399]:
+                  - text: The Web OAuth redirect and share links use the current browser origin from
+                  - code [ref=f19e1400]: Uri.base.origin
+                  - text: . If the
+                  - code [ref=f19e1401]: link-preview
+                  - text: Edge Function has
+                  - code [ref=f19e1402]: ALLOWED_ORIGINS
+                  - text: configured, include
+                  - code [ref=f19e1403]: http://localhost:3000
+                  - text: there as well; leave it unset for local development.
+                - paragraph [ref=f19e1404]:
+                  - text: Windows desktop builds use
+                  - code [ref=f19e1405]: app_links
+                  - text: to receive the callback and register the
+                  - code [ref=f19e1406]: io.canvascreative
+                  - text: "scheme for the current executable at startup. Packaged installers can register the same scheme before first launch with this elevated- free, per-user PowerShell command:"
+                - generic [ref=f19e1407]:
+                  - generic [ref=f19e1408]:
+                    - text: .\tool\register_windows_auth_protocol.ps1 -ExecutablePath
+                    - generic [ref=f19e1409]: "'C:\\Path\\To\\creative_canvas.exe'"
+                  - button "Copy code to clipboard" [ref=f19e1411] [cursor=pointer]
+                - paragraph [ref=f19e1415]:
+                  - text: For packaged Windows installers, add the same
+                  - code [ref=f19e1416]: HKCU\Software\Classes\io.canvascreative\shell\open\command
+                  - text: registration to the installer. macOS and Linux packages must register the same
+                  - code [ref=f19e1417]: io.canvascreative
+                  - text: scheme using their native desktop packaging mechanism. Set
+                  - code [ref=f19e1418]: SUPABASE_AUTH_REDIRECT_URL
+                  - text: when a platform requires a different callback URI.
+                - paragraph [ref=f19e1419]:
+                  - code [ref=f19e1420]: ALLOW_RUNTIME_SUPABASE_CONFIG=true
+                  - text: is reserved for local development. Release builds hide the Supabase fields in Backend Settings and ignore saved developer Supabase values unless this flag is explicitly supplied.
+                - generic [ref=f19e1421]:
+                  - heading "Getting Started" [level=2] [ref=f19e1422]
+                  - 'link "Permalink: Getting Started" [ref=f19e1423] [cursor=pointer]':
+                    - /url: "#getting-started"
+                - list [ref=f19e1426]:
+                  - listitem [ref=f19e1427]:
+                    - link "Learn Flutter" [ref=f19e1428] [cursor=pointer]:
+                      - /url: https://docs.flutter.dev/get-started/learn-flutter
+                  - listitem [ref=f19e1429]:
+                    - link "Write your first Flutter app" [ref=f19e1430] [cursor=pointer]:
+                      - /url: https://docs.flutter.dev/get-started/codelab
+                  - listitem [ref=f19e1431]:
+                    - link "Flutter learning resources" [ref=f19e1432] [cursor=pointer]:
+                      - /url: https://docs.flutter.dev/reference/learning-resources
+                - generic [ref=f19e1433]:
+                  - heading "License" [level=2] [ref=f19e1434]
+                  - 'link "Permalink: License" [ref=f19e1435] [cursor=pointer]':
+                    - /url: "#license"
+                - paragraph [ref=f19e1438]:
+                  - text: This project is licensed under the MIT License. See
+                  - link "LICENSE" [ref=f19e1439] [cursor=pointer]:
+                    - /url: /VarianRasa/varian/blob/main/LICENSE
+                  - text: .
+        - generic [ref=f19e1442]:
+          - generic [ref=f19e1443]:
+            - heading "About" [level=2] [ref=f19e1444]
+            - paragraph [ref=f19e1445]: Open-source Flutter canvas and creative collaboration app
+            - heading "Resources" [level=3] [ref=f19e1446]
+            - link "Readme" [ref=f19e1448] [cursor=pointer]:
+              - /url: "#readme-ov-file"
+            - link "MIT license" [ref=f19e1452] [cursor=pointer]:
+              - /url: "#MIT-1-ov-file"
+            - generic [ref=f19e1455]:
+              - link "Activity" [ref=f19e1458] [cursor=pointer]:
+                - /url: /VarianRasa/varian/activity
+              - generic [ref=f19e1461]:
+                - heading "Stars" [level=3] [ref=f19e1462]
+                - generic [ref=f19e1464]:
+                  - strong [ref=f19e1467]: "1"
+                  - text: star
+                - heading "Watchers" [level=3] [ref=f19e1468]
+                - generic [ref=f19e1470]:
+                  - strong [ref=f19e1473]: "0"
+                  - text: watching
+                - heading "Forks" [level=3] [ref=f19e1474]
+                - link [ref=f19e1476] [cursor=pointer]:
+                  - /url: /VarianRasa/varian/forks
+                  - strong [ref=f19e1480]: "0"
+                  - text: forks
+            - link "Report repository" [ref=f19e1482] [cursor=pointer]:
+              - /url: /contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FVarianRasa%2Fvarian&report=VarianRasa+%28user%29
+          - heading "Releases" [level=2] [ref=f19e1484]
+          - heading "Packages" [level=2] [ref=f19e1488]
+          - heading "Contributors" [level=2] [ref=f19e1491]
+          - heading "Languages" [level=2] [ref=f19e1494]
+  - contentinfo [ref=f19e1497]:
+    - heading "Footer" [level=2] [ref=f19e1498]
+    - generic [ref=f19e1499]:
+      - generic [ref=f19e1500]:
+        - link "GitHub Homepage" [ref=f19e1501] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f19e1504]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f19e1505]:
+        - heading "Footer navigation" [level=3] [ref=f19e1506]
+        - list "Footer navigation" [ref=f19e1507]:
+          - listitem [ref=f19e1508]:
+            - link "Terms" [ref=f19e1509] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f19e1510]:
+            - link "Privacy" [ref=f19e1511] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f19e1512]:
+            - link "Security" [ref=f19e1513] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f19e1514]:
+            - link "Status" [ref=f19e1515] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f19e1516]:
+            - link "Community" [ref=f19e1517] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f19e1518]:
+            - link "Docs" [ref=f19e1519] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f19e1520]:
+            - link "Contact" [ref=f19e1521] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f19e1522]:
+            - button "Manage cookies" [ref=f19e1524] [cursor=pointer]
+          - listitem [ref=f19e1525]:
+            - button "Do not share my personal information" [ref=f19e1527] [cursor=pointer]

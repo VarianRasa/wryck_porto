@@ -21,18 +21,29 @@ Flutter web portfolio based on Muhammad Varian Warrick's CV.
 
 The CV PDF is available at `web/cv_muhammad_varian_warrick.pdf`.
 
-## Editorial Redesign
+## Design direction
 
-The public portfolio has an editorial teal home, redesigned Skills, Projects,
-About, Career, and project-detail views, with the owner-provided portrait and
-local WebGL treatment. Existing portfolio data and Firebase contracts remain in
-place. The approved direction and implementation scope are recorded in the
-[design spec](docs/superpowers/specs/2026-10-27-editorial-portfolio-redesign-design.md).
+The public portfolio uses a restrained, text-first editorial system adapted
+from observed Benji.org patterns: a centered 550 px reading column, the local
+Inter variable font at 14/20 for body text, near-white and charcoal colors,
+fine dividers, and compact year-grouped indexes. Links brighten through text
+color and gain a very thin underline only on hover or keyboard focus, without a
+colored hover surface. Project rows keep to titles, with a `New` label for the
+most recent project; category labels stay with each project's detail. Project
+details show attachment previews inline when providers allow embedding, with a
+source-link fallback. The footer shows the current Jakarta time with a small,
+reduced-motion-aware portrait doodle.
+Cupertino line icons keep controls visually quiet. Portfolio identity, content,
+photo, portrait treatment, routes, and Firebase contracts remain the owner's.
+No Benji.org text, brand, code, or media is used in production.
 
-The [Lando Norris UI/UX study](docs/design/landonorris-ui-ux-study.md) remains
-inspiration, not copied production assets or a reason to change the Flutter
-stack. The latest execution evidence and known QA limits are in the
-[progress ledger](docs/superpowers/plans/2026-10-27-editorial-portfolio-progress.md).
+The [Benji.org UI/UX study](docs/design/benji-org-ui-ux-study.md) records the
+observed pages and responsive patterns. The earlier [Lando Norris UI/UX
+study](docs/design/landonorris-ui-ux-study.md) remains separate research, not
+the active visual direction. The previous implementation scope is in the
+[design spec](docs/superpowers/specs/2026-10-27-editorial-portfolio-redesign-design.md);
+the [progress ledger](docs/superpowers/plans/2026-10-27-editorial-portfolio-progress.md)
+records earlier QA evidence.
 
 ### Local validation
 
@@ -53,11 +64,12 @@ ledger for exact coverage and remaining checks.
 Build into the Hosting public directory configured in `firebase.json` before deploying:
 
 ```bash
-flutter build web --release --no-pub --output build/web
+flutter build web --release --no-pub --output build/hosting
 firebase deploy --only hosting --project wryck-porto
 ```
 
-Flutter's configured build directory can be changed with `flutter config --build-dir`, so verify it points to `build` (or pass the explicit output flag above) before deployment. Hosting deploys only the contents of the public directory.
+The build output must match the Hosting public directory in `firebase.json`:
+`build/hosting`. Hosting deploys only the contents of that directory.
 
 ## Firebase Setup
 

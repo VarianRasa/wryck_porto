@@ -1,0 +1,136 @@
+- generic [active] [ref=f17e1]:
+  - generic [ref=f17e3]:
+    - complementary [ref=f17e4]:
+      - link "Index" [ref=f17e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f17e9]:
+        - heading [level=2] [ref=f17e10] [cursor=pointer]: Annotating for agents
+        - list [ref=f17e11]:
+          - listitem [ref=f17e12]:
+            - link [ref=f17e13] [cursor=pointer]:
+              - /url: "#bridging-the-gap"
+              - text: Bridging the gap
+          - listitem [ref=f17e14]:
+            - link [ref=f17e15] [cursor=pointer]:
+              - /url: "#a-different-approach"
+              - text: A different approach
+          - listitem [ref=f17e16]:
+            - link [ref=f17e17] [cursor=pointer]:
+              - /url: "#closing-thoughts"
+              - text: Closing thoughts
+    - main [ref=f17e18]:
+      - article [ref=f17e19]:
+        - generic [ref=f17e20]:
+          - heading "Annotating for agents" [level=1] [ref=f17e21]
+          - time [ref=f17e22]: 16 January, 2026
+        - paragraph [ref=f17e23]:
+          - text: "AI coding tools have gotten increasingly good at understanding visual feedback. Some take an all-in-one approach:"
+          - link "v0" [ref=f17e24] [cursor=pointer]:
+            - /url: https://v0.dev
+          - text: ","
+          - link "Lovable" [ref=f17e25] [cursor=pointer]:
+            - /url: https://lovable.dev
+          - text: ","
+          - link "Bolt" [ref=f17e26] [cursor=pointer]:
+            - /url: https://bolt.new
+          - text: ", and"
+          - link "Cursor's visual editor" [ref=f17e27] [cursor=pointer]:
+            - /url: https://cursor.com/blog/browser-visual-editor
+          - text: let you select elements directly and iterate on what you see. Others, like
+          - link "Claude Code" [ref=f17e28] [cursor=pointer]:
+            - /url: https://claude.ai/code
+          - text: ", are more flexible but rely on screenshots and descriptions."
+        - paragraph [ref=f17e29]: "There's often a tradeoff: point at elements but stay locked in, or use any tool but describe everything in text. This problem becomes especially obvious when working on animations and interactions, which is what got me thinking about how to give better visual feedback to agents in general."
+        - generic [ref=f17e30]:
+          - generic [ref=f17e31]:
+            - separator
+          - heading "Bridging the gap" [level=1] [ref=f17e34]
+        - paragraph [ref=f17e35]:
+          - text: "When you describe a problem in words, precision gets lost. \"The button hover feels sluggish\": which part? The delay before it starts? The duration? The easing? \"The sidebar looks off\": which element? What's off about it? I know exactly what I mean when I see it, but translating that into text loses information."
+          - superscript [ref=f17e36]:
+            - link "1" [ref=f17e37] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+        - paragraph [ref=f17e38]: The agent has to guess which element you mean, search for it in the codebase, and hope it found the right one. The more specific your feedback, the less guesswork for the agent, but specificity is tedious to type out. Screenshots are only somewhat better because the agent still has to infer which part you're referring to.
+        - generic [ref=f17e39]:
+          - generic [ref=f17e40]:
+            - generic [ref=f17e41]: Save
+            - generic [ref=f17e44]:
+              - generic [ref=f17e45]: Feedback Precision
+              - generic [ref=f17e51]:
+                - generic [ref=f17e52]: (initial impression)
+                - generic [ref=f17e53]: Direct observation
+          - paragraph [ref=f17e59]: Precision tends to decrease as feedback moves from observation to description.
+        - generic [ref=f17e60]:
+          - paragraph [ref=f17e63]: The harder something is to describe, the more helpful it is to just point at it.
+          - generic [ref=f17e64]: the gap
+        - generic [ref=f17e65]:
+          - generic [ref=f17e66]:
+            - separator
+          - heading "A different approach" [level=1] [ref=f17e69]
+        - paragraph [ref=f17e70]: For my own projects, I've been working on a tool to help with this. It overlays directly on localhost, letting me click on any element (or pause an animation to catch a mid-transition state) and leave a note.
+        - paragraph [ref=f17e71]:
+          - text: "The trick is what it captures alongside that note: class names, selectors, positions, and element context. When I'm done, it generates agent-agnostic markdown I can paste into Claude Code, Cursor, or whatever I'm using."
+          - superscript [ref=f17e72]:
+            - link "2" [ref=f17e73] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+          - text: The agent can
+          - code [ref=f17e74]: grep
+          - text: for the exact selector instead of guessing which "blue button" I meant.
+        - generic [ref=f17e75]:
+          - generic [ref=f17e77]:
+            - button "Save" [ref=f17e79]
+            - button "Clear annotations" [disabled]
+            - button "Pause" [ref=f17e81] [cursor=pointer]
+          - generic [ref=f17e84]: Click anywhere to add feedback
+        - generic [ref=f17e85]:
+          - generic [ref=f17e87]:
+            - generic [ref=f17e89] [cursor=pointer]
+            - button "Clear annotations" [disabled]
+            - button "Pause" [ref=f17e95] [cursor=pointer]
+          - generic [ref=f17e98]: Click anywhere to add feedback
+        - paragraph [ref=f17e99]:
+          - text: "With this approach, I can give feedback the way I naturally think: visually and in real time. Notice how the notes in the demos above are short. \"Slow this down.\" \"Make this more rounded.\" When you can point directly at something, you don't need to laboriously specify"
+          - emphasis [ref=f17e100]: which
+          - text: button or
+          - emphasis [ref=f17e101]: which
+          - text: spinner. The context is already captured. These small differences add up to a process that feels more creative and less cumbersome.
+        - paragraph [ref=f17e102]: What I see gets converted into what the agent needs automatically. It's a tighter feedback loop that feels far more collaborative.
+        - generic [ref=f17e103]:
+          - generic [ref=f17e104]:
+            - separator
+          - heading "Closing thoughts" [level=1] [ref=f17e107]
+        - paragraph [ref=f17e108]: "The core insight: pointing beats describing."
+        - paragraph [ref=f17e109]: The specific implementation will evolve, but I think the underlying principle will remain true. Any approach that lets you react naturally to what you see, while capturing context automatically, is going to produce better results.
+        - link [ref=f17e111] [cursor=pointer]:
+          - /url: https://agentation.com
+          - paragraph [ref=f17e119]:
+            - text: I've since released this as
+            - mark [ref=f17e120]: Agentation
+            - text: ", a tool anyone can use."
+        - generic [ref=f17e124]:
+          - heading "Footnotes" [level=2] [ref=f17e125]
+          - list [ref=f17e126]:
+            - listitem [ref=f17e127]:
+              - paragraph [ref=f17e128]:
+                - text: Style guidelines help here. The
+                - code [ref=f17e129]: .md
+                - text: files that capture design preferences give agents a baseline. But guidelines describe principles; feedback addresses instances.
+                - link "Back to reference 1" [ref=f17e130] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f17e131]:
+              - paragraph [ref=f17e132]:
+                - text: There are other tools pointing in this direction.
+                - link "Vercel's toolbar" [ref=f17e133] [cursor=pointer]:
+                  - /url: https://vercel.com/docs/workflow-collaboration/toolbar
+                - text: lets you annotate previews.
+                - link "React Grab" [ref=f17e138] [cursor=pointer]:
+                  - /url: https://www.react-grab.com/
+                - text: does element selection.
+                - link "Figma MCP" [ref=f17e143] [cursor=pointer]:
+                  - /url: https://github.com/nicepkg/figma-mcp
+                - text: "connects designs to code. What I wanted was something focused purely on feedback: capture what you're looking at, hand it off to whatever you're already using."
+                - link "Back to reference 2" [ref=f17e148] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+  - alert [ref=f17e149]

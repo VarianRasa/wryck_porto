@@ -4,6 +4,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_icons.dart';
+import '../theme/quiet_editorial_theme.dart';
 import '../utils/link_preview.dart';
 import 'platform_link_preview.dart';
 
@@ -12,12 +14,17 @@ Future<void> showLinkPreview(
   required LinkPreviewInfo info,
   required String title,
   required PortfolioLanguage language,
+  bool startWebsitePreview = false,
 }) async {
   await showDialog<void>(
     context: context,
     barrierDismissible: true,
-    builder: (context) =>
-        _LinkPreviewDialog(info: info, title: title, language: language),
+    builder: (context) => _LinkPreviewDialog(
+      info: info,
+      title: title,
+      language: language,
+      startWebsitePreview: startWebsitePreview,
+    ),
   );
 }
 
@@ -26,18 +33,26 @@ class _LinkPreviewDialog extends StatefulWidget {
     required this.info,
     required this.title,
     required this.language,
+    this.startWebsitePreview = false,
   });
 
   final LinkPreviewInfo info;
   final String title;
   final PortfolioLanguage language;
+  final bool startWebsitePreview;
 
   @override
   State<_LinkPreviewDialog> createState() => _LinkPreviewDialogState();
 }
 
 class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
-  bool _showWebsitePreview = false;
+  late bool _showWebsitePreview;
+
+  @override
+  void initState() {
+    super.initState();
+    _showWebsitePreview = widget.startWebsitePreview;
+  }
 
   Future<void> _openSource(BuildContext context) async {
     if (!widget.info.canOpenExternally) return;
@@ -67,6 +82,7 @@ class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
     final isEnglish = language == PortfolioLanguage.en;
     final isNarrow = MediaQuery.sizeOf(context).width < MoruBreakpoint.expanded;
     final theme = Theme.of(context);
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
     final background = theme.colorScheme.surface;
     final isWebsiteFallback = info.type == LinkPreviewType.website;
     final message = isWebsiteFallback
@@ -113,16 +129,29 @@ class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
                           title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: quietEditorial
+                              ? QuietEditorialTheme.withWeight(
+                                  theme.textTheme.titleMedium,
+                                  FontWeight.w500,
+                                )
+                              : theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
                         ),
                       ),
                       if (info.canOpenExternally) ...[
                         const SizedBox(width: MoruSpacing.sm),
                         TextButton.icon(
                           onPressed: () => _openSource(context),
-                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                          style: quietEditorial
+                              ? QuietEditorialTheme.textLinkStyle(context)
+                              : null,
+                          icon: Icon(
+                            quietEditorial
+                                ? QuietEditorialIcons.externalLink
+                                : Icons.open_in_new_rounded,
+                            size: 18,
+                          ),
                           label: Text(isEnglish ? 'Open link' : 'Buka link'),
                         ),
                       ],
@@ -131,7 +160,11 @@ class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
                             ? 'Close preview'
                             : 'Tutup pratinjau',
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close_rounded),
+                        icon: Icon(
+                          quietEditorial
+                              ? QuietEditorialIcons.clear
+                              : Icons.close_rounded,
+                        ),
                       ),
                     ],
                   ),
@@ -148,7 +181,11 @@ class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
                       ),
                       icon: Icon(
                         _showWebsitePreview
-                            ? Icons.arrow_back_rounded
+                            ? quietEditorial
+                                  ? QuietEditorialIcons.back
+                                  : Icons.arrow_back_rounded
+                            : quietEditorial
+                            ? QuietEditorialIcons.preview
                             : Icons.visibility_outlined,
                       ),
                       label: Text(
@@ -229,6 +266,7 @@ class _WebsitePreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
     final isEnglish = language == PortfolioLanguage.en;
     final sourceUri = info.sourceUri;
     final displayUri = Uri(
@@ -253,9 +291,13 @@ class _WebsitePreviewCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(
-                Icons.language_rounded,
-                size: 30,
-                color: theme.colorScheme.primary,
+                quietEditorial
+                    ? QuietEditorialIcons.globe
+                    : Icons.language_rounded,
+                size: quietEditorial ? 20 : 30,
+                color: quietEditorial
+                    ? QuietEditorialTokens.of(context).textMuted
+                    : theme.colorScheme.primary,
               ),
               const SizedBox(height: MoruSpacing.md),
               Text(

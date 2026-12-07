@@ -201,3 +201,56 @@ window.testPortraitSilhouette = async () => {
     host.remove();
   }
 };
+
+window.testPortraitBackgroundSurface = async () => {
+  const cases = [
+    {backgroundColor:0xfff4f4ed, expected:[244,244,237]},
+    {backgroundColor:0xff111112, expected:[17,17,18]},
+  ];
+  const results = [];
+  for (const testCase of cases) {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:0;top:0;width:600px;height:700px;z-index:9999';
+    document.body.append(host);
+    let renderer;
+    try {
+      await new Promise((resolve, reject) => {
+        renderer = window.WryckPortrait.create(host, {ready:resolve, failure:reject});
+      });
+      renderer.update({
+        backgroundColor:testCase.backgroundColor,
+        liquid:false,
+      });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const canvas = host.querySelectorAll('canvas')[0];
+      const gl = canvas.getContext('webgl');
+      const pixel = new Uint8Array(4);
+      gl.readPixels(
+        Math.floor(canvas.width / 2),
+        Math.floor(canvas.height / 2),
+        1,
+        1,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        pixel,
+      );
+      const actual = [...pixel];
+      const result = {
+        backgroundColor:testCase.backgroundColor.toString(16),
+        expected:[...testCase.expected,255],
+        actual,
+      };
+      if (
+        actual[3] !== 255 ||
+        testCase.expected.some((value, index) => Math.abs(actual[index] - value) > 1)
+      ) {
+        throw new Error(`Portrait background surface mismatch: ${JSON.stringify(result)}`);
+      }
+      results.push(result);
+    } finally {
+      renderer?.dispose();
+      host.remove();
+    }
+  }
+  return results;
+};

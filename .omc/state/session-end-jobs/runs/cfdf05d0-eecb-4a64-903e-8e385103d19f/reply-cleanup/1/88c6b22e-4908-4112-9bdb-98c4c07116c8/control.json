@@ -1,0 +1,13 @@
+{
+  "jobId": "cfdf05d0-eecb-4a64-903e-8e385103d19f",
+  "action": "reply-cleanup",
+  "attempt": 1,
+  "runnerNonce": "88c6b22e-4908-4112-9bdb-98c4c07116c8",
+  "ownerNonce": "a416eae2-a315-4048-9ea3-113e19dddcfb",
+  "runner": {
+    "pid": 2632,
+    "processStartIdentity": "ticks:639300824214830499"
+  },
+  "deadlineAt": "2026-11-12T12:13:46.235Z",
+  "idempotencyKey": "774b235320e661a2d149d974b64ad30fde4fcc7e0889a2a0eac2c514c0012949"
+}

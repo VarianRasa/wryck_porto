@@ -35,11 +35,39 @@ class PortfolioSectionView extends StatefulWidget {
 
 class _PortfolioSectionViewState extends State<PortfolioSectionView> {
   String? _selectedTouchPreviewSlug;
+  String? _hoveredProjectSlug;
+  String? _focusedProjectSlug;
+
+  void _setProjectEmphasis(String? slug, {required bool focused}) {
+    setState(() {
+      if (focused) {
+        _focusedProjectSlug = slug;
+      } else {
+        _hoveredProjectSlug = slug;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final entries = widget.entriesOverride ?? const <PortfolioEntry>[];
     final editorial = Theme.of(context).extension<EditorialStyle>() != null;
+    final activeProjectSlug = [
+      _hoveredProjectSlug,
+      _focusedProjectSlug,
+      _selectedTouchPreviewSlug,
+    ].firstWhere(
+      (slug) =>
+          slug != null &&
+          entries.any(
+            (entry) =>
+                entry.kind == PortfolioEntryKind.project && entry.slug == slug,
+          ),
+      orElse: () => null,
+    );
+    final editorialDimColor = Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xff8d9088)
+        : const Color(0xff656660);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -64,9 +92,29 @@ class _PortfolioSectionViewState extends State<PortfolioSectionView> {
         else
           for (final entry in entries)
             _EditorialEntry(
+              key: ValueKey('portfolio-editorial-entry-${entry.slug}'),
               entry: entry,
               language: widget.language,
               editorial: editorial,
+              dimmed: editorial &&
+                  entry.kind == PortfolioEntryKind.project &&
+                  activeProjectSlug != null &&
+                  activeProjectSlug != entry.slug,
+              dimColor: editorialDimColor,
+              onProjectHoverChange: editorial &&
+                      entry.kind == PortfolioEntryKind.project
+                  ? (active) => _setProjectEmphasis(
+                      active ? entry.slug : null,
+                      focused: false,
+                    )
+                  : null,
+              onProjectFocusChange: editorial &&
+                      entry.kind == PortfolioEntryKind.project
+                  ? (active) => _setProjectEmphasis(
+                      active ? entry.slug : null,
+                      focused: true,
+                    )
+                  : null,
               touchPreviewSelected: _selectedTouchPreviewSlug == entry.slug,
               onRequestTouchPreview: () {
                 setState(() => _selectedTouchPreviewSlug = entry.slug);
@@ -135,11 +183,16 @@ class _SectionIntro extends StatelessWidget {
 
 class _EditorialEntry extends StatefulWidget {
   const _EditorialEntry({
+    super.key,
     required this.entry,
     required this.language,
     required this.touchPreviewSelected,
     required this.onRequestTouchPreview,
     required this.onOpen,
+    this.onProjectHoverChange,
+    this.onProjectFocusChange,
+    this.dimmed = false,
+    this.dimColor,
     this.editorial = false,
   });
 
@@ -148,6 +201,10 @@ class _EditorialEntry extends StatefulWidget {
   final bool touchPreviewSelected;
   final VoidCallback onRequestTouchPreview;
   final VoidCallback onOpen;
+  final ValueChanged<bool>? onProjectHoverChange;
+  final ValueChanged<bool>? onProjectFocusChange;
+  final bool dimmed;
+  final Color? dimColor;
   final bool editorial;
 
   @override
@@ -264,6 +321,19 @@ class _EditorialEntryState extends State<_EditorialEntry> {
     final accent = theme.colorScheme.primary;
     final title = widget.entry.titleFor(widget.language);
     final summary = widget.entry.summaryFor(widget.language);
+    final isProject = widget.entry.kind == PortfolioEntryKind.project;
+    final previewVisible = _previewVisible;
+    final dimColor = widget.dimColor ?? theme.colorScheme.onSurfaceVariant;
+    final titleColor = widget.dimmed
+        ? dimColor
+        : previewVisible && widget.editorial && isProject
+        ? theme.colorScheme.onSurface
+        : previewVisible
+        ? accent
+        : theme.colorScheme.onSurface;
+    final metadataColor = widget.dimmed
+        ? dimColor
+        : theme.colorScheme.onSurfaceVariant;
     final narrowText = MediaQuery.textScalerOf(context).scale(16) > 24;
 
     return Padding(
@@ -293,15 +363,19 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                 }
                 widget.onOpen();
               },
-              onFocusChange: (focused) => setState(() => _focused = focused),
+              onFocusChange: (focused) {
+                setState(() => _focused = focused);
+                widget.onProjectFocusChange?.call(focused);
+              },
               borderRadius: BorderRadius.circular(widget.editorial ? 0 : 14),
               child: ExcludeSemantics(
                 child: AnimatedContainer(
+                  key: ValueKey('portfolio-entry-surface-${widget.entry.slug}'),
                   duration: duration,
                   padding: const EdgeInsets.all(MoruSpacing.lg),
                   decoration: widget.editorial
                       ? BoxDecoration(
-                          color: previewVisible
+                          color: previewVisible && !isProject
                               ? accent.withValues(alpha: .07)
                               : Colors.transparent,
                           border: Border(
@@ -339,9 +413,7 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                                   title,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    color: previewVisible
-                                        ? accent
-                                        : theme.colorScheme.onSurface,
+                                    color: titleColor,
                                   ),
                                 );
                                 final period = widget.entry.period == null
@@ -353,9 +425,7 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                                             : TextAlign.right,
                                         style: theme.textTheme.labelSmall
                                             ?.copyWith(
-                                              color: theme
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
+                                              color: metadataColor,
                                               letterSpacing: 0,
                                             ),
                                       );
@@ -387,7 +457,11 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                               Text(
                                 widget.entry.subtitleFor(widget.language)!,
                                 style: theme.textTheme.bodySmall?.copyWith(
-                                  color: accent,
+                                  color: widget.dimmed
+                                      ? dimColor
+                                      : widget.editorial && isProject
+                                      ? theme.colorScheme.onSurfaceVariant
+                                      : accent,
                                   fontStyle: FontStyle.italic,
                                 ),
                               ),
@@ -396,7 +470,9 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                             Text(
                               summary,
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: widget.dimmed
+                                    ? dimColor
+                                    : theme.colorScheme.onSurfaceVariant,
                                 height: 1.5,
                               ),
                               maxLines: 3,
@@ -413,9 +489,9 @@ class _EditorialEntryState extends State<_EditorialEntry> {
                                       '#${tag.replaceAll(' ', '')}',
                                       style: theme.textTheme.labelSmall
                                           ?.copyWith(
-                                            color: theme
-                                                .colorScheme
-                                                .onSurfaceVariant,
+                                            color: widget.dimmed
+                                                ? dimColor
+                                                : theme.colorScheme.onSurfaceVariant,
                                           ),
                                     ),
                                 ],
@@ -440,8 +516,14 @@ class _EditorialEntryState extends State<_EditorialEntry> {
           );
 
           return MouseRegion(
-            onEnter: (_) => setState(() => _hovered = true),
-            onExit: (_) => setState(() => _hovered = false),
+            onEnter: (_) {
+              setState(() => _hovered = true);
+              widget.onProjectHoverChange?.call(true);
+            },
+            onExit: (_) {
+              setState(() => _hovered = false);
+              widget.onProjectHoverChange?.call(false);
+            },
             cursor: SystemMouseCursors.click,
             child: Semantics(
               container: true,

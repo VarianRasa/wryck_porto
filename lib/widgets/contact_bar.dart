@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_theme.dart';
 import 'external_action_link.dart';
 
 class ContactBar extends StatelessWidget {
@@ -16,10 +17,12 @@ class ContactBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final quietEditorial =
+        Theme.of(context).extension<QuietEditorialTokens>() != null;
     return Wrap(
       alignment: alignment,
-      spacing: MoruSpacing.md,
-      runSpacing: MoruSpacing.sm,
+      spacing: quietEditorial ? 8 : MoruSpacing.md,
+      runSpacing: quietEditorial ? 2 : MoruSpacing.sm,
       children: [
         for (final action in actions)
           ConstrainedBox(

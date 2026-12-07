@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Portrait study capture</title>
+<style>html,body{margin:0;background:#f3f0e7}iframe{border:0;display:block}</style>
+<iframe title="Portrait study preview"></iframe>
+<script>
+  const params = new URLSearchParams(location.search);
+  const frame = document.querySelector('iframe');
+  frame.width = params.get('width') || 1440;
+  frame.height = params.get('height') || 900;
+  frame.src = 'index.html' + (params.has('static') ? '?static=1' : '');
+  frame.onload = () => {
+    const documentInFrame = frame.contentDocument;
+    if (params.has('dark')) documentInFrame.querySelector('#theme').click();
+    const stage = documentInFrame.querySelector('.stage');
+    const timer = setInterval(() => {
+      if (stage.dataset.renderer === 'loading') return;
+      clearInterval(timer);
+      if (params.has('pose')) {
+        stage.focus({preventScroll:true});
+        const key = params.get('pose') === 'left' ? 'ArrowLeft' : 'ArrowRight';
+        for(let i=0;i<3;i++) stage.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key,bubbles:true}));
+      }
+      document.body.dataset.renderer = stage.dataset.renderer;
+      document.body.dataset.reduced = frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    },50);
+  };
+</script>
+</html>

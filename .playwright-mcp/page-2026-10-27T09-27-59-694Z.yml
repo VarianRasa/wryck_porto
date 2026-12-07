@@ -1,0 +1,42 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "VARIAN WARRICK" [ref=e3] [cursor=pointer]:
+      - /url: "#portrait"
+      - text: VARIANWARRICK
+    - paragraph [ref=e4]: Studi portrait 2.5DPrototipe lokal, bukan situs final
+    - generic "Kontrol studi" [ref=e5]:
+      - button "Tema gelap" [ref=e6] [cursor=pointer]
+      - button "Gerak aktif" [pressed] [ref=e7] [cursor=pointer]
+  - main [ref=e8]:
+    - region "Portrait Muhammad Varian Warrick. Tombol panah mengubah sudut, Home kembali ke tengah, G mengganti kacamata, Escape melepasnya." [ref=e9]:
+      - generic [ref=e11]:
+        - paragraph [ref=e12]: UI/UX &Product Design
+        - text: MUHAMMAD VARIAN WARRICK
+      - img "Muhammad Varian Warrick mengenakan jas hitam." [ref=e14]
+      - generic [ref=e16]:
+        - generic [ref=e17]: FOTO ASLI.KEDALAMAN TERBATAS.
+        - paragraph [ref=e18]: Identitas tetap.Sudutnya berubah.
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: Sentuh portrait dengan cursor untuk kacamata.Atau gunakan tombol kacamata di samping.
+        - generic [ref=e21]:
+          - button "Putar demo sekali" [ref=e22] [cursor=pointer]
+          - button "Pakai kacamata" [ref=e23] [cursor=pointer]
+          - button "Liquid aktif" [pressed] [ref=e24] [cursor=pointer]
+    - region "Identitas" [ref=e25]:
+      - heading "VARIAN WARRICK" [level=1] [ref=e26]: VARIANWARRICK
+      - paragraph [ref=e27]: UI/UX & Product Design
+    - region [ref=e28]:
+      - generic [ref=e29]:
+        - paragraph [ref=e30]: TENTANG PROTOTIPE INI
+        - heading "Foto yang sama. Dimensi yang berbeda." [level=2] [ref=e31]: Foto yang sama.Dimensi yang berbeda.
+      - generic [ref=e32]:
+        - paragraph [ref=e33]: Portrait memakai foto asli dan depth map artistik untuk memberi volume melalui pergeseran piksel kecil. Ini bukan model kepala 3D, tidak membuat sudut wajah baru, dan bukan hasil pemindaian wajah.
+        - paragraph [ref=e34]: Liquid bergerak perlahan saat idle dan membentuk jejak mengikuti pointer. Tombol Liquid menjeda alirannya; tombol Gerak menghentikan seluruh motion. Preferensi reduced motion memakai foto statis. Tidak ada foto yang dikirim ke layanan eksternal.
+        - status [ref=e35]: 2.5D aktif. Depth map artistik lokal, bukan hasil pemindaian wajah.
+        - status [ref=e36]: Kacamata adalah aksesori digital original, bukan bagian foto sumber.
+        - link "Lihat depth map artistik" [ref=e37] [cursor=pointer]:
+          - /url: depth-map.svg
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]: EDITORIAL TEAL / STUDI 2.5D
+    - link "Kembali ke portrait" [ref=e40] [cursor=pointer]:
+      - /url: "#portrait"

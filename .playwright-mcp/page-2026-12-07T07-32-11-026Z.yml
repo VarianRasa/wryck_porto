@@ -1,0 +1,8 @@
+- generic [ref=f3e1]:
+  - button "Enable accessibility" [ref=f3e2]
+  - iframe [ref=f3e8]:
+    - generic [ref=f4e2]:
+      - generic [ref=f4e8]:
+        - button [ref=f4e9]
+        - button [ref=f4e10]
+      - button "Open in Figma" [ref=f4e12]

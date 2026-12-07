@@ -1,8 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wryck_porto/controllers/portfolio_controller.dart';
 import 'package:wryck_porto/data/portfolio_content.dart';
 import 'package:wryck_porto/models/portfolio_models.dart';
+import 'package:wryck_porto/services/firebase_portfolio_backend.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('all portfolio entry slugs are unique', () {
     final slugs = portfolioEntries.map((entry) => entry.slug).toList();
 
@@ -56,39 +64,166 @@ void main() {
       containsAll([
         'smart-employee-jsc-redesign',
         'data-warehouse-olap',
+        'sim-online-ui',
         'necliv-application',
         'wryck-porto',
         'varian-canvas',
         'var-lifeos',
         'warrieck-timer',
         'warrieck-studio',
+        'focusbro',
+        'varian-careers-website',
       ]),
+    );
+    final simOnline = portfolioEntryBySlug['sim-online-ui']!;
+    expect(simOnline.title, 'SIM Online');
+    expect(simOnline.subtitle, 'UPNVJ');
+    expect(simOnline.period, '2023');
+    expect(
+      simOnline.mediaItems.map((m) => m.url),
+      contains(
+        'https://www.figma.com/design/lOqvKNU28j8BrzPG9xUe03/Kelompok-5-UAS-SIM-Online?m=auto&t=fBdxT9K5l0NHTiLR-1',
+      ),
     );
   });
 
-  test('content matches the current CV facts', () {
+  test('profile and education reflect the supplied CV', () {
     final profile = portfolioEntryBySlug['profile']!;
     final education = portfolioEntryBySlug['upnvj-information-system']!;
-    final interests = portfolioEntryBySlug['interests']!;
-    final certification = portfolioEntryBySlug['certification']!;
-    final tools = portfolioEntryBySlug['tools']!;
+    final internship = portfolioEntryBySlug['jakarta-smart-city-internship']!;
 
-    expect(profile.summary, contains('lulusan'));
+    expect(profile.summary, contains('desain UI/UX'));
+    expect(profile.summaryEn, contains('UI/UX design'));
+    expect(profile.detailParagraphsEn.join(' '), contains('AI-assisted'));
+    expect(education.period, 'Agustus 2022 – September 2026');
+    expect(education.subtitle, 'Sarjana Sistem Informasi');
+    expect(education.subtitleEn, 'Bachelor of Information Systems');
     expect(education.summary, contains('3.89/4.00'));
-    expect(education.period, 'Jul 2022 - Sept 2026');
-    expect(interests.bullets, contains('Data Analyst; Database Management.'));
-    expect(certification.bullets, hasLength(5));
-    expect(certification.summary, contains('Junior Web Programmer'));
-    expect(tools.summary, contains('AI Agent'));
+    expect(education.bullets.join(' '), contains('Human-Computer Interaction'));
+    expect(internship.period, 'Sept 2024 - Jan 2025');
+    expect(
+      internship.bulletsEn.join(' '),
+      contains('cross-functional collaboration'),
+    );
+  });
+
+  test(
+    'CV-backed skill, interest, certificate, and tool facts are complete',
+    () {
+      final skills = portfolioEntryBySlug['skills']!;
+      final interests = portfolioEntryBySlug['interests']!;
+      final certification = portfolioEntryBySlug['certification']!;
+      final tools = portfolioEntryBySlug['tools']!;
+
+      expect(skills.bullets.join(' '), contains('Creativity'));
+      expect(skills.bullets.join(' '), contains('Flutter'));
+      expect(skills.bullets.join(' '), contains('Rust'));
+      expect(skills.bullets.join(' '), contains('PostgreSQL'));
+      expect(
+        interests.bullets,
+        ['Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.'],
+      );
+      expect(
+        interests.summary,
+        'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
+      );
+      expect(certification.bullets, hasLength(5));
+      expect(
+        certification.bullets,
+        contains('Code Generations and Optimization Certificate.'),
+      );
+      expect(
+        certification.mediaItems.map((item) => item.title),
+        containsAll([
+          'BNSP — Junior Web Programmer',
+          'IBM — Code Generation and Optimization Using IBM Granite',
+          'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
+          'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
+          'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
+          'IBM × Hacktiv8 — Certification Milestone',
+          'IBM — Google Drive Folder',
+        ]),
+      );
+      expect(tools.bullets.join(' '), contains('Pencil'));
+      expect(tools.bullets.join(' '), contains('Hermes Agent'));
+      expect(tools.bullets.join(' '), contains('Factory Droid'));
+      expect(tools.bullets.join(' '), contains('Microsoft Office'));
+    },
+  );
+
+  test(
+    'CV project entries include Var and Varian while retaining extra projects',
+    () {
+      final chemTwist = portfolioEntryBySlug['chemtwist-application-ui']!;
+      final necliv = portfolioEntryBySlug['necliv-application']!;
+      final smartEmployee =
+          portfolioEntryBySlug['smart-employee-jsc-redesign']!;
+      final varLifeOs = portfolioEntryBySlug['var-lifeos']!;
+      final varian = portfolioEntryBySlug['varian-canvas']!;
+
+      expect(chemTwist.period, 'Mei 2022 - Juni 2022');
+      expect(necliv.period, 'Februari 2023');
+      expect(smartEmployee.period, 'Sept 2024 - Jan 2025');
+      expect(smartEmployee.bulletsEn.join(' '), contains('responsive design'));
+      expect(smartEmployee.summaryEn, contains('functionality gaps'));
+      expect(varLifeOs.period, 'May 2026 - Present');
+      expect(
+        varLifeOs.bulletsEn.join(' '),
+        contains('AI-assisted implementation'),
+      );
+      expect(varian.period, 'Aug 2026 - Present');
+      expect(varian.bulletsEn.join(' '), contains('AI coding agents'));
+      expect(portfolioEntryBySlug, contains('warrieck-timer'));
+      expect(portfolioEntryBySlug, contains('warrieck-studio'));
+      expect(portfolioEntryBySlug, contains('focusbro'));
+      expect(portfolioEntryBySlug, contains('varian-careers-website'));
+      expect(portfolioEntryBySlug, contains('focusbro'));
+      expect(portfolioEntryBySlug, contains('varian-careers-website'));
+      expect(
+        portfolioEntryBySlug['focusbro']!.summaryEn,
+        contains('productivity and focus application'),
+      );
+      expect(
+        portfolioEntryBySlug['varian-careers-website']!.summaryEn,
+        contains('careers website for Varian'),
+      );
+    },
+  );
+
+  test('hosted CV asset is a bundled PDF', () async {
+    final bytes = await File(
+      'web/cv_muhammad_varian_warrick.pdf',
+    ).readAsBytes();
+
+    expect(utf8.decode(bytes.take(5).toList()), '%PDF-');
+    expect(
+      latin1.decode(bytes),
+      contains('/Title (CV_General IT_Muhammad Varian Warrick)'),
+    );
+    expect(bytes.length, greaterThan(100000));
+    expect(File('web/videos/focusbro-demo.mp4').existsSync(), isTrue);
+  });
+
+  test('English proficiency matches the latest CV in both languages', () {
+    final language = portfolioEntryBySlug['languages']!;
+
+    expect(language.summary, contains('English (Intermediate Proficiency)'));
+    expect(language.summaryEn, contains('English (Intermediate Proficiency)'));
+    expect(language.bullets, contains('English (Intermediate Proficiency).'));
+    expect(language.bulletsEn, contains('English (Intermediate Proficiency).'));
+    expect(language.detailParagraphs.single, contains('intermediate'));
+    expect(language.detailParagraphsEn.single, contains('intermediate'));
   });
 
   test('Smart Employee project includes the current CV contribution', () {
     final project = portfolioEntryBySlug['smart-employee-jsc-redesign']!;
 
+    expect(project.period, 'Sept 2024 - Jan 2025');
     expect(
-      project.bullets,
-      contains('Membuat interface menggunakan Figma untuk mendukung redesign.'),
+      project.bullets.last,
+      'Membuat antarmuka Smart Employee menggunakan Figma.',
     );
+    expect(project.bulletsEn.join(' '), contains('functionality gaps'));
   });
 
   test('updated entries survive JSON serialization', () {
@@ -101,4 +236,108 @@ void main() {
     expect(restored.bullets, original.bullets);
     expect(restored.detailParagraphs, original.detailParagraphs);
   });
+
+  test('deployed web projects wire existing local preview screenshots', () {
+    for (final slug in [
+      'varian-canvas',
+      'var-lifeos',
+      'warrieck-timer',
+      'warrieck-studio',
+      'wryck-porto',
+    ]) {
+      final entry = portfolioEntryBySlug[slug]!;
+      expect(entry.previewAssetPath, isNotNull, reason: slug);
+      expect(
+        File(entry.previewAssetPath!).existsSync(),
+        isTrue,
+        reason: '${entry.previewAssetPath} should exist for $slug',
+      );
+    }
+    expect(
+      portfolioEntryBySlug['wryck-porto']!.mediaItems.map((m) => m.url),
+      contains('https://varianwarrick.web.app/'),
+    );
+    expect(
+      portfolioEntryBySlug['smart-employee-jsc-redesign']!.mediaItems
+          .map((m) => m.url),
+      containsAll([
+        'https://smartemployee-app-59c4f.web.app/',
+        'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
+      ]),
+    );
+  });
+
+  test('filters cover all web projects including FocusBro and Careers', () {
+    final controller = PortfolioController();
+    addTearDown(controller.dispose);
+
+    controller.setFilter('mobile-web');
+    final mobileWebSlugs = controller.visibleProjects.map((e) => e.slug);
+    expect(mobileWebSlugs, contains('focusbro'));
+    expect(mobileWebSlugs, contains('varian-careers-website'));
+
+    controller.setFilter('productivity');
+    final productivitySlugs = controller.visibleProjects.map((e) => e.slug);
+    expect(productivitySlugs, containsAll(['var-lifeos', 'focusbro']));
+  });
+
+  test('remote Firestore merge retains newly added remote entries', () async {
+    const channel = MethodChannel('posthog_flutter');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null),
+    );
+
+    final backend = _RemoteNewEntryBackend();
+    final controller = PortfolioController(backend: backend);
+    addTearDown(controller.dispose);
+
+    await controller.loadRemoteEntries();
+    expect(controller.entryBySlug['remote-only-project'], isNotNull);
+    expect(controller.entryBySlug['var-lifeos'], isNotNull);
+    expect(
+      controller.entryBySlug['languages']!.summaryFor(PortfolioLanguage.en),
+      contains('Intermediate Proficiency'),
+    );
+    expect(
+      controller.entryBySlug['profile']!.summaryFor(PortfolioLanguage.en),
+      contains('Information Technology and digital solutions'),
+    );
+  });
+}
+
+class _RemoteNewEntryBackend extends DisabledPortfolioBackend {
+  @override
+  bool get isConfigured => true;
+
+  @override
+  Future<List<PortfolioEntry>?> loadEntries() async => const [
+    PortfolioEntry(
+      slug: 'languages',
+      kind: PortfolioEntryKind.language,
+      title: 'Language',
+      summary: 'Indonesia (Native) dan English (Basic).',
+      summaryEn: 'Indonesian (Native) and English (Basic).',
+      detailParagraphs: [],
+    ),
+    PortfolioEntry(
+      slug: 'profile',
+      kind: PortfolioEntryKind.profile,
+      title: 'Muhammad Varian Warrick',
+      subtitle: 'Lulusan Sistem Informasi',
+      subtitleEn: 'Fresh Graduate in Information Systems',
+      summary: 'Fresh graduate...',
+      summaryEn: 'Fresh graduate ... data science ...',
+      detailParagraphs: [],
+    ),
+    PortfolioEntry(
+      slug: 'remote-only-project',
+      kind: PortfolioEntryKind.project,
+      title: 'Remote Only Project',
+      summary: 'Added via admin.',
+      detailParagraphs: [],
+    ),
+  ];
 }

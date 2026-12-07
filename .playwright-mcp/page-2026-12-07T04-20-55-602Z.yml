@@ -1,0 +1,73 @@
+- generic [ref=e5]:
+  - iframe [ref=e38]:
+    - generic [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - heading "TITLE" [level=2] [ref=f4e5]
+        - heading "LAST MODIFIED" [level=2] [ref=f4e6]
+      - generic [ref=f4e7]:
+        - link "code-generation-and-optimization-using-ibm-granite.png 8/26/25" [ref=f4e8]:
+          - link "code-generation-and-optimization-using-ibm-granite.png" [ref=f4e10] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1tSbJFDdKMGUzu12o9E4bfiI8XXo8nlU1/view?usp=drive_web
+          - generic [ref=f4e13] [cursor=pointer]: 8/26/25
+        - link "Completion Certificate _ SkillsBuild.pdf 8/25/25" [ref=f4e15]:
+          - link "Completion Certificate _ SkillsBuild.pdf" [ref=f4e17] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1tKSeLUy9sDFqQPQBHogc-MVqhnScjRU9/view?usp=drive_web
+          - generic [ref=f4e20] [cursor=pointer]: 8/25/25
+        - link "Completion Certificate _ SkillsBuild_Code Generation and Optimization Using IBM Granite.pdf 8/26/25" [ref=f4e22]:
+          - link "Completion Certificate _ SkillsBuild_Code Generation and Optimization Using IBM Granite.pdf" [ref=f4e24] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1XHWUo4I2CGDlvgkERXQKlTgFY00z3ScX/view?usp=drive_web
+          - generic [ref=f4e27] [cursor=pointer]: 8/26/25
+        - link "Completion Certificate _ SkillsBuild_Granite Model.pdf 8/25/25" [ref=f4e29]:
+          - link "Completion Certificate _ SkillsBuild_Granite Model.pdf" [ref=f4e31] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1CBs9eNXwbd8AfTqVoFn1kepQvsBXE4Wc/view?usp=drive_web
+          - generic [ref=f4e34] [cursor=pointer]: 8/25/25
+        - link "Digital Sticker_IBM Granite Models for Software Development.png 8/25/25" [ref=f4e36]:
+          - link "Digital Sticker_IBM Granite Models for Software Development.png" [ref=f4e38] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1EnNaPnCtjNXf0nx4DhqPbV-9u7Q6-zKA/view?usp=drive_web
+          - generic [ref=f4e41] [cursor=pointer]: 8/25/25
+        - link "IBMDesign20250826-31-ht37so.pdf 8/26/25" [ref=f4e43]:
+          - link "IBMDesign20250826-31-ht37so.pdf" [ref=f4e45] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1Ici0EeLx9zlGdbAIfCt_WdMbbkqgrprg/view?usp=drive_web
+          - generic [ref=f4e48] [cursor=pointer]: 8/26/25
+        - link "twcertcoding-21b3e96a-6de3-4855-986c-eb117c039eba.jpg 8/26/25" [ref=f4e50]:
+          - link "twcertcoding-21b3e96a-6de3-4855-986c-eb117c039eba.jpg" [ref=f4e52] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1rH_g496q1SGRoFswoJTQL94BOPMwlaoD/view?usp=drive_web
+          - generic [ref=f4e55] [cursor=pointer]: 8/26/25
+        - link "Use Generative AI for Software Development.png 8/25/25" [ref=f4e57]:
+          - link "Use Generative AI for Software Development.png" [ref=f4e59] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/1E9nShr3IGP34y_JMxCLLf296OEcnrH5S/view?usp=drive_web
+          - generic [ref=f4e62] [cursor=pointer]: 8/25/25
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Kembali" [ref=e9]
+              - generic [ref=e10]: Di halaman ini
+              - button "Pratinjau langsung" [ref=e11]
+              - button "Media, dokumen dan link" [ref=e12]
+              - button "Ringkasan" [ref=e13]
+              - button "Kontribusi dan catatan" [ref=e14]
+              - button "Skill / tools terkait" [ref=e15]
+            - group:
+              - generic [ref=e16]: Certification
+              - generic [ref=e17]: Detail Sertifikasi
+              - generic [ref=e18]: IBM/Hactiv8; BNSP
+              - heading "Pratinjau langsung" [level=2] [ref=e19]
+              - button "BNSP — Junior Web Programmer" [ref=e20]
+              - button "IBM — SkillsBuild & Granite" [active] [ref=e21]
+              - generic [ref=e22]: Jika pratinjau kosong, penyedia mungkin membatasi embed.
+              - button "Buka sumber" [ref=e23]
+              - heading "Media, dokumen dan link" [level=2] [ref=e24]
+              - button "Dokumen BNSP — Junior Web Programmer Sertifikat Junior Web Programmer dari BNSP (Google Drive PDF)." [ref=e25]
+              - button "Dokumen IBM — SkillsBuild & Granite Folder sertifikat IBM SkillsBuild & IBM Granite untuk Generative AI dan Software Development." [ref=e26]
+              - heading "Ringkasan" [level=2] [ref=e27]
+              - generic [ref=e28]: Sertifikasi yang tercantum dalam CV adalah IBM/Hactiv8, dan BNSP. Bagian ini disiapkan agar sertifikasi tambahan dapat ditambahkan dengan format yang konsisten di masa depan.
+              - heading "Kontribusi dan catatan" [level=2] [ref=e29]
+              - generic [ref=e30]: IBM/Hacktiv8
+              - generic [ref=e31]: BNSP
+              - heading "Skill / tools terkait" [level=2] [ref=e32]
+              - generic [ref=e33]: "#IBM/Hactiv8"
+              - generic [ref=e34]: "#BNSP"
+              - button "← Kembali ke indeks" [ref=e35]

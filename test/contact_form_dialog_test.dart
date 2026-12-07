@@ -82,4 +82,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Direct contact'), findsNothing);
   });
+
+  testWidgets('quiet theme renders the public contact form without glass', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: MoruTheme.build(Brightness.light),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => ContactFormDialog.show(context),
+              child: const Text('Open contact form'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open contact form'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kontak langsung'), findsOneWidget);
+    expect(find.byType(GlassContainer), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

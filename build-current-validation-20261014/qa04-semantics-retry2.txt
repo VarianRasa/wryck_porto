@@ -1,0 +1,5 @@
+uid=82_0 RootWebArea "Muhammad Varian Warrick Portfolio" url="http://127.0.0.1:8805/?qa04=fresh-firebase-off-20261031&retry=2"
+  uid=82_1 button "Enable accessibility" live="polite" relevant="additions text"
+  uid=82_2 generic live="polite" relevant="additions text"
+  uid=82_3 generic live="assertive" relevant="additions text"
+  uid=82_4 generic focusable focused

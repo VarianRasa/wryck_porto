@@ -1,0 +1,43 @@
+- generic [ref=f3e7] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Index" [ref=f3e43]
+              - generic [ref=f3e44]: Di halaman ini
+              - button "Media, dokumen dan tautan" [ref=f3e45]
+              - button "Ringkasan" [active] [ref=f3e46]
+              - button "Kontribusi dan catatan" [ref=f3e47]
+              - button "Hasil" [ref=f3e48]
+              - button "Hal yang dipelajari" [ref=f3e49]
+              - button "Keahlian dan alat terkait" [ref=f3e50]
+            - group:
+              - generic [ref=f3e51]: Detail Proyek
+              - generic [ref=f3e52]: Wryck Porto
+              - generic [ref=f3e53]: Portofolio Web | Flutter
+              - generic [ref=f3e54]: Portofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.
+              - generic [ref=f3e20]: MEDIA, DOKUMEN DAN LINK
+              - button "Link Live Portfolio" [ref=f3e72]
+              - button "Link GitHub Repository" [ref=f3e73]
+              - generic [ref=f3e23]: RINGKASAN
+              - generic [ref=f3e57]: Wryck Porto adalah proyek portofolio web berbasis Flutter untuk menampilkan profil, pengalaman, dan karya dengan konten yang dikelola melalui panel admin.
+              - generic [ref=f3e58]: Pencarian dan filter proyek, rute detail yang dapat dibagikan, tema terang dan gelap, bahasa Indonesia dan Inggris, serta pratinjau lampiran membantu pengunjung menemukan informasi relevan.
+              - generic [ref=f3e26]: KONTRIBUSI DAN CATATAN
+              - generic [ref=f3e59]: Menyusun Featured Projects, pencarian, filter proyek, dan tautan detail yang mudah dibagikan.
+              - generic [ref=f3e60]: Menyediakan pilihan Bahasa Indonesia dan Inggris serta tema terang dan gelap.
+              - generic [ref=f3e61]: Membangun panel admin untuk memperbarui konten portofolio dan lampiran media.
+              - generic [ref=f3e30]: HASIL / OUTCOMES
+              - generic [ref=f3e62]: Informasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.
+              - generic [ref=f3e63]: Konten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.
+              - generic [ref=f3e33]: HAL YANG DIPELAJARI
+              - generic [ref=f3e64]: Mengelola konten portofolio melalui backend Firebase.
+              - generic [ref=f3e65]: Membangun navigasi dan kontrol responsif untuk pengalaman Flutter Web.
+              - generic [ref=f3e36]: SKILL / TOOLS TERKAIT
+              - generic [ref=f3e66]: "#Flutter"
+              - generic [ref=f3e67]: "#Dart"
+              - generic [ref=f3e68]: "#Firebase"
+              - generic [ref=f3e69]: "#Portfolio"
+              - generic [ref=f3e70]: "#ResponsiveWeb"
+              - button "← Kembali ke indeks" [ref=f3e71]

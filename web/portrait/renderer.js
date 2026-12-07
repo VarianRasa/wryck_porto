@@ -16,7 +16,7 @@ window.WryckPortrait = {
     background.style.cssText += ';inset:0;width:100%;height:100%';
     host.append(root);
     const liquid = new window.PortraitLiquid(root, background);
-    let state = {active:true,motion:true,reducedMotion:false,toga:false,dark:false,liquid:true,x:0,y:0,liquidX:0,liquidY:0};
+    let state = {active:true,motion:true,reducedMotion:false,toga:false,dark:false,backgroundColor:0xfff4f4ed,liquid:true,x:0,y:0,liquidX:0,liquidY:0};
     let disposed = false, ready = false, failed = false, visible = true;
     let frame = 0, last = 0, wear = 0, pose = [0,0];
     let gl, program, buffer;
@@ -130,6 +130,7 @@ window.WryckPortrait = {
       liquid.visible=visible;
       if(!visible)liquid.stopTrail();
       liquid.requested=state.liquid;
+      liquid.backgroundColor=state.backgroundColor;
       liquid.dark=state.dark;
       liquid.configure(running(),state.reducedMotion);
       root.dataset.renderer=failed?'fallback':ready?'webgl':'loading';

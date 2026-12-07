@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Varian Warrick | Studi portrait 2.5D</title>
+  <link rel="stylesheet" href="study.css">
+  <script src="liquid.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="identity" href="#portrait">VARIAN<br>WARRICK</a>
+    <p class="draft">Studi portrait 2.5D<br>Prototipe lokal, bukan situs final</p>
+    <div class="controls" aria-label="Kontrol studi">
+      <button id="theme" type="button" aria-pressed="false">Tema gelap</button>
+      <button id="motion" type="button" aria-pressed="true">Gerak aktif</button>
+    </div>
+  </header>
+  <main>
+    <section id="portrait" class="stage" tabindex="0" aria-label="Portrait Muhammad Varian Warrick. Tombol panah mengubah sudut, Home kembali ke tengah, G mengganti jas dan toga, Escape kembali ke jas." data-renderer="loading" data-pose="0,0" data-accessory="false">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="side left"><p>UI/UX &amp;<br>Product Design</p><span>MUHAMMAD VARIAN WARRICK</span></div>
+      <div class="subject">
+        <img id="photo" src="../portraits/portrait-color.png" width="1086" height="1448" alt="Muhammad Varian Warrick mengenakan jas hitam." fetchpriority="high">
+        <img id="accessory" src="toga-v4/portrait-toga.png" width="1086" height="1448" alt="" aria-hidden="true">
+        <canvas id="depth-canvas" aria-hidden="true"></canvas>
+      </div>
+      <canvas id="liquid-background" aria-hidden="true"></canvas>
+      <div class="side right"><span>JAS &amp; EDIT TOGA.<br>KEDALAMAN TERBATAS.</span><p>Identitas tetap.<br>Ceritanya berubah.</p></div>
+      <div class="stage-bottom">
+        <p id="hint">Jas ke toga, arahkan cursor ke portrait. <br>Untuk mempertahankannya, pilih Tampilkan toga.</p>
+        <div class="stage-actions">
+          <button id="demo" type="button">Putar demo sekali</button>
+          <button id="toga-toggle" type="button" aria-pressed="false" disabled>Tampilkan toga</button>
+          <button id="liquid-toggle" type="button" aria-pressed="true" disabled>Liquid aktif</button>
+        </div>
+      </div>
+    </section>
+    <section class="name" aria-label="Identitas"><h1>VARIAN<br><span>WARRICK</span></h1><p>UI/UX &amp; Product Design</p></section>
+    <section class="notes" aria-labelledby="study-title">
+      <div><p class="label">TENTANG PROTOTIPE INI</p><h2 id="study-title">Foto yang sama.<br>Dimensi yang berbeda.</h2></div>
+      <div class="explanation">
+        <p>Portrait memakai foto asli dan depth map artistik untuk memberi volume melalui pergeseran piksel kecil. Ini bukan model kepala 3D, tidak membuat sudut wajah baru, dan bukan hasil pemindaian wajah.</p>
+        <p>Liquid bergerak perlahan pada tepi portrait dan membentuk jejak mengikuti pointer, sementara bagian tengah wajah tetap tenang. Hover atau tombol menyapu tampilan jas menjadi toga. Tombol Liquid menjeda alirannya; tombol Gerak menghentikan motion portrait. Preferensi reduced motion mengganti gambar tanpa animasi. Prototipe ini memuat aset lokal, tanpa mengunggah foto.</p>
+        <p id="status" role="status" aria-live="polite">Memuat portrait lokal…</p>
+        <p id="accessory-status" role="status" aria-live="polite">Memuat aksesori digital lokal…</p>
+        <button id="retry" type="button" hidden>Coba muat ulang</button>
+        <a href="depth-map.svg">Lihat depth map artistik</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>EDITORIAL TEAL / STUDI 2.5D</span><a href="#portrait">Kembali ke portrait</a></footer>
+</body>
+</html>

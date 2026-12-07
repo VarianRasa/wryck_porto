@@ -1,0 +1,343 @@
+- generic [active] [ref=f2e1] [box=0,0,812,13076]:
+  - generic [ref=f2e3] [box=131,80,550,12956]:
+    - complementary [ref=f2e4] [box=131,80,550,60]:
+      - link "Index" [ref=f2e5] [cursor=pointer] [box=131,80,550,28]:
+        - /url: /
+    - main [ref=f2e8] [box=131,140,550,12896]:
+      - article [ref=f2e9] [box=131,140,550,12896]:
+        - generic [ref=f2e10] [box=131,140,550,52]:
+          - heading "Liveline" [level=1] [ref=f2e11] [box=131,140,550,20]
+          - time [ref=f2e12] [box=131,164,550,20]: 16 February, 2026
+        - paragraph [ref=f2e13] [box=131,192,550,56]:
+          - text: Liveline is a real-time animated line chart component for React. One
+          - code [ref=f2e14] [box=579,211,61,16]: <canvas>
+          - text: ", no dependencies beyond React 18, smooth interpolation at 60fps."
+        - generic [ref=f2e15] [box=131,280,550,376]:
+          - generic [ref=f2e16] [box=131,280,550,300]: "247.74"
+          - paragraph [ref=f2e19] [box=131,636,550,20]: Degen mode (chart shake and particles) with momentum arrows.
+        - paragraph [ref=f2e20] [box=131,704,550,76]: "I built this because every charting library I tried was either too heavy for a simple live feed, or too rigid to feel alive. Liveline does one thing: draw a line that moves smoothly as new data arrives. Everything else is opt-in."
+        - generic [ref=f2e21] [box=131,780,550,89]:
+          - generic [ref=f2e22] [box=131,844,550,1]:
+            - separator [box=131,844,550,0]
+          - heading "Getting started" [level=1] [ref=f2e25] [box=131,834,100,17]
+        - generic [ref=f2e26] [box=131,901,550,48]:
+          - figure [ref=f2e27] [box=131,901,550,48]:
+            - code [ref=f2e29] [box=131,901,550,48]
+          - button "Copy to clipboard" [ref=f2e31] [cursor=pointer] [box=641,909,32,32]
+        - paragraph [ref=f2e37] [box=131,973,550,36]: The component fills its parent container. Set a height on the wrapper.
+        - figure [ref=f2e38] [box=131,1033,550,209]:
+          - code [ref=f2e40] [box=131,1033,550,209]:
+            - generic [ref=f2e41] [box=147,1047,518,20]: "import { Liveline } from 'liveline'"
+            - generic [ref=f2e43] [box=147,1087,518,20]: "function Chart({ data, value }) {"
+            - generic [ref=f2e44] [box=147,1108,518,20]: return (
+            - generic [ref=f2e45] [box=147,1128,518,20]: "<div style={{ height: 200 }}>"
+            - generic [ref=f2e46] [box=147,1148,518,20]: "<Liveline data={data} value={value} />"
+            - generic [ref=f2e47] [box=147,1168,518,20]: </div>
+            - generic [ref=f2e48] [box=147,1188,518,20]: )
+            - generic [ref=f2e49] [box=147,1208,518,20]: "}"
+        - paragraph [ref=f2e50] [box=131,1266,550,36]:
+          - code [ref=f2e51] [box=131,1286,34,16]: data
+          - text: is an array of
+          - code [ref=f2e52] [box=258,1286,109,16]: "{ time, value }"
+          - text: points.
+          - code [ref=f2e53] [box=419,1286,41,16]: value
+          - text: is the latest number.
+        - generic [ref=f2e54] [box=131,1334,550,276]:
+          - generic [ref=f2e55] [box=131,1334,550,200]: "-22.86"
+          - paragraph [ref=f2e58] [box=131,1590,550,20]: Two props. That's it.
+        - paragraph [ref=f2e59] [box=131,1658,550,76]: Feed it data however you like. WebSocket, polling, random walk. Liveline interpolates between updates so even infrequent data looks smooth. It works for anything with a value that changes over time.
+        - generic [ref=f2e60] [box=131,1766,550,276]:
+          - generic [ref=f2e61] [box=131,1766,550,200]: 86 bpm
+          - paragraph [ref=f2e64] [box=131,2022,550,20]: Resting heart rate. Custom formatter, exaggerated Y-axis.
+        - generic [ref=f2e65] [box=131,2090,550,89]:
+          - generic [ref=f2e66] [box=131,2154,550,1]:
+            - separator [box=131,2154,550,0]
+          - heading "Momentum" [level=1] [ref=f2e69] [box=131,2145,76,17]
+        - paragraph [ref=f2e70] [box=131,2179,550,76]:
+          - text: The
+          - code [ref=f2e71] [box=160,2199,61,16]: momentum
+          - text: prop adds directional arrows to the live dot. Green for up, red for down, grey for flat. Pass
+          - code [ref=f2e72] [box=294,2219,34,16]: "true"
+          - text: to auto-detect direction, or force it with
+          - code [ref=f2e73] [box=593,2219,34,16]: "\"up\""
+          - text: ","
+          - code [ref=f2e74] [box=131,2239,47,16]: "\"down\""
+          - text: ", or"
+          - code [ref=f2e75] [box=203,2239,47,16]: "\"flat\""
+          - text: .
+        - generic [ref=f2e76] [box=131,2287,550,296]:
+          - generic [ref=f2e77] [box=131,2287,550,220]: "-115.15"
+          - paragraph [ref=f2e80] [box=131,2563,550,20]: Arrows fade out fully before the new direction fades in.
+        - generic [ref=f2e81] [box=131,2631,550,89]:
+          - generic [ref=f2e82] [box=131,2695,550,1]:
+            - separator [box=131,2695,550,0]
+          - heading "Value overlay" [level=1] [ref=f2e85] [box=131,2686,90,17]
+        - paragraph [ref=f2e86] [box=131,2720,550,76]:
+          - code [ref=f2e87] [box=131,2740,68,16]: showValue
+          - text: renders the current value as a large number over the chart. It updates at 60fps through direct DOM manipulation, not React re-renders. Pair it with
+          - code [ref=f2e88] [box=131,2780,129,16]: valueMomentumColor
+          - text: to tint the number based on direction.
+        - generic [ref=f2e89] [box=131,2828,550,316]:
+          - generic [ref=f2e90] [box=131,2828,550,240]: $3573.38
+          - paragraph [ref=f2e94] [box=131,3124,550,20]: 60fps value overlay with momentum colouring.
+        - generic [ref=f2e95] [box=131,3192,550,89]:
+          - generic [ref=f2e96] [box=131,3256,550,1]:
+            - separator [box=131,3256,550,0]
+          - heading "Time windows" [level=1] [ref=f2e99] [box=131,3247,96,17]
+        - paragraph [ref=f2e100] [box=131,3281,550,76]:
+          - text: Pass a
+          - code [ref=f2e101] [box=178,3301,54,16]: windows
+          - text: array to render time horizon buttons. Each entry has a
+          - code [ref=f2e102] [box=593,3301,41,16]: label
+          - text: and
+          - code [ref=f2e103] [box=131,3321,34,16]: secs
+          - text: value. Three styles are available via
+          - code [ref=f2e104] [box=406,3321,82,16]: windowStyle
+          - text: ":"
+          - code [ref=f2e105] [box=495,3321,68,16]: "\"default\""
+          - text: ","
+          - code [ref=f2e106] [box=571,3321,68,16]: "\"rounded\""
+          - text: ", and"
+          - code [ref=f2e107] [box=131,3341,47,16]: "\"text\""
+          - text: .
+        - figure [ref=f2e108] [box=131,3381,550,169]:
+          - code [ref=f2e110] [box=131,3381,550,169]:
+            - generic [ref=f2e111] [box=147,3395,518,20]: <Liveline
+            - generic [ref=f2e112] [box=147,3416,518,20]: "windows={["
+            - generic [ref=f2e113] [box=147,3436,518,20]: "{ label: '1m', secs: 60 },"
+            - generic [ref=f2e114] [box=147,3456,518,20]: "{ label: '5m', secs: 300 },"
+            - generic [ref=f2e115] [box=147,3476,518,20]: "]}"
+            - generic [ref=f2e116] [box=147,3496,518,20]: windowStyle="rounded"
+            - generic [ref=f2e117] [box=147,3516,518,20]: />
+        - generic [ref=f2e118] [box=131,3582,550,336]:
+          - generic [ref=f2e119] [box=131,3582,550,260]:
+            - generic [ref=f2e121] [box=131,3582,78,28]
+            - generic [ref=f2e124] [box=131,3616,550,260]: 100%
+          - paragraph [ref=f2e126] [box=131,3898,550,20]: CPU usage with occasional spikes. Rounded time windows.
+        - generic [ref=f2e127] [box=131,3966,550,89]:
+          - generic [ref=f2e128] [box=131,4030,550,1]:
+            - separator [box=131,4030,550,0]
+          - heading "Reference line" [level=1] [ref=f2e131] [box=131,4021,95,17]
+        - paragraph [ref=f2e132] [box=131,4055,550,56]:
+          - code [ref=f2e133] [box=131,4075,95,16]: referenceLine
+          - text: draws a horizontal line at a fixed value. Pass an object with
+          - code [ref=f2e134] [box=620,4075,41,16]: value
+          - text: and an optional
+          - code [ref=f2e135] [box=236,4095,41,16]: label
+          - text: .
+        - generic [ref=f2e136] [box=131,4143,550,336]:
+          - generic [ref=f2e137] [box=131,4143,550,260]:
+            - generic [ref=f2e139] [box=131,4143,121,28]
+            - generic [ref=f2e143] [box=131,4177,550,260]: $63,270
+          - paragraph [ref=f2e145] [box=131,4459,550,20]: Polymarket-style prediction line. "Will Bitcoin stay above $67,500?"
+        - generic [ref=f2e146] [box=131,4527,550,89]:
+          - generic [ref=f2e147] [box=131,4591,550,1]:
+            - separator [box=131,4591,550,0]
+          - heading "Orderbook" [level=1] [ref=f2e150] [box=131,4582,71,17]
+        - paragraph [ref=f2e151] [box=131,4616,550,96]:
+          - text: Pass an
+          - code [ref=f2e152] [box=186,4636,68,16]: orderbook
+          - text: prop with
+          - code [ref=f2e153] [box=323,4636,34,16]: bids
+          - text: and
+          - code [ref=f2e154] [box=389,4636,34,16]: asks
+          - text: arrays to render streaming order labels behind the line. Each entry is a
+          - code [ref=f2e155] [box=378,4656,95,16]: "[price, size]"
+          - text: tuple. Labels spawn at the bottom, drift upward, and fade out. Green for bids, red for asks. Bigger orders appear brighter.
+        - paragraph [ref=f2e156] [box=131,4712,550,56]: The stream speed reacts to price momentum and orderbook churn (how much the bid/ask totals are changing). Calm markets drift slowly, volatile ones rush.
+        - generic [ref=f2e157] [box=131,4800,550,336]:
+          - generic [ref=f2e158] [box=131,4800,550,260]: $76,269
+          - paragraph [ref=f2e161] [box=131,5116,550,20]: Kalshi-style orderbook stream. Bid and ask sizes float upward behind the price line.
+        - generic [ref=f2e162] [box=131,5184,550,89]:
+          - generic [ref=f2e163] [box=131,5248,550,1]:
+            - separator [box=131,5248,550,0]
+          - heading "Candlestick" [level=1] [ref=f2e166] [box=131,5239,79,17]
+        - paragraph [ref=f2e167] [box=131,5273,550,76]: Pass OHLC data to render candlesticks. The live candle keeps updating in real time, growing its wicks as new ticks arrive. A built-in toggle morphs between line and candlestick views.
+        - generic [ref=f2e168] [box=131,5381,550,356]:
+          - generic [ref=f2e171] [box=131,5381,58,26]:
+            - button [ref=f2e172] [cursor=pointer] [box=133,5383,26,22]
+            - button [ref=f2e175] [cursor=pointer] [box=161,5383,26,22]
+          - paragraph [ref=f2e181] [box=131,5717,550,20]: Same data, two views. The toggle morphs between line and candlestick.
+        - generic [ref=f2e182] [box=131,5785,550,89]:
+          - generic [ref=f2e183] [box=131,5849,550,1]:
+            - separator [box=131,5849,550,0]
+          - heading "Multi-series" [level=1] [ref=f2e186] [box=131,5840,80,17]
+        - paragraph [ref=f2e187] [box=131,5874,550,76]:
+          - text: Pass a
+          - code [ref=f2e188] [box=178,5894,47,16]: series
+          - text: array instead of
+          - code [ref=f2e189] [box=336,5894,34,16]: data
+          - text: /
+          - code [ref=f2e190] [box=374,5894,41,16]: value
+          - text: to draw multiple overlapping lines. Each series gets its own color, label, and endpoint dot. Toggle chips appear automatically. Click one to hide or show that line.
+        - generic [ref=f2e191] [box=131,5982,550,336]:
+          - generic [ref=f2e194] [box=131,5982,151,26]:
+            - button "Yes" [ref=f2e195] [cursor=pointer] [box=133,5984,42,22]
+            - button "No" [ref=f2e197] [cursor=pointer] [box=177,5984,41,22]
+            - button "Maybe" [ref=f2e199] [cursor=pointer] [box=220,5984,60,22]
+          - paragraph [ref=f2e203] [box=131,6298,550,20]: Prediction market. Three outcomes, always summing to 100%. Click the chips to toggle lines.
+        - generic [ref=f2e204] [box=131,6366,550,89]:
+          - generic [ref=f2e205] [box=131,6430,550,1]:
+            - separator [box=131,6430,550,0]
+          - heading "States" [level=1] [ref=f2e208] [box=131,6421,42,17]
+        - paragraph [ref=f2e209] [box=131,6455,550,96]:
+          - text: Real apps don't start with data ready. Set
+          - code [ref=f2e210] [box=404,6475,54,16]: loading
+          - text: to show a breathing line animation while you wait for a connection. When data arrives, the flat line morphs smoothly into the actual chart. If data never arrives, Liveline falls back to a quiet empty state. Customise the message with
+          - code [ref=f2e211] [box=410,6535,68,16]: emptyText
+          - text: .
+        - paragraph [ref=f2e216] [box=131,6839,550,20]: Loading state, then data arrives. Loops every 9 seconds.
+        - paragraph [ref=f2e217] [box=131,6907,550,56]:
+          - code [ref=f2e218] [box=131,6927,47,16]: paused
+          - text: freezes the chart in place while data continues arriving in the background. When you resume, it catches up to real time.
+        - generic [ref=f2e220] [box=131,6995,550,291]:
+          - generic [ref=f2e221] [box=131,6995,550,220]: "205.09"
+          - button "Click to pause and resume the chart. |" [ref=f2e224] [cursor=pointer] [box=287,7271,238,15]:
+            - text: Click to pause and resume the chart.
+            - generic [ref=f2e225] [box=501,7271,4,15]: "|"
+        - generic [ref=f2e228] [box=131,7334,550,89]:
+          - generic [ref=f2e229] [box=131,7398,550,1]:
+            - separator [box=131,7398,550,0]
+          - heading "Theming" [level=1] [ref=f2e232] [box=131,7389,59,17]
+        - paragraph [ref=f2e233] [box=131,7423,550,76]:
+          - text: Pass any CSS colour string to
+          - code [ref=f2e234] [box=329,7443,41,16]: color
+          - text: and Liveline derives the full palette. Line, fill gradient, glow, badge, grid labels. It converts the input to HSL and generates every variant from there.
+        - generic [ref=f2e235] [box=131,7531,550,296]:
+          - generic [ref=f2e236] [box=131,7531,550,220]: "80.65"
+          - paragraph [ref=f2e239] [box=131,7807,550,20]: Dark theme. Same component, different colour.
+        - generic [ref=f2e240] [box=131,7875,550,89]:
+          - generic [ref=f2e241] [box=131,7939,550,1]:
+            - separator [box=131,7939,550,0]
+          - heading "More features" [level=1] [ref=f2e244] [box=131,7930,93,17]
+        - paragraph [ref=f2e245] [box=131,7964,550,56]: "Everything is off by default or has sensible defaults. A few more things you can turn on:"
+        - list [ref=f2e246] [box=131,8020,550,208]:
+          - listitem [ref=f2e247] [box=151,8028,530,68]:
+            - code [ref=f2e248] [box=163,8032,75,16]: exaggerate
+            - text: tightens the Y-axis range so small movements fill the full chart height. Useful for values that move in tiny increments, like the heart rate demo above.
+          - listitem [ref=f2e249] [box=151,8096,530,28]:
+            - code [ref=f2e250] [box=163,8100,41,16]: scrub
+            - text: shows a crosshair with time and value tooltips on hover. On by default.
+          - listitem [ref=f2e251] [box=151,8124,530,48]:
+            - code [ref=f2e252] [box=163,8128,41,16]: degen
+            - text: enables burst particles and chart shake on momentum swings. For when subtlety is not the goal.
+          - listitem [ref=f2e253] [box=151,8172,530,40]:
+            - code [ref=f2e254] [box=163,8176,157,16]: badgeVariant="minimal"
+            - text: renders a quieter white pill instead of the accent-colored default. Or
+            - code [ref=f2e255] [box=290,8196,95,16]: "badge={false}"
+            - text: to remove it entirely.
+        - generic [ref=f2e256] [box=131,8228,550,89]:
+          - generic [ref=f2e257] [box=131,8292,550,1]:
+            - separator [box=131,8292,550,0]
+          - heading "How it works" [level=1] [ref=f2e260] [box=131,8283,86,17]
+        - paragraph [ref=f2e261] [box=131,8317,550,116]:
+          - text: One
+          - code [ref=f2e262] [box=162,8337,61,16]: <canvas>
+          - text: ", one"
+          - code [ref=f2e263] [box=259,8337,150,16]: requestAnimationFrame
+          - text: loop. When a new value arrives, nothing jumps. The chart lerps toward the new state at 8% per frame (
+          - code [ref=f2e264] [box=539,8357,68,16]: lerpSpeed
+          - text: ). The Y-axis range, the badge, the grid labels all use the same lerp. The range snaps outward instantly when data exceeds it, so the line is never clipped. That's why it feels like one thing breathing rather than a bunch of parts updating independently.
+        - generic [ref=f2e265] [box=131,8433,550,89]:
+          - generic [ref=f2e266] [box=131,8497,550,1]:
+            - separator [box=131,8497,550,0]
+          - heading "Props" [level=1] [ref=f2e269] [box=131,8488,39,17]
+        - generic [ref=f2e270] [box=131,8522,550,87]:
+          - heading "Data" [level=4] [ref=f2e271] [box=131,8522,550,16]
+          - generic [ref=f2e272] [box=131,8546,550,63]:
+            - generic [ref=f2e274] [box=131,8554,550,15]
+            - generic [ref=f2e279] [box=131,8586,550,15]
+        - generic [ref=f2e283] [box=131,8633,550,330]:
+          - heading "Appearance" [level=4] [ref=f2e284] [box=131,8633,550,16]
+          - generic [ref=f2e285] [box=131,8657,550,306]:
+            - generic [ref=f2e287] [box=131,8665,550,15]
+            - generic [ref=f2e292] [box=131,8697,550,15]
+            - generic [ref=f2e297] [box=131,8729,550,15]
+            - generic [ref=f2e302] [box=131,8761,550,15]
+            - generic [ref=f2e307] [box=131,8793,550,15]
+            - generic [ref=f2e312] [box=131,8825,550,15]
+            - generic [ref=f2e317] [box=131,8857,550,15]
+            - generic [ref=f2e322] [box=131,8889,550,15]
+            - generic [ref=f2e326] [box=131,8913,550,50]
+        - generic [ref=f2e332] [box=131,8987,550,215]:
+          - heading "Features" [level=4] [ref=f2e333] [box=131,8987,550,16]
+          - generic [ref=f2e334] [box=131,9011,550,191]:
+            - generic [ref=f2e336] [box=131,9019,550,15]
+            - generic [ref=f2e341] [box=131,9051,550,15]
+            - generic [ref=f2e346] [box=131,9083,550,15]
+            - generic [ref=f2e351] [box=131,9115,550,15]
+            - generic [ref=f2e356] [box=131,9147,550,15]
+            - generic [ref=f2e361] [box=131,9179,550,15]
+        - generic [ref=f2e365] [box=131,9226,550,175]:
+          - heading "State" [level=4] [ref=f2e366] [box=131,9226,550,16]
+          - generic [ref=f2e367] [box=131,9250,550,151]:
+            - generic [ref=f2e368] [box=131,9250,550,51]
+            - generic [ref=f2e374] [box=131,9301,550,51]
+            - generic [ref=f2e380] [box=131,9352,550,50]
+        - generic [ref=f2e386] [box=131,9426,550,148]:
+          - heading "Time" [level=4] [ref=f2e387] [box=131,9426,550,16]
+          - generic [ref=f2e388] [box=131,9450,550,124]:
+            - generic [ref=f2e390] [box=131,9458,550,15]
+            - generic [ref=f2e395] [box=131,9490,550,14]
+            - generic [ref=f2e399] [box=131,9521,550,14]
+            - generic [ref=f2e403] [box=131,9552,550,14]
+        - generic [ref=f2e406] [box=131,9598,550,87]:
+          - heading "Crosshair" [level=4] [ref=f2e407] [box=131,9598,550,16]
+          - generic [ref=f2e408] [box=131,9622,550,63]:
+            - generic [ref=f2e410] [box=131,9630,550,15]
+            - generic [ref=f2e415] [box=131,9662,550,15]
+        - generic [ref=f2e419] [box=131,9709,550,54]:
+          - heading "Orderbook" [level=4] [ref=f2e420] [box=131,9709,550,16]
+          - generic [ref=f2e423] [box=131,9741,550,14]:
+            - code [ref=f2e424] [box=131,9741,64,13]: orderbook
+            - generic [ref=f2e425] [box=201,9741,86,14]: OrderbookData
+        - generic [ref=f2e426] [box=131,9787,550,307]:
+          - heading "Advanced" [level=4] [ref=f2e427] [box=131,9787,550,16]
+          - generic [ref=f2e428] [box=131,9811,550,283]:
+            - generic [ref=f2e430] [box=131,9819,550,14]
+            - generic [ref=f2e434] [box=131,9850,550,15]
+            - generic [ref=f2e439] [box=131,9882,550,15]
+            - generic [ref=f2e444] [box=131,9914,550,15]
+            - generic [ref=f2e449] [box=131,9946,550,15]
+            - generic [ref=f2e454] [box=131,9978,550,14]
+            - generic [ref=f2e458] [box=131,10009,550,15]
+            - generic [ref=f2e463] [box=131,10041,550,14]
+            - generic [ref=f2e467] [box=131,10072,550,14]
+        - generic [ref=f2e470] [box=131,10118,550,89]:
+          - generic [ref=f2e471] [box=131,10182,550,1]:
+            - separator [box=131,10182,550,0]
+          - heading "Stress testing" [level=1] [ref=f2e474] [box=131,10172,91,17]
+        - generic [ref=f2e475] [box=131,10207,550,121]:
+          - paragraph [ref=f2e478] [box=131,10223,550,60]: "A chart that only looks good on calm data isn't much use. These demos throw the worst stuff I could think of at it: wild volatility, sharp direction changes, isolated spikes on flat lines, and irregular data arrival with random gaps."
+          - generic [ref=f2e479] [box=278,10283,256,45]: just because
+        - generic [ref=f2e480] [box=131,10359,550,764]:
+          - paragraph [ref=f2e481] [box=131,10359,550,20]: Wild swings, fast updates (100ms)
+          - generic [ref=f2e482] [box=131,10387,550,200]: "-40.11"
+          - paragraph [ref=f2e485] [box=131,10627,550,20]: Near-flat, ultra-low volatility, exaggerate (150ms)
+          - generic [ref=f2e486] [box=131,10655,550,200]: 60.0 bpm
+          - paragraph [ref=f2e489] [box=131,10895,550,20]: Chaotic, huge spikes (80ms)
+          - generic [ref=f2e490] [box=131,10923,550,200]: "-396.09"
+        - paragraph [ref=f2e493] [box=131,11171,550,76]: Sharp reversals are the classic breaking point. The first chart hammers the line with frequent direction changes at 60ms. The second holds nearly flat, then fires massive isolated spikes. The third is just chaos.
+        - generic [ref=f2e494] [box=131,11279,550,764]:
+          - paragraph [ref=f2e495] [box=131,11279,550,20]: Frequent sharp reversals (60ms updates)
+          - generic [ref=f2e496] [box=131,11307,550,200]: "136.55"
+          - paragraph [ref=f2e499] [box=131,11547,550,20]: Near-flat with massive isolated spikes (120ms)
+          - generic [ref=f2e500] [box=131,11575,550,200]: "96.71"
+          - paragraph [ref=f2e503] [box=131,11815,550,20]: Rapid zigzag oscillation (50ms)
+          - generic [ref=f2e504] [box=131,11843,550,200]: "57.13"
+        - paragraph [ref=f2e507] [box=131,12091,550,96]: "Real-world data doesn't arrive at regular intervals. WebSocket connections drop, batch updates land all at once, mobile networks stall. This one simulates that: long quiet stretches of 1-3 seconds between points, then sudden bursts at 40-80ms. The tick interval itself is random."
+        - generic [ref=f2e508] [box=131,12219,550,220]: "103.39"
+        - generic [ref=f2e512] [box=131,12487,550,89]:
+          - generic [ref=f2e513] [box=131,12551,550,1]:
+            - separator [box=131,12551,550,0]
+          - heading "Just a line" [level=1] [ref=f2e516] [box=131,12542,67,17]
+        - paragraph [ref=f2e517] [box=131,12576,550,76]: Liveline can do a lot. Momentum arrows, particles, orderbooks, scrubbing, time windows. But at the end of the day, if you just want a line that moves when a number changes, it does that just fine too.
+        - generic [ref=f2e522] [box=131,12912,550,123]:
+          - heading "Acknowledgements" [level=1] [ref=f2e523] [box=131,12960,550,14]
+          - paragraph [ref=f2e524] [box=131,12991,550,14]:
+            - text: Inspired by
+            - link "Polymarket" [ref=f2e525] [cursor=pointer] [box=198,12990,64,15]:
+              - /url: https://polymarket.com
+            - text: "'s real-time prediction charts and their 15-minute Bitcoin price windows."
+          - paragraph [ref=f2e526] [box=131,13021,550,14]: Thanks to Shayne Coplan for reviewing an early version of this.
+  - alert [ref=f2e527] [box=-1,13075,1,1]

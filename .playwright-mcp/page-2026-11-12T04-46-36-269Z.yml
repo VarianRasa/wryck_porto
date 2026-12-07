@@ -1,0 +1,50 @@
+- generic [active] [ref=f9e1]:
+  - link "Lewati ke konten" [ref=f9e2] [cursor=pointer]:
+    - /url: "#main"
+  - main [ref=f9e112]:
+    - generic [ref=f9e113]:
+      - complementary [ref=f9e114]:
+        - navigation [ref=f9e115]:
+          - link "← Index" [ref=f9e116] [cursor=pointer]:
+            - /url: "#/"
+        - generic [ref=f9e117]:
+          - paragraph [ref=f9e118]: On this page
+          - navigation "Table of contents" [ref=f9e119]:
+            - link "Product direction" [ref=f9e120] [cursor=pointer]:
+              - /url: "#article-section-0"
+            - link "Design & implementation" [ref=f9e121] [cursor=pointer]:
+              - /url: "#article-section-1"
+            - link "Focus areas" [ref=f9e122] [cursor=pointer]:
+              - /url: "#article-section-2"
+      - article [ref=f9e123]:
+        - heading "Var · Calendar-Based Productivity App" [level=1] [ref=f9e124]
+        - generic [ref=f9e125]: Personal project · May 2026–present
+        - paragraph [ref=f9e126]: A calendar-first productivity app that brings daily planning, tasks, kanban, and mind-map workspaces into one connected flow.
+        - generic [ref=f9e127]:
+          - generic [ref=f9e128]:
+            - heading "Product direction" [level=2] [ref=f9e129]
+            - paragraph [ref=f9e130]: Defined the calendar-first product concept, user flows, and interactions for daily planning, tasks, kanban, and mind-map workspaces.
+          - generic [ref=f9e131]:
+            - heading "Design & implementation" [level=2] [ref=f9e132]
+            - paragraph [ref=f9e133]: Directed AI-assisted implementation and reviewed iterative builds; documented a public beta for web, Windows, and Android.
+          - generic [ref=f9e134]:
+            - heading "Focus areas" [level=2] [ref=f9e135]
+            - paragraph [ref=f9e136]: Month, week, and agenda views; daily mind maps; tasks, plans, habits, goals, and cross-day links; local-first storage with optional sync.
+        - generic [ref=f9e137]:
+          - generic [ref=f9e138]: "#Flutter"
+          - generic [ref=f9e139]: "#Dart"
+          - generic [ref=f9e140]: "#Riverpod"
+          - generic [ref=f9e141]: "#Sembast"
+          - generic [ref=f9e142]: "#Local-first"
+          - generic [ref=f9e143]: "#Mindmap"
+        - generic [ref=f9e144]:
+          - link "Live web app var-lifeos.web.app ↗" [ref=f9e145] [cursor=pointer]:
+            - /url: https://var-lifeos.web.app/app/
+            - generic [ref=f9e146]: Live web app
+            - generic [ref=f9e147]: var-lifeos.web.app ↗
+          - link "GitHub repository github.com ↗" [ref=f9e148] [cursor=pointer]:
+            - /url: https://github.com/VarianRasa/var-lifeos
+            - generic [ref=f9e149]: GitHub repository
+            - generic [ref=f9e150]: github.com ↗
+        - link "← Kembali ke indeks" [ref=f9e152] [cursor=pointer]:
+          - /url: "#/"

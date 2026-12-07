@@ -2,41 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wryck_porto/theme/moru_theme.dart';
-import 'package:wryck_porto/theme/moru_tokens.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  testWidgets('Moru raised buttons use Moru shadow tokens', (tester) async {
+  testWidgets('editorial buttons are flat and square in both themes', (
+    tester,
+  ) async {
     for (final brightness in Brightness.values) {
-      final colors = MoruTokens.colorsFor(brightness);
+      final theme = MoruTheme.build(brightness);
       await tester.pumpWidget(
         MaterialApp(
-          theme: MoruTheme.build(brightness),
+          theme: theme,
+          darkTheme: theme,
+          themeMode: brightness == Brightness.dark
+              ? ThemeMode.dark
+              : ThemeMode.light,
           home: Scaffold(
-            body: FilledButton(
-              onPressed: () {},
-              child: const Text('Continue'),
-            ),
+            body: FilledButton(onPressed: () {}, child: const Text('Continue')),
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      final background = tester.widget<AnimatedContainer>(
-        find
-            .descendant(
-              of: find.byType(FilledButton),
-              matching: find.byType(AnimatedContainer),
-            )
-            .first,
-      );
-      final shadowColors = (background.decoration as BoxDecoration).boxShadow!
-          .map((shadow) => shadow.color)
-          .toList();
+      final button = find.byType(FilledButton);
+      final style = Theme.of(tester.element(button)).filledButtonTheme.style!;
+      final shape =
+          style.shape!.resolve(const <WidgetState>{})!
+              as RoundedRectangleBorder;
 
-      expect(shadowColors, [colors.shadowLight, colors.shadowShade]);
+      expect(style.elevation!.resolve(const <WidgetState>{}), 0);
+      expect(
+        style.shadowColor!.resolve(const <WidgetState>{}),
+        Colors.transparent,
+      );
+      expect(shape.borderRadius, BorderRadius.circular(2));
     }
   });
 }

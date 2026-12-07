@@ -1,0 +1,9 @@
+uid=60_0 RootWebArea "Muhammad Varian Warrick Portfolio" url="http://127.0.0.1:8800/"
+  uid=60_1 generic live="polite" relevant="additions text"
+  uid=60_2 generic live="assertive" relevant="additions text"
+  uid=60_3 generic
+    uid=63_0 dialog modal
+      uid=63_1 generic focusable focused
+      uid=63_2 button "Tutup pratinjau"
+      uid=63_3 generic
+      uid=63_4 generic

@@ -3,24 +3,14 @@ import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 
 const profileSummary =
-    'lulusan Sistem Informasi dari UPN Veteran Jakarta dengan minat pada '
-    'UI/UX Design, Mobile Development, Web Development, Database Management, '
-    'dan Data Analytics. Terbiasa berkolaborasi, beradaptasi, berkomunikasi, '
-    'serta memecahkan masalah untuk membangun solusi yang berpusat pada '
-    'pengguna dan berbasis data.';
+    'Lulusan Sistem Informasi Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat di bidang Teknologi Informasi dan solusi digital. Berpengalaman dalam analisis sistem, pengembangan perangkat lunak, desain UI/UX, manajemen basis data, produk digital, dan pengembangan aplikasi berbantuan AI.';
 
 const profileSummaryEn =
-    'Bachelor of Information Systems graduate from UPN Veteran Jakarta with '
-    'interests in UI/UX Design, Mobile Development, Web Development, Database '
-    'Management, and Data Analytics. Collaborative, adaptable, and analytical, '
-    'with strong communication and problem-solving skills for user-centered and '
-    'data-driven solutions.';
+    'Information Systems graduate from the Faculty of Computer Science, Universitas Pembangunan Nasional Veteran Jakarta, with a strong interest in Information Technology and digital solutions. Experienced in system analysis, software development, UI/UX design, database management, and digital product development through internships, academic work, and independent projects.';
 
-const profileHeadlineId =
-    'Lulusan Sistem Informasi | UI/UX | Mobile, Web & Data';
+const profileHeadlineId = 'Lulusan Sistem Informasi';
 
-const profileHeadlineEn =
-    'Information Systems Graduate | UI/UX | Mobile, Web & Data';
+const profileHeadlineEn = 'Information Systems Graduate';
 
 const currentlyExploring = [
   'Mobile Development',
@@ -85,6 +75,7 @@ final portfolioSections = <PortfolioSection>[
     titleEn: 'PROJECT EXPERIENCE',
     entrySlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
@@ -93,6 +84,8 @@ final portfolioSections = <PortfolioSection>[
       'var-lifeos',
       'warrieck-timer',
       'warrieck-studio',
+      'focusbro',
+      'varian-careers-website',
     ],
   ),
   const PortfolioSection(
@@ -118,12 +111,15 @@ final portfolioSections = <PortfolioSection>[
 const featuredProjectSlugs = [
   'smart-employee-jsc-redesign',
   'data-warehouse-olap',
+  'sim-online-ui',
   'necliv-application',
   'wryck-porto',
   'varian-canvas',
   'var-lifeos',
   'warrieck-timer',
   'warrieck-studio',
+  'focusbro',
+  'varian-careers-website',
 ];
 
 const projectFilters = <ProjectFilter>[
@@ -132,6 +128,7 @@ const projectFilters = <ProjectFilter>[
     label: 'All',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
@@ -140,6 +137,8 @@ const projectFilters = <ProjectFilter>[
       'var-lifeos',
       'warrieck-timer',
       'warrieck-studio',
+      'focusbro',
+      'varian-careers-website',
     ],
   ),
   ProjectFilter(
@@ -147,6 +146,7 @@ const projectFilters = <ProjectFilter>[
     label: 'UI/UX',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'smart-employee-jsc-redesign',
       'wryck-porto',
@@ -163,13 +163,21 @@ const projectFilters = <ProjectFilter>[
     label: 'Mobile/Web',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'wryck-porto',
       'varian-canvas',
       'var-lifeos',
       'warrieck-timer',
       'warrieck-studio',
+      'focusbro',
+      'varian-careers-website',
     ],
+  ),
+  ProjectFilter(
+    id: 'productivity',
+    label: 'Productivity',
+    projectSlugs: ['var-lifeos', 'focusbro'],
   ),
   ProjectFilter(
     id: 'internship',
@@ -184,7 +192,7 @@ const projectFilters = <ProjectFilter>[
   ProjectFilter(
     id: 'creative-tools',
     label: 'Creative Tools',
-    projectSlugs: ['warrieck-studio'],
+    projectSlugs: ['varian-canvas', 'warrieck-studio'],
   ),
 ];
 
@@ -194,35 +202,43 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.profile,
     title: 'Muhammad Varian Warrick',
     titleEn: 'Muhammad Varian Warrick',
-    subtitle: 'Lulusan Sistem Informasi',
-    subtitleEn: 'Information Systems graduate | UI/UX & Data',
+    subtitle: profileHeadlineId,
+    subtitleEn: profileHeadlineEn,
     location: 'Jakarta Selatan, Indonesia',
     summary: profileSummary,
     summaryEn: profileSummaryEn,
     detailParagraphs: const [
-      'Muhammad Varian Warrick adalah lulusan Sistem Informasi dari Fakultas '
-          'Ilmu Komputer UPN Veteran Jakarta. Fokusnya berada pada pengembangan '
-          'sistem informasi, antarmuka pengguna, dan pemanfaatan data untuk '
-          'mendukung keputusan.',
-      'Melalui proyek, internship, dan pengalaman organisasi, ia mengembangkan '
-          'kemampuan komunikasi, adaptasi, problem solving, serta kolaborasi '
-          'lintas fungsi. Area yang paling diminati meliputi UI/UX Design, '
-          'Mobile Development, Web Development, Database Management, dan Data Analytics.',
+      'Lulusan Sistem Informasi dari Fakultas Ilmu Komputer, Universitas '
+          'Pembangunan Nasional Veteran Jakarta, dengan minat kuat pada '
+          'Teknologi Informasi dan solusi digital. Berpengalaman dalam analisis '
+          'sistem, pengembangan perangkat lunak, desain UI/UX, manajemen basis '
+          'data, serta pengembangan produk digital melalui magang, proyek '
+          'akademik, dan proyek mandiri.',
+      'Terampil dalam menganalisis kebutuhan, mengevaluasi sistem, memecahkan '
+          'masalah teknis, dan mengarahkan pengembangan aplikasi berbantuan AI. '
+          'Memiliki kemampuan pemecahan masalah, komunikasi, kerja tim, dan '
+          'adaptabilitas yang kuat dengan komitmen untuk terus belajar dan '
+          'berkembang secara profesional.',
     ],
     detailParagraphsEn: const [
-      'Muhammad Varian Warrick is an Information Systems graduate from the '
-          'Faculty of Computer Science, UPN Veteran Jakarta. His focus covers '
-          'information systems, user interfaces, and data-driven decision support.',
-      'Through projects, internship experience, and volunteering, he developed '
-          'communication, adaptation, problem-solving, and cross-functional '
-          'collaboration skills.',
+      'Information Systems graduate from the Faculty of Computer Science, '
+          'Universitas Pembangunan Nasional Veteran Jakarta, with a strong '
+          'interest in Information Technology and digital solutions. Experienced '
+          'in system analysis, software development, UI/UX design, database '
+          'management, and digital product development through internships, '
+          'academic work, and independent projects.',
+      'Skilled in analyzing requirements, evaluating systems, solving technical '
+          'problems, and guiding AI-assisted application development. Strong in '
+          'problem-solving, communication, teamwork, and adaptability, with a '
+          'commitment to continuous learning and professional growth.',
     ],
     tags: const [
       'Information Systems',
-      'Mobile Developer',
-      'Web Developer',
-      'UI/UX',
-      'Data',
+      'System Analysis',
+      'Software Development',
+      'UI/UX Design',
+      'Database Management',
+      'AI-Assisted Development',
     ],
   ),
   PortfolioEntry(
@@ -230,39 +246,41 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.education,
     title: 'Universitas Pembangunan Nasional Veteran Jakarta',
     titleEn: 'Universitas Pembangunan Nasional Veteran Jakarta',
-    subtitle: 'Bachelor of Information Systems',
+    subtitle: 'Sarjana Sistem Informasi',
     subtitleEn: 'Bachelor of Information Systems',
-    period: 'Jul 2022 - Sept 2026',
+    period: 'Agustus 2022 – September 2026',
     location: 'DKI Jakarta, Indonesia',
     summary:
-        'Lulusan Sistem Informasi dengan GPA 3.89/4.00 dan fokus pada UI/UX, '
-        'mobile development, web development, database management, dan data analytics.',
+        'GPA 3.89/4.00. Mata kuliah relevan: UI/UX Design, Data Engineering, '
+        'Human-Computer Interaction, Database Systems, Data Structures and '
+        'Algorithms, Web Programming, dan Mobile Development.',
     summaryEn:
-        'Information Systems graduate with a GPA of 3.89/4.00, focused on '
-        'UI/UX, mobile development, web development, database management, and data analytics.',
+        'GPA 3.89/4.00. Relevant courses: UI/UX Design, Data Engineering, '
+        'Human-Computer Interaction, Database Systems, Data Structures and '
+        'Algorithms, Web Programming, and Mobile Development.',
     bullets: const [
       'GPA: 3.89/4.00.',
-      'Relevant courses: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures and Algorithms, Web Programming, Mobile Development.',
+      'Relevant courses: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures and Algorithms, Web Programming, and Mobile Development.',
     ],
     bulletsEn: const [
       'GPA: 3.89/4.00.',
-      'Relevant courses: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures and Algorithms, Web Programming, Mobile Development.',
+      'Relevant courses: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures and Algorithms, Web Programming, and Mobile Development.',
     ],
     detailParagraphs: const [
-      'Program studi Sistem Informasi membentuk fondasi teknis dan analitis '
-          'untuk memahami bagaimana kebutuhan pengguna, proses bisnis, '
-          'database, dan aplikasi saling terhubung dalam sebuah sistem.',
-      'Mata kuliah yang relevan memperkuat kemampuan pada UI/UX Design, '
-          'Data Engineering, Human-Computer Interaction, Database Systems, '
-          'Data Structures and Algorithms, Web Programming, serta Mobile Development.',
+      'Menempuh pendidikan Sarjana Sistem Informasi di Fakultas Ilmu Komputer '
+          'UPN Veteran Jakarta pada Agustus 2022 hingga September 2026 dengan '
+          'GPA 3.89/4.00.',
+      'Mata kuliah relevan meliputi UI/UX Design, Data Engineering, Human-Computer '
+          'Interaction, Database Systems, Data Structures and Algorithms, Web '
+          'Programming, serta Mobile Development.',
     ],
     detailParagraphsEn: const [
-      'The Information Systems program builds technical and analytical '
-          'foundations for connecting user needs, business processes, '
-          'databases, and application development.',
-      'Relevant courses strengthened understanding of UI/UX Design, Data '
-          'Engineering, Human-Computer Interaction, Database Systems, Algorithms, '
-          'Web Programming, and Mobile Development.',
+      'Studied for a Bachelor’s Degree in Information Systems at the Faculty of '
+          'Computer Science, UPN Veteran Jakarta, from August 2022 to September '
+          '2026, with a GPA of 3.89/4.00.',
+      'Relevant courses include UI/UX Design, Data Engineering, Human-Computer '
+          'Interaction, Database Systems, Data Structures and Algorithms, Web '
+          'Programming, and Mobile Development.',
     ],
     tags: const [
       'GPA 3.89/4.00',
@@ -287,11 +305,11 @@ final portfolioEntries = <PortfolioEntry>[
         'to improve usability, performance, and the overall user experience.',
     bullets: const [
       'Terlibat dalam review dan redesign sistem Smart Employee JSC.',
-      'Berkontribusi meningkatkan usability dan performance melalui prinsip UI/UX modern dan kolaborasi lintas fungsi.',
+      'Berkontribusi pada usability dan performa sistem melalui prinsip UI/UX modern dan kolaborasi lintas fungsi.',
     ],
     bulletsEn: const [
       'Involved in the review and redesign of the Smart Employee JSC system.',
-      'Contributed to improving usability and performance through modern UI/UX principles and cross-functional collaboration.',
+      'Contributed to system usability and performance through modern UI/UX principles and cross-functional collaboration.',
     ],
     detailParagraphs: const [
       'Selama internship di Jakarta Smart City, fokus pekerjaan berada pada '
@@ -357,6 +375,55 @@ final portfolioEntries = <PortfolioEntry>[
     tags: const ['Figma', 'UI/UX', 'Login Page', 'Register Page', 'Play Page'],
   ),
   PortfolioEntry(
+    slug: 'sim-online-ui',
+    kind: PortfolioEntryKind.project,
+    title: 'SIM Online',
+    titleEn: 'SIM Online',
+    subtitle: 'UPNVJ',
+    subtitleEn: 'UPNVJ',
+    period: '2023',
+    summary:
+        'Merancang antarmuka dan alur UI/UX aplikasi SIM Online di Figma yang mencakup halaman Login, Register, dan Play Page saat studi di UPNVJ.',
+    summaryEn:
+        'Designed the UI/UX menu display and interface of the SIM Online application in Figma covering Login Page, Register Page, and Play Page during studies at UPNVJ.',
+    bullets: const [
+      'Membuat UI/UX Menu Display aplikasi SIM Online yang mencakup Login Page, Register Page, dan Play Page.',
+      'Merancang antarmuka dan alur navigasi layar SIM Online menggunakan Figma.',
+    ],
+    bulletsEn: const [
+      'Created the UI/UX menu display of the SIM Online application containing Login Page, Register Page, and Play Page.',
+      'Created the application interface and screen flow for SIM Online with Figma.',
+    ],
+    detailParagraphs: const [
+      'SIM Online adalah proyek desain UI/UX pada tahun 2023 selama menempuh studi di UPN Veteran Jakarta yang berfokus pada perancangan antarmuka menu aplikasi secara terstruktur.',
+      'Desain di Figma mencakup halaman Login Page, Register Page, dan Play Page dengan penekanan pada keterbacaan komponen, konsistensi visual, dan kemudahan navigasi pengguna.',
+    ],
+    detailParagraphsEn: const [
+      'SIM Online is a 2023 UI/UX design project from UPN Veteran Jakarta focused on crafting a structured application interface and menu flow.',
+      'The Figma design covers Login Page, Register Page, and Play Page screens with emphasis on component clarity, visual consistency, and intuitive navigation.',
+    ],
+    categories: const ['UI/UX', 'Mobile/Web'],
+    outcomes: const [
+      'Seluruh layar inti SIM Online (Login, Register, Play Page) tersusun rapi dalam satu prototype Figma.',
+      'Alur interaksi pengguna antarhalaman terdokumentasi dan siap untuk tahap pengembangan.',
+    ],
+    learnings: const [
+      'Menyusun sistem komponen dan tata letak UI mobile/web yang konsisten di Figma.',
+      'Merancang alur onboarding autentikasi hingga halaman fitur utama yang intuitif.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Figma Design',
+        url:
+            'https://www.figma.com/design/lOqvKNU28j8BrzPG9xUe03/Kelompok-5-UAS-SIM-Online?m=auto&t=fBdxT9K5l0NHTiLR-1',
+        description:
+            'Desain UI/UX aplikasi SIM Online di Figma (Login Page, Register Page, dan Play Page).',
+      ),
+    ],
+    tags: const ['Figma', 'UI/UX', 'UPNVJ', 'Login Page', 'Register Page', 'Play Page'],
+  ),
+  PortfolioEntry(
     slug: 'necliv-application',
     kind: PortfolioEntryKind.project,
     title: 'Necliv Application',
@@ -409,10 +476,9 @@ final portfolioEntries = <PortfolioEntry>[
     subtitle: 'UPNVJ',
     period: '16 Maret - 29 Maret 2023',
     summary:
-        'Menyelesaikan implementasi data warehouse dan OLAP, termasuk desain database, ETL, dan analisis data dengan Pentaho Data Integration.',
+        'Proyek akademik UPNVJ tentang implementasi data warehouse dan OLAP, meliputi desain database, proses ETL dengan Pentaho Data Integration, dan analisis data.',
     summaryEn:
-        'Completed data warehouse and OLAP implementation, including database '
-        'design, ETL processes, and data analysis with Pentaho Data Integration.',
+        'UPNVJ academic project covering data warehouse and OLAP implementation, including database design, ETL with Pentaho Data Integration, and data analysis.',
     bullets: const [
       'Menyelesaikan implementasi end-to-end data warehouse dan OLAP solution.',
       'Melakukan database design dan ETL process menggunakan Pentaho Data Integration.',
@@ -452,39 +518,39 @@ final portfolioEntries = <PortfolioEntry>[
   PortfolioEntry(
     slug: 'smart-employee-jsc-redesign',
     kind: PortfolioEntryKind.project,
-    title: 'Review/Redesign Smart Employee JSC',
-    titleEn: 'Smart Employee JSC Review/Redesign',
+    title: 'Smart Employee - Evaluasi UX & Redevelopment Web',
+    titleEn: 'Smart Employee - UX Evaluation & Web Redevelopment',
     subtitle: 'Jakarta Smart City',
-    period: '24 Sept 2024 - 10 Jan 2025',
+    period: 'Sept 2024 - Jan 2025',
     summary:
-        'Melakukan review dan redesign Smart Employee JSC untuk meningkatkan UX, scalability, performance, dan responsivitas desain.',
+        'Mengevaluasi sistem Smart Employee JSC, mengidentifikasi isu usability dan kesenjangan fungsi, lalu merancang ulang modul inti serta workflow responsif.',
     summaryEn:
-        'Reviewed and redesigned Smart Employee JSC to improve UX, scalability, '
-        'performance, and responsive design quality.',
+        'Evaluated Smart Employee JSC, identified usability issues and functionality gaps, then redesigned core modules and responsive workflows.',
     bullets: const [
-      'Redesign core modules dan workflows untuk meningkatkan user experience, system scalability, dan performance.',
-      'Melakukan review menyeluruh terhadap sistem untuk menemukan inefficiencies, usability issues, dan gaps in functionality.',
-      'Membuat interface menggunakan Figma untuk mendukung redesign.',
+      'Merancang ulang modul dan workflow inti untuk meningkatkan pengalaman pengguna, skalabilitas sistem, dan performa dengan prinsip UI/UX modern dan desain responsif.',
+      'Meninjau sistem Smart Employee JSC untuk mengidentifikasi inefisiensi, masalah usability, dan kesenjangan fungsi sesuai kebutuhan pengguna.',
+      'Membuat antarmuka Smart Employee menggunakan Figma.',
     ],
     bulletsEn: const [
-      'Redesigned core modules and workflows to improve user experience, system scalability, and performance.',
-      'Reviewed the existing system to identify inefficiencies, usability issues, and functionality gaps.',
-      'Created interfaces in Figma to support the redesign.',
+      'Redesigned core modules and workflows to enhance user experience, system scalability, and performance with modern UI/UX principles and responsive design.',
+      'Reviewed the existing Smart Employee JSC system to identify inefficiencies, usability issues, and functionality gaps aligned with user requirements.',
+      'Created the Smart Employee interface with Figma.',
     ],
     detailParagraphs: const [
-      'Review/Redesign Smart Employee JSC adalah proyek yang berfokus pada '
-          'penilaian sistem berjalan dan penyusunan perbaikan antarmuka serta '
-          'alur kerja berdasarkan kebutuhan pengguna.',
-      'Pekerjaan mencakup review modul inti, identifikasi isu usability, dan '
-          'penyusunan desain responsif dengan prinsip UI/UX modern agar sistem '
-          'lebih mudah digunakan serta lebih siap dikembangkan.',
+      'Proyek ini meninjau sistem Smart Employee JSC yang sudah ada untuk '
+          'mengidentifikasi inefisiensi, masalah usability, dan kesenjangan fungsi '
+          'berdasarkan kebutuhan pengguna.',
+      'Pekerjaan meliputi perancangan ulang modul dan workflow inti dengan '
+          'prinsip UI/UX modern serta desain responsif, dan pembuatan antarmuka '
+          'dengan Figma.',
     ],
     detailParagraphsEn: const [
-      'Smart Employee JSC Review/Redesign focused on evaluating the existing '
-          'system and improving interfaces and workflows based on user needs.',
-      'The work included reviewing core modules, identifying usability issues, '
-          'and shaping responsive design improvements using modern UI/UX '
-          'principles.',
+      'This project reviewed the existing Smart Employee JSC system to identify '
+          'inefficiencies, usability issues, and functionality gaps aligned with '
+          'user requirements.',
+      'The work included redesigning core modules and workflows with modern '
+          'UI/UX principles and responsive design, and creating the interface '
+          'with Figma.',
     ],
     categories: const ['UI/UX', 'Internship'],
     outcomes: const [
@@ -494,6 +560,23 @@ final portfolioEntries = <PortfolioEntry>[
     learnings: const [
       'Melakukan review sistem berdasarkan kebutuhan pengguna.',
       'Menyelaraskan prinsip UI/UX dengan konteks sistem internal organisasi.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://smartemployee-app-59c4f.web.app/',
+        description:
+            'Aplikasi web redevelopment Smart Employee yang sudah di-deploy.',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Figma Design',
+        url:
+            'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
+        description:
+            'Rancangan UI/UX dan prototype Smart Employee JSC di Figma.',
+      ),
     ],
     tags: const ['Jakarta Smart City', 'UI/UX', 'Responsive Design', 'Review'],
   ),
@@ -536,29 +619,49 @@ final portfolioEntries = <PortfolioEntry>[
     title: 'Skills',
     titleEn: 'Skills',
     summary:
-        'Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, Dart, dan Flutter.',
+        'Python, JavaScript, Dart, Rust, HTML, CSS, Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL, serta soft skills.',
     summaryEn:
-        'Teamwork, adaptation, problem solving, Figma, and Python, HTML, CSS, JS, and Dart, with Flutter as a framework.',
+        'Python, JavaScript, Dart, Rust, HTML, CSS, Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL, and soft skills.',
     bullets: const [
-      'Teamwork; Adaptation; Problem Solving; Figma.',
-      'Programming Language: Python, HTML, CSS, JS, Dart; Flutter (framework).',
+      'Programming & Web Technologies: Python, JavaScript, Dart, Rust, HTML, CSS.',
+      'Frameworks & Databases: Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL.',
+      'Soft Skills: Problem-Solving, Analytical Thinking, Teamwork, Communication, Adaptability, Creativity.',
     ],
     bulletsEn: const [
-      'Teamwork; Adaptation; Problem Solving; Figma.',
-      'Programming languages: Python, HTML, CSS, JS, and Dart; Flutter framework.',
+      'Programming & Web Technologies: Python, JavaScript, Dart, Rust, HTML, CSS.',
+      'Frameworks & Databases: Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL.',
+      'Soft Skills: Problem-Solving, Analytical Thinking, Teamwork, Communication, Adaptability, Creativity.',
     ],
     detailParagraphs: const [
-      'Skill utama mencakup kemampuan kerja tim, adaptasi, problem solving, '
-          'dan penggunaan Figma untuk mendukung proses desain antarmuka.',
-      'Pada sisi teknis, pengalaman belajar dan proyek mencakup Python, HTML, '
-          'CSS, JavaScript, Dart, serta Flutter sebagai framework untuk '
-          'pengembangan aplikasi.',
+      'Keahlian teknis mencakup Python, JavaScript, Dart, Rust, HTML, CSS, '
+          'serta framework dan basis data Flutter, SQL, SQLite, Supabase, Firebase, '
+          'dan PostgreSQL.',
+      'Di sisi nonteknis, CV mencantumkan Problem-Solving, Analytical Thinking, '
+          'Teamwork, Communication, Adaptability, dan Creativity.',
     ],
     detailParagraphsEn: const [
-      'Core skills include teamwork, adaptation, problem solving, and Figma for supporting UI/UX design processes.',
-      'Technical exposure includes Python, HTML, CSS, JavaScript, PHP, Dart, and Flutter for application development.',
+      'Technical skills cover Python, JavaScript, Dart, Rust, HTML, CSS, and '
+          'frameworks and databases including Flutter, SQL, SQLite, Supabase, Firebase, '
+          'and PostgreSQL.',
+      'Soft skills listed in the CV include Problem-Solving, Analytical Thinking, '
+          'Teamwork, Communication, Adaptability, and Creativity.',
     ],
-    tags: const ['Teamwork', 'Problem Solving', 'Figma', 'Dart', 'Flutter'],
+    tags: const [
+      'Python',
+      'JavaScript',
+      'Dart',
+      'Rust',
+      'HTML',
+      'CSS',
+      'Flutter',
+      'SQL',
+      'SQLite',
+      'Supabase',
+      'Firebase',
+      'PostgreSQL',
+      'Problem-Solving',
+      'Teamwork',
+    ],
   ),
   PortfolioEntry(
     slug: 'interests',
@@ -566,63 +669,159 @@ final portfolioEntries = <PortfolioEntry>[
     title: 'Interest',
     titleEn: 'Interest',
     summary:
-        'UI/UX Designer, Mobile Developer, Web Developer, Data Analyst, dan Database Management.',
+        'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
     summaryEn:
-        'UI/UX Designer, Mobile Developer, Web Developer, Data Analyst, and Database Management.',
+        'Software Development, System Analysis, UI/UX Design, Database Management, and Artificial Intelligence.',
     bullets: const [
-      'UI/UX Designer; Mobile Developer; Web Developer.',
-      'Data Analyst; Database Management.',
+      'Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.',
     ],
     bulletsEn: const [
-      'UI/UX Designer; Mobile Developer; Web Developer.',
-      'Data Analyst; Database Management.',
+      'Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.',
     ],
     detailParagraphs: const [
-      'Area minat menggabungkan perancangan pengalaman pengguna, pengembangan '
-          'aplikasi mobile dan web, serta pengelolaan dan analisis database.',
+      'Area minat yang tercantum dalam CV meliputi Software Development, '
+          'System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
     ],
     detailParagraphsEn: const [
-      'The interest areas combine user experience design, mobile and web '
-          'development, and database management and analysis.',
+      'The areas of interest listed in the CV cover Software Development, '
+          'System Analysis, UI/UX Design, Database Management, and Artificial Intelligence.',
     ],
     tags: const [
-      'UI/UX',
-      'Mobile',
-      'Web',
-      'Data Analyst',
+      'Software Development',
+      'System Analysis',
+      'UI/UX Design',
       'Database Management',
+      'Artificial Intelligence',
     ],
   ),
   PortfolioEntry(
     slug: 'certification',
     kind: PortfolioEntryKind.certification,
-    title: 'Certification',
-    titleEn: 'Certification',
+    title: 'Certifikasi',
+    titleEn: 'Certifications',
     summary:
-        'Code Generations and Optimization, Generative AI, IBM Granite, dan Junior Web Programmer certificates.',
+        'Sertifikat Code Generations and Optimization, pengembangan software dengan Generative AI, IBM Granite, dan Junior Web Programmer.',
     summaryEn:
-        'Code Generations and Optimization, Generative AI, IBM Granite, and Junior Web Programmer certificates.',
+        'Certificates in code generation and optimization, software development with generative AI, IBM Granite, and junior web programming.',
     bullets: const [
       'Code Generations and Optimization Certificate.',
       'Use Generative AI for Software Development Certificate.',
       'Code Generation and Optimization Using IBM Granite Certificate.',
-      'IBM Granite Models for Software Development Certificate.',
+      'IBM Granite Models for Software Development.',
       'Junior Web Programmer Certificate.',
     ],
     bulletsEn: const [
       'Code Generations and Optimization Certificate.',
       'Use Generative AI for Software Development Certificate.',
       'Code Generation and Optimization Using IBM Granite Certificate.',
-      'IBM Granite Models for Software Development Certificate.',
+      'IBM Granite Models for Software Development.',
       'Junior Web Programmer Certificate.',
     ],
     detailParagraphs: const [
-      'Sertifikasi mencakup pengembangan web, optimasi kode, dan pemanfaatan '
-          'generative AI serta IBM Granite untuk software development.',
+      'Daftar CV mencantumkan sertifikasi code generation dan optimization, '
+          'penggunaan generative AI untuk software development, IBM Granite, '
+          'serta Junior Web Programmer.',
     ],
     detailParagraphsEn: const [
-      'The certifications cover web development, code optimization, and the use '
-          'of generative AI and IBM Granite for software development.',
+      'The CV lists certifications in code generation and optimization, using '
+          'generative AI for software development, IBM Granite, and junior web programming.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'BNSP — Junior Web Programmer',
+        url:
+            'https://drive.google.com/file/d/11Hu77NmGGd3VV4Fn8pz8QV6TCLmr5VqP/view?usp=drive_link',
+        description:
+            'Sertifikat kompetensi Junior Web Programmer dari BNSP (2 halaman PDF).',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'IBM — Code Generation and Optimization Using IBM Granite',
+        url:
+            'https://drive.google.com/file/d/1Ici0EeLx9zlGdbAIfCt_WdMbbkqgrprg/view?usp=sharing',
+        description:
+            'Sertifikat resmi IBM SkillsBuild / Credly: Code Generation and Optimization Using IBM Granite.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
+        url:
+            'https://drive.google.com/file/d/1XHWUo4I2CGDlvgkERXQKlTgFY00z3ScX/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk Code Generation and Optimization Using IBM Granite.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title:
+            'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
+        url:
+            'https://drive.google.com/file/d/1tKSeLUy9sDFqQPQBHogc-MVqhnScjRU9/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk Use Generative AI for Software Development.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title:
+            'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
+        url:
+            'https://drive.google.com/file/d/1CBs9eNXwbd8AfTqVoFn1kepQvsBXE4Wc/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk IBM Granite Models for Software Development.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM × Hacktiv8 — Certification Milestone',
+        url:
+            'https://drive.google.com/file/d/1rH_g496q1SGRoFswoJTQL94BOPMwlaoD/view?usp=sharing',
+        description:
+            'Kartu pencapaian resmi Hacktiv8 × IBM SkillsBuild: Code Generation and Optimization Using IBM Granite.',
+        fileName: 'twcertcoding.jpg',
+        contentType: 'image/jpeg',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Badge — Code Generation & Optimization',
+        url:
+            'https://drive.google.com/file/d/1tSbJFDdKMGUzu12o9E4bfiI8XXo8nlU1/view?usp=sharing',
+        description:
+            'Lencana digital IBM SkillsBuild untuk Code Generation and Optimization Using IBM Granite.',
+        fileName: 'code-generation-and-optimization-using-ibm-granite.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Sticker — IBM Granite Models',
+        url:
+            'https://drive.google.com/file/d/1EnNaPnCtjNXf0nx4DhqPbV-9u7Q6-zKA/view?usp=sharing',
+        description:
+            'Stiker digital IBM SkillsBuild untuk IBM Granite Models for Software Development.',
+        fileName: 'Digital Sticker_IBM Granite Models for Software Development.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Sticker — Generative AI for Software Dev',
+        url:
+            'https://drive.google.com/file/d/1E9nShr3IGP34y_JMxCLLf296OEcnrH5S/view?usp=sharing',
+        description:
+            'Stiker digital IBM SkillsBuild untuk Use Generative AI for Software Development.',
+        fileName: 'Use Generative AI for Software Development.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'IBM — Google Drive Folder',
+        url:
+            'https://drive.google.com/drive/folders/1DKGN-rEFUwcynGI3diiBG0pEBD_D5x9H?usp=sharing',
+        description:
+            'Folder Google Drive berisi seluruh sertifikat dan lencana IBM SkillsBuild & Granite.',
+      ),
     ],
     tags: const ['Generative AI', 'IBM Granite', 'Web Development'],
   ),
@@ -632,37 +831,60 @@ final portfolioEntries = <PortfolioEntry>[
     title: 'Tools',
     titleEn: 'Tools',
     summary:
-        'VS Code, Figma, Microsoft Office, Google Workspace, dan AI Agent seperti Claude Code dan Codex.',
+        'Visual Studio Code, Android Studio, Zed, Git/GitHub, Figma, Pencil, FigCraft, Canva, Microsoft Office, dan AI-Assisted Development Tools.',
     summaryEn:
-        'VS Code, Figma, Microsoft Office, Google Workspace, and AI agents such as Claude Code and Codex.',
+        'Visual Studio Code, Android Studio, Zed, Git/GitHub, Figma, Pencil, FigCraft, Canva, Microsoft Office, and AI-assisted development tools.',
     bullets: const [
-      'VS Code, Figma.',
-      'Microsoft Office: Word, PowerPoint.',
-      'Google Workspace: Docs, Slides.',
-      'AI Agent: Claude Code, Codex, dan tools sejenis.',
+      'Development Tools: Visual Studio Code, Android Studio, Zed, Git, GitHub.',
+      'UI/UX & Creative Tools: Figma, Pencil, FigCraft, Canva, Draw.io, CapCut.',
+      'AI-Assisted Development Tools: Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, Factory Droid.',
+      'Productivity & Collaboration: Microsoft Office (Word, Excel, PowerPoint), Google Workspace, Trello, Notion, Zoom.',
     ],
     bulletsEn: const [
-      'VS Code, Figma.',
-      'Microsoft Office: Word, PowerPoint.',
-      'Google Workspace: Docs, Slides.',
-      'AI agents: Claude Code, Codex, and similar tools.',
+      'Development Tools: Visual Studio Code, Android Studio, Zed, Git, GitHub.',
+      'UI/UX & Creative Tools: Figma, Pencil, FigCraft, Canva, Draw.io, CapCut.',
+      'AI-Assisted Development Tools: Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, Factory Droid.',
+      'Productivity & Collaboration: Microsoft Office (Word, Excel, PowerPoint), Google Workspace, Trello, Notion, Zoom.',
     ],
     detailParagraphs: const [
-      'Tools yang digunakan mencakup VS Code untuk pengembangan, Figma untuk '
-          'desain UI/UX, Microsoft Office dan Google Workspace untuk dokumentasi '
-          'serta kolaborasi, dan AI Agent seperti Claude Code dan Codex.',
+      'CV mencantumkan Visual Studio Code, Android Studio, Zed, Git, dan GitHub '
+          'sebagai alat pengembangan; Figma, Pencil, FigCraft, Canva, Draw.io, '
+          'dan CapCut untuk UI/UX dan kreatif; Microsoft Office (Word, Excel, '
+          'PowerPoint), Google Workspace, Trello, Notion, dan Zoom untuk '
+          'produktivitas; serta Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, '
+          'dan Factory Droid sebagai alat pengembangan berbantuan AI.',
     ],
     detailParagraphsEn: const [
-      'The tools include VS Code for development, Figma for UI/UX design, '
-          'Microsoft Office and Google Workspace for documentation and '
-          'collaboration, and AI agents such as Claude Code and Codex.',
+      'The CV lists Visual Studio Code, Android Studio, Zed, Git, and GitHub for '
+          'development; Figma, Pencil, FigCraft, Canva, Draw.io, and CapCut for '
+          'UI/UX and creative work; Microsoft Office (Word, Excel, PowerPoint), '
+          'Google Workspace, Trello, Notion, and Zoom for productivity; and Claude '
+          'Code, Codex, OpenCode, Hermes Agent, Pi Agent, and Factory Droid for '
+          'AI-assisted development.',
     ],
     tags: const [
-      'VS Code',
+      'Visual Studio Code',
+      'Android Studio',
+      'Zed',
+      'Git',
+      'GitHub',
       'Figma',
+      'Pencil',
+      'FigCraft',
+      'Canva',
+      'Draw.io',
+      'CapCut',
       'Microsoft Office',
       'Google Workspace',
-      'AI Agent',
+      'Trello',
+      'Notion',
+      'Zoom',
+      'Claude Code',
+      'Codex',
+      'OpenCode',
+      'Hermes Agent',
+      'Pi Agent',
+      'Factory Droid',
     ],
   ),
   PortfolioEntry(
@@ -670,16 +892,24 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.language,
     title: 'Language',
     titleEn: 'Language',
-    summary: 'Indonesia (Native) dan English (Basic).',
-    summaryEn: 'Indonesian (Native) and English (Basic).',
-    bullets: const ['Indonesia (Native).', 'English (Basic).'],
-    bulletsEn: const ['Indonesian (Native).', 'English (Basic).'],
+    summary:
+        'Indonesia (Native Proficiency) dan English (Intermediate Proficiency).',
+    summaryEn:
+        'Indonesian (Native Proficiency) and English (Intermediate Proficiency).',
+    bullets: const [
+      'Indonesia (Native Proficiency).',
+      'English (Intermediate Proficiency).',
+    ],
+    bulletsEn: const [
+      'Indonesian (Native Proficiency).',
+      'English (Intermediate Proficiency).',
+    ],
     detailParagraphs: const [
-      'Kemampuan bahasa yang tercantum dalam CV adalah Bahasa Indonesia pada '
-          'level native dan Bahasa Inggris pada level basic.',
+      'CV mencantumkan Bahasa Indonesia dengan native proficiency dan Bahasa '
+          'Inggris dengan intermediate proficiency.',
     ],
     detailParagraphsEn: const [
-      'The listed language skills are Indonesian at native level and English at basic level.',
+      'The listed language skills are Indonesian at native level and English at intermediate level.',
     ],
     tags: const ['Indonesia', 'English'],
   ),
@@ -687,13 +917,13 @@ final portfolioEntries = <PortfolioEntry>[
     slug: 'wryck-porto',
     kind: PortfolioEntryKind.project,
     title: 'Wryck Porto',
-    titleEn: 'Wryck Portfolio',
-    subtitle: 'Personal Portfolio | Flutter Web',
-    subtitleEn: 'Personal Portfolio | Flutter Web',
+    titleEn: 'Wryck Porto Portfolio',
+    subtitle: 'Portofolio Web | Flutter',
+    subtitleEn: 'Flutter Web Portfolio',
     summary:
-        'Membangun portofolio web interaktif dengan Flutter untuk menampilkan pengalaman, kemampuan, dan proyek dalam satu pengalaman yang mudah dijelajahi.',
+        'Portofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.',
     summaryEn:
-        'Built an interactive Flutter web portfolio that presents experience, skills, and projects in one easy-to-navigate experience.',
+        'A Flutter web portfolio with profile, projects, search, filters, shareable detail pages, and Indonesian and English support.',
     bullets: const [
       'Menyusun Featured Projects, pencarian, filter proyek, dan tautan detail yang mudah dibagikan.',
       'Menyediakan pilihan Bahasa Indonesia dan Inggris serta tema terang dan gelap.',
@@ -705,14 +935,15 @@ final portfolioEntries = <PortfolioEntry>[
       'Built an admin panel for updating portfolio content and media attachments.',
     ],
     detailParagraphs: const [
-      'Portofolio ini menyatukan profil, pengalaman, dan proyek ke dalam situs Flutter Web yang dapat diperbarui melalui panel admin.',
-      'Fitur pencarian, filter, navigasi detail, pratinjau tautan, dan pilihan bahasa membantu perekrut menemukan informasi yang relevan dengan cepat.',
+      'Wryck Porto adalah proyek portofolio web berbasis Flutter untuk menampilkan profil, pengalaman, dan karya dengan konten yang dikelola melalui panel admin.',
+      'Pencarian dan filter proyek, rute detail yang dapat dibagikan, tema terang dan gelap, bahasa Indonesia dan Inggris, serta pratinjau lampiran membantu pengunjung menemukan informasi relevan.',
     ],
     detailParagraphsEn: const [
-      'This portfolio brings profile, experience, and projects together in a Flutter Web site with content managed through an admin panel.',
-      'Search, filters, detail navigation, link previews, and language selection help recruiters find relevant information quickly.',
+      'Wryck Porto is a Flutter web portfolio for presenting the owner’s profile, experience, and work, with content managed through an admin panel.',
+      'Project search and filters, shareable detail routes, light and dark themes, Indonesian and English, and attachment previews help visitors find relevant information.',
     ],
     categories: const ['Web', 'UI/UX'],
+    previewAssetPath: 'assets/images/projects/wryck-porto.png',
     outcomes: const [
       'Informasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.',
       'Konten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.',
@@ -725,7 +956,7 @@ final portfolioEntries = <PortfolioEntry>[
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Live Portfolio',
-        url: 'https://wryck-porto.web.app/',
+        url: 'https://varianwarrick.web.app/',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
@@ -740,31 +971,37 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.project,
     title: 'Varian',
     titleEn: 'Varian',
-    subtitle: 'Creative Canvas & Collaboration | Flutter',
-    subtitleEn: 'Creative Canvas & Collaboration | Flutter',
+    subtitle: 'Creative Canvas Workspace | Personal Project',
+    subtitleEn: 'Creative Canvas Workspace | Personal Project',
+    period: 'Aug 2026 - Present',
     summary:
-        'Aplikasi canvas kreatif untuk menyusun ide dan media dalam satu ruang kerja, dengan fitur kolaborasi serta alur local-first.',
+        'Mendefinisikan pengalaman dan kebutuhan fitur creative workspace berbasis canvas dengan alur multimedia dan capture.',
     summaryEn:
-        'A creative canvas for organizing ideas and media in one workspace, with collaboration features and local-first workflows.',
+        'Defined the experience and feature requirements for a canvas-based creative workspace with multimedia and capture workflows.',
     bullets: const [
-      'Menggabungkan canvas interaktif, Capture Inbox, dan dukungan media seperti gambar, video, dokumen, serta model GLB.',
-      'Mendukung kolaborasi workspace, komentar, berbagi snapshot, dan kontrol akses berbasis peran.',
-      'Mengintegrasikan alur AI untuk pembuatan gambar, video, dan model 3D melalui worker asinkron.',
+      'Mendefinisikan pengalaman dan kebutuhan fitur creative workspace berbasis canvas dengan alur multimedia dan capture.',
+      'Memandu AI coding agents serta mengevaluasi antarmuka dan perilaku fitur terhadap pengalaman produk yang direncanakan.',
     ],
     bulletsEn: const [
-      'Combines an interactive canvas, Capture Inbox, and media support for images, video, documents, and GLB models.',
-      'Supports workspace collaboration, comments, snapshot sharing, and role-based access controls.',
-      'Integrates AI image, video, and 3D generation through asynchronous workers.',
+      'Defined the experience and feature requirements for a canvas-based creative workspace with multimedia and capture workflows.',
+      'Guided AI coding agents and evaluated resulting interfaces and feature behavior against the intended product experience.',
     ],
     detailParagraphs: const [
-      'Varian adalah aplikasi Flutter untuk mengumpulkan dan mengolah ide visual dalam canvas. Konten dapat disimpan secara lokal, sementara sinkronisasi dan kolaborasi cloud tersedia melalui backend yang dikonfigurasi.',
-      'Arsitektur fiturnya mencakup penyimpanan artefak, autentikasi, kontrol akses, dan worker untuk pekerjaan generasi 3D yang berjalan secara asinkron.',
+      'Proyek personal ini berfokus pada definisi pengalaman dan kebutuhan fitur '
+          'untuk ruang kerja kreatif berbasis canvas dengan alur multimedia dan '
+          'capture.',
+      'Pengembangan diarahkan dengan bantuan AI coding agents. Antarmuka dan '
+          'perilaku fitur ditinjau terhadap pengalaman produk yang direncanakan.',
     ],
     detailParagraphsEn: const [
-      'Varian is a Flutter application for collecting and shaping visual ideas on a canvas. Content works locally, with cloud sync and collaboration available through its configured backend.',
-      'Its feature architecture includes artifact storage, authentication, access controls, and workers for asynchronous 3D generation tasks.',
+      'This personal project focuses on defining the experience and feature '
+          'requirements for a canvas-based creative workspace with multimedia and '
+          'capture workflows.',
+      'AI coding agents support implementation, while interfaces and feature '
+          'behavior are reviewed against the intended product experience.',
     ],
     categories: const ['Mobile/Web', 'UI/UX', 'Creative Tools'],
+    previewAssetPath: 'assets/images/projects/varian-canvas.png',
     outcomes: const [
       'Satu workspace canvas mendukung alur kerja ide, media, dan kolaborasi.',
       'Pekerjaan generasi 3D diproses secara asinkron dan hasil GLB dapat dimasukkan kembali ke canvas.',
@@ -774,6 +1011,13 @@ final portfolioEntries = <PortfolioEntry>[
       'Menghubungkan fitur UI dengan layanan autentikasi, penyimpanan, dan worker asinkron.',
     ],
     mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://varian.web.app/',
+        description:
+            'Aplikasi web Creative Canvas Studio (buka di tab baru bila server membatasi embed).',
+      ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'GitHub Repository',
@@ -794,21 +1038,20 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.project,
     title: 'Var LifeOS',
     titleEn: 'Var LifeOS',
-    subtitle: 'Local-first Productivity App | Flutter',
-    subtitleEn: 'Local-first Productivity App | Flutter',
+    subtitle: 'Calendar-Based Productivity App | Personal Project',
+    subtitleEn: 'Calendar-Based Productivity App | Personal Project',
+    period: 'May 2026 - Present',
     summary:
-        'Aplikasi produktivitas yang menjadikan kalender sebagai pusat untuk mengelola tugas, rencana, kebiasaan, dan catatan melalui mindmap harian.',
+        'Mendefinisikan konsep produk calendar-first, user flow, dan interaksi untuk perencanaan harian, tasks, kanban, dan mind-map workspace.',
     summaryEn:
-        'A productivity app centered on a calendar, connecting tasks, plans, habits, and notes through a mindmap for each day.',
+        'Defined the calendar-first product concept, user flows, and interactions for daily planning, tasks, kanban, and mind-map workspaces.',
     bullets: const [
-      'Menghubungkan tampilan kalender Month, Week, dan Agenda dengan canvas mindmap per hari.',
-      'Mendukung node tugas, kanban, rencana, catatan, kebiasaan, tujuan, dan tautan lintas hari.',
-      'Mengutamakan penyimpanan lokal dan penggunaan offline dengan sinkronisasi/backup opsional.',
+      'Mendefinisikan konsep produk calendar-first, user flow, dan interaksi untuk perencanaan harian, tasks, kanban, dan mind-map workspace.',
+      'Mengarahkan implementasi berbantuan AI dan meninjau build iteratif; mendokumentasikan public beta untuk web, Windows, dan Android.',
     ],
     bulletsEn: const [
-      'Connects Month, Week, and Agenda calendar views to a per-day mindmap canvas.',
-      'Supports task, kanban, plan, note, habit, goal, and cross-day link nodes.',
-      'Prioritizes local storage and offline use, with optional sync and backup.',
+      'Defined the calendar-first product concept, user flows, and interactions for daily planning, tasks, kanban, and mind-map workspaces.',
+      'Directed AI-assisted implementation and reviewed iterative builds; documented a public beta for web, Windows, and Android.',
     ],
     detailParagraphs: const [
       'Var LifeOS mengubah kalender harian menjadi ruang kerja yang dapat disusun sesuai kebutuhan. Pengguna dapat berpindah dari ringkasan kalender ke mindmap hari tertentu dan menghubungkan item antarhari.',
@@ -819,19 +1062,17 @@ final portfolioEntries = <PortfolioEntry>[
       'The app is designed local-first so core workflows remain available offline, with HTTP sync as an optional layer.',
     ],
     categories: const ['Mobile/Web', 'Productivity'],
-    outcomes: const [
-      'Kalender, agenda, dan mindmap harian terhubung dalam satu alur navigasi.',
-      'Fitur produktivitas inti tetap tersedia dengan penyimpanan lokal saat offline.',
-    ],
-    learnings: const [
-      'Menyusun model data produktivitas berbasis node dan relasi antarhari.',
-      'Memisahkan penyimpanan lokal dari adapter sinkronisasi opsional.',
-    ],
+    previewAssetPath: 'assets/images/projects/var-lifeos.png',
     mediaItems: const [
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Live Web App',
         url: 'https://var-lifeos.web.app/app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Website',
+        url: 'https://var-lifeos.web.app/',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
@@ -856,9 +1097,9 @@ final portfolioEntries = <PortfolioEntry>[
     subtitle: 'Workout Timer | AMRAP · For Time · Tabata · EMOM',
     subtitleEn: 'Workout Timer | AMRAP · For Time · Tabata · EMOM',
     summary:
-        'Timer latihan yang membantu menjaga ritme workout, dari AMRAP dan For Time hingga Tabata dan EMOM, dengan rutinitas personal serta riwayat sesi.',
+        'Aplikasi web untuk mengatur sesi workout dengan format AMRAP, For Time, Tabata, dan EMOM, serta rutinitas personal dan riwayat sesi.',
     summaryEn:
-        'A workout timer for structured sessions, supporting AMRAP, For Time, Tabata, and EMOM, with personal routines and session history.',
+        'A web app for workout sessions with AMRAP, For Time, Tabata, and EMOM formats, plus personal routines and session history.',
     bullets: const [
       'Mendukung beberapa format latihan interval dan berbasis waktu dalam satu aplikasi.',
       'Memungkinkan pengguna menyimpan rutinitas workout personal.',
@@ -878,6 +1119,7 @@ final portfolioEntries = <PortfolioEntry>[
       'AMRAP, For Time, Tabata, and EMOM modes, along with personal routines and session history, make it useful across repeated training sessions.',
     ],
     categories: const ['Fitness', 'Mobile/Web'],
+    previewAssetPath: 'assets/images/projects/warrieck-timer.png',
     outcomes: const [
       'Berbagai format latihan waktu tersedia dalam satu alur penggunaan.',
       'Rutinitas dan riwayat sesi mendukung penggunaan yang berulang dan personal.',
@@ -887,12 +1129,6 @@ final portfolioEntries = <PortfolioEntry>[
       'Menghubungkan rutinitas personal dengan pencatatan riwayat sesi.',
     ],
     mediaItems: const [
-      PortfolioMediaItem(
-        kind: PortfolioMediaKind.image,
-        title: 'Warrieck Timer Preview',
-        url:
-            'https://github.com/VarianRasa/VarianRasa/raw/master/assets/project-timer.gif',
-      ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Open App',
@@ -914,9 +1150,9 @@ final portfolioEntries = <PortfolioEntry>[
     subtitle: 'Photo & Video Editing | Upload · Refine · Share',
     subtitleEn: 'Photo & Video Editing | Upload · Refine · Share',
     summary:
-        'Studio web untuk mengunggah foto dan video, menyempurnakan tampilannya, lalu membagikannya lewat tautan publik.',
+        'Aplikasi web untuk mengunggah foto dan video, menyesuaikan hasil edit, lalu menerbitkannya melalui tautan publik.',
     summaryEn:
-        'A web studio for uploading photos and videos, refining their appearance, and sharing them through public links.',
+        'A web app for uploading photos and videos, adjusting edits, and publishing the results as public links.',
     bullets: const [
       'Mendukung penyesuaian rotasi, flip, crop, dan posisi media.',
       'Menyediakan kontrol warna untuk menyempurnakan hasil foto dan video.',
@@ -936,6 +1172,7 @@ final portfolioEntries = <PortfolioEntry>[
       'Users can adjust orientation, crop, position, and color before publishing a public link, making the result easy to share without sending the raw file.',
     ],
     categories: const ['Creative Tools', 'Mobile/Web'],
+    previewAssetPath: 'assets/images/projects/warrieck-studio.png',
     outcomes: const [
       'Alur edit dan berbagi media tersedia dalam satu aplikasi web.',
       'Tautan publik memudahkan hasil akhir dibagikan kepada orang lain.',
@@ -945,12 +1182,6 @@ final portfolioEntries = <PortfolioEntry>[
       'Menyediakan kontrol edit yang relevan tanpa membebani proses berbagi.',
     ],
     mediaItems: const [
-      PortfolioMediaItem(
-        kind: PortfolioMediaKind.image,
-        title: 'Warrieck Studio Preview',
-        url:
-            'https://github.com/VarianRasa/VarianRasa/raw/master/assets/project-studio.gif',
-      ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Open App',
@@ -970,6 +1201,87 @@ final portfolioEntries = <PortfolioEntry>[
       'Color Controls',
       'Public Sharing',
     ],
+  ),
+  PortfolioEntry(
+    slug: 'focusbro',
+    kind: PortfolioEntryKind.project,
+    title: 'FocusBro',
+    titleEn: 'FocusBro',
+    subtitle: 'Productivity and Focus Application',
+    subtitleEn: 'Productivity and Focus Application',
+    summary:
+        'Aplikasi produktivitas dan fokus berbasis Flutter dengan timer Pomodoro, Smart Agenda, Smart Notes, PDF Reader, dan statistik sesi harian.',
+    summaryEn:
+        'Flutter productivity and focus application featuring a Pomodoro timer, Smart Agenda, Smart Notes, PDF Reader, and daily session statistics.',
+    bullets: const [
+      'Menyediakan timer fokus Pomodoro dengan pemantauan progres melingkar dan Quick Stats.',
+      'Dilengkapi Smart Agenda, Smart Notes, PDF Reader, dan kustomisasi tema di Settings.',
+      'Tersedia pratinjau web workspace interaktif (16:9) serta rekaman video demo versi Android.',
+    ],
+    bulletsEn: const [
+      'Provides a Pomodoro focus timer with circular progress tracking and Quick Stats.',
+      'Includes Smart Agenda, Smart Notes, PDF Reader, and theme customization in Settings.',
+      'Includes an interactive web workspace preview (16:9) plus an Android demo video walkthrough.',
+    ],
+    detailParagraphs: const [
+      'FocusBro dikembangkan sebagai aplikasi mobile Android berbasis Flutter untuk membantu menjaga ritme kerja terfokus melalui sesi timer terstruktur, manajemen tugas harian, catatan cepat, dan pembaca PDF.',
+      'Pratinjau langsung di atas menampilkan aplikasi web workspace FocusBro dalam rasio 16:9 (1920x1080), sementara pratinjau di bawahnya memutar rekaman walkthrough aplikasi Android FocusBro yang sebenarnya.',
+    ],
+    detailParagraphsEn: const [
+      'FocusBro is built with Flutter for Android to support focused work sessions with structured timers, daily task management, quick notes, and an integrated PDF reader.',
+      'The live preview above runs the FocusBro web workspace at a 16:9 (1920x1080) viewport, while the preview below plays a screen-recorded walkthrough of the native Android app.',
+    ],
+    categories: const ['Productivity', 'Flutter'],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://focusbro-workspace.web.app/',
+        description: 'Aplikasi web workspace FocusBro (pratinjau interaktif 16:9 1920x1080).',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Android Demo Video',
+        url: 'https://varianwarrick.web.app/videos/focusbro-demo.mp4',
+        description:
+            'Rekaman demo aplikasi Android FocusBro (Focus Timer, Quick Stats, Smart Agenda, Smart Notes, PDF Reader, Settings).',
+        contentType: 'video/mp4',
+        fileName: 'focusbro-demo.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'GitHub Repository',
+        url: 'https://github.com/VarianRasa/FocusBro',
+      ),
+    ],
+    tags: const ['Flutter', 'Productivity', 'Focus', 'Multilingual'],
+  ),
+  PortfolioEntry(
+    slug: 'varian-careers-website',
+    kind: PortfolioEntryKind.project,
+    title: 'Varian Careers Website',
+    titleEn: 'Varian Careers Website',
+    subtitle: 'Careers Website',
+    subtitleEn: 'Careers Website',
+    summary:
+        'Repositori publik berisi situs karier untuk Varian. README belum memberikan rincian fitur atau kontribusi yang dapat dideskripsikan lebih jauh.',
+    summaryEn:
+        'Public repository for a careers website for Varian. Its README does not provide further verifiable feature or contribution details.',
+    detailParagraphs: const [
+      'Repositori publik saat ini hanya menjelaskan proyek sebagai careers website untuk Varian. Deskripsi dibatasi pada informasi tersebut agar tidak menambahkan klaim yang belum didukung sumber.',
+    ],
+    detailParagraphsEn: const [
+      'The public repository currently describes the project only as a careers website for Varian. This entry stays within that evidence and does not add unsupported claims.',
+    ],
+    categories: const ['Web'],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'GitHub Repository',
+        url: 'https://github.com/VarianRasa/varian_careers_website',
+      ),
+    ],
+    tags: const ['Careers', 'Website'],
   ),
 ];
 

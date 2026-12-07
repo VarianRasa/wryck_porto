@@ -1,0 +1,100 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - heading "Benji Taylor" [level=1] [ref=e7]
+      - generic [ref=e8]:
+        - img "A small drawing of a man, sitting on the line beside the date and swinging his legs"
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - heading "Work" [level=2] [ref=e12]
+        - list [ref=e13]:
+          - listitem [ref=e14]:
+            - generic [ref=e15]:
+              - link "SpaceX, Head of Design for X and SpaceXSI" [ref=e16] [cursor=pointer]:
+                - /url: https://spacex.com
+              - generic [ref=e17]: 2026 – Present
+          - listitem [ref=e18]:
+            - generic [ref=e19]:
+              - link "Base, Head of Design" [ref=e20] [cursor=pointer]:
+                - /url: https://base.org
+              - generic [ref=e21]: 2025 – 2026
+          - listitem [ref=e22]:
+            - generic [ref=e23]:
+              - link "Aave Labs, Chief Product Officer" [ref=e24] [cursor=pointer]:
+                - /url: https://aave.com
+              - generic [ref=e25]: 2023 – 2025
+          - listitem [ref=e26]:
+            - generic [ref=e27]:
+              - link [ref=e28] [cursor=pointer]:
+                - /url: https://lfe.org
+                - text: Los Feliz Engineering,
+                - generic [ref=e29]:
+                  - text: Founder
+                  - emphasis [ref=e30]: (Acquired)
+              - generic [ref=e31]: 2020 – 2023
+            - list [ref=e32]:
+              - listitem [ref=e33]:
+                - link "Family, a self-custody crypto wallet" [ref=e35] [cursor=pointer]:
+                  - /url: https://family.co
+              - listitem [ref=e36]:
+                - link "Honk, a real-time messaging app" [ref=e38] [cursor=pointer]:
+                  - /url: https://honk.me
+      - generic [ref=e39]:
+        - heading "Software" [level=2] [ref=e40]
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - generic [ref=e43]:
+              - link "Stageshow, a skill that helps your agent make better faux UI" [ref=e44] [cursor=pointer]:
+                - /url: /stageshow
+              - img "About 29K downloads" [ref=e45]: 29K
+          - listitem [ref=e46]:
+            - generic [ref=e47]:
+              - link "Drawesome, a drawing toolbar for React" [ref=e48] [cursor=pointer]:
+                - /url: /drawesome
+              - img "About 80K downloads" [ref=e49]: 80K
+          - listitem [ref=e50]:
+            - generic [ref=e51]:
+              - link "Liveline, a real-time animated line chart for React" [ref=e52] [cursor=pointer]:
+                - /url: /liveline
+              - img "About 6.2M downloads" [ref=e53]: 6.2M
+          - listitem [ref=e54]:
+            - generic [ref=e55]:
+              - link "Agentation, a visual feedback tool for AI coding agents" [ref=e56] [cursor=pointer]:
+                - /url: /agentation
+              - img "About 47.9M downloads" [ref=e57]: 47.9M
+      - generic [ref=e58]:
+        - heading "Writing" [level=2] [ref=e59]
+        - list [ref=e60]:
+          - listitem [ref=e61]:
+            - generic [ref=e62]:
+              - link "Annotating for agents" [ref=e63] [cursor=pointer]:
+                - /url: /annotating
+              - generic [ref=e64]: Jan 2026
+          - listitem [ref=e65]:
+            - generic [ref=e66]:
+              - link "Morphing icons with Claude" [ref=e67] [cursor=pointer]:
+                - /url: /morphing-icons-with-claude
+              - generic [ref=e68]: Jan 2026
+          - listitem [ref=e69]:
+            - generic [ref=e70]:
+              - link "Honkish" [ref=e71] [cursor=pointer]:
+                - /url: /honkish
+              - generic [ref=e72]: May 2025
+          - listitem [ref=e73]:
+            - generic [ref=e74]:
+              - link "Family Values" [ref=e75] [cursor=pointer]:
+                - /url: /family-values
+              - generic [ref=e76]: Jul 2024
+      - generic [ref=e77]:
+        - heading "Elsewhere" [level=2] [ref=e78]
+        - list [ref=e79]:
+          - listitem [ref=e80]:
+            - link "X, @benjitaylor" [ref=e82] [cursor=pointer]:
+              - /url: https://x.com/benjitaylor
+          - listitem [ref=e83]:
+            - link "Instagram, @benjitaylor" [ref=e85] [cursor=pointer]:
+              - /url: https://instagram.com/benjitaylor
+          - listitem [ref=e86]:
+            - link "Email, benji@benji.org" [ref=e88] [cursor=pointer]:
+              - /url: mailto:benji@benji.org
+  - alert [ref=e89]

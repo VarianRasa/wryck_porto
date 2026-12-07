@@ -1,0 +1,32 @@
+- generic [active] [ref=f1e5]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Kembali" [ref=f1e313]
+              - generic [ref=f1e314]: Detail Proyek
+              - generic [ref=f1e315]: Necliv Application
+              - generic [ref=f1e316]: HACKFEST
+              - generic [ref=f1e317]: ·
+              - generic [ref=f1e318]: Februari 2023
+              - generic [ref=f1e319]: Membuat UI/UX menu Necliv berisi Learn Page, Community Page, Career Page, dan Profile Page dengan FlutterFlow.
+              - generic [ref=f1e320]: OVERVIEW
+              - generic [ref=f1e321]: "Necliv Application dikembangkan dalam konteks HACKFEST sebagai rancangan aplikasi dengan beberapa area utama: belajar, komunitas, karier, dan profil pengguna."
+              - generic [ref=f1e322]: Kontribusi pada proyek ini menitikberatkan pada perancangan alur layar dan struktur navigasi. FlutterFlow digunakan untuk membantu membangun tampilan antarmuka secara cepat dan konsisten.
+              - generic [ref=f1e323]: KONTRIBUSI DAN CATATAN
+              - generic [ref=f1e324]: Membuat UI/UX Menu Display untuk Learn Page, Community Page, Career Page, dan Profile Page.
+              - generic [ref=f1e325]: Membuat Application Interface untuk tampilan Necliv dengan FlutterFlow.
+              - generic [ref=f1e326]: HASIL / OUTCOMES
+              - generic [ref=f1e327]: Struktur layar utama Necliv tersusun untuk kebutuhan belajar, komunitas, karier, dan profil.
+              - generic [ref=f1e328]: Prototype antarmuka dapat dikembangkan cepat dengan FlutterFlow.
+              - generic [ref=f1e329]: HAL YANG DIPELAJARI
+              - generic [ref=f1e330]: Membagi fitur aplikasi ke dalam navigasi yang mudah dipindai.
+              - generic [ref=f1e331]: Menggunakan FlutterFlow untuk mempercepat validasi tampilan.
+              - generic [ref=f1e332]: SKILL / TOOLS TERKAIT
+              - generic [ref=f1e333]: "#FlutterFlow"
+              - generic [ref=f1e334]: "#UI/UX"
+              - generic [ref=f1e335]: "#LearnPage"
+              - generic [ref=f1e336]: "#Community"
+              - generic [ref=f1e337]: "#Career"

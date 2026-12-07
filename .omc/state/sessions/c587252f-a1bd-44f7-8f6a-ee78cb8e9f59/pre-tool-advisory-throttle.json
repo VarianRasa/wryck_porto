@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+      "last_emitted_at_ms": 1792676626455,
+      "message": "Read multiple files in parallel when possible for faster analysis."
+    },
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1792675638461,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
+    "29f5864464afb672b6eccb1754f466452830204fa99c3f47f07ce9fc836d3942": {
+      "last_emitted_at_ms": 1792675181797,
+      "message": "Spawning agent: oh-my-claudecode:executor (sonnet) | Task: Add opt-in safe site previews"
+    },
+    "497c783c142cfe8eaa6665b2cb686185728da23005f7e4634a903a6277190602": {
+      "last_emitted_at_ms": 1792674766578,
+      "message": "Spawning agent: oh-my-claudecode:security-reviewer (opus) | Task: Review iframe safety constraints"
+    },
+    "d965a591cda79c50726c100a8785e9ed3b64e1c8731bd4b137aa92c92bedbdf0": {
+      "last_emitted_at_ms": 1792674756082,
+      "message": "[SLOP WARNING] Detected fallback/workaround language in this tool input. Do not make potential slop: avoid ad-hoc fallback layers, workaround shims, or environment-specific patches unless explicitly justified. For architecture concerns, consult the architect for a concrete design first. If this seems environment-specific, ask the user to confirm constraints before proceeding.\n\nSpawning agent: oh-my-claudecode:executor (sonnet) | Task: Enable safe web link embeds"
+    }
+  },
+  "updated_at": "2026-10-22T13:43:46.455Z"
+}

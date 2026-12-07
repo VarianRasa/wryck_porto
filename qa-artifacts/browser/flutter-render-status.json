@@ -1,0 +1,168 @@
+{
+  "title": "Muhammad Varian Warrick Portfolio",
+  "body": "",
+  "children": [
+    {
+      "tag": "FLT-SEMANTICS-PLACEHOLDER",
+      "cls": "",
+      "rect": {
+        "x": -1,
+        "y": -1,
+        "width": 1,
+        "height": 1,
+        "top": -1,
+        "right": 0,
+        "bottom": 0,
+        "left": -1
+      },
+      "childCount": 0,
+      "html": "<flt-semantics-placeholder role=\"button\" aria-live=\"polite\" tabindex=\"0\" aria-label=\"Enable accessibility\" style=\"position: absolute; left: -1px; top: -1px; width: 1px; height: 1px;\"></flt-semantics-placeholder>"
+    },
+    {
+      "tag": "SCRIPT",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "childCount": 0,
+      "html": "<script src=\"portrait/liquid.js\"></script>"
+    },
+    {
+      "tag": "SCRIPT",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "childCount": 0,
+      "html": "<script src=\"portrait/renderer.js\"></script>"
+    },
+    {
+      "tag": "SCRIPT",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "childCount": 0,
+      "html": "<script>\n    (() => {\n      const viewportContent =\n        'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes';\n      const observedScrollers = new WeakSet();\n      let resizeObserver;\n      const applyTo"
+    },
+    {
+      "tag": "SCRIPT",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "childCount": 0,
+      "html": "<script src=\"flutter_bootstrap.js\" async=\"\"></script>"
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": -19998,
+        "width": 320173.25,
+        "height": 9999,
+        "top": -19998,
+        "right": 320173.25,
+        "bottom": -9999,
+        "left": 0
+      },
+      "childCount": 0,
+      "html": "<p aria-hidden=\"true\" style=\"position: fixed; bottom: 100%; visibility: hidden; opacity: 0; pointer-events: none; width: auto; height: auto; white-space: nowrap; line-height: 9999px; letter-spacing: 9999px; word-spacing: 9999px; margin: 0px 0px 9999p"
+    },
+    {
+      "tag": "FLT-ANNOUNCEMENT-HOST",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "childCount": 2,
+      "html": "<flt-announcement-host><flt-announcement-polite aria-live=\"polite\" style=\"position: fixed; overflow: hidden; transform: translate(-99999px, -99999px); width: 1px; height: 1px;\"></flt-announcement-polite><flt-announcement-assertive aria-live=\"assertiv"
+    },
+    {
+      "tag": "FLUTTER-VIEW",
+      "cls": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 924,
+        "height": 869,
+        "top": 0,
+        "right": 924,
+        "bottom": 869,
+        "left": 0
+      },
+      "childCount": 4,
+      "html": "<flutter-view flt-view-id=\"0\" tabindex=\"-1\" style=\"position: absolute; inset: 0px; width: 924px; height: 869px;\"><flt-glass-pane><flt-platform-view id=\"flt-pv-0\" slot=\"flt-pv-slot-0\" aria-hidden=\"true\"><div aria-hidden=\"true\" style=\"width: 100%; heig"
+    }
+  ],
+  "ready": "complete",
+  "hasFlutter": false,
+  "canvas": [
+    {
+      "w": 831,
+      "h": 720,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 924,
+        "height": 801,
+        "top": 0,
+        "right": 924,
+        "bottom": 801,
+        "left": 0
+      },
+      "class": ""
+    },
+    {
+      "w": 601,
+      "h": 801,
+      "rect": {
+        "x": 161.625,
+        "y": 0,
+        "width": 600.75,
+        "height": 801,
+        "top": 0,
+        "right": 762.375,
+        "bottom": 801,
+        "left": 161.625
+      },
+      "class": ""
+    }
+  ]
+}

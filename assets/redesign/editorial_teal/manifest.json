@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "status": "ready_for_design_review",
+  "palette": {
+    "charcoal": "#172321",
+    "offwhite": "#F3F0E7",
+    "teal": "#0F766E",
+    "mint": "#5EEAD4"
+  },
+  "sources": [
+    {
+      "path": "assets/images/profile_portrait.png",
+      "sha256": "440b0d08ff1a8d646a0ce63e12f2cf746ee7e5d2206686e0a1de8bf9c3015004",
+      "role": "sole source of derived photographic and contour assets"
+    },
+    {
+      "path": "assets/images/profile_line_art.png",
+      "sha256": "014f26b969cd1654ba62a8f6ebeb0f15ee841c3ac1989ba071e543ea1c4ab9af",
+      "role": "reference only, preserved unchanged"
+    }
+  ],
+  "registration": {
+    "canvas": [
+      1086,
+      1448
+    ],
+    "assets": [
+      "portrait-color.png",
+      "portrait-monochrome.png",
+      "line-art-dark.png",
+      "line-art-light.png"
+    ],
+    "desktopCrop": {
+      "rect": [
+        0,
+        160,
+        1086,
+        1288
+      ]
+    },
+    "mobileCrop": {
+      "rect": [
+        123,
+        160,
+        840,
+        1260
+      ]
+    },
+    "upscaled": false
+  },
+  "motion": {
+    "path": "motion/portrait-reveal.webm",
+    "width": 1440,
+    "height": 900,
+    "durationSeconds": 6,
+    "frameRate": 24,
+    "frames": 144,
+    "codec": "VP9",
+    "audio": false,
+    "transition": {
+      "startSeconds": 0.7,
+      "endSeconds": 2.3,
+      "method": "aligned opacity crossfade",
+      "easeInfluencePercent": 65
+    },
+    "finalHoldSeconds": 3.7,
+    "fallback": "motion/static-fallback.png",
+    "loopRecommended": false,
+    "flutterIntegrated": false
+  },
+  "verification": {
+    "originalHashesMatch": true,
+    "centralFacialRegion": {
+      "rect": [
+        400,
+        450,
+        250,
+        330
+      ],
+      "pixels": 82500,
+      "changedPixels": 0
+    },
+    "pngAlpha": "sampled every 8 pixels; transparent and opaque samples confirmed in six portrait variants",
+    "decodedVideo": "export reimported as 1440x900, 6-second video; early/middle/late decoded frames exported",
+    "editableSources": {
+      "figcraft": "reopened without warnings",
+      "effectcraft": "reopened; 5 layers, no missing media warnings",
+      "photocraft": "saved without warnings; reopening blocked by configured source-only read root"
+    },
+    "playback": "browser launch timed out; continuous playback and frame pacing remain unverified",
+    "independentReview": "No actionable defects found. All 30 file entries, hashes, byte counts and 17 PNG dimensions matched; alpha, crops, SVG holes and decoded frames checked.",
+    "appTests": "not run; asset-only work"
+  },
+  "deferred": [
+    "project covers, pending real screenshots",
+    "3D facial model",
+    "Flutter integration"
+  ],
+  "files": [
+    {
+      "path": "motion/portrait-reveal.webm",
+      "bytes": 634390,
+      "sha256": "0d0cd4efcc613ec886a68daf138a94eece8c891d5bffff18f229cda1c937363e",
+      "format": "webm",
+      "width": 1440,
+      "height": 900,
+      "durationSeconds": 6,
+      "frameRate": 24,
+      "status": "exported"
+    },
+    {
+      "path": "motion/static-fallback.png",
+      "bytes": 477673,
+      "sha256": "ba192e66339debfeb5611348f5da377da0a16334e419777c7b906a92f32640a6",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/line-art-dark.png",
+      "bytes": 32551,
+      "sha256": "faafd139178c8777e04c4e8ad5dc013da61e797325556249572af6f8e5d25033",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/line-art-light.png",
+      "bytes": 32551,
+      "sha256": "e02f6ab794c2ac9dc0740bf9762288e9b9d5ba4a7c9385748938c9047718d6fe",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/portrait-color.png",
+      "bytes": 1886220,
+      "sha256": "497995caed84bc588f676d943a498b4da417f087bab30efe6063a280f5534648",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/portrait-desktop.png",
+      "bytes": 1252253,
+      "sha256": "a0257235b44e41c12a6bf163317f88b24cdd6eed4e280e601786d8515bd9ada5",
+      "format": "png",
+      "width": 1086,
+      "height": 1288,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/portrait-mobile.png",
+      "bytes": 1080381,
+      "sha256": "ccf04acf5db2f07e14475a00b4685c8a61700c469a3eaee47c9c2bed56b7130f",
+      "format": "png",
+      "width": 840,
+      "height": 1260,
+      "status": "exported"
+    },
+    {
+      "path": "portraits/portrait-monochrome.png",
+      "bytes": 648006,
+      "sha256": "0cbee7c0c8bf81ababd46f0b65793f8d161e353d0e82a3adf8af14ce61a2d36f",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "exported"
+    },
+    {
+      "path": "previews/asset-sheet.png",
+      "bytes": 557572,
+      "sha256": "ab5e9a88e9c65164ce82d94a85bdfccdee516b5397e522abe5ff7898261e9aed",
+      "format": "png",
+      "width": 1600,
+      "height": 1500,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/encoded-early.png",
+      "bytes": 267558,
+      "sha256": "1b8ed3696612eeb7c594d29b18d8238a9423bf556946c8980c4c0778858c78cc",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/encoded-late.png",
+      "bytes": 392787,
+      "sha256": "8d8fa71b2d78d15d34b186c3a1bd50ef791fe28a1cdf492af6672e84ca4405cd",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/encoded-middle.png",
+      "bytes": 385298,
+      "sha256": "49357f2a852f040f408a6ad50d7940fb9a40cc6f345967b92476e703aec62309",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/motion-early.png",
+      "bytes": 150884,
+      "sha256": "0e72bc4a9c45d6737e7bba43ee68f4ad11e8d63994e1366caa82b2b9e0aea819",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/motion-late.png",
+      "bytes": 477673,
+      "sha256": "ba192e66339debfeb5611348f5da377da0a16334e419777c7b906a92f32640a6",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/motion-middle.png",
+      "bytes": 425242,
+      "sha256": "564b829e1bea229ed88fd24472bb69560f3a394c8ee17d308b4c66c5ecd91490",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/portrait-on-charcoal.png",
+      "bytes": 1101075,
+      "sha256": "b8dd9415898d5eab813f6081feb4835c17e90293b1cad052e32e76bdd9ec1093",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/portrait-on-offwhite.png",
+      "bytes": 1121786,
+      "sha256": "ef6a192cbcb230cbe2d2f4635c2bfb76ea0a8ca52a2d90cebaa7106a2a0bd783",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "status": "verification_preview"
+    },
+    {
+      "path": "previews/verification-contact-sheet.png",
+      "bytes": 729165,
+      "sha256": "d6fbda6ce282760d2b6b54ddd686bb8afaf425c55e70322650d2eb64ebbe0b7a",
+      "format": "png",
+      "width": 1440,
+      "height": 1380,
+      "status": "verification_preview"
+    },
+    {
+      "path": "sources/editorial-teal.figcraft",
+      "bytes": 1928789,
+      "sha256": "0d40ba00f32a26c1958432a29f86c18b791c199039704206869f67a9698b7dd4",
+      "format": "figcraft",
+      "status": "exported"
+    },
+    {
+      "path": "sources/line-art.pcraft",
+      "bytes": 185810,
+      "sha256": "dbeb1f70a46366a3666371ebcc3611a07833c6d57d3649128ad974ecae95fdb5",
+      "format": "pcraft",
+      "status": "exported"
+    },
+    {
+      "path": "sources/portrait-color.pcraft",
+      "bytes": 3729412,
+      "sha256": "e4a3c50512830becd29f216c0269338e3a876df4f18d831481fe1da966aec91c",
+      "format": "pcraft",
+      "status": "exported"
+    },
+    {
+      "path": "sources/portrait-master.pcraft",
+      "bytes": 3767135,
+      "sha256": "33632f4f54aeebf30d5927653e781c77226c2d02f25ebbb77de8745a6708b2e0",
+      "format": "pcraft",
+      "status": "exported"
+    },
+    {
+      "path": "sources/portrait-master-draft.pcraft",
+      "bytes": 3767141,
+      "sha256": "b5209e6f54b629d4c5b1a51dc1e1499c19765cdce69556cd3bb230b96b0b9029",
+      "format": "pcraft",
+      "status": "superseded_draft"
+    },
+    {
+      "path": "sources/portrait-monochrome.pcraft",
+      "bytes": 2623965,
+      "sha256": "ad478664e7119deb7480538c5b42670a9e821c0eeea191a125ec34ec131bebd6",
+      "format": "pcraft",
+      "status": "exported"
+    },
+    {
+      "path": "sources/portrait-reveal.ecproj",
+      "bytes": 133254,
+      "sha256": "0e40bd0120c287aced68deb90fc130ae0864e87be30bfe87b563d08bf120e36a",
+      "format": "ecproj",
+      "status": "exported"
+    },
+    {
+      "path": "vectors/gallery-landscape.svg",
+      "bytes": 230,
+      "sha256": "564cc5c2879a86af4a186e623054873f8a2eb7ee767b65102052825fb56c04cd",
+      "format": "svg",
+      "width": 960,
+      "height": 600,
+      "use": "landscape gallery border with transparent center",
+      "status": "exported"
+    },
+    {
+      "path": "vectors/gallery-portrait.svg",
+      "bytes": 230,
+      "sha256": "7a26a84baa4de3e61a541ad2af896f602063b112c720fb0b050eb9cc5f81f639",
+      "format": "svg",
+      "width": 600,
+      "height": 800,
+      "use": "portrait gallery border with transparent center",
+      "status": "exported"
+    },
+    {
+      "path": "vectors/loop-accent.svg",
+      "bytes": 381,
+      "sha256": "383d9b7ba2a200b08e5b588366786a50db9a596d921ad04f0f1a7f84b96b08bf",
+      "format": "svg",
+      "width": 260,
+      "height": 150,
+      "use": "abstract editorial emphasis, not a signature",
+      "status": "exported"
+    },
+    {
+      "path": "vectors/reveal-mask.svg",
+      "bytes": 205,
+      "sha256": "d0b312ed700997ed4947318da7458d24abfb857c9d78406b88f554c54056a870",
+      "format": "svg",
+      "width": 960,
+      "height": 900,
+      "use": "white alpha-mask geometry, not an implemented clip",
+      "status": "exported"
+    },
+    {
+      "path": "vectors/underline.svg",
+      "bytes": 264,
+      "sha256": "d7509961f0ba0d7dbd9de3d8fed1c710a5c2519ed3d1aaff3c47204f10b850e6",
+      "format": "svg",
+      "width": 420,
+      "height": 32,
+      "use": "editorial text emphasis",
+      "status": "exported"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ class LinkPreviewInfo {
     String? contentType,
     String? fileName,
     PortfolioMediaKind? mediaKind,
+    bool allowBlockedHost = false,
   }) {
     final scheme = sourceUri.scheme.toLowerCase();
     final isPublicWebUrl =
@@ -97,12 +98,14 @@ class LinkPreviewInfo {
     if (mediaKind == PortfolioMediaKind.document) {
       return _preview(sourceUri, LinkPreviewType.document);
     }
+    final canEmbedWebsite =
+        !sourceUri.hasQuery &&
+        !sourceUri.hasFragment &&
+        (allowBlockedHost || !_isBlockedEmbedHost(host));
     return LinkPreviewInfo._(
       sourceUri: sourceUri,
       type: LinkPreviewType.website,
-      embedUri: !sourceUri.hasQuery && !sourceUri.hasFragment
-          ? sourceUri
-          : null,
+      embedUri: canEmbedWebsite ? sourceUri : null,
       canOpenExternally: true,
     );
   }
@@ -113,6 +116,13 @@ class LinkPreviewInfo {
   final bool canOpenExternally;
 
   bool get canEmbed => embedUri != null;
+
+  bool get isWebsiteWithPreviewFallback {
+    final lowerHost = sourceUri.host.toLowerCase();
+    return type == LinkPreviewType.website &&
+        lowerHost != 'github.com' &&
+        !lowerHost.endsWith('.github.com');
+  }
 
   static const _officeExtensions = {
     'doc',
@@ -195,17 +205,33 @@ class LinkPreviewInfo {
   static Uri? _googleDocumentPreviewUri(Uri uri, String host) {
     if (host == 'drive.google.com') {
       final segments = uri.pathSegments;
+      final key = uri.queryParameters['resourcekey'];
+      final foldersIndex = segments.indexOf('folders');
+      if (foldersIndex >= 0 && foldersIndex + 1 < segments.length) {
+        final folderId = segments[foldersIndex + 1];
+        if (folderId.isEmpty) return null;
+        return Uri(
+          scheme: 'https',
+          host: host,
+          pathSegments: const ['embeddedfolderview'],
+          queryParameters: {
+            'id': folderId,
+            if (key != null && key.isNotEmpty) 'resourcekey': key,
+          },
+          fragment: 'list',
+        );
+      }
       final idIndex = segments.indexOf('d');
       final fileId = idIndex >= 0 && idIndex + 1 < segments.length
           ? segments[idIndex + 1]
           : uri.queryParameters['id'];
       if (fileId == null || fileId.isEmpty) return null;
-      final key = uri.queryParameters['resourcekey'];
       return Uri(
         scheme: 'https',
         host: host,
         pathSegments: ['file', 'd', fileId, 'preview'],
-        queryParameters: key == null ? null : {'resourcekey': key},
+        queryParameters:
+            key == null || key.isEmpty ? null : {'resourcekey': key},
       );
     }
 
@@ -251,6 +277,12 @@ class LinkPreviewInfo {
     return uri.queryParameters.keys.any(
       (name) => sensitiveNames.contains(name.toLowerCase()),
     );
+  }
+
+  static bool _isBlockedEmbedHost(String host) {
+    final normalized = host.toLowerCase();
+    return normalized == 'github.com' ||
+        normalized.endsWith('.github.com');
   }
 
   static bool _isLocalHost(String host) {

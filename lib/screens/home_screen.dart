@@ -6,11 +6,13 @@ import '../data/portfolio_content.dart';
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
 import '../theme/editorial_theme.dart';
+import '../theme/quiet_editorial_theme.dart';
 import '../utils/link_preview.dart';
 import '../widgets/contact_form_dialog.dart';
 import '../widgets/document_shell.dart';
-import '../widgets/editorial/editorial_home.dart';
+import '../widgets/editorial/quiet_editorial_home.dart';
 import '../widgets/link_preview_dialog.dart';
+import '../widgets/motion.dart';
 import '../widgets/neumorphic_controls.dart';
 import '../widgets/neumorphic_surface.dart';
 import '../widgets/portfolio_section_view.dart';
@@ -27,6 +29,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _searchController = TextEditingController();
   final _heroPortraitKey = GlobalKey();
+  final _quietProjectIndexKey = GlobalKey();
+  final _quietActiveProjectSlug = ValueNotifier<String?>(null);
+  final _quietExperienceKey = GlobalKey();
+  final _quietEducationKey = GlobalKey();
+  final _quietSkillsKey = GlobalKey();
   final _scrollController = ScrollController();
   bool _isControlPanelCollapsed = true;
   String _activeProfileTab = 'home';
@@ -40,6 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _controller.removeListener(_handleControllerChanged);
     _searchController.dispose();
+    _quietActiveProjectSlug.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -184,6 +192,58 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (Theme.of(context).extension<QuietEditorialTokens>() != null) {
+      return QuietEditorialHome(
+        controller: _controller,
+        searchController: _searchController,
+        projectIndexKey: _quietProjectIndexKey,
+        activeProjectSlug: _quietActiveProjectSlug,
+        experienceSectionKey: _quietExperienceKey,
+        educationSectionKey: _quietEducationKey,
+        skillsSectionKey: _quietSkillsKey,
+        onNavigateToSection: (section) {
+          final key = switch (section) {
+            'projects' => _quietProjectIndexKey,
+            'experience' => _quietExperienceKey,
+            'education' => _quietEducationKey,
+            'skills' => _quietSkillsKey,
+            _ => _quietProjectIndexKey,
+          };
+          final targetContext = key.currentContext;
+          if (targetContext == null) return;
+          Scrollable.ensureVisible(
+            targetContext,
+            alignment: 0,
+            duration: reducedMotion(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 420),
+            curve: Curves.easeInOutCubic,
+          );
+        },
+        onOpenProjects: () {
+          final targetContext = _quietProjectIndexKey.currentContext;
+          if (targetContext == null) return;
+          Scrollable.ensureVisible(
+            targetContext,
+            duration: reducedMotion(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 420),
+            curve: Curves.easeInOutCubic,
+            alignment: 0,
+          );
+        },
+        headline: _headline,
+        summary: _summary,
+        onOpenCv: _openCv,
+        onContact: _contactMe,
+        onCopyEmail: _copyEmail,
+        onOpenLinkedIn: _openLinkedIn,
+        onViewProfile: () => Navigator.of(context).pushNamed(
+          '/detail/profile${_language == PortfolioLanguage.en ? '?lang=en' : ''}',
+        ),
+      );
+    }
+
     final editorial = Theme.of(context).extension<EditorialStyle>() != null;
     final projectCount = _controller.entries
         .where((entry) => entry.kind == PortfolioEntryKind.project)
@@ -294,30 +354,6 @@ class _HomeScreenState extends State<HomeScreen> {
       'experience' => careerContent,
       _ => skillsContent,
     };
-
-    if (editorial) {
-      return EditorialHome(
-        controller: _controller,
-        scrollController: _scrollController,
-        searchController: _searchController,
-        headline: _headline,
-        summary: _summary,
-        onOpenCv: _openCv,
-        onContact: _contactMe,
-        onCopyEmail: _copyEmail,
-        onOpenLinkedIn: _openLinkedIn,
-        onOpenSocial: (uri) => _showExternalPreview(uri, title: uri.host),
-        onViewProfile: () => Navigator.of(context).pushNamed(
-          '/detail/profile${_language == PortfolioLanguage.en ? '?lang=en' : ''}',
-        ),
-        contents: {
-          'skills': skillsContent,
-          'projects': projectsContent,
-          'about': aboutContent,
-          'experience': careerContent,
-        },
-      );
-    }
 
     // Keep the original composition available when HomeScreen is embedded without the public theme.
     return DocumentShell(

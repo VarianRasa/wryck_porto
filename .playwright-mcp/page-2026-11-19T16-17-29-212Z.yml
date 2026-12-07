@@ -1,0 +1,313 @@
+- generic [active] [ref=f16e1]:
+  - generic [ref=f16e3]:
+    - complementary [ref=f16e4]:
+      - link "Index" [ref=f16e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f16e9]:
+        - heading [level=2] [ref=f16e10] [cursor=pointer]: Agentation
+        - list [ref=f16e11]:
+          - listitem [ref=f16e12]:
+            - link [ref=f16e13] [cursor=pointer]:
+              - /url: "#building-with-pointing"
+              - text: Building with pointing
+          - listitem [ref=f16e14]:
+            - link [ref=f16e15] [cursor=pointer]:
+              - /url: "#text-selection"
+              - text: Text selection
+          - listitem [ref=f16e16]:
+            - link [ref=f16e17] [cursor=pointer]:
+              - /url: "#element-click"
+              - text: Element click
+          - listitem [ref=f16e18]:
+            - link [ref=f16e19] [cursor=pointer]:
+              - /url: "#multiselect"
+              - text: Multi-select
+          - listitem [ref=f16e20]:
+            - link [ref=f16e21] [cursor=pointer]:
+              - /url: "#area-selection"
+              - text: Area selection
+          - listitem [ref=f16e22]:
+            - link [ref=f16e23] [cursor=pointer]:
+              - /url: "#animation-pause"
+              - text: Animation pause
+          - listitem [ref=f16e24]:
+            - link [ref=f16e25] [cursor=pointer]:
+              - /url: "#what-the-output-captures"
+              - text: What the output captures
+          - listitem [ref=f16e26]:
+            - link [ref=f16e27] [cursor=pointer]:
+              - /url: "#calibrating-context"
+              - text: Calibrating context
+          - listitem [ref=f16e28]:
+            - link [ref=f16e29] [cursor=pointer]:
+              - /url: "#now-available"
+              - text: Now available
+          - listitem [ref=f16e30]:
+            - link [ref=f16e31] [cursor=pointer]:
+              - /url: "#acknowledgements"
+              - text: Acknowledgements
+    - main [ref=f16e32]:
+      - article [ref=f16e33]:
+        - generic [ref=f16e34]:
+          - heading "Agentation" [level=1] [ref=f16e35]
+          - time [ref=f16e36]: 21 January, 2026
+        - paragraph [ref=f16e37]:
+          - text: I'm excited to introduce
+          - link "Agentation" [ref=f16e38] [cursor=pointer]:
+            - /url: https://agentation.com
+          - text: ", a visual feedback tool for AI coding agents. It started as the rough prototype I wrote about"
+          - link "here" [ref=f16e39] [cursor=pointer]:
+            - /url: /annotating
+          - text: ", and it's now a proper npm package that anyone can use."
+        - paragraph [ref=f16e40]:
+          - text: The best way to explain what it does is to show you. Every animation on this page was built with Claude Code and Agentation.
+          - superscript [ref=f16e41]:
+            - link "1" [ref=f16e42] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+          - text: In fact, so was the entire
+          - link "docs site" [ref=f16e43] [cursor=pointer]:
+            - /url: https://agentation.com
+          - text: ", from the layout and components to every animated demo. I'd describe what I wanted, watch what Claude produced, click on the parts that needed work, and paste the feedback back. Agentation helped build Agentation."
+        - generic [ref=f16e44]:
+          - generic [ref=f16e45]:
+            - generic [aria-hidden] [ref=f16e46]:
+              - generic [ref=f16e47]: localhost:3000
+              - generic [ref=f16e52]:
+                - generic [ref=f16e61]: Benji's dashboard
+                - generic [ref=f16e98]: "1"
+                - generic [ref=f16e99]: "2"
+                - generic [ref=f16e100]: "3"
+                - generic [ref=f16e101]: "4"
+                - generic [ref=f16e102]: "5"
+                - generic [ref=f16e103]:
+                  - generic [ref=f16e104]: button.submit-btn
+                  - generic [ref=f16e105]: "|"
+                  - generic [ref=f16e106]:
+                    - generic [ref=f16e107]: Cancel
+                    - generic [ref=f16e108]: Add
+            - generic [aria-hidden] [ref=f16e109]:
+              - generic [ref=f16e110]: Feedback for your agent
+              - generic [ref=f16e115]: █
+          - paragraph [ref=f16e116]: A faux example of Agentation in action, made with Agentation + Claude of course.
+        - paragraph [ref=f16e117]: What follows is a tour of Agentation's features. Every demo was made with the feature it's showing. Yes, it's very meta.
+        - generic [ref=f16e118]:
+          - generic [ref=f16e119]:
+            - separator
+          - heading "Building with pointing" [level=1] [ref=f16e122]
+        - paragraph [ref=f16e123]: "The loop looked like this: Claude generates some UI. I look it over, interact with it a few times. Something feels off: maybe the spacing is too tight, or a color is slightly wrong, or a transition doesn't quite land. I click on the element, write a note like \"needs more padding\" or \"make this darker,\" and copy the output."
+        - paragraph [ref=f16e124]: That output is structured markdown with selectors, positions, and context. I paste it into Claude. Claude reads the selector, finds the code, makes the adjustment. I check again. Still not right. Another annotation. Another pass.
+        - generic [ref=f16e125]:
+          - paragraph [ref=f16e128]: This went on for hours. Dozens of iterations per demo. Hundreds across the entire docs site.
+          - generic [ref=f16e129]: thankfully I enjoy this
+        - generic [ref=f16e130]:
+          - generic [ref=f16e131]:
+            - separator
+          - heading "Text selection" [level=1] [ref=f16e134]
+        - paragraph [ref=f16e135]: The simplest case is text. You see a typo, you select it, you write the correction. The selected string goes into the output so the agent knows exactly what to search for. I fixed dozens of copy issues on the docs site this way.
+        - generic [ref=f16e136]:
+          - generic [ref=f16e139]:
+            - generic [ref=f16e140]: localhost:3000/blog
+            - generic [ref=f16e145]:
+              - paragraph [ref=f16e146]: "“Simple can be harder than complex: You have to work hard to get your thinking clean to make it simpl. But it's worth it in the end because once you get there, you can move mountains.”"
+              - paragraph [ref=f16e147]: — Steve Jobs
+              - generic [ref=f16e148]: "1"
+              - generic [ref=f16e149]:
+                - generic [ref=f16e150]: “simpl”
+                - generic [ref=f16e151]: "|"
+                - generic [ref=f16e152]:
+                  - generic [ref=f16e153]: Cancel
+                  - generic [ref=f16e154]: Add
+          - paragraph [ref=f16e188]: Select text to annotate typos, content issues, or copy changes.
+        - generic [ref=f16e189]:
+          - generic [ref=f16e190]:
+            - separator
+          - heading "Element click" [level=1] [ref=f16e193]
+        - paragraph [ref=f16e194]: "For everything else, you click. Agentation figures out what you clicked on and captures enough context for an agent to find it in code. Most of the demos you're seeing were refined this way: click, note, iterate."
+        - generic [ref=f16e195]:
+          - generic [ref=f16e198]:
+            - generic [ref=f16e199]: localhost:3000/account
+            - generic [ref=f16e204]:
+              - generic [ref=f16e225]: "1"
+              - generic [ref=f16e226]:
+                - generic [ref=f16e227]: <button.upgrade-btn>
+                - generic [ref=f16e228]: "|"
+                - generic [ref=f16e229]:
+                  - generic [ref=f16e230]: Cancel
+                  - generic [ref=f16e231]: Add
+          - paragraph [ref=f16e265]: Click any element to add feedback.
+        - generic [ref=f16e266]:
+          - generic [ref=f16e267]:
+            - separator
+          - heading "Multi-select" [level=1] [ref=f16e270]
+        - paragraph [ref=f16e271]: Sometimes you want to annotate several things at once. I used this constantly when building the docs, selecting all the navigation links that needed the same hover treatment.
+        - generic [ref=f16e272]:
+          - generic [ref=f16e275]:
+            - generic [ref=f16e276]: localhost:3000/tasks
+            - generic [ref=f16e281]:
+              - generic [ref=f16e293]: "1"
+              - generic [ref=f16e294]:
+                - generic [ref=f16e295]: 3 elements selected
+                - generic [ref=f16e296]: "|"
+                - generic [ref=f16e297]:
+                  - generic [ref=f16e298]: Cancel
+                  - generic [ref=f16e299]: Add
+          - paragraph [ref=f16e333]: Drag to select multiple elements at once.
+        - generic [ref=f16e334]:
+          - generic [ref=f16e335]:
+            - separator
+          - heading "Area selection" [level=1] [ref=f16e338]
+        - paragraph [ref=f16e339]: You can also select empty space. I used this for layout feedback, pointing at gaps where something should go or areas that felt too cramped.
+        - generic [ref=f16e340]:
+          - generic [ref=f16e343]:
+            - generic [ref=f16e344]: localhost:3000/landing
+            - generic [ref=f16e349]:
+              - generic [ref=f16e366]: "1"
+              - generic [ref=f16e367]:
+                - generic [ref=f16e368]: Area selection
+                - generic [ref=f16e369]: "|"
+                - generic [ref=f16e370]:
+                  - generic [ref=f16e371]: Cancel
+                  - generic [ref=f16e372]: Add
+          - paragraph [ref=f16e406]: Drag to select any region, even empty space.
+        - generic [ref=f16e407]:
+          - generic [ref=f16e408]:
+            - separator
+          - heading "Animation pause" [level=1] [ref=f16e411]
+        - paragraph [ref=f16e412]: CSS animations are the trickiest. The state you want to annotate might only exist for a fraction of a second. Pausing freezes everything in place so you can click on exactly the right moment.
+        - generic [ref=f16e413]:
+          - generic [ref=f16e416]:
+            - generic [ref=f16e417]: localhost:3000/upload
+            - generic [ref=f16e422]:
+              - generic [ref=f16e433]: "1"
+              - generic [ref=f16e434]:
+                - generic [ref=f16e435]: <div.skeleton-card>
+                - generic [ref=f16e436]: "|"
+                - generic [ref=f16e437]:
+                  - generic [ref=f16e438]: Cancel
+                  - generic [ref=f16e439]: Add
+          - paragraph [ref=f16e474]: Freeze CSS animations to annotate specific states.
+        - generic [ref=f16e475]:
+          - generic [ref=f16e476]:
+            - separator
+          - heading "What the output captures" [level=1] [ref=f16e479]
+        - paragraph [ref=f16e480]: When you click an element, the output includes its class names, its position in the DOM, its bounding box. When you select text, you get the exact string.
+        - generic [ref=f16e481]:
+          - generic [ref=f16e483]:
+            - generic [ref=f16e484]: localhost:3000/@benjitaylor
+            - generic [ref=f16e489]:
+              - img "avatar" [ref=f16e491]
+              - button "Follow" [ref=f16e492] [cursor=pointer]
+              - generic [ref=f16e493]:
+                - heading "Benji Taylor" [level=3] [ref=f16e494]
+                - generic [ref=f16e495]: "@benjitaylor"
+                - paragraph [ref=f16e496]: head of design @base. founder @family (acq by @aave). tools @dip.
+                - generic [ref=f16e497]:
+                  - generic [ref=f16e498]: Los Angeles, CA
+                  - generic [ref=f16e499]: benji.org
+                - generic [ref=f16e500]:
+                  - generic [ref=f16e501]:
+                    - strong [ref=f16e502]: "394"
+                    - text: Following
+                  - generic [ref=f16e503]:
+                    - strong [ref=f16e504]: 28.3K
+                    - text: Followers
+              - textbox "Search posts" [ref=f16e506]
+          - paragraph [ref=f16e507]: Elements are identified by text, alt attributes, or class names.
+        - generic [ref=f16e508]:
+          - paragraph [ref=f16e511]: "Elements are named by their most identifying feature: text content, alt attributes, or class names."
+          - generic [ref=f16e512]: images use alt text or src filename
+        - paragraph [ref=f16e513]:
+          - text: A button is identified by its text. An image by its alt attribute. A link by where it points.
+          - superscript [ref=f16e514]:
+            - link "2" [ref=f16e515] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+          - text: "\"Make the avatar smaller\" is ambiguous."
+          - code [ref=f16e516]: img.sid-avatar
+          - text: is not. This precision is why the feedback loop stayed tight even after hundreds of iterations.
+        - generic [ref=f16e517]:
+          - generic [ref=f16e518]:
+            - separator
+          - heading "Calibrating context" [level=1] [ref=f16e521]
+        - paragraph [ref=f16e522]: "One thing that became increasingly obvious: how much context you need depends entirely on the problem."
+        - paragraph [ref=f16e523]: Fixing a typo? The agent just needs to know where the text is. Debugging why a transition feels off? That might need computed styles, bounding boxes, the element's full DOM path, etc.
+        - paragraph [ref=f16e524]: "So there are four output modes: Compact gives you just the selector and your note. Standard adds position and any selected text. Detailed includes bounding boxes and nearby context. Forensic captures everything, including computed styles."
+        - generic [ref=f16e525]:
+          - generic [ref=f16e528]:
+            - generic [ref=f16e529]:
+              - generic [ref=f16e530]: Agentation
+              - generic [ref=f16e531]: v3.0.2
+              - button [ref=f16e532]
+            - generic [ref=f16e536]:
+              - generic [ref=f16e537]:
+                - generic [ref=f16e538]: Output Detail
+                - button "Standard" [ref=f16e543]
+              - generic [ref=f16e550]:
+                - generic [ref=f16e551]: React Components
+                - generic [ref=f16e556]:
+                  - checkbox [checked]
+              - generic [ref=f16e558]:
+                - generic [ref=f16e559]: Hide Until Restart
+                - generic [ref=f16e564]:
+                  - checkbox
+            - generic [ref=f16e566]: Marker Colour
+            - generic [ref=f16e583]:
+              - generic [ref=f16e584]: Clear on copy/send
+              - generic [ref=f16e591]: Block page interactions
+            - button "Manage MCP & Webhooks" [ref=f16e595]
+          - paragraph [ref=f16e599]: Configure output detail, marker color, and behavior.
+        - paragraph [ref=f16e600]: Most of the time Standard was enough. But when I couldn't figure out why the settings panel animation on the docs site felt wrong, switching to Forensic revealed the exact CSS properties being applied. Claude saw the same thing I saw, and fixed it in one pass.
+        - generic [ref=f16e601]:
+          - generic [ref=f16e602]:
+            - separator
+          - heading "Now available" [level=1] [ref=f16e605]
+        - paragraph [ref=f16e606]: Agentation is a single React component. Add it to your layout, and a toolbar appears in the corner. Click to annotate, copy the output, paste it into your agent. The output is plain markdown, so it works with Claude Code, Cursor, or whatever you're using.
+        - generic [ref=f16e607]:
+          - figure [ref=f16e608]:
+            - code [ref=f16e610]:
+              - generic [ref=f16e611]: npm install agentation
+          - button "Copy to clipboard" [ref=f16e612] [cursor=pointer]
+        - figure [ref=f16e618]:
+          - code [ref=f16e620]:
+            - generic [ref=f16e621]: "import { Agentation } from \"agentation\";"
+            - generic [ref=f16e623]: "export default function Layout({ children }) {"
+            - generic [ref=f16e624]: return (
+            - generic [ref=f16e625]: <>
+            - generic [ref=f16e626]: "{children}"
+            - generic [ref=f16e627]: "{process.env.NODE_ENV === \"development\" && <Agentation />}"
+            - generic [ref=f16e628]: </>
+            - generic [ref=f16e629]: );
+            - generic [ref=f16e630]: "}"
+        - generic [ref=f16e632]:
+          - paragraph [ref=f16e635]: "People talk about one-shotting: getting an agent to nail something on the first try. Agentation is less about that and more about giving the agent what it needs to give you its best shot. Sometimes that's one pass. Usually it's a few. The point is each pass counts."
+          - generic [ref=f16e636]: best-shotting?
+        - paragraph [ref=f16e637]: This is still a v1. But even in its current form, it's already changed how I work. Hopefully it does the same for you.
+        - link [ref=f16e639] [cursor=pointer]:
+          - /url: https://agentation.com
+          - paragraph [ref=f16e647]: To learn more, check out the full Agentation docs.
+        - generic [ref=f16e651]:
+          - heading "Acknowledgements" [level=1] [ref=f16e652]
+          - paragraph [ref=f16e653]:
+            - text: Special thanks to
+            - link "Dennis Jin" [ref=f16e654] [cursor=pointer]:
+              - /url: https://x.com/seldom
+            - text: and
+            - link "Alex Vanderzon" [ref=f16e655] [cursor=pointer]:
+              - /url: https://x.com/alexvanderzon
+            - text: for collaborating on this.
+          - paragraph [ref=f16e656]: This post was designed by me, with the help of... you guessed it.
+        - generic [ref=f16e657]:
+          - heading "Footnotes" [level=2] [ref=f16e658]
+          - list [ref=f16e659]:
+            - listitem [ref=f16e660]:
+              - paragraph [ref=f16e661]:
+                - text: Seriously, every single one. The cursor movements, the timing, the easing curves, all iterated through pointing and feedback.
+                - link "Back to reference 1" [ref=f16e662] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f16e663]:
+              - paragraph [ref=f16e664]:
+                - text: If you build something similar, let your agent help design the output format. It knows what context it needs.
+                - link "Back to reference 2" [ref=f16e665] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+  - alert [ref=f16e666]

@@ -1,0 +1,6 @@
+- generic [ref=f3e5]:
+  - iframe [ref=f3e55]
+  - generic [ref=f3e59]:
+    - dialog:
+      - button "Buka link" [ref=f3e60]
+      - button "Tutup pratinjau" [ref=f3e61]

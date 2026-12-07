@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "cursor": 4,
+  "tickets": [
+    {
+      "sessionId": "c866528a-6bab-4050-93e5-041b09416200",
+      "attempts": 0,
+      "retryAt": "2026-10-26T19:28:05.163Z",
+      "acknowledgedAt": "2026-10-26T19:28:39.209Z"
+    },
+    {
+      "sessionId": "a87ace4a-5a96-4e14-947f-1a00f7c18f8e",
+      "attempts": 0,
+      "retryAt": "2026-10-27T09:25:28.187Z",
+      "acknowledgedAt": "2026-10-27T09:26:01.633Z"
+    },
+    {
+      "sessionId": "eb0cfe70-0e7f-4615-b5cb-6b8dfe1e5385",
+      "attempts": 0,
+      "retryAt": "2026-10-27T11:03:25.760Z",
+      "acknowledgedAt": "2026-10-27T11:04:02.013Z"
+    },
+    {
+      "sessionId": "38b55dad-6f3b-44b4-967c-ba5f99ebd850",
+      "attempts": 0,
+      "retryAt": "2026-10-27T11:39:19.679Z",
+      "acknowledgedAt": "2026-10-27T11:39:55.173Z"
+    },
+    {
+      "sessionId": "a45d0e86-3e5f-415b-9e6f-81129c6dbd22",
+      "attempts": 0,
+      "retryAt": "2026-10-27T12:12:25.044Z",
+      "acknowledgedAt": "2026-10-27T12:12:58.812Z"
+    },
+    {
+      "sessionId": "5a7f0be1-c8c1-4c83-9a06-abf55042f418",
+      "attempts": 0,
+      "retryAt": "2026-10-27T12:41:00.741Z",
+      "acknowledgedAt": "2026-10-27T12:41:37.212Z"
+    },
+    {
+      "sessionId": "cf3ba8a4-8b05-48e8-a84b-85724e4bba9f",
+      "attempts": 0,
+      "retryAt": "2026-10-27T13:13:41.681Z",
+      "acknowledgedAt": "2026-10-27T13:14:18.537Z"
+    },
+    {
+      "sessionId": "62c288dc-ef31-4c26-ac58-30330bcebcf2",
+      "attempts": 0,
+      "retryAt": "2026-10-27T13:55:15.157Z",
+      "acknowledgedAt": "2026-10-27T13:55:49.177Z"
+    },
+    {
+      "sessionId": "a1241cd2-bf4e-4011-ac7a-262b737beade",
+      "attempts": 0,
+      "retryAt": "2026-10-27T15:53:26.836Z",
+      "acknowledgedAt": "2026-10-27T15:54:01.289Z"
+    },
+    {
+      "sessionId": "d36b54b3-7b0b-4647-b078-32c525f6289b",
+      "attempts": 0,
+      "retryAt": "2026-10-28T08:16:48.198Z",
+      "acknowledgedAt": "2026-10-28T08:17:22.191Z"
+    },
+    {
+      "sessionId": "f980050c-6f15-443e-b2a1-bd12b6f8520f",
+      "attempts": 0,
+      "retryAt": "2026-11-12T12:13:06.235Z",
+      "acknowledgedAt": "2026-11-12T12:13:45.526Z"
+    }
+  ]
+}

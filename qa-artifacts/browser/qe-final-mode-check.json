@@ -1,0 +1,12 @@
+{
+  "light": {
+    "theme": "light",
+    "body": "rgb(17, 17, 17)",
+    "background": "rgb(253, 253, 252)"
+  },
+  "dark": {
+    "theme": "dark",
+    "body": "rgb(17, 17, 17)",
+    "background": "rgb(253, 253, 252)"
+  }
+}

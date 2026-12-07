@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "entries": {
+    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+      "last_emitted_at_ms": 1795112080916,
+      "message": "Read multiple files in parallel when possible for faster analysis."
+    },
+    "68d99a6314638628150f5c55d5800b7480584e311e63a0c205efdde9a4803cdb": {
+      "last_emitted_at_ms": 1795112006635,
+      "message": "Spawning agent: general-purpose (sonnet) | Task: Verify evidence move sources"
+    },
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1795111877850,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
+    "ff029ec6940e57e424f065144aed8d25cea6bf6b2538cb72418bf1b005cadbc8": {
+      "last_emitted_at_ms": 1795111794492,
+      "message": "Spawning agent: general-purpose (sonnet) | Task: Review exact cleanup scope"
+    }
+  },
+  "updated_at": "2026-11-19T18:14:40.916Z"
+}

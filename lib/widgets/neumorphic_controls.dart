@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_theme.dart';
 import 'motion.dart';
 import 'neumorphic_surface.dart';
+
+double _surfaceCornerRadius(BuildContext context, double legacyRadius) =>
+    Theme.of(context).extension<QuietEditorialTokens>() == null
+    ? legacyRadius
+    : 2;
 
 /// Small, theme-aware controls that match the app's tactile soft-surface style.
 class NeumorphicTag extends StatelessWidget {
@@ -82,6 +88,7 @@ class _NeumorphicChoiceState extends State<NeumorphicChoice> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isSelected = widget.selected;
+    final radius = _surfaceCornerRadius(context, MoruRadius.control);
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -93,7 +100,7 @@ class _NeumorphicChoiceState extends State<NeumorphicChoice> {
           color: Colors.transparent,
           child: InkWell(
             onTap: () => widget.onSelected(!isSelected),
-            borderRadius: BorderRadius.circular(MoruRadius.control),
+            borderRadius: BorderRadius.circular(radius),
             child: AnimatedContainer(
               duration: motionDuration(context, MoruMotion.fast),
               constraints: const BoxConstraints(
@@ -152,6 +159,7 @@ class _NeumorphicActionState extends State<NeumorphicAction> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final radius = _surfaceCornerRadius(context, MoruRadius.control);
     final color = widget.primary
         ? theme.colorScheme.primary
         : theme.colorScheme.surface;
@@ -167,10 +175,10 @@ class _NeumorphicActionState extends State<NeumorphicAction> {
         onTapCancel: () => setState(() => _pressed = false),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(MoruRadius.control),
+          borderRadius: BorderRadius.circular(radius),
           child: InkWell(
             onTap: widget.onPressed,
-            borderRadius: BorderRadius.circular(MoruRadius.control),
+            borderRadius: BorderRadius.circular(radius),
             child: AnimatedContainer(
               duration: motionDuration(context, MoruMotion.fast),
               constraints: const BoxConstraints(
@@ -235,6 +243,14 @@ class _NeumorphicIconButtonState extends State<NeumorphicIconButton> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
+    final shape = quietEditorial
+        ? RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              _surfaceCornerRadius(context, widget.size / 2),
+            ),
+          )
+        : const CircleBorder();
     return Tooltip(
       message: widget.tooltip,
       child: MouseRegion(
@@ -246,10 +262,10 @@ class _NeumorphicIconButtonState extends State<NeumorphicIconButton> {
           onTapCancel: () => setState(() => _pressed = false),
           child: Material(
             color: Colors.transparent,
-            shape: const CircleBorder(),
+            shape: shape,
             child: InkWell(
               onTap: widget.onPressed,
-              customBorder: const CircleBorder(),
+              customBorder: shape,
               child: AnimatedContainer(
                 duration: motionDuration(context, MoruMotion.fast),
                 width: widget.size,

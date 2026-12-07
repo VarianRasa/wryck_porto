@@ -1,0 +1,140 @@
+- generic [active] [ref=f35e1]:
+  - generic [ref=f35e3]:
+    - article [ref=f35e4]:
+      - generic [ref=f35e5]:
+        - heading "Benji Taylor" [level=1] [ref=f35e6]
+        - time [ref=f35e7]: Updated Aug 22, 2026
+      - paragraph [ref=f35e8]: I was born in London and now live in Los Angeles.
+      - paragraph [ref=f35e9]:
+        - text: I currently work at
+        - link "SpaceX" [ref=f35e10] [cursor=pointer]:
+          - /url: https://spacex.com
+        - text: as Head of Design for
+        - link "X" [ref=f35e11] [cursor=pointer]:
+          - /url: https://x.com
+        - text: and
+        - link "SpaceXSI" [ref=f35e12] [cursor=pointer]:
+          - /url: https://x.ai
+        - text: .
+      - paragraph [ref=f35e13]:
+        - text: Previously, I led design at
+        - link "Base" [ref=f35e14] [cursor=pointer]:
+          - /url: https://base.org
+        - text: ", a division of Coinbase. Before that, I founded"
+        - link "Los Feliz Engineering" [ref=f35e15] [cursor=pointer]:
+          - /url: https://lfe.org
+        - text: ", a consumer software company that created"
+        - link "Honk" [ref=f35e16] [cursor=pointer]:
+          - /url: https://honk.me
+        - text: ", a real-time messaging app, and"
+        - link "Family" [ref=f35e17] [cursor=pointer]:
+          - /url: https://family.co
+        - text: ", a self-custody crypto wallet. LFE was acquired by"
+        - link "Aave Labs" [ref=f35e18] [cursor=pointer]:
+          - /url: https://aave.com
+        - text: ", where I served as CPO."
+      - paragraph [ref=f35e19]:
+        - text: I enjoy building and maintaining open source tools for interface excellence, such as
+        - link "cmdk" [ref=f35e20] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/cmdk
+        - text: ","
+        - link "Agentation" [ref=f35e21] [cursor=pointer]:
+          - /url: https://agentation.com
+        - text: ","
+        - link "Liveline" [ref=f35e22] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/liveline
+        - text: ", and"
+        - link "Drawesome" [ref=f35e23] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/drawesome
+        - text: .
+      - paragraph [ref=f35e24]:
+        - text: You can find me on
+        - link "X" [ref=f35e25] [cursor=pointer]:
+          - /url: https://x.com/benjitaylor
+        - text: and
+        - link "Instagram" [ref=f35e26] [cursor=pointer]:
+          - /url: https://instagram.com/benjitaylor
+        - text: ", or reach me via"
+        - link "email" [ref=f35e27] [cursor=pointer]:
+          - /url: mailto:benji@benji.org
+        - text: .
+    - generic [ref=f35e29]:
+      - heading "Writing" [level=3] [ref=f35e30]
+      - list [ref=f35e31]:
+        - listitem [ref=f35e32]:
+          - list [ref=f35e33]:
+            - listitem [ref=f35e34]:
+              - link "Stageshow New 31/10 / 2026" [ref=f35e35] [cursor=pointer]:
+                - /url: /stageshow
+                - heading [level=2] [ref=f35e36]:
+                  - text: Stageshow
+                  - generic [ref=f35e37]: New
+                - time [ref=f35e39]:
+                  - generic [ref=f35e40]: 31/10
+                  - generic: /
+                  - generic [ref=f35e41]: "2026"
+            - listitem [ref=f35e42]:
+              - link "Drawesome 29/07 /" [ref=f35e43] [cursor=pointer]:
+                - /url: /drawesome
+                - heading "Drawesome" [level=2] [ref=f35e44]
+                - time [ref=f35e45]:
+                  - generic [ref=f35e46]: 29/07
+                  - generic: /
+            - listitem [ref=f35e47]:
+              - link "Liveline 16/02 /" [ref=f35e48] [cursor=pointer]:
+                - /url: /liveline
+                - heading "Liveline" [level=2] [ref=f35e49]
+                - time [ref=f35e50]:
+                  - generic [ref=f35e51]: 16/02
+                  - generic: /
+            - listitem [ref=f35e52]:
+              - link "Agentation 21/01 /" [ref=f35e53] [cursor=pointer]:
+                - /url: /agentation
+                - heading "Agentation" [level=2] [ref=f35e54]
+                - time [ref=f35e55]:
+                  - generic [ref=f35e56]: 21/01
+                  - generic: /
+            - listitem [ref=f35e57]:
+              - link "Annotating for agents 16/01 /" [ref=f35e58] [cursor=pointer]:
+                - /url: /annotating
+                - heading "Annotating for agents" [level=2] [ref=f35e59]
+                - time [ref=f35e60]:
+                  - generic [ref=f35e61]: 16/01
+                  - generic: /
+            - listitem [ref=f35e62]:
+              - link "Morphing icons with Claude 13/01 /" [ref=f35e63] [cursor=pointer]:
+                - /url: /morphing-icons-with-claude
+                - heading "Morphing icons with Claude" [level=2] [ref=f35e64]
+                - time [ref=f35e65]:
+                  - generic [ref=f35e66]: 13/01
+                  - generic: /
+        - listitem [ref=f35e67]:
+          - list [ref=f35e68]:
+            - listitem [ref=f35e69]:
+              - link "Honkish 23/05 / 2025" [ref=f35e70] [cursor=pointer]:
+                - /url: /honkish
+                - heading "Honkish" [level=2] [ref=f35e71]
+                - time [ref=f35e72]:
+                  - generic [ref=f35e73]: 23/05
+                  - generic: /
+                  - generic [ref=f35e74]: "2025"
+        - listitem [ref=f35e75]:
+          - list [ref=f35e76]:
+            - listitem [ref=f35e77]:
+              - link "Family Values 08/07 / 2024" [ref=f35e78] [cursor=pointer]:
+                - /url: /family-values
+                - heading "Family Values" [level=2] [ref=f35e79]
+                - time [ref=f35e80]:
+                  - generic [ref=f35e81]: 08/07
+                  - generic: /
+                  - generic [ref=f35e82]: "2024"
+    - contentinfo [ref=f35e83]:
+      - paragraph [ref=f35e86]:
+        - generic [ref=f35e87]:
+          - generic [ref=f35e88]: "8"
+          - text: ":"
+          - generic [ref=f35e117]:
+            - generic [ref=f35e118]: "2"
+            - generic [ref=f35e129]: "6"
+          - text: am in Los Angeles, California
+  - alert [ref=f35e150]

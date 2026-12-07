@@ -1,0 +1,60 @@
+- generic [ref=e4] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - generic [ref=e5]: Muhammad Varian Warrick
+              - button "ID" [ref=e6]
+              - button "EN" [ref=e7]
+              - button "Tema tampilan" [ref=e8]
+              - button "Proyek" [ref=e9]
+              - button "Pengalaman" [ref=e10]
+              - button "Pendidikan" [ref=e11]
+              - button "Keahlian" [ref=e12]
+              - generic [ref=e13]: Mahasiswa Sistem Informasi
+              - generic [ref=e14]: Mahasiswa Sistem Informasi di UPN Veteran Jakarta dengan minat pada Flutter Development, Data Engineering, Data Analysis, dan Data Science. Memiliki fondasi akademik yang kuat, pengalaman kolaborasi proyek, serta ketertarikan pada UI/UX dan pengembangan sistem yang mudah digunakan.
+              - button "Profil" [ref=e15]
+              - button "Kontak" [ref=e16]
+              - button "Salin email" [ref=e17]
+              - button "LinkedIn" [ref=e18]
+              - button "CV" [ref=e19]
+              - generic [ref=e20]: "Telepon: +62 817-7415-8611 +62 817-7415-8611"
+              - generic [ref=e21]: Jakarta Selatan · Indonesia
+              - generic [ref=e22]: Selected work
+              - textbox "Cari proyek" [ref=e24]
+              - button "Kategori Semua proyek" [ref=e25]
+              - generic [ref=e26]: Berjalan
+              - button "Wryck Porto. Portofolio Web | Flutter. Portofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.. Web · UI/UX Wryck Porto Portofolio Web | Flutter Web · UI/UX" [ref=e27]
+              - button "Warrieck Timer. Workout Timer | AMRAP · For Time · Tabata · EMOM. Aplikasi web untuk mengatur sesi workout dengan format AMRAP, For Time, Tabata, dan EMOM, serta rutinitas personal dan riwayat sesi.. Fitness · Mobile/Web Warrieck Timer Workout Timer | AMRAP · For Time · Tabata · EMOM Fitness · Mobile/Web" [ref=e28]
+              - button "Warrieck Studio. Photo & Video Editing | Upload · Refine · Share. Aplikasi web untuk mengunggah foto dan video, menyesuaikan hasil edit, lalu menerbitkannya melalui tautan publik.. Creative Tools · Mobile/Web Warrieck Studio Photo & Video Editing | Upload · Refine · Share Creative Tools · Mobile/Web" [ref=e29]
+              - generic [ref=e30]: "2026"
+              - button "Varian. Creative Canvas Workspace | Personal Project. Mendefinisikan pengalaman dan kebutuhan fitur creative workspace berbasis canvas dengan alur multimedia dan capture.. Aug 2026 - Present · Mobile/Web · UI/UX · Creative Tools Varian Creative Canvas Workspace | Personal Project Aug 2026 - Present · Mobile/Web · UI/UX · Creative Tools" [ref=e31]
+              - button "Var LifeOS. Calendar-Based Productivity App | Personal Project. Mendefinisikan konsep produk calendar-first, user flow, dan interaksi untuk perencanaan harian, tasks, kanban, dan mind-map workspace.. May 2026 - Present · Mobile/Web · Productivity Var LifeOS Calendar-Based Productivity App | Personal Project May 2026 - Present · Mobile/Web · Productivity" [ref=e32]
+              - generic [ref=e33]: "2024"
+              - button "Review/Redesign Smart Employee JSC. Jakarta Smart City. Melakukan review dan redesign Smart Employee JSC untuk meningkatkan UX, scalability, performance, dan responsivitas desain.. 24 Sept 2024 - 10 Jan 2025 · UI/UX · Internship Review/Redesign Smart Employee JSC Jakarta Smart City 24 Sept 2024 - 10 Jan 2025 · UI/UX · Internship" [ref=e34]
+              - generic [ref=e35]: "2023"
+              - button "Necliv Application. HACKFEST. Membuat UI/UX menu Necliv berisi Learn Page, Community Page, Career Page, dan Profile Page dengan FlutterFlow.. Februari 2023 · UI/UX · Mobile/Web Necliv Application HACKFEST Februari 2023 · UI/UX · Mobile/Web" [ref=e36]
+              - button "Project Data Warehouse and OLAP. UPNVJ. Menyelesaikan implementasi data warehouse dan OLAP, termasuk desain database, ETL, dan analisis data dengan Pentaho Data Integration.. 16 Maret - 29 Maret 2023 · Data Project Data Warehouse and OLAP UPNVJ 16 Maret - 29 Maret 2023 · Data" [ref=e37]
+              - generic [ref=e38]: "2022"
+              - button "ChemTwist Application UI. UPNVJ. Merancang UI/UX menu aplikasi ChemTwist untuk halaman Login, Register, dan Play menggunakan Figma.. Mei 2022 - Juni 2022 · UI/UX · Mobile/Web ChemTwist Application UI UPNVJ Mei 2022 - Juni 2022 · UI/UX · Mobile/Web" [ref=e39]
+              - generic [ref=e40]: Latar belakang
+              - generic [ref=e41]: Pendidikan
+              - button "Universitas Pembangunan Nasional Veteran Jakarta. Bachelor's Degree, Information System. Mahasiswa Sistem Informasi dengan GPA 3.89/4.00 dan fokus pada pengembangan sistem, data, dan interaksi manusia-komputer.. Jul 2022 - Jul 2026 Universitas Pembangunan Nasional Veteran Jakarta Bachelor's Degree, Information System Mahasiswa Sistem Informasi dengan GPA 3.89/4.00 dan fokus pada pengembangan sistem, data, dan interaksi manusia-komputer. Jul 2022 - Jul 2026" [ref=e42]
+              - generic [ref=e43]: Pengalaman
+              - button "Intern. Jakarta Smart City. Terlibat dalam review dan redesign sistem Smart Employee JSC untuk meningkatkan usability, performa, dan kualitas pengalaman pengguna.. Sept 2024 - Jan 2025 Intern Jakarta Smart City Terlibat dalam review dan redesign sistem Smart Employee JSC untuk meningkatkan usability, performa, dan kualitas pengalaman pengguna. Sept 2024 - Jan 2025" [ref=e44]
+              - generic [ref=e45]: Pengalaman
+              - button "Mabim FIK UPNVJ 2022. BEM FIK UPNVJ - Event Committee. Menjadi event committee untuk kegiatan yang melibatkan 150+ peserta, termasuk fun games dan pembagian job description staff.. Oktober 2022 Mabim FIK UPNVJ 2022 BEM FIK UPNVJ - Event Committee Menjadi event committee untuk kegiatan yang melibatkan 150+ peserta, termasuk fun games dan pembagian job description staff. Oktober 2022" [ref=e46]
+              - generic [ref=e47]: Keahlian
+              - button "Skills. Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, PHP, Dart, dan Flutter. Skills Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, PHP, Dart, dan Flutter." [ref=e48]
+              - button "Interest. UI/UX Designer, Flutter Developer, Data Engineer, Data Analyst, dan Data Scientist. Interest UI/UX Designer, Flutter Developer, Data Engineer, Data Analyst, dan Data Scientist." [ref=e49]
+              - button "Certification. IBM/Hactiv8; BNSP Certification IBM/Hactiv8; BNSP" [ref=e50]
+              - generic [ref=e51]: Tools & bahasa
+              - button "Tools. VS Code, Figma, Microsoft Office, dan Google Workspace untuk mendukung coding, desain, dokumentasi, dan kolaborasi. Tools VS Code, Figma, Microsoft Office, dan Google Workspace untuk mendukung coding, desain, dokumentasi, dan kolaborasi." [ref=e52]
+              - button "Language. Indonesia (Native) dan English (Basic). Language Indonesia (Native) dan English (Basic)." [ref=e53]
+              - generic [ref=e54]: Sedang dipelajari
+              - generic [ref=e55]: Flutter Development · Data Engineering · UI/UX Design
+              - button "Salin email" [ref=e56]
+              - button "LinkedIn" [ref=e57]
+              - button "CV" [ref=e58]

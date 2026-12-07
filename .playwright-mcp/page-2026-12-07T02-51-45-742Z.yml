@@ -1,0 +1,230 @@
+- generic [ref=f22e2]:
+  - generic [ref=f22e3]:
+    - link "Skip to content" [ref=f22e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f22e9]:
+      - heading "Navigation Menu" [level=2] [ref=f22e10]
+      - generic [ref=f22e11]:
+        - link "Homepage" [ref=f22e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f22e17]:
+          - navigation "Global" [ref=f22e18]:
+            - list [ref=f22e19]:
+              - listitem [ref=f22e20]:
+                - button "Products" [ref=f22e22] [cursor=pointer]
+              - listitem [ref=f22e25]:
+                - button "Developers" [ref=f22e27] [cursor=pointer]
+              - listitem [ref=f22e30]:
+                - button "Businesses" [ref=f22e32] [cursor=pointer]
+              - listitem [ref=f22e35]:
+                - button "Resources" [ref=f22e37] [cursor=pointer]
+              - listitem [ref=f22e40]:
+                - link "Pricing" [ref=f22e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f22e42]:
+            - button "Search or jump to, type / to search" [ref=f22e44] [cursor=pointer]:
+              - generic [ref=f22e47]:
+                - generic [ref=f22e48]: Search
+                - generic [aria-hidden] [ref=f22e49]: /
+            - generic [ref=f22e50]:
+              - link "Sign in" [ref=f22e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%2Fvarian_careers_website
+              - link "Sign up" [ref=f22e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=VarianRasa%2Fvarian_careers_website
+              - button "Appearance settings" [ref=f22e58] [cursor=pointer]
+  - main [ref=f22e65]:
+    - generic "Global navigation menu" [ref=f22e68]:
+      - navigation "Breadcrumbs" [ref=f22e71]:
+        - list [ref=f22e72]:
+          - listitem [ref=f22e73]:
+            - link "VarianRasa" [ref=f22e74] [cursor=pointer]:
+              - /url: /VarianRasa
+          - listitem [ref=f22e76]:
+            - link "varian_careers_website" [ref=f22e77] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website
+      - heading "Repository navigation" [level=2] [ref=f22e80]
+      - navigation "Repository" [ref=f22e81]:
+        - list [ref=f22e82]:
+          - listitem [ref=f22e83]:
+            - link "Code" [ref=f22e84] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website
+          - listitem [ref=f22e89]:
+            - link "Issues" [ref=f22e90] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/issues
+          - listitem [ref=f22e96]:
+            - link "Pull requests" [ref=f22e97] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/pulls
+          - listitem [ref=f22e102]:
+            - link "Actions" [ref=f22e103] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/actions
+          - listitem [ref=f22e108]:
+            - link "Projects" [ref=f22e109] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/projects
+          - listitem [ref=f22e114]:
+            - link "Security and quality" [ref=f22e115] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/security
+          - listitem [ref=f22e120]:
+            - link "Insights" [ref=f22e121] [cursor=pointer]:
+              - /url: /VarianRasa/varian_careers_website/pulse
+    - generic [ref=f22e138]:
+      - generic [ref=f22e142]:
+        - generic [ref=f22e145]:
+          - img "VarianRasa" [ref=f22e146]
+          - generic "varian_careers_website" [ref=f22e147]:
+            - strong [ref=f22e148]:
+              - link "varian_careers_website" [ref=f22e149] [cursor=pointer]:
+                - /url: /VarianRasa/varian_careers_website
+          - generic [ref=f22e150]: Public
+        - list [ref=f22e152]:
+          - listitem [ref=f22e153]:
+            - link "You must be signed in to change notification settings" [ref=f22e154] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian_careers_website
+              - generic [ref=f22e155]: Notifications
+          - listitem [ref=f22e157]:
+            - link "You must be signed in to fork a repository" [ref=f22e158] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian_careers_website
+              - generic [ref=f22e160]:
+                - text: Fork
+                - generic [aria-hidden] [ref=f22e161]: "0"
+                - generic [ref=f22e162]: (0)
+          - listitem [ref=f22e163]:
+            - link "Star (0)" [ref=f22e164] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2Fvarian_careers_website
+              - generic [ref=f22e166]:
+                - text: Star
+                - generic [aria-hidden] [ref=f22e167]: "0"
+                - generic [ref=f22e168]: (0)
+      - generic [ref=f22e169]:
+        - generic [ref=f22e172]:
+          - generic [ref=f22e173]:
+            - generic [ref=f22e174]:
+              - button "main branch" [ref=f22e176] [cursor=pointer]:
+                - generic [ref=f22e177]: main
+              - generic [ref=f22e181]:
+                - link "Branches" [ref=f22e182] [cursor=pointer]:
+                  - /url: /VarianRasa/varian_careers_website/branches
+                - link "Tags" [ref=f22e185] [cursor=pointer]:
+                  - /url: /VarianRasa/varian_careers_website/tags
+            - generic [ref=f22e188]:
+              - combobox "Go to file" [ref=f22e196]
+              - button "Code" [ref=f22e197] [cursor=pointer]
+          - generic [ref=f22e200]:
+            - generic [ref=f22e201]:
+              - generic [ref=f22e203]:
+                - heading "Latest commit" [level=2] [ref=f22e204]
+                - generic [ref=f22e207]:
+                  - heading "History" [level=2] [ref=f22e208]
+                  - link "1 Commit" [ref=f22e209] [cursor=pointer]:
+                    - /url: /VarianRasa/varian_careers_website/commits/main/
+              - heading "Folders and files" [level=2] [ref=f22e212]
+              - table "Folders and files" [ref=f22e214]:
+                - rowgroup:
+                  - row "Name Last commit message Last commit date":
+                    - columnheader "Name"
+                    - columnheader "Last commit message"
+                    - columnheader "Last commit date"
+                - rowgroup [ref=f22e215]:
+                  - row [ref=f22e216]:
+                    - cell [ref=f22e217]:
+                      - link ".gitignore, (File)" [ref=f22e224] [cursor=pointer]:
+                        - /url: /VarianRasa/varian_careers_website/blob/main/.gitignore
+                        - text: .gitignore
+                    - cell [ref=f22e225]
+                    - cell [ref=f22e227]
+                  - row [ref=f22e230]:
+                    - cell [ref=f22e231]:
+                      - link "LICENSE, (File)" [ref=f22e238] [cursor=pointer]:
+                        - /url: /VarianRasa/varian_careers_website/blob/main/LICENSE
+                        - text: LICENSE
+                    - cell [ref=f22e239]
+                    - cell [ref=f22e241]
+                  - row [ref=f22e244]:
+                    - cell [ref=f22e245]:
+                      - link "README.md, (File)" [ref=f22e252] [cursor=pointer]:
+                        - /url: /VarianRasa/varian_careers_website/blob/main/README.md
+                        - text: README.md
+                    - cell [ref=f22e253]
+                    - cell [ref=f22e255]
+            - generic [ref=f22e259]:
+              - generic [ref=f22e260]:
+                - heading "Repository files navigation" [level=2] [ref=f22e261]
+                - navigation "Repository files" [ref=f22e262]:
+                  - list [ref=f22e263]:
+                    - listitem [ref=f22e264]:
+                      - link "README" [ref=f22e265] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f22e270]:
+                      - link "MIT license" [ref=f22e271] [cursor=pointer]:
+                        - /url: "#"
+              - article [ref=f22e277]:
+                - generic [ref=f22e278]:
+                  - heading "varian_careers_website" [level=1] [ref=f22e279]
+                  - 'link "Permalink: varian_careers_website" [ref=f22e280] [cursor=pointer]':
+                    - /url: "#varian_careers_website"
+                - paragraph [ref=f22e283]: A careers website for Varian
+        - generic [ref=f22e286]:
+          - generic [ref=f22e287]:
+            - heading "About" [level=2] [ref=f22e288]
+            - paragraph [ref=f22e289]: A careers website for Varian
+            - heading "Resources" [level=3] [ref=f22e290]
+            - link "Readme" [ref=f22e292] [cursor=pointer]:
+              - /url: "#readme-ov-file"
+            - link "MIT license" [ref=f22e296] [cursor=pointer]:
+              - /url: "#MIT-1-ov-file"
+            - generic [ref=f22e299]:
+              - link "Activity" [ref=f22e302] [cursor=pointer]:
+                - /url: /VarianRasa/varian_careers_website/activity
+              - generic [ref=f22e305]:
+                - heading "Stars" [level=3] [ref=f22e306]
+                - generic [ref=f22e308]:
+                  - strong [ref=f22e311]: "0"
+                  - text: stars
+                - heading "Watchers" [level=3] [ref=f22e312]
+                - generic [ref=f22e314]:
+                  - strong [ref=f22e317]: "1"
+                  - text: watching
+                - heading "Forks" [level=3] [ref=f22e318]
+                - link [ref=f22e320] [cursor=pointer]:
+                  - /url: /VarianRasa/varian_careers_website/forks
+                  - strong [ref=f22e324]: "0"
+                  - text: forks
+            - link "Report repository" [ref=f22e326] [cursor=pointer]:
+              - /url: /contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FVarianRasa%2Fvarian_careers_website&report=VarianRasa+%28user%29
+          - heading "Releases" [level=2] [ref=f22e328]
+          - heading "Packages" [level=2] [ref=f22e332]
+          - heading "Contributors" [level=2] [ref=f22e335]
+  - contentinfo [ref=f22e338]:
+    - heading "Footer" [level=2] [ref=f22e339]
+    - generic [ref=f22e340]:
+      - generic [ref=f22e341]:
+        - link "GitHub Homepage" [ref=f22e342] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f22e345]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f22e346]:
+        - heading "Footer navigation" [level=3] [ref=f22e347]
+        - list "Footer navigation" [ref=f22e348]:
+          - listitem [ref=f22e349]:
+            - link "Terms" [ref=f22e350] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f22e351]:
+            - link "Privacy" [ref=f22e352] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f22e353]:
+            - link "Security" [ref=f22e354] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f22e355]:
+            - link "Status" [ref=f22e356] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f22e357]:
+            - link "Community" [ref=f22e358] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f22e359]:
+            - link "Docs" [ref=f22e360] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f22e361]:
+            - link "Contact" [ref=f22e362] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f22e363]:
+            - button "Manage cookies" [ref=f22e365] [cursor=pointer]
+          - listitem [ref=f22e366]:
+            - button "Do not share my personal information" [ref=f22e368] [cursor=pointer]

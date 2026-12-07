@@ -1,0 +1,65 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "scrollWidth": 1440,
+  "scrollHeight": 1000,
+  "buttons": [
+    {
+      "text": "Index",
+      "box": {
+        "x": 112,
+        "y": 64,
+        "w": 95.125,
+        "h": 36
+      }
+    },
+    {
+      "text": "Ringkasan",
+      "box": {
+        "x": 112,
+        "y": 188,
+        "w": 70.421875,
+        "h": 20
+      }
+    },
+    {
+      "text": "Kontribusi dan catatan",
+      "box": {
+        "x": 112,
+        "y": 216,
+        "w": 152.671875,
+        "h": 20
+      }
+    },
+    {
+      "text": "Hasil",
+      "box": {
+        "x": 112,
+        "y": 244,
+        "w": 33.484375,
+        "h": 20
+      }
+    },
+    {
+      "text": "Hal yang dipelajari",
+      "box": {
+        "x": 112,
+        "y": 272,
+        "w": 124.796875,
+        "h": 20
+      }
+    },
+    {
+      "text": "Keahlian dan alat terkait",
+      "box": {
+        "x": 112,
+        "y": 300,
+        "w": 162.328125,
+        "h": 20
+      }
+    }
+  ],
+  "content": "Index\nDi halaman ini\nMedia, dokumen dan tautan\nRingkasan\nKontribusi dan catatan\nHasil\nHal yang dipelajari\nKeahlian dan alat terkait\nDetail Proyek\nWryck Porto\nPortofolio Web | Flutter\nPortofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.\nMEDIA, DOKUMEN DAN LINK\nLink Live Portfolio\nLink GitHub Repository\nRINGKASAN\nWryck Porto adalah proyek portofolio web be"
+}

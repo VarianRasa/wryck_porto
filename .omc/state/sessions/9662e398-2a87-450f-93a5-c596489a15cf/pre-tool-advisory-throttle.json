@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": {
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1794508576061,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
+    "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
+      "last_emitted_at_ms": 1794508407049,
+      "message": "Read multiple files in parallel when possible for faster analysis."
+    },
+    "445ed27a3872b681d98190bae61ccb84954e1bc4e140df5370be958dee776b3a": {
+      "last_emitted_at_ms": 1794508313582,
+      "message": "Verify changes work after editing. Test functionality before marking complete."
+    },
+    "c8b70390b46d6613eca6e891cbeb99118956b191a35019546085258d7b6930f6": {
+      "last_emitted_at_ms": 1794507941070,
+      "message": "Spawning agent: agent-skills:code-reviewer (sonnet) [BACKGROUND] | Task: Review localized admin test assertion"
+    },
+    "b816e6a7bb5b16723d7a4f324f0269a419d3fdfe5b6e1618615d540ab1e597f4": {
+      "last_emitted_at_ms": 1794505123575,
+      "message": "Spawning agent: agent-skills:code-reviewer (sonnet) [BACKGROUND] | Task: Review final redesign diff"
+    }
+  },
+  "updated_at": "2026-11-12T18:36:16.061Z"
+}

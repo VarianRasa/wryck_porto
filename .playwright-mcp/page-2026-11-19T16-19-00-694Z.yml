@@ -1,0 +1,357 @@
+- generic [active] [ref=f22e1]:
+  - generic [ref=f22e3]:
+    - complementary [ref=f22e4]:
+      - link "Index" [ref=f22e5] [cursor=pointer]:
+        - /url: /
+    - main [ref=f22e8]:
+      - article [ref=f22e9]:
+        - generic [ref=f22e10]:
+          - heading "Stageshow" [level=1] [ref=f22e11]
+          - time [ref=f22e12]: 31 October, 2026
+        - paragraph [ref=f22e13]:
+          - text: Stageshow is a skill that helps your agent make better faux UI.
+          - superscript [ref=f22e14]:
+            - link "1" [ref=f22e15] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+          - text: Most good models can do this now without a dedicated skill, but the results often look sloppy and heavy-handed, and that's the gap Stageshow is for.
+        - figure "Made with Stageshow." [ref=f22e16]
+        - paragraph [ref=f22e19]: I've made a lot of these by hand, and they take far longer than they should. No single part is especially hard, but there are a hundred small decisions and every one of them shows. Stageshow is my attempt to write those decisions down, so an agent can make them too.
+        - generic [ref=f22e20]:
+          - generic [ref=f22e21]:
+            - separator
+          - heading "Getting started" [level=1] [ref=f22e24]
+        - generic [ref=f22e25]:
+          - figure [ref=f22e26]:
+            - code [ref=f22e28]:
+              - generic [ref=f22e29]: npx skills add benjitaylor/skills --skill stageshow
+          - button "Copy to clipboard" [ref=f22e30] [cursor=pointer]
+        - paragraph [ref=f22e36]: "That adds the skill for any agent: Grok Build, Claude Code, Codex, Gemini, etc. Then ask for something small: one interaction, in one product, at one size."
+        - figure [ref=f22e37]:
+          - code [ref=f22e39]:
+            - generic [ref=f22e40]: "A small looping demo for our homepage hero: someone assigns an issue to a teammate."
+        - paragraph [ref=f22e41]: The agent reads the skill, starts from the closest example, builds the demo, then films it and fixes what it finds. What you get is an ordinary React component, so you can put it anywhere and change it like the rest of your code.
+        - generic [ref=f22e42]:
+          - paragraph [ref=f22e45]: It still may not nail it in one shot. The first pass is usually a big step up from what an agent makes on its own, but most demos still take me a few rounds of feedback.
+          - generic [ref=f22e46]: fair warning
+        - generic [ref=f22e47]:
+          - generic [ref=f22e48]:
+            - separator
+          - heading "What's in it" [level=1] [ref=f22e51]
+        - figure "What the agent works with." [ref=f22e52]
+        - generic [ref=f22e58]:
+          - generic [ref=f22e59]:
+            - code [ref=f22e61]: SKILL.md
+            - generic [ref=f22e62]: "What the agent reads first: the one idea, the five ways faux UI fails, a seven-step workflow, a table of the gold examples, the kit at a glance and a summary of framing."
+          - generic [ref=f22e63]:
+            - code [ref=f22e65]: references/
+            - generic [ref=f22e66]: Craft (restraint, type, spacing, colour), motion (story, pace, the cursor), framing (crops, satellites, layouts), grids, looks and backgrounds, annotations, real products and brand marks, filming and the checklist, good and bad pairs side by side, and every kit part's props. Most rules came from reviewing real attempts, and each gives its reason.
+          - generic [ref=f22e67]:
+            - code [ref=f22e69]: examples/
+            - generic [ref=f22e70]: Dozens of gold examples the agent starts from and holds its work against, from a hero demo and bento grids to a phone swipe and a dashboard paired with a lock screen.
+          - generic [ref=f22e71]:
+            - code [ref=f22e73]: kit/
+            - generic [ref=f22e74]: A small set of React parts the agent can build with, plain code that lives with your demo. It makes the hard parts hold up; it doesn't supply a look. The stage, windows and phones drawn from real geometry, motion that has to survive frame by frame, and a few quiet parts to restyle.
+          - generic [ref=f22e75]:
+            - code [ref=f22e77]: scripts/
+            - generic [ref=f22e78]: film.mjs films a demo, lays the frames on a contact sheet and reports what it can measure. jumps.mjs catches one-frame snaps a sheet misses, and layout.mjs checks that text and controls fit their boxes.
+        - generic [ref=f22e79]:
+          - generic [ref=f22e80]:
+            - separator
+          - heading "The playground" [level=1] [ref=f22e83]
+        - paragraph [ref=f22e84]: "The skill also comes with a playground. Run it from the skill's folder:"
+        - figure [ref=f22e85]:
+          - code [ref=f22e87]:
+            - generic [ref=f22e88]: npm install
+            - generic [ref=f22e89]: npm run dev
+        - paragraph [ref=f22e90]: "It has every example in the skill, the kit's parts on their own, and a set of comparisons: the same thing done badly and done well, side by side. They're there for the agent as much as for you. \"Don't shrink the whole app into a card\" is easy to agree with and easy to skip, but much harder to ignore once you see both side by side."
+        - generic [ref=f22e91]:
+          - generic [ref=f22e92]:
+            - separator
+          - heading "What the skill teaches" [level=1] [ref=f22e95]
+        - paragraph [ref=f22e96]: "The skill is built around one sentence:"
+        - generic [ref=f22e97]:
+          - paragraph [ref=f22e100]:
+            - generic [ref=f22e101]: It reads as a real product, simplified to what the viewer needs, framed with intent, and every motion has a cause.
+          - generic [ref=f22e102]: the whole skill, really
+        - paragraph [ref=f22e103]:
+          - text: Faux UI from agents tends to go wrong in the same few ways. The most common are
+          - emphasis [ref=f22e104]: too much
+          - text: (real words in every cell, packed tight),
+          - emphasis [ref=f22e105]: too little
+          - text: (a wireframe that doesn't read as a product) and
+          - emphasis [ref=f22e106]: boxed
+          - text: (the whole window shrunk into a card, like a pasted screenshot). Then there's
+          - emphasis [ref=f22e107]: flat
+          - text: ", where everything has the same weight, and"
+          - emphasis [ref=f22e108]: bland
+          - text: ", where the brief's style never shows up."
+        - paragraph [ref=f22e109]: "Here's one demo going from the first to the last, the way the agent builds it: someone assigns a support conversation to Maya."
+        - figure [ref=f22e110]:
+          - generic [ref=f22e114]:
+            - generic [ref=f22e115]: 1Screen
+            - generic [ref=f22e116]: 2Frame
+            - generic [ref=f22e117]: 3Script
+            - generic [ref=f22e118]: 4Cursor
+            - generic [ref=f22e119]: 5Loop
+            - button [aria-hidden]: Replay
+          - generic [ref=f22e120]:
+            - generic [ref=f22e121]: The whole screen in quiet greys, real words only where the story is. Correct, but boxed in like a screenshot.
+            - generic [aria-hidden] [ref=f22e122]: The window pins to the corner and runs off the edge, and the one card the story needs slides in over it.
+            - generic [aria-hidden] [ref=f22e123]: "Now it plays: the menu opens, Maya is picked, it all resets. With no cursor, it seems to run by itself."
+            - generic [aria-hidden] [ref=f22e124]: A cursor gives each change a cause, except the last, where Maya vanishes with nothing there to undo her.
+            - generic [aria-hidden] [ref=f22e125]: The avatar flies to its row and holds, then the cursor undoes it on screen, so the loop has no visible seam.
+        - paragraph [ref=f22e126]: Left to itself, an agent drifts toward the first. It knows what a support inbox contains, so it fills every row. The skill has it keep only the words the story needs and use placeholder lines for the rest, so the inbox still looks full without asking you to read it. It also decides the crop first, so it doesn't waste time building things nobody will see.
+        - generic [ref=f22e127]:
+          - generic [ref=f22e128]:
+            - separator
+          - heading "How a demo is built" [level=1] [ref=f22e131]
+        - paragraph [ref=f22e132]: "Every demo is a stage: a canvas with a design size. Its contents are drawn from state, and a script changes that state one beat at a time. The cursor is part of the stage, and it aims at things by name."
+        - 'figure "The code below, drawn out: the stage crops the window, the cursor aims at a name, the state flips, and each beat lights as it runs." [ref=f22e133]'
+        - figure [ref=f22e138]:
+          - code [ref=f22e140]:
+            - generic [ref=f22e141]: "async function script(a: Act<S>) {"
+            - generic [ref=f22e142]: "await a.click({ at: \"share\" }); // arcs there, presses"
+            - generic [ref=f22e143]: "await a.set({ open: true }); // resolves once painted"
+            - generic [ref=f22e144]: await a.wait(2000); // the payoff holds
+            - generic [ref=f22e145]: "await a.click({ at: \"close\" });"
+            - generic [ref=f22e146]: "await a.set({ open: false });"
+            - generic [ref=f22e147]: "await a.move({ x: 600, y: 300 }); // back where it began"
+            - generic [ref=f22e148]: "}"
+        - paragraph [ref=f22e149]: Parts stay mounted while they transition, so they can move in and out instead of popping. Positions are measured, so the cursor lands in the right place and overlays line up at any size. And the kit handles the motion that's hard to get right by hand, like a number that rolls only the digits that changed, a card flying into a slot, or a message forming out of the text field.
+        - paragraph [ref=f22e150]: There's also a camera, so a stage can push in on the important bit and pull back out. It sits on top of the scene, so you don't have to change the scene to use it.
+        - figure "Forty days of uptime. The camera pushes in on the one bad day, then pulls back out." [ref=f22e151]
+        - paragraph [ref=f22e156]: A look is a theme, a palette and how many real words there are. They're props on the stage, and they work by swapping the kit's colours, so a scene is written once and every look follows.
+        - figure "One scene, written once. Light, dark, blueprint, then minimal, where the real words become lines." [ref=f22e157]
+        - paragraph [ref=f22e160]: A look can also come from your own design system. The kit's colours, type, radii and spacing are all design tokens, so the agent reads your product's tokens and maps them onto the kit's. The demo then uses your real colours, fonts and corner radii, and sits next to the actual product without looking like a mock-up of it.
+        - generic [ref=f22e161]:
+          - generic [ref=f22e162]:
+            - separator
+          - heading "How the agent works" [level=1] [ref=f22e165]
+        - paragraph [ref=f22e166]: The skill gives the agent a workflow. Most of it happens before any code is written.
+        - figure [ref=f22e167]
+        - table [ref=f22e172]:
+          - rowgroup [ref=f22e173]:
+            - row [ref=f22e174]:
+              - columnheader "Step" [ref=f22e175]
+              - columnheader "What gets decided" [ref=f22e176]
+          - rowgroup [ref=f22e177]:
+            - row [ref=f22e178]:
+              - cell "1. Medium" [ref=f22e179]
+              - cell "Still or animation, looping or playing once, where it sits on the page and at what size." [ref=f22e180]
+            - row [ref=f22e181]:
+              - cell "2. Look" [ref=f22e182]
+              - cell "Light, dark, blueprint or glass; one accent or mono; the chrome the product really has, and its real icons." [ref=f22e183]
+            - row [ref=f22e184]:
+              - cell "3. Story" [ref=f22e185]
+              - cell "How it feels to use, a flow through an app, or what the system does on its own. Then three to five beats." [ref=f22e186]
+            - row [ref=f22e187]:
+              - cell "4. Examples" [ref=f22e188]
+              - 'cell "The closest gold example, copied and made the brief''s product: what is cropped, what straddles what, one gutter." [ref=f22e189]'
+            - row [ref=f22e190]:
+              - cell "5. Screen" [ref=f22e191]
+              - cell "The few real strings, and placeholder lines for everything else." [ref=f22e192]
+            - row [ref=f22e193]:
+              - cell "6. Choreograph" [ref=f22e194]
+              - cell "Beats that overlap, groups that stagger, and a loop that ends exactly where it began." [ref=f22e195]
+            - row [ref=f22e196]:
+              - cell "7. Rehearse" [ref=f22e197]
+              - cell "Film it, read every frame, check it at phone width, watch the loop seam. Then hold it next to the closest gold example." [ref=f22e198]
+        - generic [ref=f22e199]:
+          - generic [ref=f22e200]:
+            - separator
+          - heading "Why checks matter" [level=1] [ref=f22e203]
+        - paragraph [ref=f22e204]: "Agents increasingly check their work, but usually by reading the code back or taking a screenshot once it has settled. Neither shows the motion in between, which is where the bugs often are: a pill that hops 4px on its way in, or one frame where everything has faded out. Stageshow has the agent film the demo instead, as a contact sheet of the whole sequence with a report that flags anything it can measure, and then watch the playback for what a report can't catch."
+        - figure "A contact sheet the way film.mjs lays one out. The last frame is flagged, and the report says why." [ref=f22e205]
+        - generic [ref=f22e210]:
+          - generic [ref=f22e211]:
+            - separator
+          - heading "Making Stageshow" [level=1] [ref=f22e214]
+        - paragraph [ref=f22e215]: To test it, I'd give a fresh agent the skill and a short prompt, and nothing else. Then I'd give the same prompt to an agent without the skill, so I could compare the two side by side.
+        - paragraph [ref=f22e216]: Whenever something looked off, I resisted fixing it myself. Instead, I'd write down what was wrong, update the skill, and run the whole round again from scratch. I did this a lot.
+        - paragraph [ref=f22e217]:
+          - text: Below are some examples. Without Stageshow, even the best models go overboard. Sometimes the result is close, and one detail makes it look sloppy, like a clumsy cursor or a fake iOS status bar. Sometimes it's worse, with elements overlapping or out of line. With it, I get something much closer to what I'd make myself. It's opinionated, though, and a lot of it is just my taste.
+          - superscript [ref=f22e218]:
+            - link "2" [ref=f22e219] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+        - figure [ref=f22e220]:
+          - generic [ref=f22e221]:
+            - generic [ref=f22e222]: A diagram for API docs
+            - paragraph [ref=f22e223]: "“A static illustration for Hookline's API docs, in blueprint style: how a webhook travels from Hookline's servers to a customer's endpoint, fails once, is retried, and is acknowledged.”"
+          - generic [ref=f22e224]:
+            - generic [ref=f22e225]: Without Stageshow
+            - iframe [ref=f22e229]
+            - generic [ref=f22e230]: With Stageshow
+            - iframe [ref=f22e234]
+        - figure [ref=f22e235]:
+          - generic [ref=f22e236]:
+            - generic [ref=f22e237]: A dark bento grid
+            - paragraph [ref=f22e238]: "“A static dark bento grid of four tiles for Kanso, a project management app, for one dark section of its homepage. Greyscale, very little text, premium and quiet: one tile shows a piece of the app, the others a stat, an object and a small diagram.”"
+          - generic [ref=f22e239]:
+            - generic [ref=f22e240]: Without Stageshow
+            - iframe [ref=f22e244]
+            - generic [ref=f22e245]: With Stageshow
+            - iframe [ref=f22e249]
+        - figure [ref=f22e250]:
+          - generic [ref=f22e251]:
+            - generic [ref=f22e252]: An AI writing app
+            - paragraph [ref=f22e253]: "“An animated hero for Draftwell, an AI writing assistant that is a native Mac app: the user selects a paragraph, asks Draftwell to make it shorter, and the rewrite streams in and replaces the original. Loops.”"
+          - generic [ref=f22e254]:
+            - generic [ref=f22e255]: Without Stageshow
+            - iframe [ref=f22e259]
+            - generic [ref=f22e260]: With Stageshow
+            - iframe [ref=f22e264]
+        - figure [ref=f22e265]:
+          - generic [ref=f22e266]:
+            - generic [ref=f22e267]: A spike on a dashboard
+            - paragraph [ref=f22e268]: "“An animated hero for Signalboard, a product analytics tool: a wide dashboard with several charts, something spikes on one chart, and the view pushes in on that chart to show the tooltip and an annotation explaining the spike, then eases back out. Loops.”"
+          - generic [ref=f22e269]:
+            - generic [ref=f22e270]: Without Stageshow
+            - iframe [ref=f22e274]
+            - generic [ref=f22e275]: With Stageshow
+            - iframe [ref=f22e279]
+        - figure [ref=f22e280]:
+          - generic [ref=f22e281]:
+            - generic [ref=f22e282]: A message on iPhone
+            - paragraph [ref=f22e283]: "“An animated landing page demo for Hearth, a team chat app, on iPhone: a message arrives on the lock screen, the user taps it, Hearth opens to the conversation, and they send a quick reply. Crop the phone: it runs off the edge of the frame, never shown whole. Loops.”"
+          - generic [ref=f22e284]:
+            - generic [ref=f22e285]: Without Stageshow
+            - iframe [ref=f22e289]
+            - generic [ref=f22e290]: With Stageshow
+            - iframe [ref=f22e294]
+        - figure [ref=f22e295]:
+          - generic [ref=f22e296]:
+            - generic [ref=f22e297]: A meeting across two screens
+            - paragraph [ref=f22e298]: "“An animated homepage section for Tandem, a scheduling tool: someone books a meeting in Tandem's web app on a laptop-sized window, and a moment later the invitee's phone shows the invitation and they accept it. Crop the phone so it runs off the edge of the frame, never shown whole. Loops.”"
+          - generic [ref=f22e299]:
+            - generic [ref=f22e300]: Without Stageshow
+            - iframe [ref=f22e304]
+            - generic [ref=f22e305]: With Stageshow
+            - iframe [ref=f22e309]
+        - paragraph [ref=f22e310]: "Rules alone only got so far. An agent told to run a window off the edge of the frame barely does it. Shown an example that does, it gets it right. So the skill ships with examples to copy from. Here's a tour, starting with the two things nearly every demo has: a window and a cursor."
+        - generic [ref=f22e311]:
+          - generic [ref=f22e312]:
+            - separator
+          - heading "Windows" [level=1] [ref=f22e315]
+        - paragraph [ref=f22e316]:
+          - text: The window is usually the hero, so its chrome is the first thing that tells you what you're looking at. Put an address bar on a native Mac app and the whole picture reads as made up. There's no
+          - code [ref=f22e317]: kind
+          - text: "prop: the chrome follows from what you pass, and the traffic lights sit in exactly the same spot in every one."
+        - figure "A browser, a browser with tabs, an app, and an app with a toolbar. The background tab gets a new email." [ref=f22e318]
+        - heading "Glass" [level=2] [ref=f22e323]
+        - paragraph [ref=f22e324]: For a product page there are lighter browsers too. Glass is frosted, so it takes the colour of whatever is behind it.
+        - figure "Inspired by Stripe." [ref=f22e325]
+        - heading "Quiet" [level=2] [ref=f22e330]
+        - paragraph [ref=f22e331]:
+          - text: The quiet browser (
+          - code [ref=f22e332]: chrome="card"
+          - text: ) is one white card under a long soft shadow, for when the rest of the page is already busy.
+        - figure "A checkout, centred in the card, running off the bottom." [ref=f22e333]
+        - heading "macOS 26" [level=2] [ref=f22e338]
+        - paragraph [ref=f22e339]: "A product shown on the newest macOS gets the newer window: bigger lights, a floating sidebar and the tall toolbar."
+        - figure "Large lights, a floating sidebar and the tall toolbar, on glass. One invoice is picked." [ref=f22e340]
+        - generic [ref=f22e345]:
+          - generic [ref=f22e346]:
+            - separator
+          - heading "Cursors" [level=1] [ref=f22e349]
+        - paragraph [ref=f22e350]: "A cursor should move like a hand: shallow arcs timed by distance, with presses you can see. Pick one style for a whole site, so every demo on a page points the same way, and the script doesn't change between them."
+        - 'figure "Four of the cursor styles: large, circle, arrow and real. You can also leave the cursor out, and the changes play on their own." [ref=f22e351]'
+        - paragraph [ref=f22e356]: It also changes shape as it crosses into an element, like a real one would. Each element says which cursor it wants, so the script doesn't have to.
+        - figure "An I-beam over search, a hand on Publish, an open hand that closes as the card is dragged, a crosshair on the canvas." [ref=f22e357]
+        - generic [ref=f22e362]:
+          - generic [ref=f22e363]:
+            - separator
+          - heading "Hero demos" [level=1] [ref=f22e366]
+        - paragraph [ref=f22e367]: "Then the demos themselves, all made with Stageshow, starting with hero demos: the big animated story at the top of a homepage."
+        - figure "A customer subscribes, the price flies into the billing dashboard as a new row, and monthly revenue rolls up." [ref=f22e368]
+        - figure "A form fills itself in, the strength meter steps up, and the app opens." [ref=f22e373]
+        - figure "A card moves to Won, revenue counts up, and the rep's phone lights up." [ref=f22e378]
+        - figure "A meeting is dragged to Wednesday and the attendees confirm." [ref=f22e383]
+        - figure "An invoice rises in, a plan card links to it, usage bars grow, and a tier switch rolls the price. Slow and overlapping." [ref=f22e388]
+        - generic [ref=f22e393]:
+          - generic [ref=f22e394]:
+            - separator
+          - heading "Feature cards" [level=1] [ref=f22e397]
+        - paragraph [ref=f22e398]: Small cards that show one feature, for a grid of them.
+        - 'figure "Plays on hover: an email is snoozed until tomorrow and the list closes up." [ref=f22e399]'
+        - figure "A reply with a small diff you can apply." [ref=f22e404]
+        - figure "A pointer scrubs along the revenue line, and the headline reads out each day." [ref=f22e409]
+        - figure "An amount is corrected in place, and the total rolls to match." [ref=f22e414]
+        - figure "Two teammates in one doc, each in their own colour." [ref=f22e419]
+        - figure "A card dragged across a calendar. The slot jumps from cell to cell instead of chasing it." [ref=f22e424]
+        - generic [ref=f22e429]:
+          - generic [ref=f22e430]:
+            - separator
+          - heading "Phones" [level=1] [ref=f22e433]
+        - paragraph [ref=f22e434]: Phones are driven by touch instead of a cursor, so the motion is different.
+        - figure "A fitness app, driven by touch. The workout card opens into its screen as one object." [ref=f22e435]
+        - figure "Swipe to archive. The row leaves at the speed the finger let go." [ref=f22e440]
+        - figure "Built from screenshots of Telegram. A reply forms out of the field, its clock turns to one tick, then two." [ref=f22e445]
+        - figure "A dashboard with a phone straddling it. A still." [ref=f22e450]
+        - figure "A delivery's Live Activity. The island springs between sizes, and a timer buds off it." [ref=f22e455]
+        - generic [ref=f22e460]:
+          - generic [ref=f22e461]:
+            - separator
+          - heading "Annotations" [level=1] [ref=f22e464]
+        - paragraph [ref=f22e465]: "Sometimes a demo needs to point at something: what a point on a chart means, where an event went, which setting changed what. I try to keep these to a minimum, though. The product should still be the main thing, and each line should say one thing."
+        - figure "Three usage sources feed one invoice, and the dots keep flowing once it updates." [ref=f22e466]
+        - figure "A test event goes out to the server, and the reply comes back to the button that sent it." [ref=f22e471]
+        - figure "A card is stretched, and the size, the inspector and the spacing below all follow." [ref=f22e476]
+        - generic [ref=f22e481]:
+          - generic [ref=f22e482]:
+            - separator
+          - heading "Grids" [level=1] [ref=f22e485]
+        - paragraph [ref=f22e486]: "Bento grids usually go wrong by treating every tile the same. Each one gets its own little window, and the section ends up reading as a wall of screenshots. Stageshow plans the grid as one picture instead: only a third to a half of the tiles show UI, window chrome appears once, and no tile sits next to another of the same kind."
+        - figure "One window, a stat on the dark tile, a card as an object, one control and a diagram." [ref=f22e487]
+        - generic [ref=f22e490]:
+          - generic [ref=f22e491]:
+            - separator
+          - heading "Real products" [level=1] [ref=f22e494]
+        - paragraph [ref=f22e495]: Products you already know are the hardest test, because any wrong detail jumps out. Most of these started from a single sentence.
+        - 'figure "Linear. ⌘K, “assign”, Assign to me: the camera leans in as the avatar lands." [ref=f22e496]'
+        - figure "Google Docs. A sentence is highlighted, commented on, and answered in the margin." [ref=f22e501]
+        - figure "Slack. A message gets a reaction, then a reply that opens a thread beside the channel." [ref=f22e506]
+        - figure "Figma. A button is recoloured from the fill picker while a teammate looks on." [ref=f22e511]
+        - figure "Raycast. The launcher finds Clipboard History, and arrowing through it previews each entry." [ref=f22e516]
+        - figure "Spotify. A double-click moves playback to the next song." [ref=f22e521]
+        - figure "Notion. A slash command makes a to-do, which gets ticked off." [ref=f22e526]
+        - figure "Google Calendar. An afternoon is dragged out and the event saved." [ref=f22e531]
+        - figure "Finder on macOS 26. A folder opens in column view, and Space previews a photo." [ref=f22e536]
+        - figure "Excel. AutoSum totals a column, and the chart picks it up." [ref=f22e541]
+        - generic [ref=f22e546]:
+          - generic [ref=f22e547]:
+            - separator
+          - heading "Limitations" [level=1] [ref=f22e550]
+        - paragraph [ref=f22e551]: The checks catch mistakes, not dull ideas. A demo can pass every one and still not be worth watching, so you still have to look at it yourself.
+        - paragraph [ref=f22e552]: It also can't draw, so anything that needs illustration or photography is better made by hand and dropped in.
+        - figure [ref=f22e553]
+        - paragraph [ref=f22e557]: "Most of the rules started as a note on a real demo, like \"the shadow is too harsh\" or \"this title isn't centred.\" Once a note is in the skill, every demo after it gets it for free. You can do the same: when you correct a demo, ask the agent to add the note to the skill."
+        - generic [ref=f22e558]:
+          - generic [ref=f22e559]:
+            - separator
+          - heading "For now" [level=1] [ref=f22e562]
+        - paragraph [ref=f22e563]: Model taste is getting better with every release, and I suspect a skill like this is only useful for a while, since much of what it teaches and includes could soon come built in.
+        - paragraph [ref=f22e564]: Some of it already has. Early on in making this, the references had rules a newer model simply didn't need, like keeping the traffic lights the right size, and as the models improved those rules quietly stopped doing anything.
+        - paragraph [ref=f22e565]: Others have held up across every model I've tried, mostly the ones about framing and motion. Models are perfectly capable of getting those right, but they don't seem to know that they matter until something tells them.
+        - paragraph [ref=f22e566]: Until then, it helps, and every demo made with it is a small, well-built example of this kind of UI, which is the sort of thing models learn from. If it plays a small part in making itself unnecessary, that's fine by me.
+        - paragraph [ref=f22e567]: "If you want to give it a go:"
+        - generic [ref=f22e568]:
+          - figure [ref=f22e569]:
+            - code [ref=f22e571]:
+              - generic [ref=f22e572]: npx skills add benjitaylor/skills --skill stageshow
+          - button "Copy to clipboard" [ref=f22e573] [cursor=pointer]
+        - generic [ref=f22e579]:
+          - heading "Footnotes" [level=2] [ref=f22e580]
+          - list [ref=f22e581]:
+            - listitem [ref=f22e582]:
+              - paragraph [ref=f22e583]:
+                - text: The products shown in the demos, along with their names, logos and interfaces, belong to their owners. The demos are illustrations made for this post and aren't affiliated with or endorsed by them.
+                - link "Back to reference 1" [ref=f22e584] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f22e585]:
+              - paragraph [ref=f22e586]:
+                - text: Taste sounds mysterious, but most of it is small decisions made over and over until you know which ones hold up. That's why it can be written down. It also means Stageshow is my taste, not a neutral one.
+                - link "Back to reference 2" [ref=f22e587] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+  - alert [ref=f22e588]

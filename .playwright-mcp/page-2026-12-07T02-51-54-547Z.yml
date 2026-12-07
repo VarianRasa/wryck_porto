@@ -1,0 +1,100 @@
+- generic [active] [ref=f23e1]:
+  - generic [ref=f23e4]:
+    - banner [ref=f23e5]:
+      - heading "Benji Taylor" [level=1] [ref=f23e7]
+      - generic [ref=f23e8]:
+        - img "A small drawing of a man, sitting on the line beside the date and swinging his legs"
+    - generic [ref=f23e10]:
+      - generic [ref=f23e11]:
+        - heading "Work" [level=2] [ref=f23e12]
+        - list [ref=f23e13]:
+          - listitem [ref=f23e14]:
+            - generic [ref=f23e15]:
+              - link "SpaceX, Head of Design for X and SpaceXSI" [ref=f23e16] [cursor=pointer]:
+                - /url: https://spacex.com
+              - generic [ref=f23e17]: 2026 – Present
+          - listitem [ref=f23e18]:
+            - generic [ref=f23e19]:
+              - link "Base, Head of Design" [ref=f23e20] [cursor=pointer]:
+                - /url: https://base.org
+              - generic [ref=f23e21]: 2025 – 2026
+          - listitem [ref=f23e22]:
+            - generic [ref=f23e23]:
+              - link "Aave Labs, Chief Product Officer" [ref=f23e24] [cursor=pointer]:
+                - /url: https://aave.com
+              - generic [ref=f23e25]: 2023 – 2025
+          - listitem [ref=f23e26]:
+            - generic [ref=f23e27]:
+              - link [ref=f23e28] [cursor=pointer]:
+                - /url: https://lfe.org
+                - text: Los Feliz Engineering,
+                - generic [ref=f23e29]:
+                  - text: Founder
+                  - emphasis [ref=f23e30]: (Acquired)
+              - generic [ref=f23e31]: 2020 – 2023
+            - list [ref=f23e32]:
+              - listitem [ref=f23e33]:
+                - link "Family, a self-custody crypto wallet" [ref=f23e35] [cursor=pointer]:
+                  - /url: https://family.co
+              - listitem [ref=f23e36]:
+                - link "Honk, a real-time messaging app" [ref=f23e38] [cursor=pointer]:
+                  - /url: https://honk.me
+      - generic [ref=f23e39]:
+        - heading "Software" [level=2] [ref=f23e40]
+        - list [ref=f23e41]:
+          - listitem [ref=f23e42]:
+            - generic [ref=f23e43]:
+              - link "Stageshow, a skill that helps your agent make better faux UI" [ref=f23e44] [cursor=pointer]:
+                - /url: /stageshow
+              - img "About 29K downloads" [ref=f23e45]: 29K
+          - listitem [ref=f23e46]:
+            - generic [ref=f23e47]:
+              - link "Drawesome, a drawing toolbar for React" [ref=f23e48] [cursor=pointer]:
+                - /url: /drawesome
+              - img "About 80K downloads" [ref=f23e49]: 80K
+          - listitem [ref=f23e50]:
+            - generic [ref=f23e51]:
+              - link "Liveline, a real-time animated line chart for React" [ref=f23e52] [cursor=pointer]:
+                - /url: /liveline
+              - img "About 6.2M downloads" [ref=f23e53]: 6.2M
+          - listitem [ref=f23e54]:
+            - generic [ref=f23e55]:
+              - link "Agentation, a visual feedback tool for AI coding agents" [ref=f23e56] [cursor=pointer]:
+                - /url: /agentation
+              - img "About 47.9M downloads" [ref=f23e57]: 47.9M
+      - generic [ref=f23e58]:
+        - heading "Writing" [level=2] [ref=f23e59]
+        - list [ref=f23e60]:
+          - listitem [ref=f23e61]:
+            - generic [ref=f23e62]:
+              - link "Annotating for agents" [ref=f23e63] [cursor=pointer]:
+                - /url: /annotating
+              - generic [ref=f23e64]: Jan 2026
+          - listitem [ref=f23e65]:
+            - generic [ref=f23e66]:
+              - link "Morphing icons with Claude" [ref=f23e67] [cursor=pointer]:
+                - /url: /morphing-icons-with-claude
+              - generic [ref=f23e68]: Jan 2026
+          - listitem [ref=f23e69]:
+            - generic [ref=f23e70]:
+              - link "Honkish" [ref=f23e71] [cursor=pointer]:
+                - /url: /honkish
+              - generic [ref=f23e72]: May 2025
+          - listitem [ref=f23e73]:
+            - generic [ref=f23e74]:
+              - link "Family Values" [ref=f23e75] [cursor=pointer]:
+                - /url: /family-values
+              - generic [ref=f23e76]: Jul 2024
+      - generic [ref=f23e77]:
+        - heading "Elsewhere" [level=2] [ref=f23e78]
+        - list [ref=f23e79]:
+          - listitem [ref=f23e80]:
+            - link "X, @benjitaylor" [ref=f23e82] [cursor=pointer]:
+              - /url: https://x.com/benjitaylor
+          - listitem [ref=f23e83]:
+            - link "Instagram, @benjitaylor" [ref=f23e85] [cursor=pointer]:
+              - /url: https://instagram.com/benjitaylor
+          - listitem [ref=f23e86]:
+            - link "Email, benji@benji.org" [ref=f23e88] [cursor=pointer]:
+              - /url: mailto:benji@benji.org
+  - alert [ref=f23e89]

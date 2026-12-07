@@ -1,0 +1,121 @@
+- generic [active] [ref=e1] [box=0,0,812,1020]:
+  - generic [ref=e3] [box=131,80,550,900]:
+    - article [ref=e4] [box=131,80,550,312]:
+      - generic [ref=e5] [box=131,80,550,52]:
+        - heading "Benji Taylor" [level=1] [ref=e6] [box=131,80,550,20]
+        - time [ref=e7] [box=131,104,550,20]: Updated Aug 22, 2026
+      - paragraph [ref=e8] [box=131,132,550,36]: I was born in London and now live in Los Angeles.
+      - paragraph [ref=e9] [box=131,168,550,36]:
+        - text: I currently work at
+        - link "SpaceX" [ref=e10] [cursor=pointer] [box=254,185,51,17]:
+          - /url: https://spacex.com
+        - text: as Head of Design for
+        - link "X" [ref=e11] [cursor=pointer] [box=455,185,10,17]:
+          - /url: https://x.com
+        - text: and
+        - link "SpaceXSI" [ref=e12] [cursor=pointer] [box=496,185,63,17]:
+          - /url: https://x.ai
+        - text: .
+      - paragraph [ref=e13] [box=131,204,550,96]:
+        - text: Previously, I led design at
+        - link "Base" [ref=e14] [cursor=pointer] [box=302,221,32,17]:
+          - /url: https://base.org
+        - text: ", a division of Coinbase. Before that, I founded"
+        - link "Los Feliz Engineering" [ref=e15] [cursor=pointer] [box=131,221,534,37]:
+          - /url: https://lfe.org
+        - text: ", a consumer software company that created"
+        - link "Honk" [ref=e16] [cursor=pointer] [box=541,241,35,17]:
+          - /url: https://honk.me
+        - text: ", a real-time messaging app, and"
+        - link "Family" [ref=e17] [cursor=pointer] [box=267,261,42,17]:
+          - /url: https://family.co
+        - text: ", a self-custody crypto wallet. LFE was acquired by"
+        - link "Aave Labs" [ref=e18] [cursor=pointer] [box=131,281,68,17]:
+          - /url: https://aave.com
+        - text: ", where I served as CPO."
+      - paragraph [ref=e19] [box=131,300,550,56]:
+        - text: I enjoy building and maintaining open source tools for interface excellence, such as
+        - link "cmdk" [ref=e20] [cursor=pointer] [box=131,337,36,17]:
+          - /url: https://www.npmjs.com/package/cmdk
+        - text: ","
+        - link "Agentation" [ref=e21] [cursor=pointer] [box=175,337,72,17]:
+          - /url: https://agentation.com
+        - text: ","
+        - link "Liveline" [ref=e22] [cursor=pointer] [box=255,337,50,17]:
+          - /url: https://www.npmjs.com/package/liveline
+        - text: ", and"
+        - link "Drawesome" [ref=e23] [cursor=pointer] [box=341,337,79,17]:
+          - /url: https://www.npmjs.com/package/drawesome
+        - text: .
+      - paragraph [ref=e24] [box=131,356,550,36]:
+        - text: You can find me on
+        - link "X" [ref=e25] [cursor=pointer] [box=261,373,10,17]:
+          - /url: https://x.com/benjitaylor
+        - text: and
+        - link "Instagram" [ref=e26] [cursor=pointer] [box=303,373,66,17]:
+          - /url: https://instagram.com/benjitaylor
+        - text: ", or reach me via"
+        - link "email" [ref=e27] [cursor=pointer] [box=482,373,35,17]:
+          - /url: mailto:benji@benji.org
+        - text: .
+    - generic [ref=e29] [box=131,392,550,400]:
+      - heading "Writing" [level=3] [ref=e30] [box=131,440,550,26]
+      - list [ref=e31] [box=131,466,550,326]:
+        - listitem [ref=e32] [box=131,466,550,244]:
+          - list [ref=e33] [box=131,466,550,243]:
+            - listitem [ref=e34] [box=131,466,550,41]:
+              - link "Stageshow New 31/10 / 2026" [ref=e35] [cursor=pointer] [box=131,466,550,41]:
+                - /url: /stageshow
+                - heading "Stageshow New" [level=2] [ref=e36] [box=239,478,121,17]
+                - time [ref=e39] [box=647,478,34,17]
+            - listitem [ref=e42] [box=131,507,550,41]:
+              - link "Drawesome 29/07 /" [ref=e43] [cursor=pointer] [box=131,507,550,41]:
+                - /url: /drawesome
+                - heading "Drawesome" [level=2] [ref=e44] [box=239,518,79,17]
+                - time [ref=e45] [box=642,518,39,17]
+            - listitem [ref=e47] [box=131,547,550,41]:
+              - link "Liveline 16/02 /" [ref=e48] [cursor=pointer] [box=131,547,550,41]:
+                - /url: /liveline
+                - heading "Liveline" [level=2] [ref=e49] [box=239,559,50,17]
+                - time [ref=e50] [box=644,559,37,17]
+            - listitem [ref=e52] [box=131,588,550,41]:
+              - link "Agentation 21/01 /" [ref=e53] [cursor=pointer] [box=131,588,550,41]:
+                - /url: /agentation
+                - heading "Agentation" [level=2] [ref=e54] [box=239,599,72,17]
+                - time [ref=e55] [box=647,599,34,17]
+            - listitem [ref=e57] [box=131,628,550,41]:
+              - link "Annotating for agents 16/01 /" [ref=e58] [cursor=pointer] [box=131,628,550,41]:
+                - /url: /annotating
+                - heading "Annotating for agents" [level=2] [ref=e59] [box=239,640,142,17]
+                - time [ref=e60] [box=647,640,34,17]
+            - listitem [ref=e62] [box=131,669,550,41]:
+              - link "Morphing icons with Claude 13/01 /" [ref=e63] [cursor=pointer] [box=131,669,550,41]:
+                - /url: /morphing-icons-with-claude
+                - heading "Morphing icons with Claude" [level=2] [ref=e64] [box=239,680,184,17]
+                - time [ref=e65] [box=647,680,34,17]
+        - listitem [ref=e67] [box=131,710,550,42]:
+          - list [ref=e68] [box=131,710,550,41]:
+            - listitem [ref=e69] [box=131,710,550,41]:
+              - link "Honkish 23/05 / 2025" [ref=e70] [cursor=pointer] [box=131,710,550,41]:
+                - /url: /honkish
+                - heading "Honkish" [level=2] [ref=e71] [box=239,722,54,17]
+                - time [ref=e72] [box=642,722,39,17]
+        - listitem [ref=e75] [box=131,752,550,41]:
+          - list [ref=e76] [box=131,752,550,41]:
+            - listitem [ref=e77] [box=131,752,550,41]:
+              - link "Family Values 08/07 / 2024" [ref=e78] [cursor=pointer] [box=131,752,550,41]:
+                - /url: /family-values
+                - heading "Family Values" [level=2] [ref=e79] [box=239,763,90,17]
+                - time [ref=e80] [box=642,763,39,17]
+    - contentinfo [ref=e83] [box=131,792,550,188]:
+      - paragraph [ref=e86] [box=131,871,250,29]:
+        - generic [ref=e87] [box=131,882,215,16]:
+          - generic [ref=e91] [box=131,882,17,16]:
+            - generic [ref=e92] [box=131,882,8,16]: "1"
+            - generic [ref=e94] [box=139,882,8,16]: "0"
+          - text: ":"
+          - generic [ref=e99] [box=151,882,17,16]:
+            - generic [ref=e100] [box=151,882,8,16]: "5"
+            - generic [ref=e102] [box=160,882,8,16]: "4"
+          - text: am in Los Angeles, California
+  - alert [ref=e114] [box=-1,1019,1,1]

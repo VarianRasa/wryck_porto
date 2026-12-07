@@ -1,0 +1,26 @@
+# Asset production ledger: 2026-10-27-editorial-teal-assets.md
+
+- User approved the editorial-teal brief and native execution.
+- Pre-flight: vector sheet and motion consume registered portrait exports; all layers must share canvas size/alignment.
+- User authorized narrowly scoped MCP folder configuration after Photocraft rejected the first absolute source path.
+- Portrait SHA256: `440B0D08FF1A8D646A0CE63E12F2CF746EE7E5D2206686E0A1DE8BF9C3015004`.
+- Existing line-art SHA256: `014F26B969CD1654BA62A8F6EBEB0F15EE841C3AC1989BA071E543EA1C4AB9AF`.
+- Ruling: this is an approved asset-only task in the existing working tree; do not move or commit unrelated dirty application work.
+- Ruling: use image/export/visual validation rather than app-code TDD because no application code is being produced. Do not claim Flutter integration is tested.
+- Configuration: inspect supported local CLI flags before editing. Preserve unrelated MCP server entries and pre-existing root grants.
+- Access restored for native editor exports. User additionally authorized local PowerShell creation of the five output subfolders after the filesystem MCP rejected the project path; no filesystem MCP permissions were changed.
+- Antislop: user selected during-production checks for this session.
+- Task 1: exported and visually checked. Six PNG variants: color, monochrome, dark/light contour, desktop/mobile crops. Native master retains the mask; export copy has applied mask and defringe.
+- Task 1 verification: both source hashes unchanged; central facial region [400,450,250,330] has 0 changed pixels out of 82,500. Sampled alpha agrees across registered color/monochrome and contour variants. Contact sheet records crop and contour inspection.
+- Ruling: derive a cleaner registered contour from the original photograph rather than the noisy existing line-art reference, using blur 2 px, Find Edges, threshold 220 and transparent highlights. The original line art remains unchanged. Cost if wrong: stylized contour detail may need art-direction revision.
+- Task 2: five SVGs, editable FigCraft source and 1600 × 1500 asset sheet exported. FigCraft document reopened without warnings; SVG geometry inspected.
+- Task 3: 1440 × 900 VP9 WebM, 6 s / 24 fps / 144 frames, rendered successfully. Crossfade 0.7-2.3 s, final hold to 6 s. Final fallback and early/middle/late source and decoded-video frames exported.
+- Motion source reopened: five layers, no missing-media warnings. Verification-only import/composition was discarded by reopening the saved project; it was not included in the deliverable source.
+- Ruling: ship a timing/opacity transition reference, not scroll interactivity or an implemented SVG reveal. This meets the approved line-art-to-portrait reference scope. Cost if wrong: integration may require separate mask choreography.
+- Validation limit: PhotoCraft source files saved without warnings but could not be reopened through its source-only read root. Stopped at that boundary; native reopening remains unverified.
+- Validation limit: browser video-player launch timed out. Export reimport and decoded-frame inspection succeeded; real-time playback remains unverified.
+- Flutter tests/build intentionally not run for isolated, unintegrated assets. Application code, pubspec.yaml, deployment and commits remain untouched by this task.
+- Final independent review: complete, no actionable defects. Reviewer verified all 30 manifest entries, hashes/byte counts and 17 PNG dimensions; independently sampled alpha every 11 px and checked crop offsets over 11,682 desktop and 8,855 mobile samples.
+- Review visual evidence: original photograph, overview, contact sheet, both background composites, three decoded WebM frames and static fallback. Face/collar/jacket intact; no evident alignment jump or SVG hole/bounds defect.
+- Final disposition: ready for design review, not certified for application integration or real-time playback. PhotoCraft reopening and continuous playback remain unverified; reassess hair edges at eventual display size.
+- Manifest completed with WebM and SVG dimensions and vector uses. No Critical, Important or Minor findings to fix or defer.
