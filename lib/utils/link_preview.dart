@@ -282,8 +282,7 @@ class LinkPreviewInfo {
   static bool _isBlockedEmbedHost(String host) {
     final normalized = host.toLowerCase();
     return normalized == 'github.com' ||
-        normalized.endsWith('.github.com') ||
-        normalized == 'varian.web.app';
+        normalized.endsWith('.github.com');
   }
 
   static bool _isLocalHost(String host) {

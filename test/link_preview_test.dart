@@ -112,7 +112,6 @@ void main() {
     test('keeps X-Frame-Options denied hosts out of website embed frames', () {
       for (final blocked in [
         Uri.parse('https://github.com/VarianRasa/FocusBro'),
-        Uri.parse('https://varian.web.app/'),
       ]) {
         final preview = LinkPreviewInfo.fromUri(blocked);
         expect(preview.type, LinkPreviewType.website);
@@ -121,6 +120,7 @@ void main() {
       }
 
       for (final embeddable in [
+        Uri.parse('https://varian.web.app/'),
         Uri.parse('https://var-lifeos.web.app/app/'),
         Uri.parse('https://varianwarrick.web.app/'),
         Uri.parse('https://warrieck-timer.web.app/'),

@@ -250,17 +250,17 @@ void main() {
 
       await tester.pumpWidget(
         const MyApp(
-          key: ValueKey('project-varian-card'),
+          key: ValueKey('project-varian-live-embed'),
           initialRoute: '/projects/varian-canvas',
         ),
       );
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('blocked-website-live-card')),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
-        find.byKey(const ValueKey('inline-preview-try-embed')),
+        find.byKey(const ValueKey('inline-preview-aspect-16-9')),
         findsOneWidget,
       );
 
