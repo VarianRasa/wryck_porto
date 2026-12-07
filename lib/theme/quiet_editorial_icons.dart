@@ -13,6 +13,7 @@ abstract final class QuietEditorialIcons {
   static const externalLink = CupertinoIcons.arrow_up_right;
   static const preview = CupertinoIcons.eye;
   static const previewUnavailable = CupertinoIcons.eye_slash;
+  static const maximize = CupertinoIcons.fullscreen;
   static const globe = CupertinoIcons.globe;
   static const location = CupertinoIcons.location;
   static const phone = CupertinoIcons.phone;

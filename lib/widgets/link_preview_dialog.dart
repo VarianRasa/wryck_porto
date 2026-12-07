@@ -14,12 +14,17 @@ Future<void> showLinkPreview(
   required LinkPreviewInfo info,
   required String title,
   required PortfolioLanguage language,
+  bool startWebsitePreview = false,
 }) async {
   await showDialog<void>(
     context: context,
     barrierDismissible: true,
-    builder: (context) =>
-        _LinkPreviewDialog(info: info, title: title, language: language),
+    builder: (context) => _LinkPreviewDialog(
+      info: info,
+      title: title,
+      language: language,
+      startWebsitePreview: startWebsitePreview,
+    ),
   );
 }
 
@@ -28,18 +33,26 @@ class _LinkPreviewDialog extends StatefulWidget {
     required this.info,
     required this.title,
     required this.language,
+    this.startWebsitePreview = false,
   });
 
   final LinkPreviewInfo info;
   final String title;
   final PortfolioLanguage language;
+  final bool startWebsitePreview;
 
   @override
   State<_LinkPreviewDialog> createState() => _LinkPreviewDialogState();
 }
 
 class _LinkPreviewDialogState extends State<_LinkPreviewDialog> {
-  bool _showWebsitePreview = false;
+  late bool _showWebsitePreview;
+
+  @override
+  void initState() {
+    super.initState();
+    _showWebsitePreview = widget.startWebsitePreview;
+  }
 
   Future<void> _openSource(BuildContext context) async {
     if (!widget.info.canOpenExternally) return;

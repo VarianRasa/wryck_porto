@@ -246,4 +246,36 @@ void main() {
     expect(tester.getSize(find.byType(Dialog)).width, lessThanOrEqualTo(390));
     expect(tester.getSize(find.byType(Dialog)).height, lessThanOrEqualTo(844));
   });
+
+  testWidgets(
+    'maximized website preview starts directly on the embedded preview',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showLinkPreview(
+                  context,
+                  info: LinkPreviewInfo.fromUri(
+                    Uri.parse('https://warrieck-timer.web.app/'),
+                  ),
+                  title: 'Live Web App',
+                  language: PortfolioLanguage.en,
+                  startWebsitePreview: true,
+                ),
+                child: const Text('Maximize'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Maximize'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PlatformLinkPreview), findsOneWidget);
+      expect(find.text('Back to link details'), findsOneWidget);
+    },
+  );
 }

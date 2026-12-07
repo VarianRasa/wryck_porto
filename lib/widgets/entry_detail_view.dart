@@ -512,6 +512,7 @@ class _InlineMediaPreview extends StatefulWidget {
 class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
   String? _selectedKey;
   bool _forceWebsiteEmbed = false;
+  bool _isMaximized = false;
 
   @override
   void initState() {
@@ -616,6 +617,26 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
     await launchUrl(info.sourceUri, mode: LaunchMode.externalApplication);
   }
 
+  Future<void> _openMaximized(
+    LinkPreviewInfo targetInfo,
+    PortfolioMediaItem item,
+  ) async {
+    setState(() => _isMaximized = true);
+    try {
+      await showLinkPreview(
+        context,
+        info: targetInfo,
+        title: item.title,
+        language: widget.language,
+        startWebsitePreview: true,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isMaximized = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final options = _options;
@@ -687,11 +708,29 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                 onOpenWebsite: () => _openSource(info),
               )
             : activeEmbedInfo?.canEmbed == true
-            ? PlatformLinkPreview(
-                info: activeEmbedInfo!,
-                label: option.item.title,
-                backgroundColor: tokens.surface,
-              )
+            ? _isMaximized
+                  ? ColoredBox(
+                      color: tokens.surface,
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            isEnglish
+                                ? 'Preview opened in maximized view.'
+                                : 'Pratinjau dibuka dalam mode perbesar.',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: tokens.textMuted,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : PlatformLinkPreview(
+                      info: activeEmbedInfo!,
+                      label: option.item.title,
+                      backgroundColor: tokens.surface,
+                    )
             : ColoredBox(
                 color: tokens.surface,
                 child: Center(
@@ -793,8 +832,10 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                       color: tokens.textMuted,
                     ),
                   ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (!info.canEmbed &&
                           info.isWebsiteWithPreviewFallback &&
@@ -813,11 +854,19 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                                 : (isEnglish ? 'Try embed' : 'Coba embed'),
                           ),
                         ),
-                      if (info.canOpenExternally) ...[
-                        if (!info.canEmbed &&
-                            info.isWebsiteWithPreviewFallback &&
-                            widget.previewAssetPath != null)
-                          const SizedBox(width: 8),
+                      if (activeEmbedInfo?.canEmbed == true)
+                        TextButton.icon(
+                          key: const ValueKey('inline-preview-maximize'),
+                          onPressed: () =>
+                              _openMaximized(activeEmbedInfo!, option.item),
+                          style: QuietEditorialTheme.textLinkStyle(context),
+                          icon: const Icon(
+                            QuietEditorialIcons.maximize,
+                            size: 14,
+                          ),
+                          label: Text(isEnglish ? 'Maximize' : 'Perbesar'),
+                        ),
+                      if (info.canOpenExternally)
                         TextButton.icon(
                           key: const ValueKey('inline-preview-open-original'),
                           onPressed: () => _openSource(info),
@@ -830,7 +879,6 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                             isEnglish ? 'Open original' : 'Buka sumber',
                           ),
                         ),
-                      ],
                     ],
                   ),
                 ],
@@ -1433,6 +1481,7 @@ class _MediaCardState extends State<_MediaCard> {
       info: preview,
       title: widget.item.title,
       language: widget.language,
+      startWebsitePreview: preview.canEmbed,
     );
   }
 

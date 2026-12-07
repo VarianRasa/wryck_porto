@@ -6,6 +6,7 @@ import 'package:wryck_porto/models/portfolio_models.dart';
 import 'package:wryck_porto/theme/quiet_editorial_theme.dart';
 import 'package:wryck_porto/widgets/entry_detail_view.dart';
 import 'package:wryck_porto/widgets/neumorphic_controls.dart';
+import 'package:wryck_porto/widgets/platform_link_preview.dart';
 import 'package:wryck_porto/widgets/skill_directory.dart';
 
 void main() {
@@ -236,6 +237,11 @@ void main() {
           findsWidgets,
           reason: '$slug should expose an interactive live preview',
         );
+        expect(
+          find.byKey(const ValueKey('inline-preview-maximize')),
+          findsOneWidget,
+          reason: '$slug should provide a maximize button for its live preview',
+        );
         final aspectFinder = find.byKey(
           const ValueKey('inline-preview-aspect-16-9'),
         );
@@ -246,6 +252,37 @@ void main() {
           closeTo(16 / 9, 0.05),
           reason: '$slug inline preview should preserve 16:9 ratio',
         );
+      }
+
+      for (final slug in ['warrieck-timer', 'sim-online-ui']) {
+        await tester.pumpWidget(
+          MyApp(
+            key: ValueKey('project-maximize-$slug'),
+            initialRoute: '/projects/$slug',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('inline-preview-maximize')),
+        );
+        await tester.tap(find.byKey(const ValueKey('inline-preview-maximize')));
+        await tester.pumpAndSettle();
+        expect(
+          find.byType(Dialog),
+          findsOneWidget,
+          reason: '$slug maximize should open preview dialog',
+        );
+        expect(
+          find.descendant(
+            of: find.byType(Dialog),
+            matching: find.byType(PlatformLinkPreview),
+          ),
+          findsOneWidget,
+          reason: '$slug maximize dialog should embed preview directly',
+        );
+        await tester.tap(find.byTooltip('Tutup pratinjau'));
+        await tester.pumpAndSettle();
+        expect(find.byType(Dialog), findsNothing);
       }
 
       await tester.pumpWidget(
