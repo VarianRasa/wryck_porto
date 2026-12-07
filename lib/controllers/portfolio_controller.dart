@@ -398,13 +398,17 @@ class PortfolioController extends ChangeNotifier {
     final mergedLocal = _entries.map((local) {
       final remote = remoteBySlug[local.slug];
       if (remote == null) return local;
-      if ((remote.previewAssetPath == null ||
-              remote.previewAssetPath!.isEmpty) &&
+      var merged = remote;
+      if ((merged.previewAssetPath == null ||
+              merged.previewAssetPath!.isEmpty) &&
           local.previewAssetPath != null &&
           local.previewAssetPath!.isNotEmpty) {
-        return remote.copyWith(previewAssetPath: local.previewAssetPath);
+        merged = merged.copyWith(previewAssetPath: local.previewAssetPath);
       }
-      return remote;
+      if (merged.mediaItems.isEmpty && local.mediaItems.isNotEmpty) {
+        merged = merged.copyWith(mediaItems: local.mediaItems);
+      }
+      return merged;
     }).toList();
     final remoteOnly = remoteEntries
         .where((entry) => !localSlugs.contains(entry.slug))

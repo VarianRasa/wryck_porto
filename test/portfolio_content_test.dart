@@ -113,6 +113,13 @@ void main() {
         certification.bullets,
         contains('Code Generations and Optimization Certificate.'),
       );
+      expect(
+        certification.mediaItems.map((item) => item.title),
+        containsAll([
+          'BNSP — Junior Web Programmer',
+          'IBM — SkillsBuild & Granite',
+        ]),
+      );
       expect(tools.bullets.join(' '), contains('Pictsart'));
       expect(tools.bullets.join(' '), contains('Factory Droid'));
       expect(tools.bullets.join(' '), contains('Microsoft Office'));

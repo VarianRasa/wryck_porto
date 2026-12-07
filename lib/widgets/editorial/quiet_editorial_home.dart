@@ -709,22 +709,9 @@ class _BenjiHeader extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(
-          height: 30,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Divider(height: 1, color: tokens.borderSubtle),
-              ),
-              Positioned(
-                right: 0,
-                bottom: 0,
-                child: WarrickDoodle(isEnglish: isEnglish),
-              ),
-            ],
-          ),
+        HairlineDoodleWalker(
+          key: const ValueKey('quiet-doodle-walker'),
+          isEnglish: isEnglish,
         ),
       ],
     );

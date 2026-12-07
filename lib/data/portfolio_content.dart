@@ -632,6 +632,25 @@ final portfolioEntries = <PortfolioEntry>[
       'The CV lists certifications in code generation and optimization, using '
           'generative AI for software development, IBM Granite, and junior web programming.',
     ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'BNSP — Junior Web Programmer',
+        url:
+            'https://drive.google.com/file/d/11Hu77NmGGd3VV4Fn8pz8QV6TCLmr5VqP/view?usp=drive_link',
+        description:
+            'Sertifikat Junior Web Programmer dari BNSP (Google Drive PDF).',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'IBM — SkillsBuild & Granite',
+        url:
+            'https://drive.google.com/drive/folders/1DKGN-rEFUwcynGI3diiBG0pEBD_D5x9H?usp=sharing',
+        description:
+            'Folder sertifikat IBM SkillsBuild & IBM Granite untuk Generative AI dan Software Development.',
+      ),
+    ],
     tags: const ['Generative AI', 'IBM Granite', 'Web Development'],
   ),
   PortfolioEntry(

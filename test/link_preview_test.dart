@@ -63,6 +63,21 @@ void main() {
       expect(preview.embedUri!.queryParameters['usp'], isNull);
     });
 
+    test('uses Google Drive embeddedfolderview for shared folders', () {
+      final preview = LinkPreviewInfo.fromUri(
+        Uri.parse(
+          'https://drive.google.com/drive/folders/folder123?usp=sharing',
+        ),
+      );
+
+      expect(preview.type, LinkPreviewType.document);
+      expect(preview.embedUri!.host, 'drive.google.com');
+      expect(preview.embedUri!.path, '/embeddedfolderview');
+      expect(preview.embedUri!.queryParameters['id'], 'folder123');
+      expect(preview.embedUri!.queryParameters['usp'], isNull);
+      expect(preview.embedUri!.fragment, 'list');
+    });
+
     test('wraps Office documents in Microsoft Office Web Viewer', () {
       final source = Uri.parse('https://cdn.example.com/portfolio.pptx');
       final preview = LinkPreviewInfo.fromUri(source);

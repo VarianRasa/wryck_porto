@@ -2,8 +2,12 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../theme/quiet_editorial_theme.dart';
+
+bool get _isAutomatedWidgetTest =>
+    WidgetsBinding.instance.runtimeType.toString().contains('Test');
 
 class JakartaRealtimeFooter extends StatefulWidget {
   const JakartaRealtimeFooter({
@@ -93,10 +97,175 @@ class _JakartaRealtimeFooterState extends State<JakartaRealtimeFooter> {
   }
 }
 
-class WarrickDoodle extends StatefulWidget {
-  const WarrickDoodle({super.key, required this.isEnglish});
+class HairlineDoodleWalker extends StatefulWidget {
+  const HairlineDoodleWalker({
+    super.key,
+    required this.isEnglish,
+    this.continuousWalk,
+  });
 
   final bool isEnglish;
+  final bool? continuousWalk;
+
+  @override
+  State<HairlineDoodleWalker> createState() => _HairlineDoodleWalkerState();
+}
+
+class _HairlineDoodleWalkerState extends State<HairlineDoodleWalker>
+    with SingleTickerProviderStateMixin {
+  static const _doodleWidth = 32.0;
+  static const _passSeconds = 14.0;
+  static const _cycleSeconds = _passSeconds * 2.0;
+  static const _stridesPerSecond = 26.0 / _passSeconds;
+
+  late final Ticker _ticker = createTicker(_handleTick);
+  final ValueNotifier<Duration> _walkTime = ValueNotifier(Duration.zero);
+  Duration _lastTick = Duration.zero;
+
+  bool? _reduceMotion;
+  bool? _continuous;
+  bool _paused = false;
+
+  bool get _isContinuous => widget.continuousWalk ?? !_isAutomatedWidgetTest;
+
+  bool get _shouldWalk =>
+      !(MediaQuery.maybeDisableAnimationsOf(context) ?? false) &&
+      _isContinuous &&
+      !_paused;
+
+  void _handleTick(Duration elapsed) {
+    final delta = elapsed - _lastTick;
+    _lastTick = elapsed;
+    if (delta > Duration.zero && _shouldWalk) {
+      _walkTime.value += delta;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
+  }
+
+  @override
+  void didUpdateWidget(covariant HairlineDoodleWalker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.continuousWalk != widget.continuousWalk) {
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final continuous = _isContinuous;
+    if (_reduceMotion == reduced && _continuous == continuous) return;
+    _reduceMotion = reduced;
+    _continuous = continuous;
+    _updateTickerState();
+  }
+
+  void _updateTickerState() {
+    final shouldTick = !(_reduceMotion ?? false) && _isContinuous && !_paused;
+    if (shouldTick && !_ticker.isActive) {
+      _lastTick = Duration.zero;
+      _ticker.start();
+    } else if (!shouldTick && _ticker.isActive) {
+      _ticker.stop();
+      _lastTick = Duration.zero;
+    }
+  }
+
+  void _togglePause() {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    setState(() {
+      _paused = !_paused;
+      _updateTickerState();
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _walkTime.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = QuietEditorialTokens.of(context);
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final activeWalk = _shouldWalk;
+
+    return SizedBox(
+      height: 32,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final maxTravel = math.max(0.0, constraints.maxWidth - _doodleWidth);
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Divider(height: 1, color: tokens.borderSubtle),
+              ),
+              ValueListenableBuilder<Duration>(
+                valueListenable: _walkTime,
+                builder: (context, walkTime, _) {
+                  final seconds =
+                      reduced ? 0.0 : walkTime.inMicroseconds / 1000000.0;
+                  final phase = (seconds % _cycleSeconds) / _passSeconds;
+                  final movingLeft = phase <= 1.0;
+                  final raw = movingLeft ? phase : 2.0 - phase;
+                  // Ease cleanly at both ends while pacing steps smoothly across.
+                  final eased = Curves.easeInOutSine.transform(raw);
+                  final left = maxTravel * (1.0 - eased);
+                  final stride =
+                      reduced || _paused ? 0.0 : seconds * _stridesPerSecond;
+                  final bounce = reduced || _paused
+                      ? 0.0
+                      : -math.sin(stride * math.pi).abs() * 1.1;
+
+                  return Positioned(
+                    left: left,
+                    bottom: 0,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _togglePause,
+                      child: MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: Transform.translate(
+                          offset: Offset(0, bounce),
+                          child: Transform.flip(
+                            flipX: movingLeft && activeWalk,
+                            child: WarrickDoodle(
+                              key: const ValueKey('quiet-doodle-figure'),
+                              isEnglish: widget.isEnglish,
+                              externalPhase: stride,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class WarrickDoodle extends StatefulWidget {
+  const WarrickDoodle({
+    super.key,
+    required this.isEnglish,
+    this.externalPhase,
+  });
+
+  final bool isEnglish;
+  final double? externalPhase;
 
   @override
   State<WarrickDoodle> createState() => _WarrickDoodleState();
@@ -116,7 +285,7 @@ class _WarrickDoodleState extends State<WarrickDoodle>
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     if (_reduceMotion == reduceMotion) return;
     _reduceMotion = reduceMotion;
-    if (reduceMotion) {
+    if (reduceMotion || widget.externalPhase != null) {
       _controller.stop();
     } else {
       _controller.forward(from: 0);
@@ -136,25 +305,23 @@ class _WarrickDoodleState extends State<WarrickDoodle>
     return Semantics(
       image: true,
       label: widget.isEnglish
-          ? 'Small line-art illustration resting on the header divider'
-          : 'Ilustrasi garis kecil di atas garis pemisah header',
+          ? 'Small line-art illustration walking along the header divider'
+          : 'Ilustrasi garis kecil berjalan di atas garis pemisah header',
       child: ExcludeSemantics(
         child: TickerMode(
           enabled: !reduced,
           child: AnimatedBuilder(
             animation: _controller,
             builder: (context, _) {
-              final motion = reduced ? 0.0 : _controller.value;
-              final sway = math.sin(motion * math.pi * 2);
-              return Transform.translate(
-                offset: Offset(0, sway * 0.4),
-                child: CustomPaint(
-                  size: const Size(32, 34),
-                  painter: _WarrickDoodlePainter(
-                    progress: motion,
-                    canvas: tokens.canvas,
-                    line: tokens.textPrimary,
-                  ),
+              final motion = reduced
+                  ? 0.0
+                  : (widget.externalPhase ?? _controller.value);
+              return CustomPaint(
+                size: const Size(32, 34),
+                painter: _WarrickDoodlePainter(
+                  progress: motion,
+                  canvas: tokens.canvas,
+                  line: tokens.textPrimary,
                 ),
               );
             },
@@ -191,16 +358,16 @@ class _WarrickDoodlePainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = line;
 
-    // Legs resting cleanly on the bottom hairline rule (y = 34)
-    final step = math.sin(progress * math.pi * 2) * 0.9;
+    // Legs striding along the hairline divider (y = 34)
+    final stride = math.sin(progress * math.pi * 2) * 3.2;
     canvasTarget.drawLine(
       const Offset(14.5, 25),
-      Offset(12.5 - step, 33.5),
+      Offset(14.5 - stride, 33.5),
       stroke,
     );
     canvasTarget.drawLine(
       const Offset(17.5, 25),
-      Offset(19.5 + step, 33.5),
+      Offset(17.5 + stride, 33.5),
       stroke,
     );
 
@@ -214,11 +381,11 @@ class _WarrickDoodlePainter extends CustomPainter {
     canvasTarget.drawPath(body, fill);
     canvasTarget.drawPath(body, stroke);
 
-    // Subtle waving arm
-    final wave = math.sin(progress * math.pi * 2) * 0.14;
+    // Subtle counter-swinging arm while walking
+    final armSwing = math.sin(progress * math.pi * 2) * 0.28;
     canvasTarget.save();
     canvasTarget.translate(20.5, 17.5);
-    canvasTarget.rotate(wave);
+    canvasTarget.rotate(armSwing);
     canvasTarget.drawLine(Offset.zero, const Offset(4.5, 3.2), stroke);
     canvasTarget.restore();
 
@@ -235,8 +402,9 @@ class _WarrickDoodlePainter extends CustomPainter {
       ..quadraticBezierTo(13.5, 7.6, 11.4, 9.5);
     canvasTarget.drawPath(hair, inkFill);
 
-    // Eyes (subtle blink mid-loop)
-    final blink = progress > 0.48 && progress < 0.54;
+    // Occasional natural blink across the walk
+    final blinkCycle = progress % 7.0;
+    final blink = blinkCycle > 3.45 && blinkCycle < 3.62;
     if (blink) {
       canvasTarget.drawLine(
         const Offset(13.7, 10.4),

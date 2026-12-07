@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wryck_porto/controllers/portfolio_controller.dart';
 import 'package:wryck_porto/main.dart';
 import 'package:wryck_porto/theme/quiet_editorial_theme.dart';
+import 'package:wryck_porto/widgets/editorial/jakarta_realtime_footer.dart';
 import 'package:wryck_porto/widgets/editorial/quiet_editorial_home.dart';
 
 void main() {
@@ -345,5 +346,92 @@ void main() {
     expect(page.left, greaterThanOrEqualTo(0));
     expect(page.right, lessThanOrEqualTo(viewport.width));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('header doodle walks left and right and stops on reduced motion', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: QuietEditorialTheme.build(Brightness.light),
+        home: const Scaffold(
+          body: SizedBox(
+            width: 550,
+            child: HairlineDoodleWalker(isEnglish: true, continuousWalk: true),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final startX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+
+    // Advance halfway across the 14s pass (~7s) -> figure walks left.
+    await tester.pump(const Duration(seconds: 7));
+    final midX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    expect(midX, lessThan(startX - 100));
+
+    // Finish the leftward leg (~7s more) and step into the reverse pass (~6s).
+    await tester.pump(const Duration(seconds: 7));
+    final leftTurnX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    expect(leftTurnX, lessThan(midX - 100));
+
+    await tester.pump(const Duration(seconds: 6));
+    final returnX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    expect(returnX, greaterThan(leftTurnX + 100));
+
+    // Clicking the figure pauses at the current spot and resumes without jumping.
+    await tester.tap(find.byKey(const ValueKey('quiet-doodle-figure')));
+    await tester.pump();
+    final pausedX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    await tester.pump(const Duration(seconds: 3));
+    expect(
+      tester.getTopLeft(find.byKey(const ValueKey('quiet-doodle-figure'))).dx,
+      pausedX,
+    );
+    await tester.tap(find.byKey(const ValueKey('quiet-doodle-figure')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
+    final resumedX = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    expect(resumedX, greaterThan(pausedX + 50));
+
+    // Reduced motion parks the figure at the right edge without moving.
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(disableAnimations: true),
+        child: MaterialApp(
+          theme: QuietEditorialTheme.build(Brightness.light),
+          home: const Scaffold(
+            body: SizedBox(
+              width: 550,
+              child: HairlineDoodleWalker(
+                isEnglish: true,
+                continuousWalk: true,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final reducedStart = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    await tester.pump(const Duration(seconds: 4));
+    final reducedLater = tester.getTopLeft(
+      find.byKey(const ValueKey('quiet-doodle-figure')),
+    ).dx;
+    expect(reducedLater, reducedStart);
   });
 }

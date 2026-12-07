@@ -103,4 +103,32 @@ void main() {
     expect(find.text('Necliv Application'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('certification detail previews BNSP and IBM Drive sources', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MyApp(initialRoute: '/detail/certification'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pratinjau langsung'), findsWidgets);
+    expect(find.text('BNSP — Junior Web Programmer'), findsWidgets);
+    expect(find.text('IBM — SkillsBuild & Granite'), findsWidgets);
+    expect(
+      find.byKey(const ValueKey('inline-preview-open-original')),
+      findsOneWidget,
+    );
+
+    final ibmTab = find.byKey(
+      const ValueKey(
+        'inline-preview-document:https://drive.google.com/drive/folders/1DKGN-rEFUwcynGI3diiBG0pEBD_D5x9H?usp=sharing:IBM — SkillsBuild & Granite',
+      ),
+    );
+    await tester.ensureVisible(ibmTab);
+    await tester.pumpAndSettle();
+    await tester.tap(ibmTab);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 }
