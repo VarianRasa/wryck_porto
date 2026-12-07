@@ -21,6 +21,15 @@
     ],
     "headers": [
       {
+        "source": "/portrait/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/manifest.json",
         "headers": [
           {

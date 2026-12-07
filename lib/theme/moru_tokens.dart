@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'quiet_editorial_theme.dart';
+
 class MoruStatusTokens {
   const MoruStatusTokens({
     required this.text,
@@ -61,88 +63,40 @@ class MoruColorTokens {
 }
 
 abstract final class MoruTokens {
-  static MoruColorTokens colorsFor(Brightness brightness) =>
-      brightness == Brightness.dark ? _darkColors : _lightColors;
+  static MoruColorTokens colorsFor(Brightness brightness) {
+    final tokens = QuietEditorialTokens.forBrightness(brightness);
 
-  static const _lightColors = MoruColorTokens(
-    canvas: Color(0xFFEDECEF),
-    surface: Color(0xFFF3F2F4),
-    subtle: Color(0xFFE5E3E8),
-    textPrimary: Color(0xFF20232A),
-    textSecondary: Color(0xFF5D6470),
-    border: Color(0xFFD3D8E0),
-    controlBorder: Color(0xFF7E8693),
-    brand: Color(0xFFA82F60),
-    onBrand: Color(0xFFFFFFFF),
-    brandSoft: Color(0xFFFCE8F0),
-    brandHover: Color(0xFF8F254F),
-    brandPressed: Color(0xFF74203F),
-    success: MoruStatusTokens(
-      text: Color(0xFF216447),
-      surface: Color(0xFFE4F1E9),
-      border: Color(0xFF6C9C80),
-    ),
-    warning: MoruStatusTokens(
-      text: Color(0xFF795011),
-      surface: Color(0xFFF5ECD9),
-      border: Color(0xFFAC8A4B),
-    ),
-    danger: MoruStatusTokens(
-      text: Color(0xFFAB2F45),
-      surface: Color(0xFFF8E6EB),
-      border: Color(0xFFC17587),
-    ),
-    info: MoruStatusTokens(
-      text: Color(0xFF245B9B),
-      surface: Color(0xFFE4EDF8),
-      border: Color(0xFF7093BC),
-    ),
-    shadowLight: Color(0xE6FFFFFF),
-    shadowShade: Color(0x6BAAA2B2),
-    insetLight: Color(0xEBFFFFFF),
-    insetShade: Color(0x809F96AB),
-    rim: Color(0xA6FFFFFF),
-  );
+    MoruStatusTokens status(QuietEditorialStatusTokens status) =>
+        MoruStatusTokens(
+          text: status.text,
+          surface: status.surface,
+          border: status.border,
+        );
 
-  static const _darkColors = MoruColorTokens(
-    canvas: Color(0xFF202024),
-    surface: Color(0xFF29292F),
-    subtle: Color(0xFF1B1B20),
-    textPrimary: Color(0xFFF2F4F7),
-    textSecondary: Color(0xFFB3BAC5),
-    border: Color(0xFF3D444F),
-    controlBorder: Color(0xFF8993A2),
-    brand: Color(0xFFF1B2CA),
-    onBrand: Color(0xFF30131F),
-    brandSoft: Color(0xFF34252E),
-    brandHover: Color(0xFFF9D0E0),
-    brandPressed: Color(0xFFDA95B4),
-    success: MoruStatusTokens(
-      text: Color(0xFF9BD8B4),
-      surface: Color(0xFF20362B),
-      border: Color(0xFF5A8E6B),
-    ),
-    warning: MoruStatusTokens(
-      text: Color(0xFFEBCD91),
-      surface: Color(0xFF3B311F),
-      border: Color(0xFFA58C57),
-    ),
-    danger: MoruStatusTokens(
-      text: Color(0xFFF2A9B7),
-      surface: Color(0xFF3B252E),
-      border: Color(0xFFA4687B),
-    ),
-    info: MoruStatusTokens(
-      text: Color(0xFFA9CAFA),
-      surface: Color(0xFF233248),
-      border: Color(0xFF607FA8),
-    ),
-    shadowLight: Color(0x3377717F),
-    shadowShade: Color(0x9909080D),
-    insetLight: Color(0x447B7486),
-    insetShade: Color(0xA609080D),
-    rim: Color(0x29727D8F),
-  );
+    return MoruColorTokens(
+      canvas: tokens.canvas,
+      surface: tokens.surface,
+      subtle: tokens.hover,
+      textPrimary: tokens.textPrimary,
+      textSecondary: tokens.textSecondary,
+      border: tokens.borderSubtle,
+      controlBorder: tokens.borderStrong,
+      brand: tokens.textPrimary,
+      onBrand: tokens.canvas,
+      brandSoft: tokens.hover,
+      brandHover: tokens.textSecondary,
+      brandPressed: tokens.textPrimary,
+      success: status(tokens.success),
+      warning: status(tokens.warning),
+      danger: status(tokens.danger),
+      info: status(tokens.info),
+      shadowLight: Colors.transparent,
+      shadowShade: Colors.transparent,
+      insetLight: Colors.transparent,
+      insetShade: Colors.transparent,
+      rim: tokens.borderSubtle,
+    );
+  }
 }
 
 abstract final class MoruSpacing {

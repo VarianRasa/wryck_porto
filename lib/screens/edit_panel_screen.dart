@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import '../controllers/portfolio_controller.dart';
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
-import '../widgets/document_shell.dart';
+import '../theme/quiet_editorial_icons.dart';
+import '../theme/quiet_editorial_theme.dart';
 import '../widgets/entry_detail_view.dart';
 import '../widgets/glass_container.dart';
 import '../widgets/neumorphic_surface.dart';
@@ -773,7 +774,10 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
           : await _controller.saveEntry(updatedEntry);
       if (!mounted) return;
       if (saved) {
-        _showSnack('File "${file.name}" berhasil diupload & entry tersimpan.');
+        _showSnack(
+          'File "${file.name}" berhasil diupload & entry tersimpan.',
+          isSuccess: true,
+        );
       } else {
         _showSnack(
           'File "${file.name}" berhasil diupload, tetapi entry belum tersimpan. '
@@ -786,21 +790,80 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     }
   }
 
-  void _showSnack(String message, {bool isError = false}) {
+  void _showSnack(
+    String message, {
+    bool isError = false,
+    bool isSuccess = false,
+  }) {
     final messenger = ScaffoldMessenger.maybeOf(context);
     if (messenger == null) return;
+    final theme = Theme.of(context);
+    final quiet = theme.extension<QuietEditorialTokens>();
+    final quietStatus = quiet == null
+        ? null
+        : isError
+        ? quiet.danger
+        : isSuccess
+        ? quiet.success
+        : quiet.info;
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(message),
+          content: Text(
+            message,
+            style: quietStatus == null
+                ? null
+                : TextStyle(color: quietStatus.text),
+          ),
           behavior: SnackBarBehavior.floating,
-          backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
+          backgroundColor: quiet == null
+              ? (isError ? theme.colorScheme.error : null)
+              : quietStatus!.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(MoruRadius.control),
+            borderRadius: BorderRadius.circular(
+              quiet == null ? MoruRadius.control : 2,
+            ),
+            side: BorderSide(color: quietStatus?.border ?? Colors.transparent),
           ),
         ),
       );
+  }
+
+  ButtonStyle? _quietSegmentButtonStyle(BuildContext context) {
+    final tokens = Theme.of(context).extension<QuietEditorialTokens>();
+    if (tokens == null) return null;
+    return ButtonStyle(
+      minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: MoruSpacing.md),
+      ),
+      shape: const WidgetStatePropertyAll(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(2)),
+        ),
+      ),
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? tokens.textPrimary
+            : tokens.textSecondary,
+      ),
+      backgroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? tokens.selection
+            : Colors.transparent,
+      ),
+      side: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.focused)) {
+          return BorderSide(color: tokens.focus, width: 2);
+        }
+        return BorderSide(
+          color: states.contains(WidgetState.selected)
+              ? tokens.borderStrong
+              : tokens.borderSubtle,
+        );
+      }),
+    );
   }
 
   String _formatBytes(int bytes) {
@@ -859,42 +922,67 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   @override
   Widget build(BuildContext context) {
     if (!_controller.isSignedIn) {
-      return DocumentShell(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                IconButton(
-                  tooltip: 'Kembali',
-                  onPressed: () =>
-                      Navigator.of(context).pushReplacementNamed('/'),
-                  icon: const Icon(Icons.arrow_back),
+      final tokens = QuietEditorialTokens.of(context);
+      final theme = Theme.of(context);
+      return Scaffold(
+        backgroundColor: tokens.canvas,
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isNarrow = constraints.maxWidth < 640;
+              return SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  isNarrow ? 24 : 0,
+                  isNarrow ? 32 : 80,
+                  isNarrow ? 24 : 0,
+                  48,
                 ),
-                const SizedBox(width: MoruSpacing.sm),
-                Text(
-                  'Edit Panel',
-                  style: Theme.of(context).textTheme.headlineSmall,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 550),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextButton.icon(
+                          onPressed: () =>
+                              Navigator.of(context).pushReplacementNamed('/'),
+                          icon: const Icon(QuietEditorialIcons.back, size: 15),
+                          label: const Text('Kembali ke indeks'),
+                        ),
+                        const SizedBox(height: 32),
+                        Text(
+                          'Edit Panel',
+                          style: QuietEditorialTheme.withWeight(
+                            theme.textTheme.titleMedium,
+                            FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        _LoginForm(
+                          emailController: _emailController,
+                          passwordController: _passwordController,
+                          isBusy: _controller.isBusy,
+                          firebaseConfigured: _controller.isFirebaseConfigured,
+                          language: _controller.language,
+                          onSignIn: _signIn,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ],
-            ),
-            const SizedBox(height: MoruSpacing.xl),
-            _LoginForm(
-              emailController: _emailController,
-              passwordController: _passwordController,
-              isBusy: _controller.isBusy,
-              firebaseConfigured: _controller.isFirebaseConfigured,
-              onSignIn: _signIn,
-            ),
-          ],
+              );
+            },
+          ),
         ),
       );
     }
 
     final isDesktop = MediaQuery.sizeOf(context).width >= MoruBreakpoint.wide;
+    final editorialTokens = Theme.of(context).extension<QuietEditorialTokens>();
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor:
+          editorialTokens?.canvas ?? Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -903,12 +991,14 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             Container(
               width: isDesktop ? 600 : MediaQuery.sizeOf(context).width,
               decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color:
+                    editorialTokens?.canvas ??
+                    Theme.of(context).scaffoldBackgroundColor,
                 border: Border(
                   right: BorderSide(
-                    color: Theme.of(
-                      context,
-                    ).dividerColor.withValues(alpha: 0.1),
+                    color:
+                        editorialTokens?.borderSubtle ??
+                        Theme.of(context).dividerColor.withValues(alpha: 0.1),
                   ),
                 ),
               ),
@@ -929,16 +1019,27 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             if (isDesktop)
               Expanded(
                 child: Container(
-                  color: Theme.of(context).scaffoldBackgroundColor,
+                  color:
+                      editorialTokens?.canvas ??
+                      Theme.of(context).scaffoldBackgroundColor,
                   child: Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(MoruSpacing.lg),
-                        decoration: NeumorphicTokens.decoration(
-                          context,
-                          radius: 0,
-                          depth: 2,
-                          showBorder: false,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: MoruSpacing.xxl,
+                          vertical: MoruSpacing.lg,
+                        ),
+                        decoration: BoxDecoration(
+                          color:
+                              editorialTokens?.canvas ??
+                              Theme.of(context).scaffoldBackgroundColor,
+                          border: Border(
+                            bottom: BorderSide(
+                              color:
+                                  editorialTokens?.borderSubtle ??
+                                  Theme.of(context).dividerColor,
+                            ),
+                          ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -946,16 +1047,18 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                             Icon(
                               Icons.visibility_outlined,
                               size: 18,
-                              color: Theme.of(context).colorScheme.primary,
+                              color:
+                                  editorialTokens?.textSecondary ??
+                                  Theme.of(context).colorScheme.primary,
                             ),
                             const SizedBox(width: MoruSpacing.sm),
                             Text(
                               'Live Preview',
                               style: Theme.of(context).textTheme.labelLarge
                                   ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
+                                    color:
+                                        editorialTokens?.textSecondary ??
+                                        Theme.of(context).colorScheme.primary,
                                   ),
                             ),
                           ],
@@ -986,8 +1089,22 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     );
   }
 
+  Widget _editorialTag(BuildContext context, String label) {
+    final tokens = Theme.of(context).extension<QuietEditorialTokens>();
+    if (tokens == null) return NeumorphicTag(label: label);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: tokens.borderSubtle),
+        borderRadius: BorderRadius.circular(2),
+      ),
+      child: Text(label, style: Theme.of(context).textTheme.labelSmall),
+    );
+  }
+
   Widget _buildLivePreview(BuildContext context) {
     final theme = Theme.of(context);
+    final editorialTokens = theme.extension<QuietEditorialTokens>();
 
     if (_mode == _EditPanelMode.entries) {
       final entry = _getCurrentEditedEntry();
@@ -1001,7 +1118,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         child: Text(
           'Select a message to view details.',
           style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+            color:
+                editorialTokens?.textSecondary ??
+                theme.colorScheme.onSurfaceVariant,
           ),
         ),
       );
@@ -1021,9 +1140,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         ),
       ];
 
-      return GlassContainer(
+      return _editorialSurface(
+        context,
         padding: const EdgeInsets.all(MoruSpacing.xxl),
-        borderRadius: MoruRadius.panel,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1033,7 +1152,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               Text(
                 row.$1,
                 style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+                  color:
+                      theme.extension<QuietEditorialTokens>()?.textSecondary ??
+                      theme.colorScheme.primary,
                 ),
               ),
               const SizedBox(height: MoruSpacing.xs),
@@ -1063,13 +1184,17 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
         ? _profileSummaryEnController.text.trim()
         : _profileSummaryController.text.trim();
 
-    return GlassContainer(
+    return _editorialSurface(
+      context,
       padding: const EdgeInsets.all(MoruSpacing.xxl),
-      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(title: 'HOMEPAGE PREVIEW'),
+          SectionHeading(
+            title: _editLanguage == PortfolioLanguage.en
+                ? 'HOMEPAGE PREVIEW'
+                : 'PRATINJAU HALAMAN UTAMA',
+          ),
           const SizedBox(height: MoruSpacing.lg),
           Text(
             title.isEmpty ? 'Muhammad Varian Warrick' : title,
@@ -1080,29 +1205,49 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             Text(
               subtitle,
               style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.primary,
+                color:
+                    editorialTokens?.textSecondary ?? theme.colorScheme.primary,
               ),
             ),
           ],
           const SizedBox(height: MoruSpacing.lg),
           Text(
-            summary.isEmpty ? 'Ringkasan profil akan tampil di sini.' : summary,
+            summary.isEmpty
+                ? (_editLanguage == PortfolioLanguage.en
+                      ? 'Profile summary will appear here.'
+                      : 'Ringkasan profil akan tampil di sini.')
+                : summary,
             style: theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: MoruSpacing.xl),
-          Text('Currently Exploring', style: theme.textTheme.titleSmall),
+          Text(
+            _editLanguage == PortfolioLanguage.en
+                ? 'Currently exploring'
+                : 'Sedang dipelajari',
+            style: theme.textTheme.titleSmall,
+          ),
           const SizedBox(height: MoruSpacing.sm),
           Wrap(
             spacing: MoruSpacing.sm,
             runSpacing: MoruSpacing.sm,
             children: [
-              for (final item in exploringItems) NeumorphicTag(label: item),
+              for (final item in exploringItems) _editorialTag(context, item),
               if (exploringItems.isEmpty)
-                const NeumorphicTag(label: 'Belum ada item'),
+                _editorialTag(
+                  context,
+                  _editLanguage == PortfolioLanguage.en
+                      ? 'No items yet'
+                      : 'Belum ada item',
+                ),
             ],
           ),
           const SizedBox(height: MoruSpacing.xl),
-          Text('Featured Project Slugs', style: theme.textTheme.titleSmall),
+          Text(
+            _editLanguage == PortfolioLanguage.en
+                ? 'Featured project slugs'
+                : 'Slug proyek unggulan',
+            style: theme.textTheme.titleSmall,
+          ),
           const SizedBox(height: MoruSpacing.sm),
           Text(featuredSlugs.isEmpty ? '-' : featuredSlugs.join(', ')),
         ],
@@ -1111,18 +1256,22 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   }
 
   Widget _buildEditorHeader(BuildContext context) {
+    final english = _controller.language == PortfolioLanguage.en;
     final saveLabel = switch (_mode) {
       _EditPanelMode.page =>
         _controller.isFirebaseConfigured
-            ? 'Simpan Halaman'
-            : 'Simpan Halaman Draft',
+            ? (english ? 'Save page' : 'Simpan halaman')
+            : (english ? 'Save page draft' : 'Simpan draft halaman'),
       _EditPanelMode.entries =>
-        _controller.isFirebaseConfigured ? 'Simpan' : 'Simpan Draft',
+        _controller.isFirebaseConfigured
+            ? (english ? 'Save' : 'Simpan')
+            : (english ? 'Save draft' : 'Simpan draft'),
       _EditPanelMode.contact =>
         _controller.isFirebaseConfigured
-            ? 'Simpan Kontak'
-            : 'Simpan Kontak Draft',
-      _EditPanelMode.messages => 'Mark all as read',
+            ? (english ? 'Save contacts' : 'Simpan kontak')
+            : (english ? 'Save contact draft' : 'Simpan draft kontak'),
+      _EditPanelMode.messages =>
+        english ? 'Mark all as read' : 'Tandai semua dibaca',
     };
     final saveAction = switch (_mode) {
       _EditPanelMode.page => _savePageSettings,
@@ -1131,17 +1280,25 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       _EditPanelMode.messages => () async {},
     };
 
+    final editorialTokens = Theme.of(context).extension<QuietEditorialTokens>();
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: MoruSpacing.xl,
         vertical: MoruSpacing.lg,
       ),
-      decoration: NeumorphicTokens.decoration(
-        context,
-        radius: 0,
-        depth: 2,
-        showBorder: false,
-      ),
+      decoration: editorialTokens == null
+          ? NeumorphicTokens.decoration(
+              context,
+              radius: 0,
+              depth: 2,
+              showBorder: false,
+            )
+          : BoxDecoration(
+              color: editorialTokens.canvas,
+              border: Border(
+                bottom: BorderSide(color: editorialTokens.borderSubtle),
+              ),
+            ),
       child: Column(
         children: [
           Row(
@@ -1180,6 +1337,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: SegmentedButton<_EditPanelMode>(
+                style: _quietSegmentButtonStyle(context),
                 segments: const [
                   ButtonSegment(
                     value: _EditPanelMode.page,
@@ -1224,11 +1382,18 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
                       padding: const EdgeInsets.symmetric(
                         horizontal: MoruSpacing.md,
                       ),
-                      decoration: NeumorphicTokens.decoration(
-                        context,
-                        radius: MoruRadius.control,
-                        depth: 2,
-                        inset: true,
+                      decoration: BoxDecoration(
+                        color:
+                            editorialTokens?.surface ??
+                            MoruTokens.colorsFor(
+                              Theme.of(context).brightness,
+                            ).subtle,
+                        border: Border.all(
+                          color:
+                              editorialTokens?.borderSubtle ??
+                              Theme.of(context).dividerColor,
+                        ),
+                        borderRadius: BorderRadius.circular(2),
                       ),
                       child: DropdownButton<String>(
                         value: _selectedSlug,
@@ -1294,6 +1459,29 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     );
   }
 
+  Widget _editorialSurface(
+    BuildContext context, {
+    required Widget child,
+    EdgeInsetsGeometry padding = const EdgeInsets.all(MoruSpacing.lg),
+  }) {
+    final tokens = Theme.of(context).extension<QuietEditorialTokens>();
+    if (tokens == null) {
+      return GlassContainer(
+        padding: padding,
+        borderRadius: MoruRadius.panel,
+        child: child,
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        border: Border.all(color: tokens.borderSubtle),
+        borderRadius: BorderRadius.circular(2),
+      ),
+      child: Padding(padding: padding, child: child),
+    );
+  }
+
   Widget _buildSectionTitleEditor(BuildContext context) {
     if (_controller.sections.isEmpty) {
       return const SizedBox.shrink();
@@ -1302,9 +1490,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
     final theme = Theme.of(context);
     final selectedSection = _selectedSection();
 
-    return GlassContainer(
+    return _editorialSurface(
+      context,
       padding: const EdgeInsets.all(MoruSpacing.lg),
-      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1312,14 +1500,18 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             children: [
               Icon(
                 Icons.format_list_bulleted_rounded,
-                color: theme.colorScheme.primary,
+                color:
+                    theme.extension<QuietEditorialTokens>()?.textSecondary ??
+                    theme.colorScheme.primary,
                 size: 18,
               ),
               const SizedBox(width: MoruSpacing.sm),
               Text(
                 'Daftar Isi & Judul Section',
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+                  color:
+                      theme.extension<QuietEditorialTokens>()?.textPrimary ??
+                      theme.colorScheme.primary,
                 ),
               ),
             ],
@@ -1381,9 +1573,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   Widget _buildContactEditor(BuildContext context) {
     final theme = Theme.of(context);
 
-    return GlassContainer(
+    return _editorialSurface(
+      context,
       padding: const EdgeInsets.all(MoruSpacing.lg),
-      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1391,14 +1583,18 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
             children: [
               Icon(
                 Icons.contact_mail_outlined,
-                color: theme.colorScheme.primary,
+                color:
+                    theme.extension<QuietEditorialTokens>()?.textSecondary ??
+                    theme.colorScheme.primary,
                 size: 18,
               ),
               const SizedBox(width: MoruSpacing.sm),
               Text(
                 'Kontak & Action Links',
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+                  color:
+                      theme.extension<QuietEditorialTokens>()?.textPrimary ??
+                      theme.colorScheme.primary,
                 ),
               ),
             ],
@@ -1473,9 +1669,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       children: [
         _buildSectionTitleEditor(context),
         const SizedBox(height: MoruSpacing.xl),
-        GlassContainer(
+        _editorialSurface(
+          context,
           padding: const EdgeInsets.all(MoruSpacing.lg),
-          borderRadius: MoruRadius.panel,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1551,9 +1747,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
           ),
         ),
         const SizedBox(height: MoruSpacing.xl),
-        GlassContainer(
+        _editorialSurface(
+          context,
           padding: const EdgeInsets.all(MoruSpacing.lg),
-          borderRadius: MoruRadius.panel,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -1625,9 +1821,9 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
   Widget _buildMediaEditor(BuildContext context) {
     final theme = Theme.of(context);
 
-    return GlassContainer(
+    return _editorialSurface(
+      context,
       padding: const EdgeInsets.all(MoruSpacing.lg),
-      borderRadius: MoruRadius.panel,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1730,6 +1926,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
 
   Widget _buildEditorForm(BuildContext context) {
     final theme = Theme.of(context);
+    final editorial = theme.extension<QuietEditorialTokens>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1740,17 +1937,25 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
               vertical: MoruSpacing.sm,
             ),
             margin: const EdgeInsets.only(bottom: MoruSpacing.xl),
-            decoration: NeumorphicTokens.decoration(
-              context,
-              radius: MoruRadius.control,
-              depth: 2,
-              inset: true,
-              color: Theme.of(context).colorScheme.primaryContainer,
-            ),
+            decoration: editorial == null
+                ? NeumorphicTokens.decoration(
+                    context,
+                    radius: MoruRadius.control,
+                    depth: 2,
+                    inset: true,
+                    color: theme.colorScheme.primaryContainer,
+                  )
+                : BoxDecoration(
+                    color: editorial.info.surface,
+                    border: Border.all(color: editorial.info.border),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
             child: Text(
               _controller.statusMessage!,
               style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.onPrimaryContainer,
+                color:
+                    editorial?.info.text ??
+                    theme.colorScheme.onPrimaryContainer,
               ),
             ),
           ),
@@ -1766,6 +1971,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
           const SizedBox(height: MoruSpacing.xxxxl),
         ] else ...[
           SegmentedButton<PortfolioLanguage>(
+            style: _quietSegmentButtonStyle(context),
             segments: const [
               ButtonSegment(value: PortfolioLanguage.id, label: Text('ID')),
               ButtonSegment(value: PortfolioLanguage.en, label: Text('EN')),
@@ -1997,6 +2203,49 @@ class _DocsInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final editorial = theme.extension<QuietEditorialTokens>();
+    final borderRadius = BorderRadius.circular(2);
+    final field = TextField(
+      controller: controller,
+      style: style,
+      maxLines: maxLines,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: style?.copyWith(
+          color:
+              editorial?.textMuted ??
+              style?.color?.withValues(alpha: 0.3) ??
+              theme.colorScheme.onSurface.withValues(alpha: 0.3),
+        ),
+        border: editorial == null
+            ? InputBorder.none
+            : OutlineInputBorder(
+                borderRadius: borderRadius,
+                borderSide: BorderSide(color: editorial.borderSubtle),
+              ),
+        enabledBorder: editorial == null
+            ? InputBorder.none
+            : OutlineInputBorder(
+                borderRadius: borderRadius,
+                borderSide: BorderSide(color: editorial.borderSubtle),
+              ),
+        focusedBorder: editorial == null
+            ? InputBorder.none
+            : OutlineInputBorder(
+                borderRadius: borderRadius,
+                borderSide: BorderSide(color: editorial.focus, width: 2),
+              ),
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: MoruSpacing.sm,
+          horizontal: MoruSpacing.md,
+        ),
+        filled: true,
+        fillColor: editorial?.surface ?? Colors.transparent,
+      ),
+    );
+    if (editorial != null) return field;
     return DecoratedBox(
       decoration: NeumorphicTokens.decoration(
         context,
@@ -2004,27 +2253,7 @@ class _DocsInput extends StatelessWidget {
         depth: 2,
         inset: true,
       ),
-      child: TextField(
-        controller: controller,
-        style: style,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: style?.copyWith(
-            color:
-                style?.color?.withValues(alpha: 0.3) ??
-                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.3),
-          ),
-          border: InputBorder.none,
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(
-            vertical: MoruSpacing.sm,
-            horizontal: MoruSpacing.md,
-          ),
-          filled: true,
-          fillColor: Colors.transparent,
-        ),
-      ),
+      child: field,
     );
   }
 }
@@ -2043,11 +2272,14 @@ class _MediaEditorTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final radius = theme.extension<QuietEditorialTokens>() == null
+        ? MoruRadius.control
+        : 2.0;
     return Container(
       padding: const EdgeInsets.all(MoruSpacing.md),
       decoration: NeumorphicTokens.decoration(
         context,
-        radius: MoruRadius.control,
+        radius: radius,
         depth: 3,
       ),
       child: Row(
@@ -2057,7 +2289,7 @@ class _MediaEditorTile extends StatelessWidget {
             height: 38,
             decoration: BoxDecoration(
               color: theme.colorScheme.primary.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(MoruRadius.control),
+              borderRadius: BorderRadius.circular(radius),
             ),
             child: Icon(
               _mediaKindIcon(item.kind),
@@ -2169,11 +2401,15 @@ class _MediaItemDialogState extends State<_MediaItemDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final quietEditorial =
+        Theme.of(context).extension<QuietEditorialTokens>() != null;
     return AlertDialog(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(MoruRadius.floating),
+        borderRadius: BorderRadius.circular(
+          quietEditorial ? 2 : MoruRadius.floating,
+        ),
       ),
       title: Text(
         widget.initialItem == null
@@ -2264,6 +2500,7 @@ class _LoginForm extends StatelessWidget {
     required this.passwordController,
     required this.isBusy,
     required this.firebaseConfigured,
+    required this.language,
     required this.onSignIn,
   });
 
@@ -2271,56 +2508,123 @@ class _LoginForm extends StatelessWidget {
   final TextEditingController passwordController;
   final bool isBusy;
   final bool firebaseConfigured;
+  final PortfolioLanguage language;
   final VoidCallback onSignIn;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return GlassContainer(
-      padding: const EdgeInsets.all(MoruSpacing.xxl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SectionHeading(title: 'LOGIN ADMIN'),
+    final tokens = theme.extension<QuietEditorialTokens>();
+    final quietEditorial = tokens != null;
+    final fieldRadius = BorderRadius.circular(
+      quietEditorial ? 2 : MoruRadius.control,
+    );
+    InputDecoration fieldDecoration(String label, IconData icon) =>
+        InputDecoration(
+          labelText: label,
+          prefixIcon: quietEditorial ? null : Icon(icon),
+          border: quietEditorial
+              ? InputBorder.none
+              : OutlineInputBorder(borderRadius: fieldRadius),
+          enabledBorder: quietEditorial
+              ? InputBorder.none
+              : OutlineInputBorder(borderRadius: fieldRadius),
+          focusedBorder: quietEditorial
+              ? InputBorder.none
+              : OutlineInputBorder(borderRadius: fieldRadius),
+          filled: !quietEditorial,
+          contentPadding: quietEditorial
+              ? const EdgeInsets.symmetric(vertical: 12)
+              : null,
+          labelStyle: quietEditorial
+              ? theme.textTheme.bodyMedium?.copyWith(
+                  color: tokens.textSecondary,
+                )
+              : null,
+          floatingLabelStyle: quietEditorial
+              ? theme.textTheme.bodyMedium?.copyWith(color: tokens.textPrimary)
+              : null,
+        );
+    final login = Column(
+      crossAxisAlignment: quietEditorial
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.stretch,
+      children: [
+        if (quietEditorial)
           Text(
-            firebaseConfigured
-                ? 'Masuk memakai Firebase Authentication Email/Password.'
-                : 'Firebase belum dikonfigurasi. Login ini membuka local draft mode untuk mengedit isi CV di sesi berjalan.',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: MoruSpacing.xl),
-          TextField(
-            controller: emailController,
-            decoration: InputDecoration(
-              labelText: 'Email',
-              prefixIcon: const Icon(Icons.email_outlined),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(MoruRadius.control),
-              ),
-              filled: true,
+            language == PortfolioLanguage.en ? 'Admin sign in' : 'Masuk admin',
+            style: QuietEditorialTheme.withWeight(
+              theme.textTheme.bodyMedium?.copyWith(color: tokens.textPrimary),
+              FontWeight.w500,
             ),
+          )
+        else
+          SectionHeading(
+            title: language == PortfolioLanguage.en
+                ? 'ADMIN SIGN IN'
+                : 'MASUK ADMIN',
           ),
-          const SizedBox(height: MoruSpacing.lg),
-          TextField(
-            controller: passwordController,
-            decoration: InputDecoration(
-              labelText: 'Password',
-              prefixIcon: const Icon(Icons.lock_outline),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(MoruRadius.control),
-              ),
-              filled: true,
+        SizedBox(height: quietEditorial ? 6 : 0),
+        Text(
+          firebaseConfigured
+              ? (language == PortfolioLanguage.en
+                    ? 'Sign in with Firebase Authentication using email and password.'
+                    : 'Masuk memakai Firebase Authentication dengan email dan password.')
+              : (language == PortfolioLanguage.en
+                    ? 'Firebase is not configured. Sign-in opens a local draft for this session.'
+                    : 'Firebase belum dikonfigurasi. Login membuka draft lokal untuk sesi ini.'),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: tokens?.textSecondary,
+          ),
+        ),
+        SizedBox(height: quietEditorial ? 20 : MoruSpacing.xl),
+        TextField(
+          controller: emailController,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.email],
+          style: theme.textTheme.bodyMedium,
+          decoration: fieldDecoration('Email', Icons.email_outlined),
+        ),
+        SizedBox(height: quietEditorial ? 12 : MoruSpacing.lg),
+        TextField(
+          controller: passwordController,
+          textInputAction: TextInputAction.done,
+          autofillHints: const [AutofillHints.password],
+          style: theme.textTheme.bodyMedium,
+          decoration: fieldDecoration('Password', Icons.lock_outline),
+          obscureText: true,
+          onSubmitted: (_) => isBusy ? null : onSignIn(),
+        ),
+        SizedBox(height: quietEditorial ? 16 : MoruSpacing.xl),
+        if (quietEditorial)
+          TextButton.icon(
+            onPressed: isBusy ? null : onSignIn,
+            icon: isBusy
+                ? SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 1.6,
+                      color: tokens.textSecondary,
+                    ),
+                  )
+                : const Icon(QuietEditorialIcons.login, size: 15),
+            label: Text(
+              isBusy
+                  ? (language == PortfolioLanguage.en
+                        ? 'Signing in…'
+                        : 'Memproses…')
+                  : (language == PortfolioLanguage.en
+                        ? 'Sign in with Email'
+                        : 'Masuk dengan Email'),
             ),
-            obscureText: true,
-            onSubmitted: (_) => isBusy ? null : onSignIn(),
-          ),
-          const SizedBox(height: MoruSpacing.xl),
+          )
+        else
           FilledButton.icon(
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: MoruSpacing.lg),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(MoruRadius.control),
-              ),
+              shape: RoundedRectangleBorder(borderRadius: fieldRadius),
             ),
             onPressed: isBusy ? null : onSignIn,
             icon: const Icon(Icons.login),
@@ -2329,9 +2633,15 @@ class _LoginForm extends StatelessWidget {
               style: theme.textTheme.labelLarge,
             ),
           ),
-        ],
-      ),
+      ],
     );
+    if (tokens == null) {
+      return GlassContainer(
+        padding: const EdgeInsets.all(MoruSpacing.xxl),
+        child: login,
+      );
+    }
+    return login;
   }
 }
 

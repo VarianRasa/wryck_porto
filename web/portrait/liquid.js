@@ -66,12 +66,13 @@ window.PortraitLiquid = class PortraitLiquid {
       const fragment = compile(gl.FRAGMENT_SHADER, `
         precision highp float;
         varying vec2 uv;
+        uniform vec3 surface;
         uniform vec3 ink;
         ${PortraitLiquid.glsl}
         void main(){
           vec3 field = liquidField(uv);
           float alpha = field.x * .065 + field.y * .11 + field.z * .035;
-          gl_FragColor = vec4(ink, min(alpha, .19));
+          gl_FragColor = vec4(mix(surface, ink, min(alpha, .19)), 1.);
         }
       `);
       this.program = gl.createProgram();
@@ -84,7 +85,9 @@ window.PortraitLiquid = class PortraitLiquid {
       const position = gl.getAttribLocation(this.program,'position');
       gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
       this.bindings = this.bind(gl,this.program);
+      this.surface = gl.getUniformLocation(this.program,'surface');
       this.ink = gl.getUniformLocation(this.program,'ink');
+      this.backgroundColor = 0xfff4f4ed;
       this.available = true;
       this.resize();
     } catch (error) {
@@ -112,7 +115,7 @@ window.PortraitLiquid = class PortraitLiquid {
     this.drawBackground();
   }
   paintState() {
-    this.canvas.style.visibility = this.running ? 'visible' : 'hidden';
+    this.canvas.style.visibility = this.available ? 'visible' : 'hidden';
     this.stage.dataset.liquid = !this.available ? 'unavailable' : this.reduced ? 'reduced' : !this.visible ? 'offscreen' : document.hidden ? 'hidden' : this.running ? 'active' : 'paused';
   }
   pointerAt(next) {
@@ -172,6 +175,13 @@ window.PortraitLiquid = class PortraitLiquid {
     const gl=this.gl;
     gl.useProgram(this.program);
     this.upload(gl,this.bindings,[0,0,1,1]);
+    const surface=this.backgroundColor>>>0;
+    gl.uniform3f(
+      this.surface,
+      ((surface>>>16)&255)/255,
+      ((surface>>>8)&255)/255,
+      (surface&255)/255,
+    );
     gl.uniform3fv(this.ink,this.dark ? [.369,.918,.831] : [.059,.463,.431]);
     gl.drawArrays(gl.TRIANGLES,0,6);
   }

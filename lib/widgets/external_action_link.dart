@@ -4,6 +4,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_icons.dart';
+import '../theme/quiet_editorial_theme.dart';
 import '../utils/link_preview.dart';
 import 'link_preview_dialog.dart';
 import 'motion.dart';
@@ -19,6 +21,7 @@ class ExternalActionLink extends StatefulWidget {
 
 class _ExternalActionLinkState extends State<ExternalActionLink> {
   bool _isHovered = false;
+  bool _isFocused = false;
 
   Uri? _targetUri() {
     final uri = widget.action.uri;
@@ -94,6 +97,9 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final quietTokens = theme.extension<QuietEditorialTokens>();
+    final quietEditorial = quietTokens != null;
+    final highlighted = _isHovered || _isFocused;
     final hasAction = _targetUri() != null;
 
     final child = MouseRegion(
@@ -102,48 +108,81 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
       cursor: hasAction ? SystemMouseCursors.click : SystemMouseCursors.basic,
       child: AnimatedContainer(
         duration: motionDuration(context, MoruMotion.base),
-        padding: const EdgeInsets.symmetric(
-          horizontal: MoruSpacing.md,
-          vertical: MoruSpacing.sm,
-        ),
-        decoration: NeumorphicTokens.decoration(
-          context,
-          radius: MoruRadius.control,
-          depth: _isHovered ? 2 : 3,
-          inset: _isHovered,
-          color: _isHovered
-              ? Color.lerp(
-                  theme.scaffoldBackgroundColor,
-                  theme.colorScheme.primary,
-                  0.06,
-                )
-              : theme.scaffoldBackgroundColor,
-        ),
+        padding: quietEditorial
+            ? const EdgeInsets.symmetric(vertical: 3)
+            : const EdgeInsets.symmetric(
+                horizontal: MoruSpacing.md,
+                vertical: MoruSpacing.sm,
+              ),
+        decoration: quietEditorial
+            ? const BoxDecoration()
+            : NeumorphicTokens.decoration(
+                context,
+                radius: MoruRadius.control,
+                depth: _isHovered ? 2 : 3,
+                inset: _isHovered,
+                color: _isHovered
+                    ? Color.lerp(
+                        theme.scaffoldBackgroundColor,
+                        theme.colorScheme.primary,
+                        0.06,
+                      )
+                    : theme.scaffoldBackgroundColor,
+              ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(MoruSpacing.xs),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(MoruRadius.control),
+            if (quietEditorial)
+              Icon(
+                QuietEditorialIcons.contactAction(widget.action.label),
+                size: 13,
+                color: highlighted
+                    ? quietTokens.textPrimary
+                    : quietTokens.textMuted,
+              )
+            else
+              Container(
+                padding: const EdgeInsets.all(MoruSpacing.xs),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(MoruRadius.control),
+                ),
+                child: Icon(
+                  widget.action.icon,
+                  size: 14,
+                  color: theme.colorScheme.primary,
+                ),
               ),
-              child: Icon(
-                widget.action.icon,
-                size: 14,
-                color: theme.colorScheme.primary,
-              ),
-            ),
-            const SizedBox(width: MoruSpacing.sm),
+            SizedBox(width: quietEditorial ? 6 : MoruSpacing.sm),
             Flexible(
-              child: Text(
-                widget.action.value,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: hasAction
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.onSurface,
-                  fontWeight: _isHovered ? FontWeight.w600 : FontWeight.w500,
+              child: AnimatedDefaultTextStyle(
+                duration: motionDuration(context, MoruMotion.fast),
+                curve: Curves.easeOutCubic,
+                style:
+                    (quietEditorial
+                            ? QuietEditorialTheme.withWeight(
+                                theme.textTheme.bodySmall,
+                                FontWeight.w400,
+                              )!
+                            : theme.textTheme.bodySmall!.copyWith(
+                                fontWeight: _isHovered
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
+                              ))
+                        .copyWith(
+                          color: quietEditorial
+                              ? hasAction
+                                    ? highlighted
+                                          ? quietTokens.textPrimary
+                                          : quietTokens.textSecondary
+                                    : quietTokens.textMuted
+                              : hasAction
+                              ? theme.colorScheme.primary
+                              : theme.colorScheme.onSurface,
+                        ),
+                child: Text(
+                  widget.action.value,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
@@ -166,7 +205,13 @@ class _ExternalActionLinkState extends State<ExternalActionLink> {
         color: Colors.transparent,
         child: InkWell(
           onTap: () => _open(context),
-          borderRadius: BorderRadius.circular(MoruRadius.control),
+          onFocusChange: (focused) => setState(() => _isFocused = focused),
+          focusColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          splashColor: Colors.transparent,
+          borderRadius: quietEditorial
+              ? BorderRadius.zero
+              : BorderRadius.circular(MoruRadius.control),
           child: child,
         ),
       ),

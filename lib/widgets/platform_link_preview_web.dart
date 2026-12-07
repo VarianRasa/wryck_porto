@@ -3,6 +3,8 @@ import 'dart:ui_web' as ui_web;
 import 'package:flutter/material.dart';
 import 'package:web/web.dart' as web;
 
+import '../theme/quiet_editorial_icons.dart';
+import '../theme/quiet_editorial_theme.dart';
 import '../utils/link_preview.dart';
 
 Widget buildPlatformLinkPreview({
@@ -93,20 +95,30 @@ class _PreviewMessage extends StatelessWidget {
   final Color backgroundColor;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: backgroundColor,
-    child: Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 34, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-          ],
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
+    return ColoredBox(
+      color: backgroundColor,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                quietEditorial ? QuietEditorialIcons.previewUnavailable : icon,
+                size: quietEditorial ? 20 : 34,
+                color: quietEditorial
+                    ? QuietEditorialTokens.of(context).textMuted
+                    : theme.colorScheme.primary,
+              ),
+              const SizedBox(height: 12),
+              Text(message, textAlign: TextAlign.center),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

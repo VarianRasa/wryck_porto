@@ -41,6 +41,7 @@ class _WebPortraitState extends State<_WebPortrait> {
             'reducedMotion': widget.state.reducedMotion,
             'toga': widget.state.toga,
             'dark': widget.state.dark,
+            'backgroundColor': widget.state.backgroundColor.toARGB32(),
             'liquid': widget.state.liquid,
             'x': widget.state.pose.dx,
             'y': widget.state.pose.dy,

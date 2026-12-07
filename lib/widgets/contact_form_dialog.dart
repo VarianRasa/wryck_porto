@@ -1,10 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 
 import '../models/portfolio_models.dart';
 import '../theme/editorial_theme.dart';
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_icons.dart';
+import '../theme/quiet_editorial_theme.dart';
 import 'glass_container.dart';
 import 'neumorphic_surface.dart';
 
@@ -55,6 +59,14 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
     setState(() => _isSubmitting = true);
 
     try {
+      if (Firebase.apps.isEmpty) {
+        throw StateError(
+          _text(
+            'Layanan pesan langsung belum aktif. Hubungi m.varianwarrick04@gmail.com.',
+            'Direct messaging is unavailable right now. Email m.varianwarrick04@gmail.com.',
+          ),
+        );
+      }
       await FirebaseFirestore.instance.collection('messages').add({
         'name': _nameController.text.trim(),
         'email': _emailController.text.trim(),
@@ -68,6 +80,7 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
       if (!mounted) return;
       final theme = Theme.of(context);
       final editorial = theme.extension<EditorialStyle>() != null;
+      final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
       final success = MoruTokens.colorsFor(theme.brightness).success;
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -75,20 +88,26 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
           content: Text(
             _text('Pesan berhasil dikirim.', 'Message sent successfully.'),
             style: TextStyle(
-              color: editorial
+              color: editorial && !quietEditorial
                   ? theme.colorScheme.onSecondaryContainer
                   : success.text,
             ),
           ),
-          backgroundColor: editorial
+          backgroundColor: editorial && !quietEditorial
               ? theme.colorScheme.secondaryContainer
               : success.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              editorial ? 3 : MoruRadius.control,
+              quietEditorial
+                  ? 0
+                  : editorial
+                  ? 3
+                  : MoruRadius.control,
             ),
             side: BorderSide(
-              color: editorial ? theme.colorScheme.outline : success.border,
+              color: editorial && !quietEditorial
+                  ? theme.colorScheme.outline
+                  : success.border,
             ),
           ),
           behavior: SnackBarBehavior.floating,
@@ -98,26 +117,46 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
       if (!mounted) return;
       final theme = Theme.of(context);
       final editorial = theme.extension<EditorialStyle>() != null;
+      final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
       final danger = MoruTokens.colorsFor(theme.brightness).danger;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '${_text('Gagal mengirim pesan', 'Failed to send message')}: $e',
+            e is StateError
+                ? e.message
+                : '${_text('Gagal mengirim pesan', 'Failed to send message')}: $e',
             style: TextStyle(
-              color: editorial
+              color: editorial && !quietEditorial
                   ? theme.colorScheme.onErrorContainer
                   : danger.text,
             ),
           ),
-          backgroundColor: editorial
+          action: SnackBarAction(
+            label: _text('Salin email', 'Copy email'),
+            textColor: editorial && !quietEditorial
+                ? theme.colorScheme.onErrorContainer
+                : danger.text,
+            onPressed: () {
+              Clipboard.setData(
+                const ClipboardData(text: 'm.varianwarrick04@gmail.com'),
+              );
+            },
+          ),
+          backgroundColor: editorial && !quietEditorial
               ? theme.colorScheme.errorContainer
               : danger.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
-              editorial ? 3 : MoruRadius.control,
+              quietEditorial
+                  ? 0
+                  : editorial
+                  ? 3
+                  : MoruRadius.control,
             ),
             side: BorderSide(
-              color: editorial ? theme.colorScheme.error : danger.border,
+              color: editorial && !quietEditorial
+                  ? theme.colorScheme.error
+                  : danger.border,
             ),
           ),
           behavior: SnackBarBehavior.floating,
@@ -132,6 +171,8 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final editorial = theme.extension<EditorialStyle>() != null;
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
+    final flatSurface = editorial || quietEditorial;
     final form = Form(
       key: _formKey,
       child: Column(
@@ -144,12 +185,19 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
               Expanded(
                 child: Text(
                   _text('Kontak langsung', 'Direct contact'),
-                  style: theme.textTheme.headlineSmall,
+                  style: quietEditorial
+                      ? QuietEditorialTheme.withWeight(
+                          theme.textTheme.titleMedium,
+                          FontWeight.w500,
+                        )
+                      : theme.textTheme.headlineSmall,
                 ),
               ),
               IconButton(
                 tooltip: _text('Tutup formulir kontak', 'Close contact form'),
-                icon: const Icon(Icons.close),
+                icon: Icon(
+                  quietEditorial ? QuietEditorialIcons.clear : Icons.close,
+                ),
                 onPressed: () => Navigator.of(context).pop(),
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -216,13 +264,13 @@ class _ContactFormDialogState extends State<ContactFormDialog> {
         ],
       ),
     );
-    final surface = editorial
+    final surface = flatSurface
         ? Container(
             padding: const EdgeInsets.all(MoruSpacing.xxl),
             decoration: BoxDecoration(
               color: theme.colorScheme.surface,
               border: Border.all(color: theme.dividerColor),
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: BorderRadius.circular(quietEditorial ? 0 : 3),
             ),
             child: form,
           )
@@ -269,8 +317,14 @@ class _CustomTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final editorial = theme.extension<EditorialStyle>() != null;
+    final quietEditorial = theme.extension<QuietEditorialTokens>() != null;
+    final flatSurface = editorial || quietEditorial;
     final borderRadius = BorderRadius.circular(
-      editorial ? 3 : MoruRadius.control,
+      quietEditorial
+          ? 0
+          : editorial
+          ? 3
+          : MoruRadius.control,
     );
     final field = TextFormField(
       controller: controller,
@@ -280,34 +334,36 @@ class _CustomTextField extends StatelessWidget {
       style: theme.textTheme.bodyMedium,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: editorial
+        prefixIcon: flatSurface
             ? null
             : Icon(icon, color: theme.colorScheme.onSurfaceVariant),
         labelStyle: theme.textTheme.bodySmall,
-        filled: !editorial,
+        filled: !flatSurface,
         fillColor: Colors.transparent,
         border: OutlineInputBorder(
           borderRadius: borderRadius,
-          borderSide: editorial
+          borderSide: flatSurface
               ? BorderSide(color: theme.dividerColor)
               : BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: borderRadius,
-          borderSide: editorial
+          borderSide: flatSurface
               ? BorderSide(color: theme.dividerColor)
               : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: borderRadius,
           borderSide: BorderSide(
-            color: theme.colorScheme.primary,
+            color: quietEditorial
+                ? QuietEditorialTokens.of(context).focus
+                : theme.colorScheme.primary,
             width: editorial ? 3 : 2,
           ),
         ),
       ),
     );
-    if (editorial) return field;
+    if (flatSurface) return field;
     return DecoratedBox(
       decoration: NeumorphicTokens.decoration(
         context,

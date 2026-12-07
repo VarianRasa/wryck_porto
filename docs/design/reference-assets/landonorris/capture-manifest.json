@@ -1,0 +1,80 @@
+{
+  "reference": "https://landonorris.com/",
+  "studyRecordedOn": "2026-10-27",
+  "captureTimestampTimezone": "UTC",
+  "purpose": "Visual research only, not licensed production assets",
+  "captures": [
+    {
+      "file": "desktop-home-hero.jpeg",
+      "source": "page-2026-10-26T17-47-56-953Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-navigation.jpeg",
+      "source": "page-2026-10-26T17-48-08-438Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-manifesto.jpeg",
+      "source": "page-2026-10-26T17-48-44-352Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-editorial-gallery.jpeg",
+      "source": "page-2026-10-26T17-48-46-600Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-on-off-track.jpeg",
+      "source": "page-2026-10-26T17-48-50-984Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-helmets.jpeg",
+      "source": "page-2026-10-26T17-49-04-808Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-footer.jpeg",
+      "source": "page-2026-10-26T17-49-15-969Z.jpeg",
+      "page": "/",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "desktop-calendar.jpeg",
+      "source": "page-2026-10-26T17-51-25-965Z.jpeg",
+      "page": "/calendar",
+      "viewport": [1440, 900]
+    },
+    {
+      "file": "mobile-navigation.jpeg",
+      "source": "page-2026-10-26T17-52-05-375Z.jpeg",
+      "page": "/",
+      "viewport": [390, 844]
+    },
+    {
+      "file": "mobile-helmets.jpeg",
+      "source": "page-2026-10-26T17-52-26-899Z.jpeg",
+      "page": "/",
+      "viewport": [390, 844]
+    },
+    {
+      "file": "mobile-calendar.jpeg",
+      "source": "page-2026-10-26T17-53-06-150Z.jpeg",
+      "page": "/calendar",
+      "viewport": [390, 844]
+    },
+    {
+      "file": "mobile-off-track-gallery.jpeg",
+      "source": "page-2026-10-26T17-53-27-286Z.jpeg",
+      "page": "/off-track",
+      "viewport": [390, 844]
+    }
+  ]
+}

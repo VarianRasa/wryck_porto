@@ -11,6 +11,7 @@ class PortraitRenderState {
     required this.reducedMotion,
     required this.toga,
     required this.dark,
+    this.backgroundColor = const Color(0xfff4f4ed),
     this.liquid = true,
     this.pose = Offset.zero,
     this.portraitLeft = 0,
@@ -18,6 +19,7 @@ class PortraitRenderState {
     this.liquidPointer = Offset.zero,
   });
   final bool active, motion, reducedMotion, toga, dark, liquid;
+  final Color backgroundColor;
   final Offset pose, liquidPointer;
   final double portraitLeft;
   final double? portraitWidth;

@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_neumorphic_studio/components/neumorphic/core/core.dart';
 
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_theme.dart';
 import 'neumorphic_theme_extension.dart';
 
-/// Shared neumorphic tokens for raised and recessed surfaces.
+/// Compatibility surface tokens for the former raised and recessed widgets.
 abstract final class NeumorphicTokens {
   static Color baseColor(BuildContext context) =>
       Theme.of(context).scaffoldBackgroundColor;
@@ -18,6 +19,15 @@ abstract final class NeumorphicTokens {
     Color? color,
   }) {
     final theme = Theme.of(context);
+    final editorial = theme.extension<QuietEditorialTokens>();
+    if (editorial != null) {
+      return BoxDecoration(
+        color: color ?? (inset ? editorial.hover : editorial.surface),
+        borderRadius: BorderRadius.circular(2),
+        border: showBorder ? Border.all(color: editorial.borderSubtle) : null,
+      );
+    }
+
     final tokens = theme.extension<NeumorphicThemeExtension>();
     final colors = MoruTokens.colorsFor(theme.brightness);
     final geometry = _MoruShadowGeometry.forDepth(depth, inset: inset);

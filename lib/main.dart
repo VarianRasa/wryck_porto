@@ -9,8 +9,7 @@ import 'screens/edit_panel_screen.dart';
 import 'screens/home_screen.dart';
 import 'services/firebase_portfolio_backend.dart';
 import 'posthog/posthog.dart';
-import 'theme/moru_theme.dart';
-import 'theme/editorial_theme.dart';
+import 'theme/quiet_editorial_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,8 +72,8 @@ class _MyAppState extends State<MyApp> {
           navigatorObservers: [PosthogObserver()],
           scrollBehavior: const _PortfolioScrollBehavior(),
           themeMode: _controller.themeMode,
-          theme: MoruTheme.build(Brightness.light),
-          darkTheme: MoruTheme.build(Brightness.dark),
+          theme: QuietEditorialTheme.build(Brightness.light),
+          darkTheme: QuietEditorialTheme.build(Brightness.dark),
         );
       },
     );
@@ -99,8 +98,7 @@ class _MyAppState extends State<MyApp> {
     if (uri.path == '/') {
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) =>
-            EditorialThemeScope(child: HomeScreen(controller: _controller)),
+        builder: (_) => HomeScreen(controller: _controller),
       );
     }
 
@@ -117,25 +115,18 @@ class _MyAppState extends State<MyApp> {
       final slug = uri.pathSegments.last;
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => EditorialThemeScope(
-          child: DetailScreen(
-            slug: slug,
-            language: language,
-            controller: _controller,
-          ),
+        builder: (_) => DetailScreen(
+          slug: slug,
+          language: language,
+          controller: _controller,
         ),
       );
     }
 
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (_) => EditorialThemeScope(
-        child: DetailScreen(
-          slug: name,
-          language: language,
-          controller: _controller,
-        ),
-      ),
+      builder: (_) =>
+          DetailScreen(slug: name, language: language, controller: _controller),
     );
   }
 }

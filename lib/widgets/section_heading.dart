@@ -1,17 +1,47 @@
 import 'package:flutter/material.dart';
 
 import '../theme/moru_tokens.dart';
+import '../theme/quiet_editorial_theme.dart';
 
 class SectionHeading extends StatelessWidget {
-  const SectionHeading({super.key, required this.title});
+  const SectionHeading({
+    super.key,
+    required this.title,
+    this.quietEditorial = false,
+  });
 
   final String title;
+  final bool quietEditorial;
+
+  String _sentenceCase(String value) {
+    final normalized = value.trim().toLowerCase();
+    if (normalized.isEmpty) return normalized;
+    return '${normalized[0].toUpperCase()}${normalized.substring(1)}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final quiet = theme.extension<QuietEditorialTokens>();
+    if (quietEditorial && quiet != null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 26, bottom: 8),
+        child: Semantics(
+          header: true,
+          child: Text(
+            _sentenceCase(title),
+            style: QuietEditorialTheme.withWeight(
+              theme.textTheme.titleMedium?.copyWith(color: quiet.textPrimary),
+              FontWeight.w500,
+            ),
+          ),
+        ),
+      );
+    }
     final style = theme.textTheme.labelLarge?.copyWith(
-      color: theme.colorScheme.primary,
+      color: quiet?.textSecondary ?? theme.colorScheme.primary,
+      letterSpacing: quiet == null ? null : 0.4,
+      fontWeight: quiet == null ? null : FontWeight.w600,
     );
     return LayoutBuilder(
       builder: (context, constraints) {

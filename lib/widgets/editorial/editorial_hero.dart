@@ -578,6 +578,9 @@ class _EditorialHeroState extends State<EditorialHero> {
                                       toga: _toga,
                                       dark:
                                           widget.brightness == Brightness.dark,
+                                      backgroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.surface,
                                       pose: _pose,
                                       liquid: liquid,
                                       liquidPointer: _liquidPointer,

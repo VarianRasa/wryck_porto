@@ -3,21 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wryck_porto/theme/moru_tokens.dart';
 
 void main() {
-  test('colorsFor exposes Moru light semantic roles', () {
+  test('colorsFor bridges light quiet editorial roles to legacy consumers', () {
     final colors = MoruTokens.colorsFor(Brightness.light);
 
-    expect(colors.canvas, const Color(0xFFEDECEF));
-    expect(colors.surface, const Color(0xFFF3F2F4));
-    expect(colors.subtle, const Color(0xFFE5E3E8));
-    expect(colors.textPrimary, const Color(0xFF20232A));
-    expect(colors.textSecondary, const Color(0xFF5D6470));
-    expect(colors.border, const Color(0xFFD3D8E0));
-    expect(colors.controlBorder, const Color(0xFF7E8693));
-    expect(colors.brand, const Color(0xFFA82F60));
-    expect(colors.onBrand, const Color(0xFFFFFFFF));
-    expect(colors.brandSoft, const Color(0xFFFCE8F0));
-    expect(colors.brandHover, const Color(0xFF8F254F));
-    expect(colors.brandPressed, const Color(0xFF74203F));
+    expect(colors.canvas, const Color(0xfffdfdfc));
+    expect(colors.surface, const Color(0xffffffff));
+    expect(colors.subtle, const Color(0xfff3f3f1));
+    expect(colors.textPrimary, const Color(0xff111111));
+    expect(colors.textSecondary, const Color(0xff5e5e5e));
+    expect(colors.border, const Color(0xffebebea));
+    expect(colors.controlBorder, const Color(0xff737373));
+    expect(colors.brand, const Color(0xff111111));
+    expect(colors.onBrand, const Color(0xfffdfdfc));
+    expect(colors.brandSoft, const Color(0xfff3f3f1));
+    expect(colors.brandHover, const Color(0xff5e5e5e));
+    expect(colors.brandPressed, const Color(0xff111111));
+    expect(colors.shadowLight, Colors.transparent);
+    expect(colors.shadowShade, Colors.transparent);
     _expectStatus(
       colors.success,
       const Color(0xFF216447),
@@ -26,21 +28,23 @@ void main() {
     );
   });
 
-  test('colorsFor exposes Moru dark semantic roles', () {
+  test('colorsFor bridges dark quiet editorial roles to legacy consumers', () {
     final colors = MoruTokens.colorsFor(Brightness.dark);
 
-    expect(colors.canvas, const Color(0xFF202024));
-    expect(colors.surface, const Color(0xFF29292F));
-    expect(colors.subtle, const Color(0xFF1B1B20));
-    expect(colors.textPrimary, const Color(0xFFF2F4F7));
-    expect(colors.textSecondary, const Color(0xFFB3BAC5));
-    expect(colors.border, const Color(0xFF3D444F));
-    expect(colors.controlBorder, const Color(0xFF8993A2));
-    expect(colors.brand, const Color(0xFFF1B2CA));
-    expect(colors.onBrand, const Color(0xFF30131F));
-    expect(colors.brandSoft, const Color(0xFF34252E));
-    expect(colors.brandHover, const Color(0xFFF9D0E0));
-    expect(colors.brandPressed, const Color(0xFFDA95B4));
+    expect(colors.canvas, const Color(0xff151515));
+    expect(colors.surface, const Color(0xff202020));
+    expect(colors.subtle, const Color(0xff292927));
+    expect(colors.textPrimary, const Color(0xfff4f4f2));
+    expect(colors.textSecondary, const Color(0xffc6c6c2));
+    expect(colors.border, const Color(0xff555550));
+    expect(colors.controlBorder, const Color(0xffb1b1ad));
+    expect(colors.brand, const Color(0xfff4f4f2));
+    expect(colors.onBrand, const Color(0xff151515));
+    expect(colors.brandSoft, const Color(0xff292927));
+    expect(colors.brandHover, const Color(0xffc6c6c2));
+    expect(colors.brandPressed, const Color(0xfff4f4f2));
+    expect(colors.shadowLight, Colors.transparent);
+    expect(colors.shadowShade, Colors.transparent);
     _expectStatus(
       colors.success,
       const Color(0xFF9BD8B4),

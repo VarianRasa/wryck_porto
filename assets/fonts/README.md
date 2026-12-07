@@ -2,7 +2,7 @@
 
 Nunito Regular, Nunito Medium, and JetBrains Mono Regular are retained for the Moru/admin UI and offline Google Fonts cache.
 
-The public editorial theme uses the unmodified Mona Sans variable font from the official `github/mona-sans` repository under SIL OFL 1.1. Its full license is included in `mona-sans/OFL-MonaSans.txt`. Georgia is an OS serif fallback for editorial contrast; it is not bundled.
+The public `QuietEditorialTheme` uses the local Inter variable font, observed on Benji.org, under the Inter Project's SIL OFL 1.1. Its full license is included in `inter/OFL.txt`. The theme sets Inter's `wght` and `opsz` axes for each text style. Mona Sans and Instrument Serif remain available to the separate editorial theme; their license files are included in their respective folders.
 
 Existing cached Google Fonts files remain documented below. Their SHA-256 values match descriptors in `google_fonts` 8.0.2:
 

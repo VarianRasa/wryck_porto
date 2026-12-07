@@ -96,6 +96,123 @@ void main() {
     await gesture.removePointer();
   });
 
+  testWidgets(
+    'hovered project stays prominent while sibling rows dim without changing section years',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final sibling = portfolioEntries.firstWhere(
+        (entry) => entry.slug == 'necliv-application',
+      );
+      await tester.pumpWidget(
+        _testApp(width: 1200, entries: [project, sibling]),
+      );
+      await tester.pumpAndSettle();
+
+      final projectRow = find.byKey(ValueKey('portfolio-entry-${project.slug}'));
+      final siblingRow = find.byKey(
+        ValueKey('portfolio-entry-${sibling.slug}'),
+      );
+      final sectionHeading = find.text('PROJECT EXPERIENCE');
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await gesture.addPointer(location: Offset.zero);
+      await tester.pump();
+      await gesture.moveTo(tester.getRect(projectRow).center);
+      await tester.pumpAndSettle();
+
+      final projectTitle = tester.widget<Text>(
+        find.descendant(
+          of: projectRow,
+          matching: find.text(project.titleFor(PortfolioLanguage.id)),
+        ),
+      );
+      final projectDate = tester.widget<Text>(
+        find.descendant(of: projectRow, matching: find.text(project.period!)),
+      );
+      final siblingTitle = tester.widget<Text>(
+        find.descendant(
+          of: siblingRow,
+          matching: find.text(sibling.titleFor(PortfolioLanguage.id)),
+        ),
+      );
+      final siblingSummary = tester.widget<Text>(
+        find.descendant(
+          of: siblingRow,
+          matching: find.text(sibling.summaryFor(PortfolioLanguage.id)),
+        ),
+      );
+      final projectSubtitle = tester.widget<Text>(
+        find.descendant(
+          of: projectRow,
+          matching: find.text(project.subtitleFor(PortfolioLanguage.id)!),
+        ),
+      );
+      final siblingSubtitle = tester.widget<Text>(
+        find.descendant(
+          of: siblingRow,
+          matching: find.text(sibling.subtitleFor(PortfolioLanguage.id)!),
+        ),
+      );
+      final siblingTags = [
+        for (final tag in sibling.tags.take(5))
+          tester.widget<Text>(
+            find.descendant(
+              of: siblingRow,
+              matching: find.text('#${tag.replaceAll(' ', '')}'),
+            ),
+          ),
+      ];
+      final siblingDate = tester.widget<Text>(
+        find.descendant(of: siblingRow, matching: find.text(sibling.period!)),
+      );
+      final projectRowWidget = tester.widget<AnimatedContainer>(
+        find.byKey(ValueKey('portfolio-entry-surface-${project.slug}')),
+      );
+      final sectionHeadingWidget = tester.widget<Text>(sectionHeading);
+      final background = EditorialTheme.build(
+        Brightness.light,
+      ).scaffoldBackgroundColor;
+
+      expect(projectTitle.style?.color, const Color(0xff111112));
+      expect(
+        _contrastRatio(projectDate.style!.color!, background),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(projectSubtitle.style?.color, const Color(0xff46483c));
+      expect(siblingTitle.style?.color, const Color(0xff656660));
+      expect(siblingSummary.style?.color, const Color(0xff656660));
+      expect(siblingSubtitle.style?.color, const Color(0xff656660));
+      expect(siblingDate.style?.color, const Color(0xff656660));
+      expect(siblingTags, everyElement(isA<Text>()));
+      for (final text in [
+        siblingTitle,
+        siblingSummary,
+        siblingSubtitle,
+        siblingDate,
+        ...siblingTags,
+      ]) {
+        expect(
+          _contrastRatio(text.style!.color!, background),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+      expect(
+        (projectRowWidget.decoration! as BoxDecoration).color,
+        Colors.transparent,
+      );
+      expect(sectionHeadingWidget.data, 'PROJECT EXPERIENCE');
+      expect(
+        sectionHeadingWidget.style?.color,
+        Theme.of(tester.element(sectionHeading)).colorScheme.primary,
+      );
+      expect(tester.takeException(), isNull);
+      await gesture.removePointer();
+    },
+  );
+
   testWidgets('touch previews first, then opens the detail route', (
     tester,
   ) async {

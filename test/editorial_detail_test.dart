@@ -2,19 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wryck_porto/main.dart';
 import 'package:wryck_porto/models/portfolio_models.dart';
-import 'package:wryck_porto/theme/editorial_theme.dart';
+import 'package:wryck_porto/theme/quiet_editorial_theme.dart';
 import 'package:wryck_porto/widgets/entry_detail_view.dart';
 import 'package:wryck_porto/widgets/neumorphic_controls.dart';
 
 void main() {
-  testWidgets('public project detail uses editorial controls', (tester) async {
+  testWidgets('public project detail uses a quiet editorial article layout', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const MyApp(initialRoute: '/projects/necliv-application'),
     );
     await tester.pumpAndSettle();
 
     expect(find.byType(NeumorphicIconButton), findsNothing);
-    expect(find.widgetWithText(OutlinedButton, 'Kembali'), findsOneWidget);
+    expect(find.byKey(const ValueKey('quiet-detail-back')), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Kembali'), findsOneWidget);
     expect(find.text('Necliv Application'), findsWidgets);
   });
 
@@ -39,7 +42,7 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        theme: EditorialTheme.build(Brightness.light),
+        theme: QuietEditorialTheme.build(Brightness.light),
         home: const Scaffold(
           body: SingleChildScrollView(
             child: EntryDetailView(
@@ -72,7 +75,7 @@ void main() {
     final actionFinder = find
         .ancestor(of: find.text('Live project'), matching: find.byType(InkWell))
         .first;
-    expect(tester.getSize(actionFinder).width, greaterThan(700));
+    expect(tester.getSize(actionFinder).width, greaterThan(500));
     expect(tester.takeException(), isNull);
   });
 

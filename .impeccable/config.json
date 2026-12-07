@@ -1,0 +1,15 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-11T19:37:00.706Z",
+        "reason": "User-provided Ian Design System Figma specifies Inter as the portfolio's typeface"
+      }
+    ]
+  }
+}

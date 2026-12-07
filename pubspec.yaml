@@ -80,14 +80,20 @@ flutter:
         - asset: assets/fonts/instrument-serif/InstrumentSerif-Italic.ttf
           weight: 400
           style: italic
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter.ttf
+          weight: 400
   assets:
     - assets/images/profile_portrait.png
     - assets/images/profile_line_art.png
     - assets/images/portfolio-mark.jpeg
     - assets/images/portfolio-mark-transparent.png
     - assets/images/jakarta-smart-city.png
+    - assets/images/projects/
     - assets/animations/warrick_logo_splash.gif
     - assets/fonts/
+    - assets/fonts/inter/OFL.txt
     - assets/fonts/mona-sans/OFL-MonaSans.txt
     - assets/fonts/instrument-serif/OFL.txt
     - assets/redesign/editorial_teal/portraits/

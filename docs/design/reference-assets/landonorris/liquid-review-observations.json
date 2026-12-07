@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-27",
+  "viewport": [
+    1440,
+    900
+  ],
+  "observations": [
+    {
+      "file": "liquid-review-idle-a.png",
+      "label": "Idle, pointer not moved into page"
+    },
+    {
+      "file": "liquid-review-idle-b.png",
+      "label": "Same pointer, 1.4 seconds later"
+    },
+    {
+      "file": "liquid-review-pointer-250.png",
+      "label": "Native pointer at 250,350, after 220ms"
+    },
+    {
+      "file": "liquid-review-pointer-720.png",
+      "label": "Native pointer at 720,400, after 220ms"
+    },
+    {
+      "file": "liquid-review-pointer-1180.png",
+      "label": "Native pointer at 1180,590, after 220ms"
+    },
+    {
+      "file": "liquid-review-pointer-rest.png",
+      "label": "Pointer stationary after 1.6 seconds"
+    }
+  ],
+  "metadata": {
+    "url": "https://landonorris.com/",
+    "title": "McLaren Formula 1 Driver — Lando Norris",
+    "canvases": [
+      {
+        "width": 60,
+        "height": 60
+      },
+      {
+        "width": 36,
+        "height": 36
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 300,
+        "height": 150
+      },
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 73,
+        "height": 62
+      },
+      {
+        "width": 80,
+        "height": 42
+      },
+      {
+        "width": 800,
+        "height": 571
+      },
+      {
+        "width": 80,
+        "height": 42
+      },
+      {
+        "width": 212,
+        "height": 161
+      },
+      {
+        "width": 13,
+        "height": 13
+      },
+      {
+        "width": 13,
+        "height": 13
+      },
+      {
+        "width": 75,
+        "height": 37
+      },
+      {
+        "width": 10,
+        "height": 10
+      },
+      {
+        "width": 10,
+        "height": 10
+      },
+      {
+        "width": 0,
+        "height": 0
+      },
+      {
+        "width": 1061,
+        "height": 665
+      },
+      {
+        "width": 46,
+        "height": 46
+      },
+      {
+        "width": 174,
+        "height": 113
+      },
+      {
+        "width": 10,
+        "height": 10
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "resources": [
+      "https://lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js",
+      "https://lando.itsoffbrand.io/gl/models/helmet-21.glb",
+      "https://lando.itsoffbrand.io/gl/models/disco-02.glb",
+      "https://lando.itsoffbrand.io/gl/models/tracks/tracks-06-test.glb",
+      "https://lando.itsoffbrand.io/gl/hdri/studio_small_08_1k--light.hdr",
+      "https://lando.itsoffbrand.io/gl/hdri/studio_small_08_1k--faded.hdr",
+      "https://lando.itsoffbrand.io/gl/textures/head/webp/diffuse.webp",
+      "https://lando.itsoffbrand.io/gl/textures/head/webp/depth.webp",
+      "https://lando.itsoffbrand.io/gl/textures/head/webp/normal.webp"
+    ]
+  }
+}

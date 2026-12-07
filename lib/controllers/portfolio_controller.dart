@@ -61,14 +61,21 @@ class PortfolioController extends ChangeNotifier {
       orElse: () => content.projectFilters.first,
     );
     final allowedSlugs = selectedFilter.projectSlugs.toSet();
+    final normalizedFilterLabel = selectedFilter.label.trim().toLowerCase();
     final normalizedQuery = query.trim().toLowerCase();
 
     return _entries.where((entry) {
       if (entry.kind != PortfolioEntryKind.project) {
         return false;
       }
-      if (selectedFilter.id != 'all' && !allowedSlugs.contains(entry.slug)) {
-        return false;
+      if (selectedFilter.id != 'all') {
+        final matchesSlug = allowedSlugs.contains(entry.slug);
+        final matchesCategory = entry.categories.any(
+          (category) => category.trim().toLowerCase() == normalizedFilterLabel,
+        );
+        if (!matchesSlug && !matchesCategory) {
+          return false;
+        }
       }
       if (normalizedQuery.isEmpty) {
         return true;
@@ -77,6 +84,8 @@ class PortfolioController extends ChangeNotifier {
       final searchable = [
         entry.title,
         entry.titleEn,
+        entry.subtitle,
+        entry.subtitleEn,
         entry.summary,
         entry.summaryEn,
         ...entry.tags,
@@ -385,9 +394,22 @@ class PortfolioController extends ChangeNotifier {
 
   List<PortfolioEntry> _mergeEntries(List<PortfolioEntry> remoteEntries) {
     final remoteBySlug = {for (final entry in remoteEntries) entry.slug: entry};
-    return _entries
-        .map((entry) => remoteBySlug[entry.slug] ?? entry)
-        .toList(growable: false);
+    final localSlugs = _entries.map((entry) => entry.slug).toSet();
+    final mergedLocal = _entries.map((local) {
+      final remote = remoteBySlug[local.slug];
+      if (remote == null) return local;
+      if ((remote.previewAssetPath == null ||
+              remote.previewAssetPath!.isEmpty) &&
+          local.previewAssetPath != null &&
+          local.previewAssetPath!.isNotEmpty) {
+        return remote.copyWith(previewAssetPath: local.previewAssetPath);
+      }
+      return remote;
+    }).toList();
+    final remoteOnly = remoteEntries
+        .where((entry) => !localSlugs.contains(entry.slug))
+        .toList();
+    return List<PortfolioEntry>.unmodifiable([...mergedLocal, ...remoteOnly]);
   }
 
   List<ContactAction> _mergeContactActions(List<ContactAction> remoteActions) {

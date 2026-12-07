@@ -66,7 +66,7 @@ void main() {
   });
 
   testWidgets(
-    'narrow phone hero keeps portrait and featured panel inside viewport',
+    'narrow phone quiet home keeps identity and project index in viewport',
     (tester) async {
       const viewport = Size(320, 568);
       tester.view.physicalSize = viewport;
@@ -82,21 +82,23 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      final portrait = tester.getRect(
-        find.byKey(const ValueKey('portrait-static-image')),
+      final identity = find.byKey(
+        const ValueKey('quiet-editorial-identity-name'),
       );
-      final latest = tester.getRect(
-        find.byKey(const ValueKey('hero-latest-project')),
+      final projectIndex = find.byKey(
+        const ValueKey('quiet-project-index-heading'),
       );
-      final nav = tester.getRect(
-        find.byKey(const ValueKey('editorial-header')),
-      );
+      expect(identity, findsOneWidget);
+      expect(projectIndex, findsOneWidget);
 
-      expect(portrait.right, lessThanOrEqualTo(viewport.width));
-      expect(portrait.bottom, lessThanOrEqualTo(viewport.height));
-      expect(latest.right, lessThanOrEqualTo(viewport.width));
-      expect(latest.bottom, lessThanOrEqualTo(viewport.height));
-      expect(latest.top, greaterThan(nav.bottom));
+      final identityRect = tester.getRect(identity);
+      expect(identityRect.left, greaterThanOrEqualTo(0));
+      expect(identityRect.right, lessThanOrEqualTo(viewport.width));
+      await tester.ensureVisible(projectIndex);
+      await tester.pumpAndSettle();
+      final projectIndexRect = tester.getRect(projectIndex);
+      expect(projectIndexRect.left, greaterThanOrEqualTo(0));
+      expect(projectIndexRect.right, lessThanOrEqualTo(viewport.width));
       expect(tester.takeException(), isNull);
     },
   );
