@@ -351,4 +351,30 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('desktop detail TOC sidebar items use compact vertical spacing', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MyApp(
+        key: ValueKey('toc-compact-desktop'),
+        initialRoute: '/projects/warrieck-timer',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final firstTop = tester
+        .getTopLeft(find.byKey(const ValueKey('quiet-toc-live-preview')))
+        .dy;
+    final secondTop = tester
+        .getTopLeft(find.byKey(const ValueKey('quiet-toc-preview')))
+        .dy;
+    expect(secondTop - firstTop, lessThanOrEqualTo(28));
+    expect(tester.takeException(), isNull);
+  });
 }

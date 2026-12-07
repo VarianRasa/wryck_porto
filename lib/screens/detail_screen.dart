@@ -418,7 +418,7 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
                         ),
                       ),
                       if (_tocEntries.isNotEmpty) ...[
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
                         _buildToc(context, tokens, horizontal: true),
                       ],
                       const SizedBox(height: 24),
@@ -505,7 +505,7 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
                           : 'Kembali',
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 16),
                   _buildToc(context, tokens, horizontal: false),
                 ],
               ),
@@ -531,11 +531,11 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
               : 'Di halaman ini',
           style: theme.textTheme.labelMedium?.copyWith(color: tokens.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Wrap(
           direction: horizontal ? Axis.horizontal : Axis.vertical,
-          spacing: 8,
-          runSpacing: 6,
+          spacing: horizontal ? 12 : 0,
+          runSpacing: horizontal ? 2 : 0,
           children: [
             for (final (label, id) in _tocEntries)
               TextButton(
@@ -543,11 +543,18 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
                 onPressed: () => _scrollToAnchor(id),
                 style: ButtonStyle(
                   alignment: Alignment.centerLeft,
-                  padding: const WidgetStatePropertyAll(
-                    EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+                  padding: WidgetStatePropertyAll(
+                    EdgeInsets.symmetric(
+                      horizontal: 0,
+                      vertical: horizontal ? 4 : 3,
+                    ),
                   ),
-                  minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
-                  tapTargetSize: MaterialTapTargetSize.padded,
+                  minimumSize: const WidgetStatePropertyAll(Size.zero),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  visualDensity: VisualDensity.compact,
+                  overlayColor: const WidgetStatePropertyAll(
+                    Colors.transparent,
+                  ),
                   foregroundColor: WidgetStateProperty.resolveWith<Color?>((
                     states,
                   ) {
