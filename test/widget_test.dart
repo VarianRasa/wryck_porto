@@ -120,12 +120,12 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('quiet-theme-menu')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Light'));
+    expect(find.byType(PopupMenuItem<ThemeMode>), findsNothing);
+    expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
+    await tester.tap(find.byKey(const ValueKey('quiet-theme-menu')));
     await tester.pumpAndSettle();
     expect(Theme.of(tester.element(home)).brightness, Brightness.light);
     await tester.tap(find.byKey(const ValueKey('quiet-theme-menu')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('System'));
     await tester.pumpAndSettle();
     expect(Theme.of(tester.element(home)).brightness, Brightness.dark);
   });

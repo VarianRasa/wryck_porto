@@ -694,27 +694,18 @@ class _BenjiHeader extends StatelessWidget {
               style: languageStyle(enSelected),
               child: const Text('EN'),
             ),
-            PopupMenuButton<ThemeMode>(
-              key: const ValueKey('quiet-theme-menu'),
-              tooltip: isEnglish ? 'Display theme' : 'Tema tampilan',
-              initialValue: controller.themeMode,
-              onSelected: controller.setThemeMode,
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: ThemeMode.system,
-                  child: Text(isEnglish ? 'System' : 'Sistem'),
-                ),
-                const PopupMenuItem(
-                  value: ThemeMode.light,
-                  child: Text('Light'),
-                ),
-                const PopupMenuItem(value: ThemeMode.dark, child: Text('Dark')),
-              ],
-              icon: Icon(
-                QuietEditorialIcons.appearance,
-                size: 16,
-                color: tokens.textMuted,
-              ),
+            _ThemeCycleButton(
+              themeMode: controller.themeMode,
+              isEnglish: isEnglish,
+              mutedColor: tokens.textMuted,
+              onCycle: () {
+                final nextMode = switch (controller.themeMode) {
+                  ThemeMode.system => ThemeMode.dark,
+                  ThemeMode.dark => ThemeMode.light,
+                  ThemeMode.light => ThemeMode.system,
+                };
+                controller.setThemeMode(nextMode);
+              },
             ),
           ],
         ),
@@ -736,6 +727,51 @@ class _BenjiHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ThemeCycleButton extends StatelessWidget {
+  const _ThemeCycleButton({
+    required this.themeMode,
+    required this.isEnglish,
+    required this.mutedColor,
+    required this.onCycle,
+  });
+
+  final ThemeMode themeMode;
+  final bool isEnglish;
+  final Color mutedColor;
+  final VoidCallback onCycle;
+
+  @override
+  Widget build(BuildContext context) {
+    final (icon, tooltip) = switch (themeMode) {
+      ThemeMode.system => (
+        QuietEditorialIcons.appearance,
+        isEnglish
+            ? 'Theme: System (click for Dark)'
+            : 'Tema: Sistem (klik ke Dark)',
+      ),
+      ThemeMode.dark => (
+        QuietEditorialIcons.themeDark,
+        isEnglish
+            ? 'Theme: Dark (click for Light)'
+            : 'Tema: Dark (klik ke Light)',
+      ),
+      ThemeMode.light => (
+        QuietEditorialIcons.themeLight,
+        isEnglish
+            ? 'Theme: Light (click for System)'
+            : 'Tema: Light (klik ke Sistem)',
+      ),
+    };
+
+    return IconButton(
+      key: const ValueKey('quiet-theme-menu'),
+      tooltip: tooltip,
+      onPressed: onCycle,
+      icon: Icon(icon, size: 16, color: mutedColor),
     );
   }
 }

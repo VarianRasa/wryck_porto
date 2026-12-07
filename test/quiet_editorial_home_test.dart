@@ -182,11 +182,16 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('quiet-theme-menu')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
+    expect(find.byType(PopupMenuItem<ThemeMode>), findsNothing);
     expect(
       Theme.of(tester.element(home)).extension<QuietEditorialTokens>()!.canvas,
       QuietEditorialTokens.dark.canvas,
+    );
+    await tester.tap(find.byKey(const ValueKey('quiet-theme-menu')));
+    await tester.pumpAndSettle();
+    expect(
+      Theme.of(tester.element(home)).extension<QuietEditorialTokens>()!.canvas,
+      QuietEditorialTokens.light.canvas,
     );
   });
 

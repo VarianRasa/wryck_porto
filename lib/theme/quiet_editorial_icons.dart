@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 
 abstract final class QuietEditorialIcons {
   static const appearance = CupertinoIcons.circle_lefthalf_fill;
+  static const themeDark = CupertinoIcons.moon;
+  static const themeLight = CupertinoIcons.sun_max;
   static const search = CupertinoIcons.search;
   static const clear = CupertinoIcons.clear;
   static const filter = CupertinoIcons.chevron_down;
