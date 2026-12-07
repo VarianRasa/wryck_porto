@@ -12,6 +12,7 @@ import '../widgets/document_shell.dart';
 import '../widgets/entry_detail_view.dart';
 import '../widgets/fade_in_widget.dart';
 import '../widgets/neumorphic_controls.dart';
+import '../widgets/skill_directory.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({
@@ -293,6 +294,12 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
       sections.add((
         english ? 'Contributions and notes' : 'Kontribusi dan catatan',
         'contributions',
+      ));
+    }
+    if (SkillDirectory.hasLinksForEntry(entry, widget.language)) {
+      sections.add((
+        english ? 'Official links' : 'Tautan resmi',
+        'skill-links',
       ));
     }
     if (entry.outcomes.isNotEmpty) {

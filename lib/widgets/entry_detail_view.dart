@@ -13,6 +13,7 @@ import 'platform_link_preview.dart';
 import 'neumorphic_surface.dart';
 import 'neumorphic_controls.dart';
 import 'link_preview_dialog.dart';
+import 'skill_directory.dart';
 
 class EntryDetailView extends StatelessWidget {
   const EntryDetailView({
@@ -367,6 +368,17 @@ class EntryDetailView extends StatelessWidget {
                     : Icons.arrow_right_rounded,
               ),
             ),
+        ],
+        if (SkillDirectory.groupsForEntry(entry, language)
+            case final skillGroups when skillGroups.isNotEmpty) ...[
+          SectionHeading(
+            key: sectionAnchorKeys['skill-links'],
+            title: language == PortfolioLanguage.en
+                ? 'OFFICIAL LINKS'
+                : 'TAUTAN RESMI',
+            quietEditorial: quietEditorial,
+          ),
+          SkillLinksSection(groups: skillGroups, language: language),
         ],
         if (entry.outcomes.isNotEmpty) ...[
           SectionHeading(

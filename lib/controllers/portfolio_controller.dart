@@ -398,7 +398,13 @@ class PortfolioController extends ChangeNotifier {
     final mergedLocal = _entries.map((local) {
       final remote = remoteBySlug[local.slug];
       if (remote == null) return local;
-      var merged = remote;
+      final isStaleLegacySeed =
+          (local.slug == 'skills' && remote.summary.contains('PHP')) ||
+          (local.slug == 'interests' &&
+              remote.summary.contains('Data Scientist')) ||
+          (local.slug == 'tools' &&
+              remote.summary.startsWith('VS Code, Figma, Microsoft Office'));
+      var merged = isStaleLegacySeed ? local : remote;
       if ((merged.previewAssetPath == null ||
               merged.previewAssetPath!.isEmpty) &&
           local.previewAssetPath != null &&
@@ -407,6 +413,9 @@ class PortfolioController extends ChangeNotifier {
       }
       if (merged.mediaItems.isEmpty && local.mediaItems.isNotEmpty) {
         merged = merged.copyWith(mediaItems: local.mediaItems);
+      }
+      if (remote.mediaItems.isNotEmpty && merged.mediaItems.isEmpty) {
+        merged = merged.copyWith(mediaItems: remote.mediaItems);
       }
       return merged;
     }).toList();

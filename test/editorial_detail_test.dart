@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wryck_porto/data/portfolio_content.dart';
 import 'package:wryck_porto/main.dart';
 import 'package:wryck_porto/models/portfolio_models.dart';
 import 'package:wryck_porto/theme/quiet_editorial_theme.dart';
 import 'package:wryck_porto/widgets/entry_detail_view.dart';
 import 'package:wryck_porto/widgets/neumorphic_controls.dart';
+import 'package:wryck_porto/widgets/skill_directory.dart';
 
 void main() {
   testWidgets('public project detail uses a quiet editorial article layout', (
@@ -143,6 +145,69 @@ void main() {
         findsWidgets,
       );
       expect(find.text('Buka folder'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  test('every skills-group entry resolves icons and official links', () {
+    for (final slug in ['skills', 'interests', 'certification', 'tools', 'languages']) {
+      final entry = portfolioEntryBySlug[slug]!;
+      final groups = SkillDirectory.groupsForEntry(entry, PortfolioLanguage.id);
+      expect(groups, isNotEmpty, reason: 'Expected skill links for $slug');
+      final allSpecs = [for (final g in groups) ...g.items];
+      expect(
+        allSpecs.any((spec) => spec.officialUrl != null),
+        isTrue,
+        reason: 'Expected official URLs for $slug',
+      );
+    }
+
+    final skills = portfolioEntryBySlug['skills']!;
+    final skillIds = SkillDirectory.groupsForEntry(skills, PortfolioLanguage.en)
+        .expand((g) => g.items)
+        .map((s) => s.id)
+        .toList();
+    expect(
+      skillIds,
+      containsAll(['python', 'javascript', 'dart', 'rust', 'html', 'css', 'flutter', 'sql', 'sqlite', 'supabase', 'firebase', 'postgresql']),
+    );
+
+    final tools = portfolioEntryBySlug['tools']!;
+    final toolIds = SkillDirectory.groupsForEntry(tools, PortfolioLanguage.en)
+        .expand((g) => g.items)
+        .map((s) => s.id)
+        .toList();
+    expect(
+      toolIds,
+      containsAll(['vscode', 'android-studio', 'zed', 'git', 'github', 'figma', 'pencil', 'figcraft', 'canva', 'drawio', 'capcut', 'claude-code', 'codex', 'opencode', 'hermes-agent', 'pi-agent', 'factory-droid', 'word', 'excel', 'powerpoint', 'google-workspace', 'trello', 'notion', 'zoom']),
+    );
+  });
+
+  testWidgets(
+    'skills and tools detail pages render clickable brand icon links',
+    (tester) async {
+      await tester.pumpWidget(const MyApp(initialRoute: '/detail/skills'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('skill-links-section')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-python')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-rust')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-flutter')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-postgresql')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        const MyApp(
+          key: ValueKey('app-tools-en'),
+          initialRoute: '/detail/tools?lang=en',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Official links'), findsWidgets);
+      expect(find.byKey(const ValueKey('skill-link-vscode')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-pencil')), findsOneWidget);
+      expect(find.byKey(const ValueKey('skill-link-hermes-agent')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
