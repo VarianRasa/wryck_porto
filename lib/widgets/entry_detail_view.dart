@@ -65,6 +65,7 @@ class EntryDetailView extends StatelessWidget {
         : null;
     final hasScreenshot =
         entry.previewAssetPath != null && entry.previewAssetPath!.isNotEmpty;
+    var hasLiveWebFallbackCard = false;
     final inlineMediaItems = hasScreenshot
         ? entry.mediaItems
               .where((item) {
@@ -82,6 +83,10 @@ class EntryDetailView extends StatelessWidget {
                   fileName: item.fileName,
                   mediaKind: item.kind,
                 );
+                if (!info.canEmbed && info.isWebsiteWithPreviewFallback) {
+                  hasLiveWebFallbackCard = true;
+                  return true;
+                }
                 return info.canEmbed;
               })
               .toList(growable: false)
@@ -99,7 +104,7 @@ class EntryDetailView extends StatelessWidget {
         fileName: item.fileName,
         mediaKind: item.kind,
       );
-      return info.canEmbed;
+      return info.canEmbed || (hasScreenshot && info.isWebsiteWithPreviewFallback);
     });
 
     return Column(
@@ -268,10 +273,12 @@ class EntryDetailView extends StatelessWidget {
               : _InlineMediaPreview(
                   items: inlineMediaItems,
                   language: language,
+                  previewAssetPath: entry.previewAssetPath,
                 ),
         ],
         if (entry.previewAssetPath != null &&
-            entry.previewAssetPath!.isNotEmpty) ...[
+            entry.previewAssetPath!.isNotEmpty &&
+            !hasLiveWebFallbackCard) ...[
           SectionHeading(
             key: sectionAnchorKeys['preview'],
             title: language == PortfolioLanguage.en
@@ -284,27 +291,29 @@ class EntryDetailView extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(
-                  quietEditorial ? 6 : (editorial ? 3 : 14),
+                  quietEditorial ? 2 : (editorial ? 3 : 14),
                 ),
                 border: quietEditorial
                     ? Border.all(color: quietTokens!.borderSubtle)
                     : null,
               ),
               clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                entry.previewAssetPath!,
-                fit: BoxFit.cover,
-                width: double.infinity,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  height: 200,
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Image.asset(
+                  entry.previewAssetPath!,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
                   width: double.infinity,
-                  color: theme.colorScheme.surfaceContainerHighest,
-                  child: Center(
-                    child: Text(
-                      language == PortfolioLanguage.en
-                          ? 'Image not found:\n${entry.previewAssetPath}'
-                          : 'Gambar tidak ditemukan:\n${entry.previewAssetPath}',
-                      textAlign: TextAlign.center,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    child: Center(
+                      child: Text(
+                        language == PortfolioLanguage.en
+                            ? 'Image not found:\n${entry.previewAssetPath}'
+                            : 'Gambar tidak ditemukan:\n${entry.previewAssetPath}',
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
                 ),
@@ -486,10 +495,15 @@ class _BulletItem extends StatelessWidget {
 }
 
 class _InlineMediaPreview extends StatefulWidget {
-  const _InlineMediaPreview({required this.items, required this.language});
+  const _InlineMediaPreview({
+    required this.items,
+    required this.language,
+    this.previewAssetPath,
+  });
 
   final List<PortfolioMediaItem> items;
   final PortfolioLanguage language;
+  final String? previewAssetPath;
 
   @override
   State<_InlineMediaPreview> createState() => _InlineMediaPreviewState();
@@ -497,6 +511,7 @@ class _InlineMediaPreview extends StatefulWidget {
 
 class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
   String? _selectedKey;
+  bool _forceWebsiteEmbed = false;
 
   @override
   void initState() {
@@ -545,7 +560,15 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
         mediaKind: item.kind,
       );
       if (!info.canOpenExternally) continue;
-      if (!info.canEmbed && info.type == LinkPreviewType.website) continue;
+      final hasFallbackPreview =
+          widget.previewAssetPath != null &&
+          widget.previewAssetPath!.isNotEmpty &&
+          info.isWebsiteWithPreviewFallback;
+      if (!info.canEmbed &&
+          info.type == LinkPreviewType.website &&
+          !hasFallbackPreview) {
+        continue;
+      }
       options.add(
         _InlinePreviewOption(
           item: item,
@@ -622,15 +645,70 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < 420;
+        final isWidescreen =
+            info?.type == LinkPreviewType.website ||
+            info?.type == LinkPreviewType.figma;
         final height = switch (info?.type) {
-          LinkPreviewType.website ||
-          LinkPreviewType.figma => isNarrow ? 380.0 : 480.0,
           LinkPreviewType.pdf ||
           LinkPreviewType.document => isNarrow ? 360.0 : 430.0,
           LinkPreviewType.image ||
           LinkPreviewType.video => isNarrow ? 230.0 : 300.0,
           _ => isNarrow ? 250.0 : 320.0,
         };
+        final useFallbackLauncher =
+            info != null &&
+            !info.canEmbed &&
+            info.isWebsiteWithPreviewFallback &&
+            widget.previewAssetPath != null &&
+            widget.previewAssetPath!.isNotEmpty &&
+            !_forceWebsiteEmbed;
+        final activeEmbedInfo = info != null && !info.canEmbed && _forceWebsiteEmbed
+            ? LinkPreviewInfo.fromUri(
+                info.sourceUri,
+                contentType: option.item.contentType,
+                fileName: option.item.fileName,
+                mediaKind: option.item.kind,
+                allowBlockedHost: true,
+              )
+            : info;
+
+        final previewContent = option.localImage || info?.type == LinkPreviewType.image
+            ? _MediaImagePreview(
+                item: option.item,
+                language: widget.language,
+                quietEditorial: true,
+              )
+            : useFallbackLauncher
+            ? _BlockedWebsiteLiveCard(
+                uri: info.sourceUri,
+                title: option.item.title,
+                screenshotPath: widget.previewAssetPath!,
+                language: widget.language,
+                onOpenWebsite: () => _openSource(info),
+              )
+            : activeEmbedInfo?.canEmbed == true
+            ? PlatformLinkPreview(
+                info: activeEmbedInfo!,
+                label: option.item.title,
+                backgroundColor: tokens.surface,
+              )
+            : ColoredBox(
+                color: tokens.surface,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      isEnglish
+                          ? 'This link cannot be embedded here.'
+                          : 'Pratinjau link ini tidak dapat ditampilkan di sini.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.textMuted,
+                      ),
+                    ),
+                  ),
+                ),
+              );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -645,8 +723,10 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                     for (final candidate in options)
                       TextButton(
                         key: ValueKey('inline-preview-${candidate.key}'),
-                        onPressed: () =>
-                            setState(() => _selectedKey = candidate.key),
+                        onPressed: () => setState(() {
+                          _selectedKey = candidate.key;
+                          _forceWebsiteEmbed = false;
+                        }),
                         style: ButtonStyle(
                           minimumSize: const WidgetStatePropertyAll(
                             Size(44, 44),
@@ -676,70 +756,83 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(2),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: height,
-                  child: option.localImage || info?.type == LinkPreviewType.image
-                      ? _MediaImagePreview(
-                          item: option.item,
-                          language: widget.language,
-                          quietEditorial: true,
-                        )
-                      : info?.canEmbed == true
-                      ? PlatformLinkPreview(
-                          info: info!,
-                          label: option.item.title,
-                          backgroundColor: tokens.surface,
-                        )
-                      : ColoredBox(
-                          color: tokens.surface,
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Text(
-                                isEnglish
-                                    ? 'This link cannot be embedded here.'
-                                    : 'Pratinjau link ini tidak dapat ditampilkan di sini.',
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: tokens.textMuted,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                ),
+                child: isWidescreen
+                    ? AspectRatio(
+                        key: const ValueKey('inline-preview-aspect-16-9'),
+                        aspectRatio: 16 / 9,
+                        child: previewContent,
+                      )
+                    : SizedBox(
+                        width: double.infinity,
+                        height: height,
+                        child: previewContent,
+                      ),
               ),
             ),
             if (info != null) ...[
-              const SizedBox(height: 4),
-              Row(
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                alignment: WrapAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: Text(
-                      info.canEmbed
-                          ? isEnglish
-                                ? 'If the preview is blank, this provider may block embedding.'
-                                : 'Jika pratinjau kosong, penyedia mungkin membatasi embed.'
-                          : isEnglish
-                          ? 'This link needs to open in a new tab.'
-                          : 'Link ini perlu dibuka di tab baru.',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: tokens.textMuted,
-                      ),
+                  Text(
+                    useFallbackLauncher
+                        ? (isEnglish
+                              ? 'Host blocks framing; click preview to open.'
+                              : 'Host membatasi embed; klik pratinjau untuk membuka.')
+                        : activeEmbedInfo?.canEmbed == true
+                        ? (isEnglish
+                              ? 'If the preview is blank, this provider may block embedding.'
+                              : 'Jika pratinjau kosong, penyedia mungkin membatasi embed.')
+                        : (isEnglish
+                              ? 'This link needs to open in a new tab.'
+                              : 'Link ini perlu dibuka di tab baru.'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.textMuted,
                     ),
                   ),
-                  if (info.canOpenExternally)
-                    TextButton.icon(
-                      key: const ValueKey('inline-preview-open-original'),
-                      onPressed: () => _openSource(info),
-                      style: QuietEditorialTheme.textLinkStyle(context),
-                      icon: const Icon(
-                        QuietEditorialIcons.externalLink,
-                        size: 14,
-                      ),
-                      label: Text(isEnglish ? 'Open original' : 'Buka sumber'),
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (!info.canEmbed &&
+                          info.isWebsiteWithPreviewFallback &&
+                          widget.previewAssetPath != null)
+                        TextButton(
+                          key: const ValueKey('inline-preview-try-embed'),
+                          onPressed: () => setState(
+                            () => _forceWebsiteEmbed = !_forceWebsiteEmbed,
+                          ),
+                          style: QuietEditorialTheme.textLinkStyle(context),
+                          child: Text(
+                            _forceWebsiteEmbed
+                                ? (isEnglish
+                                      ? 'Show snapshot'
+                                      : 'Tampilkan cuplikan')
+                                : (isEnglish ? 'Try embed' : 'Coba embed'),
+                          ),
+                        ),
+                      if (info.canOpenExternally) ...[
+                        if (!info.canEmbed &&
+                            info.isWebsiteWithPreviewFallback &&
+                            widget.previewAssetPath != null)
+                          const SizedBox(width: 8),
+                        TextButton.icon(
+                          key: const ValueKey('inline-preview-open-original'),
+                          onPressed: () => _openSource(info),
+                          style: QuietEditorialTheme.textLinkStyle(context),
+                          icon: const Icon(
+                            QuietEditorialIcons.externalLink,
+                            size: 14,
+                          ),
+                          label: Text(
+                            isEnglish ? 'Open original' : 'Buka sumber',
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ],
@@ -766,6 +859,111 @@ class _InlinePreviewOption {
   final int order;
 
   String get key => '${item.kind.name}:${item.url}:${item.title}';
+}
+
+class _BlockedWebsiteLiveCard extends StatelessWidget {
+  const _BlockedWebsiteLiveCard({
+    required this.uri,
+    required this.title,
+    required this.screenshotPath,
+    required this.language,
+    required this.onOpenWebsite,
+  });
+
+  final Uri uri;
+  final String title;
+  final String screenshotPath;
+  final PortfolioLanguage language;
+  final VoidCallback onOpenWebsite;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = QuietEditorialTokens.of(context);
+    final theme = Theme.of(context);
+    final isEnglish = language == PortfolioLanguage.en;
+    final hostLabel = uri.host.isEmpty ? uri.toString() : uri.host;
+
+    return Semantics(
+      button: true,
+      link: true,
+      label: '$title (${uri.toString()})',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: InkWell(
+          key: const ValueKey('blocked-website-live-card'),
+          onTap: onOpenWebsite,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  border: Border(
+                    bottom: BorderSide(color: tokens.borderSubtle),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      QuietEditorialIcons.link,
+                      size: 13,
+                      color: tokens.textMuted,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        hostLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: tokens.textPrimary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      isEnglish ? 'Open app' : 'Buka web',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.textMuted,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      QuietEditorialIcons.externalLink,
+                      size: 12,
+                      color: tokens.textMuted,
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Image.asset(
+                  screenshotPath,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  width: double.infinity,
+                  errorBuilder: (context, error, stackTrace) => Center(
+                    child: Text(
+                      isEnglish
+                          ? 'Open $hostLabel in a new tab.'
+                          : 'Buka $hostLabel di tab baru.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.textMuted,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _CertificationPreviewGroups extends StatelessWidget {

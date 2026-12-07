@@ -15,6 +15,7 @@ class LinkPreviewInfo {
     String? contentType,
     String? fileName,
     PortfolioMediaKind? mediaKind,
+    bool allowBlockedHost = false,
   }) {
     final scheme = sourceUri.scheme.toLowerCase();
     final isPublicWebUrl =
@@ -100,7 +101,7 @@ class LinkPreviewInfo {
     final canEmbedWebsite =
         !sourceUri.hasQuery &&
         !sourceUri.hasFragment &&
-        !_isBlockedEmbedHost(host);
+        (allowBlockedHost || !_isBlockedEmbedHost(host));
     return LinkPreviewInfo._(
       sourceUri: sourceUri,
       type: LinkPreviewType.website,
@@ -115,6 +116,13 @@ class LinkPreviewInfo {
   final bool canOpenExternally;
 
   bool get canEmbed => embedUri != null;
+
+  bool get isWebsiteWithPreviewFallback {
+    final lowerHost = sourceUri.host.toLowerCase();
+    return type == LinkPreviewType.website &&
+        lowerHost != 'github.com' &&
+        !lowerHost.endsWith('.github.com');
+  }
 
   static const _officeExtensions = {
     'doc',

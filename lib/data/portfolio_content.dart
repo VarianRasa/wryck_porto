@@ -75,6 +75,7 @@ final portfolioSections = <PortfolioSection>[
     titleEn: 'PROJECT EXPERIENCE',
     entrySlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
@@ -110,6 +111,7 @@ final portfolioSections = <PortfolioSection>[
 const featuredProjectSlugs = [
   'smart-employee-jsc-redesign',
   'data-warehouse-olap',
+  'sim-online-ui',
   'necliv-application',
   'wryck-porto',
   'varian-canvas',
@@ -126,6 +128,7 @@ const projectFilters = <ProjectFilter>[
     label: 'All',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'data-warehouse-olap',
       'smart-employee-jsc-redesign',
@@ -143,6 +146,7 @@ const projectFilters = <ProjectFilter>[
     label: 'UI/UX',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'smart-employee-jsc-redesign',
       'wryck-porto',
@@ -159,6 +163,7 @@ const projectFilters = <ProjectFilter>[
     label: 'Mobile/Web',
     projectSlugs: [
       'chemtwist-application-ui',
+      'sim-online-ui',
       'necliv-application',
       'wryck-porto',
       'varian-canvas',
@@ -368,6 +373,55 @@ final portfolioEntries = <PortfolioEntry>[
       'Menjaga konsistensi komponen antar halaman di Figma.',
     ],
     tags: const ['Figma', 'UI/UX', 'Login Page', 'Register Page', 'Play Page'],
+  ),
+  PortfolioEntry(
+    slug: 'sim-online-ui',
+    kind: PortfolioEntryKind.project,
+    title: 'SIM Online',
+    titleEn: 'SIM Online',
+    subtitle: 'UPNVJ',
+    subtitleEn: 'UPNVJ',
+    period: '2023',
+    summary:
+        'Merancang antarmuka dan alur UI/UX aplikasi SIM Online di Figma yang mencakup halaman Login, Register, dan Play Page saat studi di UPNVJ.',
+    summaryEn:
+        'Designed the UI/UX menu display and interface of the SIM Online application in Figma covering Login Page, Register Page, and Play Page during studies at UPNVJ.',
+    bullets: const [
+      'Membuat UI/UX Menu Display aplikasi SIM Online yang mencakup Login Page, Register Page, dan Play Page.',
+      'Merancang antarmuka dan alur navigasi layar SIM Online menggunakan Figma.',
+    ],
+    bulletsEn: const [
+      'Created the UI/UX menu display of the SIM Online application containing Login Page, Register Page, and Play Page.',
+      'Created the application interface and screen flow for SIM Online with Figma.',
+    ],
+    detailParagraphs: const [
+      'SIM Online adalah proyek desain UI/UX pada tahun 2023 selama menempuh studi di UPN Veteran Jakarta yang berfokus pada perancangan antarmuka menu aplikasi secara terstruktur.',
+      'Desain di Figma mencakup halaman Login Page, Register Page, dan Play Page dengan penekanan pada keterbacaan komponen, konsistensi visual, dan kemudahan navigasi pengguna.',
+    ],
+    detailParagraphsEn: const [
+      'SIM Online is a 2023 UI/UX design project from UPN Veteran Jakarta focused on crafting a structured application interface and menu flow.',
+      'The Figma design covers Login Page, Register Page, and Play Page screens with emphasis on component clarity, visual consistency, and intuitive navigation.',
+    ],
+    categories: const ['UI/UX', 'Mobile/Web'],
+    outcomes: const [
+      'Seluruh layar inti SIM Online (Login, Register, Play Page) tersusun rapi dalam satu prototype Figma.',
+      'Alur interaksi pengguna antarhalaman terdokumentasi dan siap untuk tahap pengembangan.',
+    ],
+    learnings: const [
+      'Menyusun sistem komponen dan tata letak UI mobile/web yang konsisten di Figma.',
+      'Merancang alur onboarding autentikasi hingga halaman fitur utama yang intuitif.',
+    ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Figma Design',
+        url:
+            'https://www.figma.com/design/lOqvKNU28j8BrzPG9xUe03/Kelompok-5-UAS-SIM-Online?m=auto&t=fBdxT9K5l0NHTiLR-1',
+        description:
+            'Desain UI/UX aplikasi SIM Online di Figma (Login Page, Register Page, dan Play Page).',
+      ),
+    ],
+    tags: const ['Figma', 'UI/UX', 'UPNVJ', 'Login Page', 'Register Page', 'Play Page'],
   ),
   PortfolioEntry(
     slug: 'necliv-application',

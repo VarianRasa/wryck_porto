@@ -64,6 +64,7 @@ void main() {
       containsAll([
         'smart-employee-jsc-redesign',
         'data-warehouse-olap',
+        'sim-online-ui',
         'necliv-application',
         'wryck-porto',
         'varian-canvas',
@@ -73,6 +74,16 @@ void main() {
         'focusbro',
         'varian-careers-website',
       ]),
+    );
+    final simOnline = portfolioEntryBySlug['sim-online-ui']!;
+    expect(simOnline.title, 'SIM Online');
+    expect(simOnline.subtitle, 'UPNVJ');
+    expect(simOnline.period, '2023');
+    expect(
+      simOnline.mediaItems.map((m) => m.url),
+      contains(
+        'https://www.figma.com/design/lOqvKNU28j8BrzPG9xUe03/Kelompok-5-UAS-SIM-Online?m=auto&t=fBdxT9K5l0NHTiLR-1',
+      ),
     );
   });
 

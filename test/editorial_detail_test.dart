@@ -216,11 +216,13 @@ void main() {
     'projects show live web or Figma embeds when available and text-only otherwise',
     (tester) async {
       for (final slug in [
+        'varian-canvas',
         'var-lifeos',
         'wryck-porto',
         'warrieck-timer',
         'warrieck-studio',
         'smart-employee-jsc-redesign',
+        'sim-online-ui',
       ]) {
         await tester.pumpWidget(
           MyApp(
@@ -234,10 +236,35 @@ void main() {
           findsWidgets,
           reason: '$slug should expose an interactive live preview',
         );
+        final aspectFinder = find.byKey(
+          const ValueKey('inline-preview-aspect-16-9'),
+        );
+        expect(aspectFinder, findsOneWidget, reason: '$slug should be 16:9');
+        final size = tester.getSize(aspectFinder);
+        expect(
+          size.width / size.height,
+          closeTo(16 / 9, 0.05),
+          reason: '$slug inline preview should preserve 16:9 ratio',
+        );
       }
 
+      await tester.pumpWidget(
+        const MyApp(
+          key: ValueKey('project-varian-card'),
+          initialRoute: '/projects/varian-canvas',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('blocked-website-live-card')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('inline-preview-try-embed')),
+        findsOneWidget,
+      );
+
       for (final slug in [
-        'varian-canvas',
         'chemtwist-application-ui',
         'necliv-application',
         'data-warehouse-olap',

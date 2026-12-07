@@ -249,6 +249,7 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
     final sections = <(String, String)>[];
     final hasScreenshot =
         entry.previewAssetPath != null && entry.previewAssetPath!.isNotEmpty;
+    var hasLiveWebFallbackCard = false;
     if (entry.mediaItems.any((item) {
       if (hasScreenshot && item.kind == PortfolioMediaKind.image) {
         return false;
@@ -265,6 +266,10 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
         fileName: item.fileName,
         mediaKind: item.kind,
       );
+      if (!info.canEmbed && hasScreenshot && info.isWebsiteWithPreviewFallback) {
+        hasLiveWebFallbackCard = true;
+        return true;
+      }
       return info.canEmbed;
     })) {
       sections.add((
@@ -272,7 +277,7 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
         'live-preview',
       ));
     }
-    if (hasScreenshot) {
+    if (hasScreenshot && !hasLiveWebFallbackCard) {
       sections.add((
         english ? 'Project preview' : 'Pratinjau proyek',
         'preview',
