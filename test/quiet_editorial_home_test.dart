@@ -22,7 +22,7 @@ void main() {
     expect(find.text('Muhammad Varian Warrick'), findsOneWidget);
     expect(
       find.textContaining(
-        'Fresh graduate Sistem Informasi dari UPN Veteran Jakarta',
+        'Lulusan Sistem Informasi Fakultas Ilmu Komputer UPN Veteran Jakarta',
       ),
       findsOneWidget,
     );
@@ -171,7 +171,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.textContaining(
-        'Recent Information Systems graduate from UPN Veteran Jakarta',
+        'Information Systems graduate from the Faculty of Computer Science',
       ),
       findsOneWidget,
     );

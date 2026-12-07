@@ -3,18 +3,14 @@ import 'package:flutter/material.dart';
 import '../models/portfolio_models.dart';
 
 const profileSummary =
-    'Fresh graduate Sistem Informasi dari UPN Veteran Jakarta yang berfokus '
-    'pada UI/UX dan Product Design, evaluasi usability, pengembangan aplikasi '
-    'Flutter, serta analisis dan rekayasa data.';
+    'Lulusan Sistem Informasi Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat di bidang Teknologi Informasi dan solusi digital. Berpengalaman dalam analisis sistem, pengembangan perangkat lunak, desain UI/UX, manajemen basis data, produk digital, dan pengembangan aplikasi berbantuan AI.';
 
 const profileSummaryEn =
-    'Recent Information Systems graduate from UPN Veteran Jakarta focused on '
-    'UI/UX and Product Design, usability evaluation, Flutter app development, '
-    'and data engineering and analysis.';
+    'Information Systems graduate from the Faculty of Computer Science, Universitas Pembangunan Nasional Veteran Jakarta, with a strong interest in Information Technology and digital solutions. Experienced in system analysis, software development, UI/UX design, database management, and digital product development through internships, academic work, and independent projects.';
 
 const profileHeadlineId = 'Lulusan Sistem Informasi';
 
-const profileHeadlineEn = 'Fresh Graduate in Information Systems';
+const profileHeadlineEn = 'Information Systems Graduate';
 
 const currentlyExploring = [
   'Mobile Development',
@@ -207,33 +203,37 @@ final portfolioEntries = <PortfolioEntry>[
     summary: profileSummary,
     summaryEn: profileSummaryEn,
     detailParagraphs: const [
-      'Saya lulusan Program Studi Sistem Informasi, Fakultas Ilmu Komputer, '
-          'UPN Veteran Jakarta. Minat saya meliputi pengembangan '
-          'aplikasi Flutter, rekayasa data, analisis data, dan sains data, serta '
-          'desain UI/UX dan produk digital.',
-      'Melalui magang, proyek akademik, dan proyek mandiri, saya berkontribusi '
-          'dalam pengembangan produk digital, perancangan antarmuka, evaluasi '
-          'kemudahan penggunaan, dan perumusan kebutuhan produk. Saya juga '
-          'pernah mengarahkan pengembangan aplikasi berbantuan AI dan bekerja '
-          'sama dengan tim lintas fungsi.',
+      'Lulusan Sistem Informasi dari Fakultas Ilmu Komputer, Universitas '
+          'Pembangunan Nasional Veteran Jakarta, dengan minat kuat pada '
+          'Teknologi Informasi dan solusi digital. Berpengalaman dalam analisis '
+          'sistem, pengembangan perangkat lunak, desain UI/UX, manajemen basis '
+          'data, serta pengembangan produk digital melalui magang, proyek '
+          'akademik, dan proyek mandiri.',
+      'Terampil dalam menganalisis kebutuhan, mengevaluasi sistem, memecahkan '
+          'masalah teknis, dan mengarahkan pengembangan aplikasi berbantuan AI. '
+          'Memiliki kemampuan pemecahan masalah, komunikasi, kerja tim, dan '
+          'adaptabilitas yang kuat dengan komitmen untuk terus belajar dan '
+          'berkembang secara profesional.',
     ],
     detailParagraphsEn: const [
-      'I am a fresh graduate in Information Systems from the Faculty of '
-          'Computer Science at UPN Veteran Jakarta. My interests include '
-          'Flutter app development, data engineering, data analysis, and data '
-          'science, with a focus on UI/UX and digital product design.',
-      'Through an internship and academic and independent projects, I have '
-          'contributed to digital product development, interface design, '
-          'usability evaluation, and product requirements. I have also guided '
-          'AI-assisted application development and worked with cross-functional '
-          'teams.',
+      'Information Systems graduate from the Faculty of Computer Science, '
+          'Universitas Pembangunan Nasional Veteran Jakarta, with a strong '
+          'interest in Information Technology and digital solutions. Experienced '
+          'in system analysis, software development, UI/UX design, database '
+          'management, and digital product development through internships, '
+          'academic work, and independent projects.',
+      'Skilled in analyzing requirements, evaluating systems, solving technical '
+          'problems, and guiding AI-assisted application development. Strong in '
+          'problem-solving, communication, teamwork, and adaptability, with a '
+          'commitment to continuous learning and professional growth.',
     ],
     tags: const [
       'Information Systems',
-      'Mobile Developer',
-      'Web Developer',
-      'UI/UX',
-      'Data',
+      'System Analysis',
+      'Software Development',
+      'UI/UX Design',
+      'Database Management',
+      'AI-Assisted Development',
     ],
   ),
   PortfolioEntry(

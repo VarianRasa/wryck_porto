@@ -399,11 +399,20 @@ class PortfolioController extends ChangeNotifier {
       final remote = remoteBySlug[local.slug];
       if (remote == null) return local;
       final isStaleLegacySeed =
+          (local.slug == 'profile' &&
+              (remote.summary.contains('rekayasa data') ||
+                  remote.summary.contains('sains data') ||
+                  (remote.summaryEn ?? '').contains('data science') ||
+                  (remote.subtitleEn ?? '') ==
+                      'Fresh Graduate in Information Systems')) ||
           (local.slug == 'skills' && remote.summary.contains('PHP')) ||
           (local.slug == 'interests' &&
               remote.summary.contains('Data Scientist')) ||
           (local.slug == 'tools' &&
-              remote.summary.startsWith('VS Code, Figma, Microsoft Office'));
+              remote.summary.startsWith('VS Code, Figma, Microsoft Office')) ||
+          (local.slug == 'languages' &&
+              (remote.summary.contains('Basic') ||
+                  (remote.summaryEn ?? '').contains('Basic')));
       var merged = isStaleLegacySeed ? local : remote;
       if ((merged.previewAssetPath == null ||
               merged.previewAssetPath!.isEmpty) &&

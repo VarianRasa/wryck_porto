@@ -81,8 +81,8 @@ void main() {
     final education = portfolioEntryBySlug['upnvj-information-system']!;
     final internship = portfolioEntryBySlug['jakarta-smart-city-internship']!;
 
-    expect(profile.summary, contains('UI/UX dan Product Design'));
-    expect(profile.summaryEn, contains('UI/UX and Product Design'));
+    expect(profile.summary, contains('desain UI/UX'));
+    expect(profile.summaryEn, contains('UI/UX design'));
     expect(profile.detailParagraphsEn.join(' '), contains('AI-assisted'));
     expect(education.period, 'Agustus 2022 – September 2026');
     expect(education.subtitle, 'Sarjana Sistem Informasi');
@@ -272,6 +272,14 @@ void main() {
     await controller.loadRemoteEntries();
     expect(controller.entryBySlug['remote-only-project'], isNotNull);
     expect(controller.entryBySlug['var-lifeos'], isNotNull);
+    expect(
+      controller.entryBySlug['languages']!.summaryFor(PortfolioLanguage.en),
+      contains('Intermediate Proficiency'),
+    );
+    expect(
+      controller.entryBySlug['profile']!.summaryFor(PortfolioLanguage.en),
+      contains('Information Technology and digital solutions'),
+    );
   });
 }
 
@@ -281,6 +289,24 @@ class _RemoteNewEntryBackend extends DisabledPortfolioBackend {
 
   @override
   Future<List<PortfolioEntry>?> loadEntries() async => const [
+    PortfolioEntry(
+      slug: 'languages',
+      kind: PortfolioEntryKind.language,
+      title: 'Language',
+      summary: 'Indonesia (Native) dan English (Basic).',
+      summaryEn: 'Indonesian (Native) and English (Basic).',
+      detailParagraphs: [],
+    ),
+    PortfolioEntry(
+      slug: 'profile',
+      kind: PortfolioEntryKind.profile,
+      title: 'Muhammad Varian Warrick',
+      subtitle: 'Lulusan Sistem Informasi',
+      subtitleEn: 'Fresh Graduate in Information Systems',
+      summary: 'Fresh graduate...',
+      summaryEn: 'Fresh graduate ... data science ...',
+      detailParagraphs: [],
+    ),
     PortfolioEntry(
       slug: 'remote-only-project',
       kind: PortfolioEntryKind.project,
