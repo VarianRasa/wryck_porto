@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T03:22:00Z",
+  "generatedAt": "2026-12-07T04:56:30Z",
   "title": "Design System: Muhammad Varian Warrick Portfolio",
   "extensions": {
     "colorMeta": {
@@ -245,6 +245,11 @@
         "name": "doodle-entrance",
         "value": "1600ms linear",
         "purpose": "Single-play sinusoidal sway, arm wave, and eye blink for WarrickDoodle on mount."
+      },
+      {
+        "name": "doodle-walk",
+        "value": "14000ms cubic-bezier(0.37, 0, 0.63, 1) alternating",
+        "purpose": "Continuous bidirectional HairlineDoodleWalker traverse across the header rule with click-to-pause and reduced-motion park."
       }
     ],
     "breakpoints": [

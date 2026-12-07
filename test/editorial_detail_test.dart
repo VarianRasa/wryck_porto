@@ -104,31 +104,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('certification detail previews BNSP and IBM Drive sources', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MyApp(initialRoute: '/detail/certification'),
-    );
-    await tester.pumpAndSettle();
+  testWidgets(
+    'certification detail separates BNSP and all IBM Drive previews',
+    (tester) async {
+      await tester.pumpWidget(
+        const MyApp(initialRoute: '/detail/certification'),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Pratinjau langsung'), findsWidgets);
-    expect(find.text('BNSP — Junior Web Programmer'), findsWidgets);
-    expect(find.text('IBM — SkillsBuild & Granite'), findsWidgets);
-    expect(
-      find.byKey(const ValueKey('inline-preview-open-original')),
-      findsOneWidget,
-    );
-
-    final ibmTab = find.byKey(
-      const ValueKey(
-        'inline-preview-document:https://drive.google.com/drive/folders/1DKGN-rEFUwcynGI3diiBG0pEBD_D5x9H?usp=sharing:IBM — SkillsBuild & Granite',
-      ),
-    );
-    await tester.ensureVisible(ibmTab);
-    await tester.pumpAndSettle();
-    await tester.tap(ibmTab);
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.text('Pratinjau langsung'), findsWidgets);
+      expect(
+        find.byKey(const ValueKey('certification-preview-groups')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('certification-issuer-bnsp')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('certification-issuer-divider')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('certification-issuer-ibm')),
+        findsOneWidget,
+      );
+      expect(find.text('BNSP — Junior Web Programmer'), findsWidgets);
+      expect(
+        find.text('IBM — Code Generation and Optimization Using IBM Granite'),
+        findsWidgets,
+      );
+      expect(
+        find.text('IBM SkillsBuild — Code Generation & Optimization (MDL-566)'),
+        findsWidgets,
+      );
+      expect(
+        find.text('IBM × Hacktiv8 — Certification Milestone'),
+        findsWidgets,
+      );
+      expect(find.text('Buka folder'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

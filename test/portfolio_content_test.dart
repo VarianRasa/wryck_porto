@@ -117,7 +117,12 @@ void main() {
         certification.mediaItems.map((item) => item.title),
         containsAll([
           'BNSP — Junior Web Programmer',
-          'IBM — SkillsBuild & Granite',
+          'IBM — Code Generation and Optimization Using IBM Granite',
+          'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
+          'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
+          'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
+          'IBM × Hacktiv8 — Certification Milestone',
+          'IBM — Google Drive Folder',
         ]),
       );
       expect(tools.bullets.join(' '), contains('Pictsart'));

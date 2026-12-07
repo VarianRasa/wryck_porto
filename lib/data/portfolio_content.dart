@@ -639,16 +639,94 @@ final portfolioEntries = <PortfolioEntry>[
         url:
             'https://drive.google.com/file/d/11Hu77NmGGd3VV4Fn8pz8QV6TCLmr5VqP/view?usp=drive_link',
         description:
-            'Sertifikat Junior Web Programmer dari BNSP (Google Drive PDF).',
+            'Sertifikat kompetensi Junior Web Programmer dari BNSP (2 halaman PDF).',
         contentType: 'application/pdf',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.document,
-        title: 'IBM — SkillsBuild & Granite',
+        title: 'IBM — Code Generation and Optimization Using IBM Granite',
+        url:
+            'https://drive.google.com/file/d/1Ici0EeLx9zlGdbAIfCt_WdMbbkqgrprg/view?usp=sharing',
+        description:
+            'Sertifikat resmi IBM SkillsBuild / Credly: Code Generation and Optimization Using IBM Granite.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title: 'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
+        url:
+            'https://drive.google.com/file/d/1XHWUo4I2CGDlvgkERXQKlTgFY00z3ScX/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk Code Generation and Optimization Using IBM Granite.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title:
+            'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
+        url:
+            'https://drive.google.com/file/d/1tKSeLUy9sDFqQPQBHogc-MVqhnScjRU9/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk Use Generative AI for Software Development.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.document,
+        title:
+            'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
+        url:
+            'https://drive.google.com/file/d/1CBs9eNXwbd8AfTqVoFn1kepQvsBXE4Wc/view?usp=sharing',
+        description:
+            'Completion Certificate IBM SkillsBuild untuk IBM Granite Models for Software Development.',
+        contentType: 'application/pdf',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM × Hacktiv8 — Certification Milestone',
+        url:
+            'https://drive.google.com/file/d/1rH_g496q1SGRoFswoJTQL94BOPMwlaoD/view?usp=sharing',
+        description:
+            'Kartu pencapaian resmi Hacktiv8 × IBM SkillsBuild: Code Generation and Optimization Using IBM Granite.',
+        fileName: 'twcertcoding.jpg',
+        contentType: 'image/jpeg',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Badge — Code Generation & Optimization',
+        url:
+            'https://drive.google.com/file/d/1tSbJFDdKMGUzu12o9E4bfiI8XXo8nlU1/view?usp=sharing',
+        description:
+            'Lencana digital IBM SkillsBuild untuk Code Generation and Optimization Using IBM Granite.',
+        fileName: 'code-generation-and-optimization-using-ibm-granite.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Sticker — IBM Granite Models',
+        url:
+            'https://drive.google.com/file/d/1EnNaPnCtjNXf0nx4DhqPbV-9u7Q6-zKA/view?usp=sharing',
+        description:
+            'Stiker digital IBM SkillsBuild untuk IBM Granite Models for Software Development.',
+        fileName: 'Digital Sticker_IBM Granite Models for Software Development.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'IBM Sticker — Generative AI for Software Dev',
+        url:
+            'https://drive.google.com/file/d/1E9nShr3IGP34y_JMxCLLf296OEcnrH5S/view?usp=sharing',
+        description:
+            'Stiker digital IBM SkillsBuild untuk Use Generative AI for Software Development.',
+        fileName: 'Use Generative AI for Software Development.png',
+        contentType: 'image/png',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'IBM — Google Drive Folder',
         url:
             'https://drive.google.com/drive/folders/1DKGN-rEFUwcynGI3diiBG0pEBD_D5x9H?usp=sharing',
         description:
-            'Folder sertifikat IBM SkillsBuild & IBM Granite untuk Generative AI dan Software Development.',
+            'Folder Google Drive berisi seluruh sertifikat dan lencana IBM SkillsBuild & Granite.',
       ),
     ],
     tags: const ['Generative AI', 'IBM Granite', 'Web Development'],

@@ -300,7 +300,15 @@ class EntryDetailView extends StatelessWidget {
                   : 'PRATINJAU LANGSUNG',
               quietEditorial: true,
             ),
-            _InlineMediaPreview(items: inlineMediaItems, language: language),
+            entry.kind == PortfolioEntryKind.certification
+                ? _CertificationPreviewGroups(
+                    items: inlineMediaItems,
+                    language: language,
+                  )
+                : _InlineMediaPreview(
+                    items: inlineMediaItems,
+                    language: language,
+                  ),
           ],
           SectionHeading(
             key: sectionAnchorKeys['media'],
@@ -313,7 +321,9 @@ class EntryDetailView extends StatelessWidget {
             items: entry.mediaItems,
             language: language,
             accent: accent,
-            suppressNetworkImagePreview: hasScreenshot,
+            suppressNetworkImagePreview:
+                hasScreenshot ||
+                entry.kind == PortfolioEntryKind.certification,
           ),
         ],
         if (entry.detailParagraphsFor(language).isNotEmpty) ...[
@@ -731,6 +741,379 @@ class _InlinePreviewOption {
   final int order;
 
   String get key => '${item.kind.name}:${item.url}:${item.title}';
+}
+
+class _CertificationPreviewGroups extends StatelessWidget {
+  const _CertificationPreviewGroups({
+    required this.items,
+    required this.language,
+  });
+
+  final List<PortfolioMediaItem> items;
+  final PortfolioLanguage language;
+
+  bool get _isEnglish => language == PortfolioLanguage.en;
+
+  LinkPreviewInfo? _previewFor(PortfolioMediaItem item) {
+    final uri = item.uri;
+    if (uri == null) return null;
+    final info = LinkPreviewInfo.fromUri(
+      uri,
+      contentType: item.contentType,
+      fileName: item.fileName,
+      mediaKind: item.kind,
+    );
+    return info.canEmbed ? info : null;
+  }
+
+  List<Widget> _buildStackedTiles(
+    List<(PortfolioMediaItem, LinkPreviewInfo)> entries,
+    Color dividerColor,
+    double height,
+  ) {
+    return [
+      for (var i = 0; i < entries.length; i++) ...[
+        if (i > 0) ...[
+          const SizedBox(height: 20),
+          Divider(height: 1, thickness: 1, color: dividerColor),
+          const SizedBox(height: 20),
+        ],
+        _CertificatePreviewTile(
+          item: entries[i].$1,
+          info: entries[i].$2,
+          height: height,
+          language: language,
+          onOpenExternal: () => _openUrl(entries[i].$1.url),
+        ),
+      ],
+    ];
+  }
+
+  Future<void> _openUrl(String rawUrl) async {
+    final uri = Uri.tryParse(rawUrl);
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = QuietEditorialTokens.of(context);
+    final theme = Theme.of(context);
+
+    final bnspItems = <(PortfolioMediaItem, LinkPreviewInfo)>[];
+    final ibmCertificates = <(PortfolioMediaItem, LinkPreviewInfo)>[];
+    final ibmCredentials = <(PortfolioMediaItem, LinkPreviewInfo)>[];
+    final otherItems = <(PortfolioMediaItem, LinkPreviewInfo)>[];
+    PortfolioMediaItem? ibmFolderItem;
+
+    for (final item in items) {
+      final lowerTitle = item.title.toLowerCase();
+      if (item.kind == PortfolioMediaKind.link && lowerTitle.contains('ibm')) {
+        ibmFolderItem ??= item;
+        continue;
+      }
+      final info = _previewFor(item);
+      if (info == null) continue;
+      if (lowerTitle.contains('bnsp')) {
+        bnspItems.add((item, info));
+      } else if (lowerTitle.contains('ibm') || lowerTitle.contains('hacktiv8')) {
+        if (item.kind == PortfolioMediaKind.image) {
+          ibmCredentials.add((item, info));
+        } else {
+          ibmCertificates.add((item, info));
+        }
+      } else {
+        otherItems.add((item, info));
+      }
+    }
+
+    if (bnspItems.isEmpty &&
+        ibmCertificates.isEmpty &&
+        ibmCredentials.isEmpty &&
+        otherItems.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        child: Text(
+          _isEnglish
+              ? 'No certificate previews are available yet.'
+              : 'Pratinjau sertifikat belum tersedia.',
+          style: theme.textTheme.bodySmall?.copyWith(color: tokens.textMuted),
+        ),
+      );
+    }
+
+    final hasIbmSection =
+        ibmCertificates.isNotEmpty || ibmCredentials.isNotEmpty;
+    final folderUrl = ibmFolderItem?.url;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isNarrow = constraints.maxWidth < 420;
+        final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+        final twoColCredentials =
+            constraints.maxWidth >= 480 && textScale <= 1.3;
+        final bnspHeight = isNarrow ? 340.0 : 430.0;
+        final ibmCertificateHeight = isNarrow ? 290.0 : 380.0;
+        final badgeHeight = isNarrow ? 250.0 : 265.0;
+
+        return Column(
+          key: const ValueKey('certification-preview-groups'),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (bnspItems.isNotEmpty) ...[
+              _CertificationIssuerHeader(
+                key: const ValueKey('certification-issuer-bnsp'),
+                title: 'BNSP',
+                subtitle: _isEnglish
+                    ? '${bnspItems.length} competency certificate'
+                    : '${bnspItems.length} sertifikat kompetensi',
+              ),
+              const SizedBox(height: 12),
+              ..._buildStackedTiles(bnspItems, tokens.borderSubtle, bnspHeight),
+            ],
+            if (bnspItems.isNotEmpty && hasIbmSection) ...[
+              const SizedBox(height: 28),
+              Divider(
+                key: const ValueKey('certification-issuer-divider'),
+                height: 1,
+                thickness: 1,
+                color: tokens.borderSubtle,
+              ),
+              const SizedBox(height: 24),
+            ],
+            if (hasIbmSection) ...[
+              _CertificationIssuerHeader(
+                key: const ValueKey('certification-issuer-ibm'),
+                title: 'IBM SkillsBuild & Hacktiv8',
+                subtitle: _isEnglish
+                    ? '${ibmCertificates.length} certificates · ${ibmCredentials.length} badges'
+                    : '${ibmCertificates.length} sertifikat · ${ibmCredentials.length} lencana & milestone',
+                actionLabel: folderUrl == null
+                    ? null
+                    : (_isEnglish ? 'Open folder' : 'Buka folder'),
+                onAction: folderUrl == null
+                    ? null
+                    : () => _openUrl(folderUrl),
+              ),
+              const SizedBox(height: 16),
+              ..._buildStackedTiles(
+                ibmCertificates,
+                tokens.borderSubtle,
+                ibmCertificateHeight,
+              ),
+              if (ibmCertificates.isNotEmpty && ibmCredentials.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                Divider(height: 1, thickness: 1, color: tokens.borderSubtle),
+                const SizedBox(height: 20),
+              ],
+              if (ibmCredentials.isNotEmpty) ...[
+                Text(
+                  _isEnglish
+                      ? 'Badges & Hacktiv8 milestone'
+                      : 'Lencana & milestone Hacktiv8',
+                  style: QuietEditorialTheme.withWeight(
+                    theme.textTheme.titleSmall?.copyWith(
+                      color: tokens.textSecondary,
+                    ),
+                    FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 20,
+                  children: [
+                    for (final pair in ibmCredentials)
+                      SizedBox(
+                        width: twoColCredentials
+                            ? (constraints.maxWidth - 16) / 2
+                            : constraints.maxWidth,
+                        child: _CertificatePreviewTile(
+                          item: pair.$1,
+                          info: pair.$2,
+                          height: badgeHeight,
+                          language: language,
+                          compact: twoColCredentials,
+                          onOpenExternal: () => _openUrl(pair.$1.url),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+            if (otherItems.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              Divider(height: 1, thickness: 1, color: tokens.borderSubtle),
+              const SizedBox(height: 20),
+              ..._buildStackedTiles(
+                otherItems,
+                tokens.borderSubtle,
+                ibmCertificateHeight,
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _CertificationIssuerHeader extends StatelessWidget {
+  const _CertificationIssuerHeader({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String title;
+  final String subtitle;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = QuietEditorialTokens.of(context);
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: QuietEditorialTheme.withWeight(
+                  theme.textTheme.titleMedium?.copyWith(
+                    color: tokens.textPrimary,
+                    fontSize: 15,
+                  ),
+                  FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (actionLabel != null && onAction != null)
+          TextButton.icon(
+            onPressed: onAction,
+            style: QuietEditorialTheme.textLinkStyle(context),
+            icon: const Icon(QuietEditorialIcons.externalLink, size: 13),
+            label: Text(actionLabel!),
+          ),
+      ],
+    );
+  }
+}
+
+class _CertificatePreviewTile extends StatelessWidget {
+  const _CertificatePreviewTile({
+    required this.item,
+    required this.info,
+    required this.height,
+    required this.language,
+    required this.onOpenExternal,
+    this.compact = false,
+  });
+
+  final PortfolioMediaItem item;
+  final LinkPreviewInfo info;
+  final double height;
+  final PortfolioLanguage language;
+  final VoidCallback onOpenExternal;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = QuietEditorialTokens.of(context);
+    final theme = Theme.of(context);
+    final isEnglish = language == PortfolioLanguage.en;
+    final openLabel = isEnglish ? 'Open' : 'Buka';
+    final compactHeaderMinHeight = compact
+        ? 38.0 * MediaQuery.textScalerOf(context).scale(1.0)
+        : 0.0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(minHeight: compactHeaderMinHeight),
+          child: Row(
+            crossAxisAlignment: compact
+                ? CrossAxisAlignment.start
+                : CrossAxisAlignment.center,
+            children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title,
+                    maxLines: compact ? 2 : 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: QuietEditorialTheme.withWeight(
+                      theme.textTheme.titleSmall?.copyWith(
+                        color: tokens.textPrimary,
+                      ),
+                      FontWeight.w500,
+                    ),
+                  ),
+                  if (!compact &&
+                      item.description != null &&
+                      item.description!.trim().isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      item.description!,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.textMuted,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton.icon(
+              onPressed: onOpenExternal,
+              style: QuietEditorialTheme.textLinkStyle(context),
+              icon: const Icon(QuietEditorialIcons.externalLink, size: 13),
+              label: Text(openLabel),
+            ),
+          ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(2),
+            border: Border.all(color: tokens.borderSubtle),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: SizedBox(
+              width: double.infinity,
+              height: height,
+              child: PlatformLinkPreview(
+                info: info,
+                label: item.title,
+                backgroundColor: tokens.surface,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _MediaGallery extends StatelessWidget {
