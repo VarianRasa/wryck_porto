@@ -66,6 +66,15 @@
         ]
       },
       {
+        "source": "/cv_muhammad_varian_warrick.pdf",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/main.dart.js",
         "headers": [
           {

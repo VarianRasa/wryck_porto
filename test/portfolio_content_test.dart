@@ -104,10 +104,18 @@ void main() {
       final certification = portfolioEntryBySlug['certification']!;
       final tools = portfolioEntryBySlug['tools']!;
 
-      expect(skills.bullets.join(' '), contains('Creative'));
-      expect(skills.bullets.join(' '), contains('Flutter (framework)'));
-      expect(interests.bullets, ['UI/UX Designer; Product Designer.']);
-      expect(interests.summary, 'UI/UX Designer dan Product Designer.');
+      expect(skills.bullets.join(' '), contains('Creativity'));
+      expect(skills.bullets.join(' '), contains('Flutter'));
+      expect(skills.bullets.join(' '), contains('Rust'));
+      expect(skills.bullets.join(' '), contains('PostgreSQL'));
+      expect(
+        interests.bullets,
+        ['Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.'],
+      );
+      expect(
+        interests.summary,
+        'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
+      );
       expect(certification.bullets, hasLength(5));
       expect(
         certification.bullets,
@@ -125,7 +133,8 @@ void main() {
           'IBM — Google Drive Folder',
         ]),
       );
-      expect(tools.bullets.join(' '), contains('Pictsart'));
+      expect(tools.bullets.join(' '), contains('Pencil'));
+      expect(tools.bullets.join(' '), contains('Hermes Agent'));
       expect(tools.bullets.join(' '), contains('Factory Droid'));
       expect(tools.bullets.join(' '), contains('Microsoft Office'));
     },
@@ -178,7 +187,7 @@ void main() {
     expect(utf8.decode(bytes.take(5).toList()), '%PDF-');
     expect(
       latin1.decode(bytes),
-      contains('/Title (CV_UI/UX/Product Designer_Muhammad Varian Warrick)'),
+      contains('/Title (CV_General IT_Muhammad Varian Warrick)'),
     );
     expect(bytes.length, greaterThan(100000));
   });

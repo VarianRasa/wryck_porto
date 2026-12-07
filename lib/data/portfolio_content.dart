@@ -548,39 +548,48 @@ final portfolioEntries = <PortfolioEntry>[
     title: 'Skills',
     titleEn: 'Skills',
     summary:
-        'Teamwork, Adaptation, Problem Solving, Creative, Figma, Python, HTML, CSS, JS, dan Dart; Flutter sebagai framework.',
+        'Python, JavaScript, Dart, Rust, HTML, CSS, Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL, serta soft skills.',
     summaryEn:
-        'Teamwork, adaptation, problem solving, creativity, Figma, Python, HTML, CSS, JS, and Dart; Flutter as a framework.',
+        'Python, JavaScript, Dart, Rust, HTML, CSS, Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL, and soft skills.',
     bullets: const [
-      'Teamwork; Adaptation; Problem Solving; Creative; Figma.',
-      'Programming Language: Python, HTML, CSS, JS, Dart; Flutter (framework).',
+      'Programming & Web Technologies: Python, JavaScript, Dart, Rust, HTML, CSS.',
+      'Frameworks & Databases: Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL.',
+      'Soft Skills: Problem-Solving, Analytical Thinking, Teamwork, Communication, Adaptability, Creativity.',
     ],
     bulletsEn: const [
-      'Teamwork; Adaptation; Problem Solving; Creative; Figma.',
-      'Programming languages: Python, HTML, CSS, JS, and Dart; Flutter (framework).',
+      'Programming & Web Technologies: Python, JavaScript, Dart, Rust, HTML, CSS.',
+      'Frameworks & Databases: Flutter, SQL, SQLite, Supabase, Firebase, PostgreSQL.',
+      'Soft Skills: Problem-Solving, Analytical Thinking, Teamwork, Communication, Adaptability, Creativity.',
     ],
     detailParagraphs: const [
-      'Keterampilan mencakup teamwork, adaptation, problem solving, creative, '
-          'dan Figma.',
-      'Bahasa pemrograman yang tercantum adalah Python, HTML, CSS, JS, dan Dart; '
-          'Flutter digunakan sebagai framework.',
+      'Keahlian teknis mencakup Python, JavaScript, Dart, Rust, HTML, CSS, '
+          'serta framework dan basis data Flutter, SQL, SQLite, Supabase, Firebase, '
+          'dan PostgreSQL.',
+      'Di sisi nonteknis, CV mencantumkan Problem-Solving, Analytical Thinking, '
+          'Teamwork, Communication, Adaptability, dan Creativity.',
     ],
     detailParagraphsEn: const [
-      'Skills include teamwork, adaptation, problem solving, creativity, and Figma.',
-      'The listed programming languages are Python, HTML, CSS, JS, and Dart; Flutter is used as a framework.',
+      'Technical skills cover Python, JavaScript, Dart, Rust, HTML, CSS, and '
+          'frameworks and databases including Flutter, SQL, SQLite, Supabase, Firebase, '
+          'and PostgreSQL.',
+      'Soft skills listed in the CV include Problem-Solving, Analytical Thinking, '
+          'Teamwork, Communication, Adaptability, and Creativity.',
     ],
     tags: const [
-      'Teamwork',
-      'Adaptation',
-      'Problem Solving',
-      'Creative',
-      'Figma',
       'Python',
+      'JavaScript',
+      'Dart',
+      'Rust',
       'HTML',
       'CSS',
-      'JS',
-      'Dart',
       'Flutter',
+      'SQL',
+      'SQLite',
+      'Supabase',
+      'Firebase',
+      'PostgreSQL',
+      'Problem-Solving',
+      'Teamwork',
     ],
   ),
   PortfolioEntry(
@@ -588,17 +597,31 @@ final portfolioEntries = <PortfolioEntry>[
     kind: PortfolioEntryKind.skill,
     title: 'Interest',
     titleEn: 'Interest',
-    summary: 'UI/UX Designer dan Product Designer.',
-    summaryEn: 'UI/UX Designer and Product Designer.',
-    bullets: const ['UI/UX Designer; Product Designer.'],
-    bulletsEn: const ['UI/UX Designer; Product Designer.'],
+    summary:
+        'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
+    summaryEn:
+        'Software Development, System Analysis, UI/UX Design, Database Management, and Artificial Intelligence.',
+    bullets: const [
+      'Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.',
+    ],
+    bulletsEn: const [
+      'Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.',
+    ],
     detailParagraphs: const [
-      'Area minat yang tercantum dalam CV adalah UI/UX Designer dan Product Designer.',
+      'Area minat yang tercantum dalam CV meliputi Software Development, '
+          'System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
     ],
     detailParagraphsEn: const [
-      'The areas of interest listed in the CV are UI/UX Designer and Product Designer.',
+      'The areas of interest listed in the CV cover Software Development, '
+          'System Analysis, UI/UX Design, Database Management, and Artificial Intelligence.',
     ],
-    tags: const ['UI/UX Designer', 'Product Designer'],
+    tags: const [
+      'Software Development',
+      'System Analysis',
+      'UI/UX Design',
+      'Database Management',
+      'Artificial Intelligence',
+    ],
   ),
   PortfolioEntry(
     slug: 'certification',
@@ -737,54 +760,59 @@ final portfolioEntries = <PortfolioEntry>[
     title: 'Tools',
     titleEn: 'Tools',
     summary:
-        'VS Code, berbagai alat desain dan editing, Microsoft Office, Google Workspace, alat kolaborasi, dan AI Agent.',
+        'Visual Studio Code, Android Studio, Zed, Git/GitHub, Figma, Pencil, FigCraft, Canva, Microsoft Office, dan AI-Assisted Development Tools.',
     summaryEn:
-        'VS Code, design and editing tools, Microsoft Office, Google Workspace, collaboration tools, and AI agents.',
+        'Visual Studio Code, Android Studio, Zed, Git/GitHub, Figma, Pencil, FigCraft, Canva, Microsoft Office, and AI-assisted development tools.',
     bullets: const [
-      'VS Code.',
-      'Design & Editing: Canva, Pictsart, Draw.io, Figma, Lucidchart, Adobe, CapCut.',
-      'Microsoft Office: Word, Excel, PowerPoint, Access.',
-      'Google Workspace.',
-      'Collaboration Tools: Zoom, Trello, Notion.',
-      'AI Agent: Claude Code, Codex, Opencode, Factory Droid.',
+      'Development Tools: Visual Studio Code, Android Studio, Zed, Git, GitHub.',
+      'UI/UX & Creative Tools: Figma, Pencil, FigCraft, Canva, Draw.io, CapCut.',
+      'AI-Assisted Development Tools: Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, Factory Droid.',
+      'Productivity & Collaboration: Microsoft Office (Word, Excel, PowerPoint), Google Workspace, Trello, Notion, Zoom.',
     ],
     bulletsEn: const [
-      'VS Code.',
-      'Design & Editing: Canva, Pictsart, Draw.io, Figma, Lucidchart, Adobe, CapCut.',
-      'Microsoft Office: Word, Excel, PowerPoint, Access.',
-      'Google Workspace.',
-      'Collaboration Tools: Zoom, Trello, Notion.',
-      'AI agents: Claude Code, Codex, Opencode, Factory Droid.',
+      'Development Tools: Visual Studio Code, Android Studio, Zed, Git, GitHub.',
+      'UI/UX & Creative Tools: Figma, Pencil, FigCraft, Canva, Draw.io, CapCut.',
+      'AI-Assisted Development Tools: Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, Factory Droid.',
+      'Productivity & Collaboration: Microsoft Office (Word, Excel, PowerPoint), Google Workspace, Trello, Notion, Zoom.',
     ],
     detailParagraphs: const [
-      'CV mencantumkan VS Code; alat desain dan editing Canva, Pictsart, Draw.io, '
-          'Figma, Lucidchart, Adobe, dan CapCut; Microsoft Office Word, Excel, '
-          'PowerPoint, dan Access; Google Workspace; alat kolaborasi Zoom, Trello, '
-          'dan Notion; serta AI Agent Claude Code, Codex, Opencode, dan Factory Droid.',
+      'CV mencantumkan Visual Studio Code, Android Studio, Zed, Git, dan GitHub '
+          'sebagai alat pengembangan; Figma, Pencil, FigCraft, Canva, Draw.io, '
+          'dan CapCut untuk UI/UX dan kreatif; Microsoft Office (Word, Excel, '
+          'PowerPoint), Google Workspace, Trello, Notion, dan Zoom untuk '
+          'produktivitas; serta Claude Code, Codex, OpenCode, Hermes Agent, Pi Agent, '
+          'dan Factory Droid sebagai alat pengembangan berbantuan AI.',
     ],
     detailParagraphsEn: const [
-      'The CV lists VS Code; Canva, Pictsart, Draw.io, Figma, Lucidchart, Adobe, '
-          'and CapCut for design and editing; Microsoft Office Word, Excel, '
-          'PowerPoint, and Access; Google Workspace; Zoom, Trello, and Notion for '
-          'collaboration; and Claude Code, Codex, Opencode, and Factory Droid as AI agents.',
+      'The CV lists Visual Studio Code, Android Studio, Zed, Git, and GitHub for '
+          'development; Figma, Pencil, FigCraft, Canva, Draw.io, and CapCut for '
+          'UI/UX and creative work; Microsoft Office (Word, Excel, PowerPoint), '
+          'Google Workspace, Trello, Notion, and Zoom for productivity; and Claude '
+          'Code, Codex, OpenCode, Hermes Agent, Pi Agent, and Factory Droid for '
+          'AI-assisted development.',
     ],
     tags: const [
-      'VS Code',
-      'Canva',
-      'Pictsart',
-      'Draw.io',
+      'Visual Studio Code',
+      'Android Studio',
+      'Zed',
+      'Git',
+      'GitHub',
       'Figma',
-      'Lucidchart',
-      'Adobe',
+      'Pencil',
+      'FigCraft',
+      'Canva',
+      'Draw.io',
       'CapCut',
       'Microsoft Office',
       'Google Workspace',
-      'Zoom',
       'Trello',
       'Notion',
+      'Zoom',
       'Claude Code',
       'Codex',
-      'Opencode',
+      'OpenCode',
+      'Hermes Agent',
+      'Pi Agent',
       'Factory Droid',
     ],
   ),
