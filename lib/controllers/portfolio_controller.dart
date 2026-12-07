@@ -457,7 +457,7 @@ class PortfolioController extends ChangeNotifier {
       'varian-canvas' => !urls.contains('https://varian.web.app/'),
       'var-lifeos' => !urls.contains('https://var-lifeos.web.app/'),
       'focusbro' =>
-        !urls.contains('https://focusbro-35cd2.web.app/') ||
+        !urls.contains('https://focusbro-workspace.web.app/') ||
         !urls.contains('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
       _ => false,
     };

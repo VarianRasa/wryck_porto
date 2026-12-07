@@ -72,13 +72,11 @@ Widget buildPlatformLinkPreview({
       }
       frame.src = source.toString();
       if (info.type == LinkPreviewType.website) {
-        final viewportWidth = info.isMobileWebPreview ? 412.0 : 1920.0;
-        final viewportHeight = info.isMobileWebPreview ? 732.0 : 1080.0;
         return _buildScaledFrame(
           frame,
           backgroundColor,
-          viewportWidth: viewportWidth,
-          viewportHeight: viewportHeight,
+          viewportWidth: 1920.0,
+          viewportHeight: 1080.0,
         );
       }
       frame.style

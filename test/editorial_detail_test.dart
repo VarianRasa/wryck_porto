@@ -303,25 +303,25 @@ void main() {
 
       await tester.pumpWidget(
         const MyApp(
-          key: ValueKey('project-focusbro-mobile-and-video'),
+          key: ValueKey('project-focusbro-web-and-video'),
           initialRoute: '/projects/focusbro',
         ),
       );
       await tester.pumpAndSettle();
       expect(find.text('Pratinjau langsung'), findsWidgets);
       expect(find.text('Pratinjau proyek'), findsWidgets);
-      final webMobileFinder = find.byKey(
-        const ValueKey('inline-preview-aspect-9-16'),
+      final web16x9Finder = find.byKey(
+        const ValueKey('inline-preview-aspect-16-9'),
       );
       final videoFinder = find.byKey(
         const ValueKey('inline-preview-video-9-16'),
       );
-      expect(webMobileFinder, findsOneWidget);
+      expect(web16x9Finder, findsOneWidget);
       expect(videoFinder, findsOneWidget);
       expect(
-        tester.getSize(webMobileFinder).width /
-            tester.getSize(webMobileFinder).height,
-        closeTo(9 / 16, 0.05),
+        tester.getSize(web16x9Finder).width /
+            tester.getSize(web16x9Finder).height,
+        closeTo(16 / 9, 0.05),
       );
       expect(
         tester.getSize(videoFinder).width / tester.getSize(videoFinder).height,

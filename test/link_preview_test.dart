@@ -127,15 +127,11 @@ void main() {
         Uri.parse('https://warrieck-timer.web.app/'),
         Uri.parse('https://warrieck-c7d03.web.app/'),
         Uri.parse('https://smartemployee-app-59c4f.web.app/'),
-        Uri.parse('https://focusbro-35cd2.web.app/'),
+        Uri.parse('https://focusbro-workspace.web.app/'),
       ]) {
         final preview = LinkPreviewInfo.fromUri(embeddable);
         expect(preview.type, LinkPreviewType.website);
         expect(preview.canEmbed, isTrue);
-        expect(
-          preview.isMobileWebPreview,
-          embeddable.host == 'focusbro-35cd2.web.app',
-        );
       }
 
       final videoPreview = LinkPreviewInfo.fromUri(

@@ -1216,28 +1216,28 @@ final portfolioEntries = <PortfolioEntry>[
     bullets: const [
       'Menyediakan timer fokus Pomodoro dengan pemantauan progres melingkar dan Quick Stats.',
       'Dilengkapi Smart Agenda, Smart Notes, PDF Reader, dan kustomisasi tema di Settings.',
-      'Tersedia pratinjau demo web dalam bingkai mobile (9:16) serta rekaman video demo versi Android.',
+      'Tersedia pratinjau web workspace interaktif (16:9) serta rekaman video demo versi Android.',
     ],
     bulletsEn: const [
       'Provides a Pomodoro focus timer with circular progress tracking and Quick Stats.',
       'Includes Smart Agenda, Smart Notes, PDF Reader, and theme customization in Settings.',
-      'Includes an interactive mobile-framed (9:16) web demo plus an Android demo video walkthrough.',
+      'Includes an interactive web workspace preview (16:9) plus an Android demo video walkthrough.',
     ],
     detailParagraphs: const [
       'FocusBro dikembangkan sebagai aplikasi mobile Android berbasis Flutter untuk membantu menjaga ritme kerja terfokus melalui sesi timer terstruktur, manajemen tugas harian, catatan cepat, dan pembaca PDF.',
-      'Pratinjau langsung di atas menampilkan demo web interaktif dalam proporsi layar mobile (9:16), sementara pratinjau di bawahnya memutar rekaman walkthrough aplikasi Android FocusBro yang sebenarnya.',
+      'Pratinjau langsung di atas menampilkan aplikasi web workspace FocusBro dalam rasio 16:9 (1920x1080), sementara pratinjau di bawahnya memutar rekaman walkthrough aplikasi Android FocusBro yang sebenarnya.',
     ],
     detailParagraphsEn: const [
       'FocusBro is built with Flutter for Android to support focused work sessions with structured timers, daily task management, quick notes, and an integrated PDF reader.',
-      'The live preview above runs an interactive mobile-framed (9:16) web demo, while the preview below plays a screen-recorded walkthrough of the native Android app.',
+      'The live preview above runs the FocusBro web workspace at a 16:9 (1920x1080) viewport, while the preview below plays a screen-recorded walkthrough of the native Android app.',
     ],
     categories: const ['Productivity', 'Flutter'],
     mediaItems: const [
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
-        title: 'Mobile Web Demo',
-        url: 'https://focusbro-35cd2.web.app/',
-        description: 'Demo web interaktif FocusBro dalam tampilan layar mobile 9:16.',
+        title: 'Live Web App',
+        url: 'https://focusbro-workspace.web.app/',
+        description: 'Aplikasi web workspace FocusBro (pratinjau interaktif 16:9 1920x1080).',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.video,

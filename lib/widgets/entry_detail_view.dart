@@ -701,9 +701,7 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < 420;
-        final isMobilePortrait =
-            (info?.isMobileWebPreview ?? false) ||
-            info?.type == LinkPreviewType.video;
+        final isMobilePortrait = info?.type == LinkPreviewType.video;
         final isWidescreen =
             !isMobilePortrait &&
             (info?.type == LinkPreviewType.website ||
