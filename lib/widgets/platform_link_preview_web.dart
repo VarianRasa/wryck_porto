@@ -44,7 +44,11 @@ Widget buildPlatformLinkPreview({
         ..referrerPolicy = 'no-referrer'
         ..setAttribute('loading', 'lazy');
       if (info.type == LinkPreviewType.website) {
-        frame.setAttribute('sandbox', 'allow-scripts');
+        frame.setAttribute(
+          'sandbox',
+          'allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox '
+              'allow-presentation allow-scripts allow-same-origin',
+        );
       } else if (info.type != LinkPreviewType.pdf) {
         final trustedDocument =
             info.type == LinkPreviewType.figma ||
@@ -62,9 +66,7 @@ Widget buildPlatformLinkPreview({
         );
       }
       if (info.type != LinkPreviewType.website) {
-        frame
-          ..allow = 'fullscreen'
-          ..setAttribute('allowfullscreen', '');
+        frame.allow = 'fullscreen';
       }
       frame.src = source.toString();
       frame.style

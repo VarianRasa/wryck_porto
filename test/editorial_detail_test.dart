@@ -211,4 +211,53 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'projects show live web or Figma embeds when available and text-only otherwise',
+    (tester) async {
+      for (final slug in [
+        'var-lifeos',
+        'wryck-porto',
+        'warrieck-timer',
+        'warrieck-studio',
+        'smart-employee-jsc-redesign',
+      ]) {
+        await tester.pumpWidget(
+          MyApp(
+            key: ValueKey('project-embed-$slug'),
+            initialRoute: '/projects/$slug',
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Pratinjau langsung'),
+          findsWidgets,
+          reason: '$slug should expose an interactive live preview',
+        );
+      }
+
+      for (final slug in [
+        'varian-canvas',
+        'chemtwist-application-ui',
+        'necliv-application',
+        'data-warehouse-olap',
+        'focusbro',
+        'varian-careers-website',
+      ]) {
+        await tester.pumpWidget(
+          MyApp(
+            key: ValueKey('project-plain-$slug'),
+            initialRoute: '/projects/$slug',
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Pratinjau langsung'),
+          findsNothing,
+          reason: '$slug should not show an embed preview frame',
+        );
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

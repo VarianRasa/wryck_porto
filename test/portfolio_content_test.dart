@@ -227,6 +227,7 @@ void main() {
 
   test('deployed web projects wire existing local preview screenshots', () {
     for (final slug in [
+      'varian-canvas',
       'var-lifeos',
       'warrieck-timer',
       'warrieck-studio',
@@ -240,6 +241,18 @@ void main() {
         reason: '${entry.previewAssetPath} should exist for $slug',
       );
     }
+    expect(
+      portfolioEntryBySlug['wryck-porto']!.mediaItems.map((m) => m.url),
+      contains('https://varianwarrick.web.app/'),
+    );
+    expect(
+      portfolioEntryBySlug['smart-employee-jsc-redesign']!.mediaItems
+          .map((m) => m.url),
+      containsAll([
+        'https://smartemployee-app-59c4f.web.app/',
+        'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
+      ]),
+    );
   });
 
   test('filters cover all web projects including FocusBro and Careers', () {

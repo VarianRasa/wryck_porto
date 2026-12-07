@@ -82,7 +82,7 @@ class EntryDetailView extends StatelessWidget {
                   fileName: item.fileName,
                   mediaKind: item.kind,
                 );
-                return info.type != LinkPreviewType.website && info.canEmbed;
+                return info.canEmbed;
               })
               .toList(growable: false)
         : entry.mediaItems;
@@ -250,6 +250,26 @@ class EntryDetailView extends StatelessWidget {
             ),
           ),
         ),
+        if (quietEditorial &&
+            entry.mediaItems.isNotEmpty &&
+            hasEmbeddablePreview) ...[
+          SectionHeading(
+            key: sectionAnchorKeys['live-preview'],
+            title: language == PortfolioLanguage.en
+                ? 'LIVE PREVIEW'
+                : 'PRATINJAU LANGSUNG',
+            quietEditorial: true,
+          ),
+          entry.kind == PortfolioEntryKind.certification
+              ? _CertificationPreviewGroups(
+                  items: inlineMediaItems,
+                  language: language,
+                )
+              : _InlineMediaPreview(
+                  items: inlineMediaItems,
+                  language: language,
+                ),
+        ],
         if (entry.previewAssetPath != null &&
             entry.previewAssetPath!.isNotEmpty) ...[
           SectionHeading(
@@ -293,24 +313,6 @@ class EntryDetailView extends StatelessWidget {
           ),
         ],
         if (entry.mediaItems.isNotEmpty) ...[
-          if (quietEditorial && hasEmbeddablePreview) ...[
-            SectionHeading(
-              key: sectionAnchorKeys['live-preview'],
-              title: language == PortfolioLanguage.en
-                  ? 'LIVE PREVIEW'
-                  : 'PRATINJAU LANGSUNG',
-              quietEditorial: true,
-            ),
-            entry.kind == PortfolioEntryKind.certification
-                ? _CertificationPreviewGroups(
-                    items: inlineMediaItems,
-                    language: language,
-                  )
-                : _InlineMediaPreview(
-                    items: inlineMediaItems,
-                    language: language,
-                  ),
-          ],
           SectionHeading(
             key: sectionAnchorKeys['media'],
             title: language == PortfolioLanguage.en
@@ -543,6 +545,7 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
         mediaKind: item.kind,
       );
       if (!info.canOpenExternally) continue;
+      if (!info.canEmbed && info.type == LinkPreviewType.website) continue;
       options.add(
         _InlinePreviewOption(
           item: item,
@@ -620,6 +623,8 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < 420;
         final height = switch (info?.type) {
+          LinkPreviewType.website ||
+          LinkPreviewType.figma => isNarrow ? 380.0 : 480.0,
           LinkPreviewType.pdf ||
           LinkPreviewType.document => isNarrow ? 360.0 : 430.0,
           LinkPreviewType.image ||
@@ -663,39 +668,47 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                   ],
                 ),
               ),
-            ClipRect(
-              child: SizedBox(
-                width: double.infinity,
-                height: height,
-                child: option.localImage || info?.type == LinkPreviewType.image
-                    ? _MediaImagePreview(
-                        item: option.item,
-                        language: widget.language,
-                        quietEditorial: true,
-                      )
-                    : info?.canEmbed == true
-                    ? PlatformLinkPreview(
-                        info: info!,
-                        label: option.item.title,
-                        backgroundColor: tokens.surface,
-                      )
-                    : ColoredBox(
-                        color: tokens.surface,
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Text(
-                              isEnglish
-                                  ? 'This link cannot be embedded here.'
-                                  : 'Pratinjau link ini tidak dapat ditampilkan di sini.',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: tokens.textMuted,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: tokens.surface,
+                borderRadius: BorderRadius.circular(2),
+                border: Border.all(color: tokens.borderSubtle),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(2),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: height,
+                  child: option.localImage || info?.type == LinkPreviewType.image
+                      ? _MediaImagePreview(
+                          item: option.item,
+                          language: widget.language,
+                          quietEditorial: true,
+                        )
+                      : info?.canEmbed == true
+                      ? PlatformLinkPreview(
+                          info: info!,
+                          label: option.item.title,
+                          backgroundColor: tokens.surface,
+                        )
+                      : ColoredBox(
+                          color: tokens.surface,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(
+                                isEnglish
+                                    ? 'This link cannot be embedded here.'
+                                    : 'Pratinjau link ini tidak dapat ditampilkan di sini.',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: tokens.textMuted,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
+                ),
               ),
             ),
             if (info != null) ...[

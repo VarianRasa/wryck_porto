@@ -507,6 +507,23 @@ final portfolioEntries = <PortfolioEntry>[
       'Melakukan review sistem berdasarkan kebutuhan pengguna.',
       'Menyelaraskan prinsip UI/UX dengan konteks sistem internal organisasi.',
     ],
+    mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://smartemployee-app-59c4f.web.app/',
+        description:
+            'Aplikasi web redevelopment Smart Employee yang sudah di-deploy.',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Figma Design',
+        url:
+            'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
+        description:
+            'Rancangan UI/UX dan prototype Smart Employee JSC di Figma.',
+      ),
+    ],
     tags: const ['Jakarta Smart City', 'UI/UX', 'Responsive Design', 'Review'],
   ),
   PortfolioEntry(
@@ -885,7 +902,7 @@ final portfolioEntries = <PortfolioEntry>[
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Live Portfolio',
-        url: 'https://wryck-porto.web.app/',
+        url: 'https://varianwarrick.web.app/',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
@@ -930,6 +947,7 @@ final portfolioEntries = <PortfolioEntry>[
           'behavior are reviewed against the intended product experience.',
     ],
     categories: const ['Mobile/Web', 'UI/UX', 'Creative Tools'],
+    previewAssetPath: 'assets/images/projects/varian-canvas.png',
     outcomes: const [
       'Satu workspace canvas mendukung alur kerja ide, media, dan kolaborasi.',
       'Pekerjaan generasi 3D diproses secara asinkron dan hasil GLB dapat dimasukkan kembali ke canvas.',
@@ -939,6 +957,13 @@ final portfolioEntries = <PortfolioEntry>[
       'Menghubungkan fitur UI dengan layanan autentikasi, penyimpanan, dan worker asinkron.',
     ],
     mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Web App',
+        url: 'https://varian.web.app/',
+        description:
+            'Aplikasi web Creative Canvas Studio (buka di tab baru bila server membatasi embed).',
+      ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'GitHub Repository',
@@ -989,6 +1014,11 @@ final portfolioEntries = <PortfolioEntry>[
         kind: PortfolioMediaKind.link,
         title: 'Live Web App',
         url: 'https://var-lifeos.web.app/app/',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Live Website',
+        url: 'https://var-lifeos.web.app/',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,

@@ -422,6 +422,19 @@ class PortfolioController extends ChangeNotifier {
       }
       if (merged.mediaItems.isEmpty && local.mediaItems.isNotEmpty) {
         merged = merged.copyWith(mediaItems: local.mediaItems);
+      } else if (local.slug == 'smart-employee-jsc-redesign' &&
+          !merged.mediaItems.any(
+            (item) => item.url.contains('smartemployee-app-59c4f.web.app'),
+          )) {
+        merged = merged.copyWith(
+          mediaItems: [
+            local.mediaItems.first,
+            ...merged.mediaItems,
+          ],
+        );
+      } else if (local.mediaItems.isNotEmpty &&
+          _needsProjectMediaSync(local.slug, merged.mediaItems)) {
+        merged = merged.copyWith(mediaItems: local.mediaItems);
       }
       if (remote.mediaItems.isNotEmpty && merged.mediaItems.isEmpty) {
         merged = merged.copyWith(mediaItems: remote.mediaItems);
@@ -432,6 +445,19 @@ class PortfolioController extends ChangeNotifier {
         .where((entry) => !localSlugs.contains(entry.slug))
         .toList();
     return List<PortfolioEntry>.unmodifiable([...mergedLocal, ...remoteOnly]);
+  }
+
+  bool _needsProjectMediaSync(
+    String slug,
+    List<PortfolioMediaItem> remoteItems,
+  ) {
+    final urls = remoteItems.map((item) => item.url).toSet();
+    return switch (slug) {
+      'wryck-porto' => urls.contains('https://wryck-porto.web.app/'),
+      'varian-canvas' => !urls.contains('https://varian.web.app/'),
+      'var-lifeos' => !urls.contains('https://var-lifeos.web.app/'),
+      _ => false,
+    };
   }
 
   List<ContactAction> _mergeContactActions(List<ContactAction> remoteActions) {

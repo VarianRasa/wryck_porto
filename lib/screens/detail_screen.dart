@@ -247,12 +247,6 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
     }
     final english = widget.language == PortfolioLanguage.en;
     final sections = <(String, String)>[];
-    if (entry.previewAssetPath != null && entry.previewAssetPath!.isNotEmpty) {
-      sections.add((
-        english ? 'Project preview' : 'Pratinjau proyek',
-        'preview',
-      ));
-    }
     final hasScreenshot =
         entry.previewAssetPath != null && entry.previewAssetPath!.isNotEmpty;
     if (entry.mediaItems.any((item) {
@@ -271,14 +265,17 @@ class _QuietDetailPageState extends State<_QuietDetailPage> {
         fileName: item.fileName,
         mediaKind: item.kind,
       );
-      if (hasScreenshot && info.type == LinkPreviewType.website) {
-        return false;
-      }
       return info.canEmbed;
     })) {
       sections.add((
         english ? 'Live preview' : 'Pratinjau langsung',
         'live-preview',
+      ));
+    }
+    if (hasScreenshot) {
+      sections.add((
+        english ? 'Project preview' : 'Pratinjau proyek',
+        'preview',
       ));
     }
     if (entry.mediaItems.isNotEmpty) {

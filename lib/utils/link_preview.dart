@@ -97,12 +97,14 @@ class LinkPreviewInfo {
     if (mediaKind == PortfolioMediaKind.document) {
       return _preview(sourceUri, LinkPreviewType.document);
     }
+    final canEmbedWebsite =
+        !sourceUri.hasQuery &&
+        !sourceUri.hasFragment &&
+        !_isBlockedEmbedHost(host);
     return LinkPreviewInfo._(
       sourceUri: sourceUri,
       type: LinkPreviewType.website,
-      embedUri: !sourceUri.hasQuery && !sourceUri.hasFragment
-          ? sourceUri
-          : null,
+      embedUri: canEmbedWebsite ? sourceUri : null,
       canOpenExternally: true,
     );
   }
@@ -267,6 +269,13 @@ class LinkPreviewInfo {
     return uri.queryParameters.keys.any(
       (name) => sensitiveNames.contains(name.toLowerCase()),
     );
+  }
+
+  static bool _isBlockedEmbedHost(String host) {
+    final normalized = host.toLowerCase();
+    return normalized == 'github.com' ||
+        normalized.endsWith('.github.com') ||
+        normalized == 'varian.web.app';
   }
 
   static bool _isLocalHost(String host) {

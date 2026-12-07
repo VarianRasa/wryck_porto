@@ -109,6 +109,30 @@ void main() {
       expect(preview.canOpenExternally, isTrue);
     });
 
+    test('keeps X-Frame-Options denied hosts out of website embed frames', () {
+      for (final blocked in [
+        Uri.parse('https://github.com/VarianRasa/FocusBro'),
+        Uri.parse('https://varian.web.app/'),
+      ]) {
+        final preview = LinkPreviewInfo.fromUri(blocked);
+        expect(preview.type, LinkPreviewType.website);
+        expect(preview.canEmbed, isFalse);
+        expect(preview.canOpenExternally, isTrue);
+      }
+
+      for (final embeddable in [
+        Uri.parse('https://var-lifeos.web.app/app/'),
+        Uri.parse('https://varianwarrick.web.app/'),
+        Uri.parse('https://warrieck-timer.web.app/'),
+        Uri.parse('https://warrieck-c7d03.web.app/'),
+        Uri.parse('https://smartemployee-app-59c4f.web.app/'),
+      ]) {
+        final preview = LinkPreviewInfo.fromUri(embeddable);
+        expect(preview.type, LinkPreviewType.website);
+        expect(preview.canEmbed, isTrue);
+      }
+    });
+
     test('does not embed websites with a query or fragment', () {
       for (final source in [
         Uri.parse('https://example.com/portfolio?token=private'),
