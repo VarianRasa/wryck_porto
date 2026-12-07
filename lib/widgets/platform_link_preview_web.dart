@@ -1,3 +1,5 @@
+import 'dart:js_interop';
+import 'dart:math' as math;
 import 'dart:ui_web' as ui_web;
 
 import 'package:flutter/material.dart';
@@ -69,6 +71,9 @@ Widget buildPlatformLinkPreview({
         frame.allow = 'fullscreen';
       }
       frame.src = source.toString();
+      if (info.type == LinkPreviewType.website) {
+        return _buildScaledDesktopFrame(frame, backgroundColor);
+      }
       frame.style
         ..border = '0'
         ..width = '100%'
@@ -81,6 +86,71 @@ Widget buildPlatformLinkPreview({
     color: backgroundColor,
     child: HtmlElementView(viewType: viewType),
   );
+}
+
+const double _desktopPreviewWidth = 1920;
+const double _desktopPreviewHeight = 1080;
+
+/// Mounts website previews inside a virtual 1920x1080 viewport scaled to fit
+/// the 16:9 card so responsive web apps stay in desktop layout proportions.
+web.HTMLElement _buildScaledDesktopFrame(
+  web.HTMLIFrameElement frame,
+  Color backgroundColor,
+) {
+  final wrapper = web.HTMLDivElement()
+    ..setAttribute('data-preview-viewport', '1920x1080');
+  wrapper.style
+    ..width = '100%'
+    ..height = '100%'
+    ..overflow = 'hidden'
+    ..position = 'relative'
+    ..backgroundColor = _cssColor(backgroundColor);
+
+  frame.style
+    ..border = '0'
+    ..width = '${_desktopPreviewWidth.toInt()}px'
+    ..height = '${_desktopPreviewHeight.toInt()}px'
+    ..position = 'absolute'
+    ..top = '0'
+    ..left = '0'
+    ..transformOrigin = '0 0';
+
+  wrapper.appendChild(frame);
+
+  void updateScale() {
+    final rect = wrapper.getBoundingClientRect();
+    final width = rect.width;
+    final height = rect.height;
+    if (width <= 0 || height <= 0) return;
+    final scale = math.min(
+      width / _desktopPreviewWidth,
+      height / _desktopPreviewHeight,
+    );
+    final offsetX = (width - _desktopPreviewWidth * scale) / 2;
+    final offsetY = (height - _desktopPreviewHeight * scale) / 2;
+    frame.style
+      ..left = '${offsetX.toStringAsFixed(2)}px'
+      ..top = '${offsetY.toStringAsFixed(2)}px'
+      ..transform = 'scale(${scale.toStringAsFixed(6)})';
+  }
+
+  final observer = web.ResizeObserver(
+    ((JSArray<web.ResizeObserverEntry> _, web.ResizeObserver _) {
+      updateScale();
+    }).toJS,
+  );
+  observer.observe(wrapper);
+  web.window.requestAnimationFrame(((JSNumber _) => updateScale()).toJS);
+  return wrapper;
+}
+
+String _cssColor(Color color) {
+  final argb = color.toARGB32();
+  final r = (argb >> 16) & 0xff;
+  final g = (argb >> 8) & 0xff;
+  final b = argb & 0xff;
+  final a = ((argb >> 24) & 0xff) / 255.0;
+  return 'rgba($r, $g, $b, ${a.toStringAsFixed(3)})';
 }
 
 final Map<String, String> _registeredViews = {};
