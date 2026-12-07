@@ -301,11 +301,38 @@ void main() {
         findsOneWidget,
       );
 
+      await tester.pumpWidget(
+        const MyApp(
+          key: ValueKey('project-focusbro-mobile-and-video'),
+          initialRoute: '/projects/focusbro',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Pratinjau langsung'), findsWidgets);
+      expect(find.text('Pratinjau proyek'), findsWidgets);
+      final webMobileFinder = find.byKey(
+        const ValueKey('inline-preview-aspect-9-16'),
+      );
+      final videoFinder = find.byKey(
+        const ValueKey('inline-preview-video-9-16'),
+      );
+      expect(webMobileFinder, findsOneWidget);
+      expect(videoFinder, findsOneWidget);
+      expect(
+        tester.getSize(webMobileFinder).width /
+            tester.getSize(webMobileFinder).height,
+        closeTo(9 / 16, 0.05),
+      );
+      expect(
+        tester.getSize(videoFinder).width / tester.getSize(videoFinder).height,
+        closeTo(9 / 16, 0.05),
+      );
+      expect(find.byKey(const ValueKey('inline-preview-maximize')), findsNWidgets(2));
+
       for (final slug in [
         'chemtwist-application-ui',
         'necliv-application',
         'data-warehouse-olap',
-        'focusbro',
         'varian-careers-website',
       ]) {
         await tester.pumpWidget(

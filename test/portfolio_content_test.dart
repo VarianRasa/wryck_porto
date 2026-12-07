@@ -201,6 +201,7 @@ void main() {
       contains('/Title (CV_General IT_Muhammad Varian Warrick)'),
     );
     expect(bytes.length, greaterThan(100000));
+    expect(File('web/videos/focusbro-demo.mp4').existsSync(), isTrue);
   });
 
   test('English proficiency matches the latest CV in both languages', () {

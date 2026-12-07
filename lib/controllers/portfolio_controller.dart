@@ -456,6 +456,9 @@ class PortfolioController extends ChangeNotifier {
       'wryck-porto' => urls.contains('https://wryck-porto.web.app/'),
       'varian-canvas' => !urls.contains('https://varian.web.app/'),
       'var-lifeos' => !urls.contains('https://var-lifeos.web.app/'),
+      'focusbro' =>
+        !urls.contains('https://focusbro-35cd2.web.app/') ||
+        !urls.contains('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
       _ => false,
     };
   }

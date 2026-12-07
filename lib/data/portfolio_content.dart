@@ -1210,19 +1210,44 @@ final portfolioEntries = <PortfolioEntry>[
     subtitle: 'Productivity and Focus Application',
     subtitleEn: 'Productivity and Focus Application',
     summary:
-        'Proyek publik Flutter untuk aplikasi produktivitas dan fokus. Detail fitur produk spesifik belum dipastikan dari sumber yang ditinjau.',
+        'Aplikasi produktivitas dan fokus berbasis Flutter dengan timer Pomodoro, Smart Agenda, Smart Notes, PDF Reader, dan statistik sesi harian.',
     summaryEn:
-        'Public Flutter project for a productivity and focus application. Specific product feature details have not been verified from the reviewed source.',
+        'Flutter productivity and focus application featuring a Pomodoro timer, Smart Agenda, Smart Notes, PDF Reader, and daily session statistics.',
+    bullets: const [
+      'Menyediakan timer fokus Pomodoro dengan pemantauan progres melingkar dan Quick Stats.',
+      'Dilengkapi Smart Agenda, Smart Notes, PDF Reader, dan kustomisasi tema di Settings.',
+      'Tersedia pratinjau demo web dalam bingkai mobile (9:16) serta rekaman video demo versi Android.',
+    ],
+    bulletsEn: const [
+      'Provides a Pomodoro focus timer with circular progress tracking and Quick Stats.',
+      'Includes Smart Agenda, Smart Notes, PDF Reader, and theme customization in Settings.',
+      'Includes an interactive mobile-framed (9:16) web demo plus an Android demo video walkthrough.',
+    ],
     detailParagraphs: const [
-      'Repositori publik mendeskripsikan FocusBro sebagai aplikasi produktivitas dan peningkatan fokus berbasis Flutter untuk mobile, desktop, dan web.',
-      'README juga menyebut dukungan multilingual serta situs dokumentasi. Rincian fitur belum dimasukkan karena belum diverifikasi dari sumber proyek.',
+      'FocusBro dikembangkan sebagai aplikasi mobile Android berbasis Flutter untuk membantu menjaga ritme kerja terfokus melalui sesi timer terstruktur, manajemen tugas harian, catatan cepat, dan pembaca PDF.',
+      'Pratinjau langsung di atas menampilkan demo web interaktif dalam proporsi layar mobile (9:16), sementara pratinjau di bawahnya memutar rekaman walkthrough aplikasi Android FocusBro yang sebenarnya.',
     ],
     detailParagraphsEn: const [
-      'The public repository describes FocusBro as a Flutter productivity and focus enhancement application for mobile, desktop, and web.',
-      'Its README also mentions multilingual support and a documentation website. Specific feature details are omitted until verified from project sources.',
+      'FocusBro is built with Flutter for Android to support focused work sessions with structured timers, daily task management, quick notes, and an integrated PDF reader.',
+      'The live preview above runs an interactive mobile-framed (9:16) web demo, while the preview below plays a screen-recorded walkthrough of the native Android app.',
     ],
     categories: const ['Productivity', 'Flutter'],
     mediaItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.link,
+        title: 'Mobile Web Demo',
+        url: 'https://focusbro-35cd2.web.app/',
+        description: 'Demo web interaktif FocusBro dalam tampilan layar mobile 9:16.',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Android Demo Video',
+        url: 'https://varianwarrick.web.app/videos/focusbro-demo.mp4',
+        description:
+            'Rekaman demo aplikasi Android FocusBro (Focus Timer, Quick Stats, Smart Agenda, Smart Notes, PDF Reader, Settings).',
+        contentType: 'video/mp4',
+        fileName: 'focusbro-demo.mp4',
+      ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'GitHub Repository',

@@ -65,6 +65,30 @@ class EntryDetailView extends StatelessWidget {
         : null;
     final hasScreenshot =
         entry.previewAssetPath != null && entry.previewAssetPath!.isNotEmpty;
+    final hasLiveNonVideoEmbed = entry.mediaItems.any((item) {
+      if (item.kind == PortfolioMediaKind.video ||
+          item.kind == PortfolioMediaKind.image) {
+        return false;
+      }
+      final uri = item.uri;
+      if (uri == null) return false;
+      final info = LinkPreviewInfo.fromUri(
+        uri,
+        contentType: item.contentType,
+        fileName: item.fileName,
+        mediaKind: item.kind,
+      );
+      return info.canEmbed && info.type != LinkPreviewType.video;
+    });
+    PortfolioMediaItem? standaloneVideoItem;
+    if (!hasScreenshot && hasLiveNonVideoEmbed) {
+      for (final item in entry.mediaItems) {
+        if (item.kind == PortfolioMediaKind.video) {
+          standaloneVideoItem = item;
+          break;
+        }
+      }
+    }
     var hasLiveWebFallbackCard = false;
     final inlineMediaItems = hasScreenshot
         ? entry.mediaItems
@@ -89,6 +113,10 @@ class EntryDetailView extends StatelessWidget {
                 }
                 return info.canEmbed;
               })
+              .toList(growable: false)
+        : standaloneVideoItem != null
+        ? entry.mediaItems
+              .where((item) => item != standaloneVideoItem)
               .toList(growable: false)
         : entry.mediaItems;
     final hasEmbeddablePreview = inlineMediaItems.any((item) {
@@ -276,9 +304,10 @@ class EntryDetailView extends StatelessWidget {
                   previewAssetPath: entry.previewAssetPath,
                 ),
         ],
-        if (entry.previewAssetPath != null &&
-            entry.previewAssetPath!.isNotEmpty &&
-            !hasLiveWebFallbackCard) ...[
+        if ((entry.previewAssetPath != null &&
+                entry.previewAssetPath!.isNotEmpty &&
+                !hasLiveWebFallbackCard) ||
+            standaloneVideoItem != null) ...[
           SectionHeading(
             key: sectionAnchorKeys['preview'],
             title: language == PortfolioLanguage.en
@@ -286,40 +315,46 @@ class EntryDetailView extends StatelessWidget {
                 : 'PRATINJAU PROYEK',
             quietEditorial: quietEditorial,
           ),
-          FadeInSlide(
-            delay: const Duration(milliseconds: 400),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(
-                  quietEditorial ? 2 : (editorial ? 3 : 14),
+          if (standaloneVideoItem != null && quietEditorial)
+            _InlineMediaPreview(
+              items: [standaloneVideoItem],
+              language: language,
+            )
+          else
+            FadeInSlide(
+              delay: const Duration(milliseconds: 400),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(
+                    quietEditorial ? 2 : (editorial ? 3 : 14),
+                  ),
+                  border: quietEditorial
+                      ? Border.all(color: quietTokens!.borderSubtle)
+                      : null,
                 ),
-                border: quietEditorial
-                    ? Border.all(color: quietTokens!.borderSubtle)
-                    : null,
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Image.asset(
-                  entry.previewAssetPath!,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.topCenter,
-                  width: double.infinity,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    color: theme.colorScheme.surfaceContainerHighest,
-                    child: Center(
-                      child: Text(
-                        language == PortfolioLanguage.en
-                            ? 'Image not found:\n${entry.previewAssetPath}'
-                            : 'Gambar tidak ditemukan:\n${entry.previewAssetPath}',
-                        textAlign: TextAlign.center,
+                clipBehavior: Clip.antiAlias,
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Image.asset(
+                    entry.previewAssetPath!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                    width: double.infinity,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: theme.colorScheme.surfaceContainerHighest,
+                      child: Center(
+                        child: Text(
+                          language == PortfolioLanguage.en
+                              ? 'Image not found:\n${entry.previewAssetPath}'
+                              : 'Gambar tidak ditemukan:\n${entry.previewAssetPath}',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
         ],
         if (entry.mediaItems.isNotEmpty) ...[
           SectionHeading(
@@ -666,9 +701,13 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isNarrow = constraints.maxWidth < 420;
+        final isMobilePortrait =
+            (info?.isMobileWebPreview ?? false) ||
+            info?.type == LinkPreviewType.video;
         final isWidescreen =
-            info?.type == LinkPreviewType.website ||
-            info?.type == LinkPreviewType.figma;
+            !isMobilePortrait &&
+            (info?.type == LinkPreviewType.website ||
+                info?.type == LinkPreviewType.figma);
         final height = switch (info?.type) {
           LinkPreviewType.pdf ||
           LinkPreviewType.document => isNarrow ? 360.0 : 430.0,
@@ -787,27 +826,56 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
                   ],
                 ),
               ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: tokens.surface,
-                borderRadius: BorderRadius.circular(2),
-                border: Border.all(color: tokens.borderSubtle),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(2),
-                child: isWidescreen
-                    ? AspectRatio(
-                        key: const ValueKey('inline-preview-aspect-16-9'),
-                        aspectRatio: 16 / 9,
-                        child: previewContent,
-                      )
-                    : SizedBox(
-                        width: double.infinity,
-                        height: height,
+            if (isMobilePortrait)
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 340),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tokens.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: tokens.borderSubtle,
+                        width: 1.5,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: AspectRatio(
+                        key: ValueKey(
+                          info?.type == LinkPreviewType.video
+                              ? 'inline-preview-video-9-16'
+                              : 'inline-preview-aspect-9-16',
+                        ),
+                        aspectRatio: 9 / 16,
                         child: previewContent,
                       ),
+                    ),
+                  ),
+                ),
+              )
+            else
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  borderRadius: BorderRadius.circular(2),
+                  border: Border.all(color: tokens.borderSubtle),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(2),
+                  child: isWidescreen
+                      ? AspectRatio(
+                          key: const ValueKey('inline-preview-aspect-16-9'),
+                          aspectRatio: 16 / 9,
+                          child: previewContent,
+                        )
+                      : SizedBox(
+                          width: double.infinity,
+                          height: height,
+                          child: previewContent,
+                        ),
+                ),
               ),
-            ),
             if (info != null) ...[
               const SizedBox(height: 6),
               Wrap(

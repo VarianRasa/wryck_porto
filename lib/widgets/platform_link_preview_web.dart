@@ -72,7 +72,14 @@ Widget buildPlatformLinkPreview({
       }
       frame.src = source.toString();
       if (info.type == LinkPreviewType.website) {
-        return _buildScaledDesktopFrame(frame, backgroundColor);
+        final viewportWidth = info.isMobileWebPreview ? 412.0 : 1920.0;
+        final viewportHeight = info.isMobileWebPreview ? 732.0 : 1080.0;
+        return _buildScaledFrame(
+          frame,
+          backgroundColor,
+          viewportWidth: viewportWidth,
+          viewportHeight: viewportHeight,
+        );
       }
       frame.style
         ..border = '0'
@@ -88,17 +95,19 @@ Widget buildPlatformLinkPreview({
   );
 }
 
-const double _desktopPreviewWidth = 1920;
-const double _desktopPreviewHeight = 1080;
-
-/// Mounts website previews inside a virtual 1920x1080 viewport scaled to fit
-/// the 16:9 card so responsive web apps stay in desktop layout proportions.
-web.HTMLElement _buildScaledDesktopFrame(
+/// Mounts website previews inside a fixed virtual viewport scaled cleanly
+/// to the container (1920x1080 for desktop sites, 412x732 for mobile sites).
+web.HTMLElement _buildScaledFrame(
   web.HTMLIFrameElement frame,
-  Color backgroundColor,
-) {
+  Color backgroundColor, {
+  required double viewportWidth,
+  required double viewportHeight,
+}) {
   final wrapper = web.HTMLDivElement()
-    ..setAttribute('data-preview-viewport', '1920x1080');
+    ..setAttribute(
+      'data-preview-viewport',
+      '${viewportWidth.toInt()}x${viewportHeight.toInt()}',
+    );
   wrapper.style
     ..width = '100%'
     ..height = '100%'
@@ -108,8 +117,8 @@ web.HTMLElement _buildScaledDesktopFrame(
 
   frame.style
     ..border = '0'
-    ..width = '${_desktopPreviewWidth.toInt()}px'
-    ..height = '${_desktopPreviewHeight.toInt()}px'
+    ..width = '${viewportWidth.toInt()}px'
+    ..height = '${viewportHeight.toInt()}px'
     ..position = 'absolute'
     ..top = '0'
     ..left = '0'
@@ -123,11 +132,11 @@ web.HTMLElement _buildScaledDesktopFrame(
     final height = rect.height;
     if (width <= 0 || height <= 0) return;
     final scale = math.min(
-      width / _desktopPreviewWidth,
-      height / _desktopPreviewHeight,
+      width / viewportWidth,
+      height / viewportHeight,
     );
-    final offsetX = (width - _desktopPreviewWidth * scale) / 2;
-    final offsetY = (height - _desktopPreviewHeight * scale) / 2;
+    final offsetX = (width - viewportWidth * scale) / 2;
+    final offsetY = (height - viewportHeight * scale) / 2;
     frame.style
       ..left = '${offsetX.toStringAsFixed(2)}px'
       ..top = '${offsetY.toStringAsFixed(2)}px'

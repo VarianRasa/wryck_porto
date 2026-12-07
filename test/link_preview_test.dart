@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wryck_porto/models/portfolio_models.dart';
 import 'package:wryck_porto/utils/link_preview.dart';
 
 void main() {
@@ -126,11 +127,23 @@ void main() {
         Uri.parse('https://warrieck-timer.web.app/'),
         Uri.parse('https://warrieck-c7d03.web.app/'),
         Uri.parse('https://smartemployee-app-59c4f.web.app/'),
+        Uri.parse('https://focusbro-35cd2.web.app/'),
       ]) {
         final preview = LinkPreviewInfo.fromUri(embeddable);
         expect(preview.type, LinkPreviewType.website);
         expect(preview.canEmbed, isTrue);
+        expect(
+          preview.isMobileWebPreview,
+          embeddable.host == 'focusbro-35cd2.web.app',
+        );
       }
+
+      final videoPreview = LinkPreviewInfo.fromUri(
+        Uri.parse('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
+        mediaKind: PortfolioMediaKind.video,
+      );
+      expect(videoPreview.type, LinkPreviewType.video);
+      expect(videoPreview.canEmbed, isTrue);
     });
 
     test('does not embed websites with a query or fragment', () {

@@ -117,6 +117,10 @@ class LinkPreviewInfo {
 
   bool get canEmbed => embedUri != null;
 
+  bool get isMobileWebPreview =>
+      type == LinkPreviewType.website &&
+      sourceUri.host.toLowerCase() == 'focusbro-35cd2.web.app';
+
   bool get isWebsiteWithPreviewFallback {
     final lowerHost = sourceUri.host.toLowerCase();
     return type == LinkPreviewType.website &&
