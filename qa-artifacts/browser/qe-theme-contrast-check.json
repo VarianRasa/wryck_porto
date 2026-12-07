@@ -1,0 +1,20 @@
+{
+  "dark": {
+    "bg": "#151716",
+    "body": "#f5f4ef",
+    "bodyContrast": 16.35,
+    "muted": "#c7c9c3",
+    "mutedContrast": 10.78,
+    "link": "#99b6ff",
+    "linkContrast": 9
+  },
+  "light": {
+    "bg": "#151716",
+    "body": "#f5f4ef",
+    "bodyContrast": 16.35,
+    "muted": "#5e5e5e",
+    "mutedContrast": 2.78,
+    "link": "#1b65be",
+    "linkContrast": 3.13
+  }
+}

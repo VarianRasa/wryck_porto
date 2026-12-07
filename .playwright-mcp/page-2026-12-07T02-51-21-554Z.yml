@@ -1,0 +1,1005 @@
+- generic [ref=f20e2]:
+  - generic [ref=f20e3]:
+    - link "Skip to content" [ref=f20e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f20e9]:
+      - heading "Navigation Menu" [level=2] [ref=f20e10]
+      - generic [ref=f20e11]:
+        - link "Homepage" [ref=f20e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f20e17]:
+          - navigation "Global" [ref=f20e18]:
+            - list [ref=f20e19]:
+              - listitem [ref=f20e20]:
+                - button "Products" [ref=f20e22] [cursor=pointer]
+              - listitem [ref=f20e25]:
+                - button "Developers" [ref=f20e27] [cursor=pointer]
+              - listitem [ref=f20e30]:
+                - button "Businesses" [ref=f20e32] [cursor=pointer]
+              - listitem [ref=f20e35]:
+                - button "Resources" [ref=f20e37] [cursor=pointer]
+              - listitem [ref=f20e40]:
+                - link "Pricing" [ref=f20e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f20e42]:
+            - button "Search or jump to, type / to search" [ref=f20e44] [cursor=pointer]:
+              - generic [ref=f20e47]:
+                - generic [ref=f20e48]: Search
+                - generic [aria-hidden] [ref=f20e49]: /
+            - generic [ref=f20e50]:
+              - link "Sign in" [ref=f20e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%2FFocusBro
+              - link "Sign up" [ref=f20e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=VarianRasa%2FFocusBro
+              - button "Appearance settings" [ref=f20e58] [cursor=pointer]
+  - main [ref=f20e65]:
+    - generic "Global navigation menu" [ref=f20e68]:
+      - navigation "Breadcrumbs" [ref=f20e71]:
+        - list [ref=f20e72]:
+          - listitem [ref=f20e73]:
+            - link "VarianRasa" [ref=f20e74] [cursor=pointer]:
+              - /url: /VarianRasa
+          - listitem [ref=f20e76]:
+            - link "FocusBro" [ref=f20e77] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro
+      - heading "Repository navigation" [level=2] [ref=f20e80]
+      - navigation "Repository" [ref=f20e81]:
+        - list [ref=f20e82]:
+          - listitem [ref=f20e83]:
+            - link "Code" [ref=f20e84] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro
+          - listitem [ref=f20e89]:
+            - link "Issues" [ref=f20e90] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/issues
+          - listitem [ref=f20e96]:
+            - link "Pull requests (7)" [ref=f20e97] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/pulls
+              - generic [ref=f20e101]: Pull requests
+              - generic [ref=f20e102]:
+                - generic [aria-hidden] [ref=f20e103]: "7"
+                - generic [ref=f20e104]: (7)
+          - listitem [ref=f20e105]:
+            - link "Actions" [ref=f20e106] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/actions
+          - listitem [ref=f20e111]:
+            - link "Projects" [ref=f20e112] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/projects
+          - listitem [ref=f20e117]:
+            - link "Security and quality" [ref=f20e118] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/security
+          - listitem [ref=f20e123]:
+            - link "Insights" [ref=f20e124] [cursor=pointer]:
+              - /url: /VarianRasa/FocusBro/pulse
+    - generic [ref=f20e141]:
+      - generic [ref=f20e145]:
+        - generic [ref=f20e148]:
+          - img "VarianRasa" [ref=f20e149]
+          - generic "FocusBro" [ref=f20e150]:
+            - strong [ref=f20e151]:
+              - link "FocusBro" [ref=f20e152] [cursor=pointer]:
+                - /url: /VarianRasa/FocusBro
+          - generic [ref=f20e153]: Public
+        - list [ref=f20e155]:
+          - listitem [ref=f20e156]:
+            - link "You must be signed in to change notification settings" [ref=f20e157] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2FFocusBro
+              - generic [ref=f20e158]: Notifications
+          - listitem [ref=f20e160]:
+            - link "You must be signed in to fork a repository" [ref=f20e161] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2FFocusBro
+              - generic [ref=f20e163]:
+                - text: Fork
+                - generic [aria-hidden] [ref=f20e164]: "0"
+                - generic [ref=f20e165]: (0)
+          - listitem [ref=f20e166]:
+            - link "Star (1)" [ref=f20e167] [cursor=pointer]:
+              - /url: /login?return_to=%2FVarianRasa%2FFocusBro
+              - generic [ref=f20e169]:
+                - text: Star
+                - generic [aria-hidden] [ref=f20e170]: "1"
+                - generic [ref=f20e171]: (1)
+      - generic [ref=f20e172]:
+        - generic [ref=f20e175]:
+          - generic [ref=f20e176]:
+            - generic [ref=f20e177]:
+              - button "main branch" [ref=f20e179] [cursor=pointer]:
+                - generic [ref=f20e180]: main
+              - generic [ref=f20e184]:
+                - link "Branches" [ref=f20e185] [cursor=pointer]:
+                  - /url: /VarianRasa/FocusBro/branches
+                - link "Tags" [ref=f20e188] [cursor=pointer]:
+                  - /url: /VarianRasa/FocusBro/tags
+            - generic [ref=f20e191]:
+              - combobox "Go to file" [ref=f20e199]
+              - button "Code" [ref=f20e200] [cursor=pointer]
+          - generic [ref=f20e203]:
+            - generic [ref=f20e204]:
+              - generic [ref=f20e206]:
+                - heading "Latest commit" [level=2] [ref=f20e207]
+                - generic [ref=f20e210]:
+                  - heading "History" [level=2] [ref=f20e211]
+                  - link "1 Commit" [ref=f20e212] [cursor=pointer]:
+                    - /url: /VarianRasa/FocusBro/commits/main/
+              - heading "Folders and files" [level=2] [ref=f20e215]
+              - table "Folders and files" [ref=f20e217]:
+                - rowgroup:
+                  - row "Name Last commit message Last commit date":
+                    - columnheader "Name"
+                    - columnheader "Last commit message"
+                    - columnheader "Last commit date"
+                - rowgroup [ref=f20e218]:
+                  - row [ref=f20e219]:
+                    - cell [ref=f20e220]:
+                      - link ".cursor/rules, (Directory)" [ref=f20e227] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/.cursor/rules
+                        - text: .cursor/rules
+                    - cell [ref=f20e228]
+                    - cell [ref=f20e230]
+                  - row [ref=f20e233]:
+                    - cell [ref=f20e234]:
+                      - link ".githooks, (Directory)" [ref=f20e241] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/.githooks
+                        - text: .githooks
+                    - cell [ref=f20e242]
+                    - cell [ref=f20e244]
+                  - row [ref=f20e247]:
+                    - cell [ref=f20e248]:
+                      - link ".github, (Directory)" [ref=f20e255] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/.github
+                        - text: .github
+                    - cell [ref=f20e256]
+                    - cell [ref=f20e258]
+                  - row [ref=f20e261]:
+                    - cell [ref=f20e262]:
+                      - link ".vscode, (Directory)" [ref=f20e269] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/.vscode
+                        - text: .vscode
+                    - cell [ref=f20e270]
+                    - cell [ref=f20e272]
+                  - row [ref=f20e275]:
+                    - cell [ref=f20e276]:
+                      - link "android, (Directory)" [ref=f20e283] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/android
+                        - text: android
+                    - cell [ref=f20e284]
+                    - cell [ref=f20e286]
+                  - row [ref=f20e289]:
+                    - cell [ref=f20e290]:
+                      - link "assets, (Directory)" [ref=f20e297] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/assets
+                        - text: assets
+                    - cell [ref=f20e298]
+                    - cell [ref=f20e300]
+                  - row [ref=f20e303]:
+                    - cell [ref=f20e304]:
+                      - link "docs, (Directory)" [ref=f20e311] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/docs
+                        - text: docs
+                    - cell [ref=f20e312]
+                    - cell [ref=f20e314]
+                  - row [ref=f20e317]:
+                    - cell [ref=f20e318]:
+                      - link "fonts, (Directory)" [ref=f20e325] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/fonts
+                        - text: fonts
+                    - cell [ref=f20e326]
+                    - cell [ref=f20e328]
+                  - row [ref=f20e331]:
+                    - cell [ref=f20e332]:
+                      - link "integration_test, (Directory)" [ref=f20e339] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/integration_test
+                        - text: integration_test
+                    - cell [ref=f20e340]
+                    - cell [ref=f20e342]
+                  - row [ref=f20e345]:
+                    - cell [ref=f20e346]:
+                      - link "ios, (Directory)" [ref=f20e353] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/ios
+                        - text: ios
+                    - cell [ref=f20e354]
+                    - cell [ref=f20e356]
+                  - row [ref=f20e359]:
+                    - cell [ref=f20e360]:
+                      - link "lib, (Directory)" [ref=f20e367] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/lib
+                        - text: lib
+                    - cell [ref=f20e368]
+                    - cell [ref=f20e370]
+                  - row [ref=f20e373]:
+                    - cell [ref=f20e374]:
+                      - link "linux, (Directory)" [ref=f20e381] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/linux
+                        - text: linux
+                    - cell [ref=f20e382]
+                    - cell [ref=f20e384]
+                  - row [ref=f20e387]:
+                    - cell [ref=f20e388]:
+                      - link "macos, (Directory)" [ref=f20e395] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/macos
+                        - text: macos
+                    - cell [ref=f20e396]
+                    - cell [ref=f20e398]
+                  - row [ref=f20e401]:
+                    - cell [ref=f20e402]:
+                      - link "test, (Directory)" [ref=f20e409] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/test
+                        - text: test
+                    - cell [ref=f20e410]
+                    - cell [ref=f20e412]
+                  - row [ref=f20e415]:
+                    - cell [ref=f20e416]:
+                      - link "test_driver, (Directory)" [ref=f20e423] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/test_driver
+                        - text: test_driver
+                    - cell [ref=f20e424]
+                    - cell [ref=f20e426]
+                  - row [ref=f20e429]:
+                    - cell [ref=f20e430]:
+                      - link "tool, (Directory)" [ref=f20e437] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/tool
+                        - text: tool
+                    - cell [ref=f20e438]
+                    - cell [ref=f20e440]
+                  - row [ref=f20e443]:
+                    - cell [ref=f20e444]:
+                      - link "web, (Directory)" [ref=f20e451] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/web
+                        - text: web
+                    - cell [ref=f20e452]
+                    - cell [ref=f20e454]
+                  - row [ref=f20e457]:
+                    - cell [ref=f20e458]:
+                      - link "web_app, (Directory)" [ref=f20e465] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/web_app
+                        - text: web_app
+                    - cell [ref=f20e466]
+                    - cell [ref=f20e468]
+                  - row [ref=f20e471]:
+                    - cell [ref=f20e472]:
+                      - link "windows, (Directory)" [ref=f20e479] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/tree/main/windows
+                        - text: windows
+                    - cell [ref=f20e480]
+                    - cell [ref=f20e482]
+                  - row [ref=f20e485]:
+                    - cell [ref=f20e486]:
+                      - link ".firebaserc, (File)" [ref=f20e493] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/.firebaserc
+                        - text: .firebaserc
+                    - cell [ref=f20e494]
+                    - cell [ref=f20e496]
+                  - row [ref=f20e499]:
+                    - cell [ref=f20e500]:
+                      - link ".gitignore, (File)" [ref=f20e507] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/.gitignore
+                        - text: .gitignore
+                    - cell [ref=f20e508]
+                    - cell [ref=f20e510]
+                  - row [ref=f20e513]:
+                    - cell [ref=f20e514]:
+                      - link ".metadata, (File)" [ref=f20e521] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/.metadata
+                        - text: .metadata
+                    - cell [ref=f20e522]
+                    - cell [ref=f20e524]
+                  - row [ref=f20e527]:
+                    - cell [ref=f20e528]:
+                      - link "AGENTS.md, (File)" [ref=f20e535] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/AGENTS.md
+                        - text: AGENTS.md
+                    - cell [ref=f20e536]
+                    - cell [ref=f20e538]
+                  - row [ref=f20e541]:
+                    - cell [ref=f20e542]:
+                      - link "FOCUSBRO_COMPREHENSIVE_AUDIT_REPORT.md, (File)" [ref=f20e549] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/FOCUSBRO_COMPREHENSIVE_AUDIT_REPORT.md
+                        - text: FOCUSBRO_COMPREHENSIVE_AUDIT_REPORT.md
+                    - cell [ref=f20e550]
+                    - cell [ref=f20e552]
+                  - row [ref=f20e555]:
+                    - cell [ref=f20e556]:
+                      - link "MUSIC_INTEGRATION_IMPLEMENTATION.md, (File)" [ref=f20e563] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/MUSIC_INTEGRATION_IMPLEMENTATION.md
+                        - text: MUSIC_INTEGRATION_IMPLEMENTATION.md
+                    - cell [ref=f20e564]
+                    - cell [ref=f20e566]
+                  - row [ref=f20e569]:
+                    - cell [ref=f20e570]:
+                      - link "README.md, (File)" [ref=f20e577] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/README.md
+                        - text: README.md
+                    - cell [ref=f20e578]
+                    - cell [ref=f20e580]
+                  - row [ref=f20e583]:
+                    - cell [ref=f20e584]:
+                      - link "RICH_TEXT_EDITOR_IMPLEMENTATION.md, (File)" [ref=f20e591] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/RICH_TEXT_EDITOR_IMPLEMENTATION.md
+                        - text: RICH_TEXT_EDITOR_IMPLEMENTATION.md
+                    - cell [ref=f20e592]
+                    - cell [ref=f20e594]
+                  - row [ref=f20e597]:
+                    - cell [ref=f20e598]:
+                      - link "SCREEN_IMPROVEMENTS_SUMMARY.md, (File)" [ref=f20e605] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/SCREEN_IMPROVEMENTS_SUMMARY.md
+                        - text: SCREEN_IMPROVEMENTS_SUMMARY.md
+                    - cell [ref=f20e606]
+                    - cell [ref=f20e608]
+                  - row [ref=f20e611]:
+                    - cell [ref=f20e612]:
+                      - link "STATISTICS_INTEGRATION_FIX_SUMMARY.md, (File)" [ref=f20e619] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/STATISTICS_INTEGRATION_FIX_SUMMARY.md
+                        - text: STATISTICS_INTEGRATION_FIX_SUMMARY.md
+                    - cell [ref=f20e620]
+                    - cell [ref=f20e622]
+                  - row [ref=f20e625]:
+                    - cell [ref=f20e626]:
+                      - link "TASK_MANAGEMENT_IMPLEMENTATION.md, (File)" [ref=f20e633] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/TASK_MANAGEMENT_IMPLEMENTATION.md
+                        - text: TASK_MANAGEMENT_IMPLEMENTATION.md
+                    - cell [ref=f20e634]
+                    - cell [ref=f20e636]
+                  - row [ref=f20e639]:
+                    - cell [ref=f20e640]:
+                      - link "analysis_options.yaml, (File)" [ref=f20e647] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/analysis_options.yaml
+                        - text: analysis_options.yaml
+                    - cell [ref=f20e648]
+                    - cell [ref=f20e650]
+                  - row [ref=f20e653]:
+                    - cell [ref=f20e654]:
+                      - link "analytics.html, (File)" [ref=f20e661] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/analytics.html
+                        - text: analytics.html
+                    - cell [ref=f20e662]
+                    - cell [ref=f20e664]
+                  - row [ref=f20e667]:
+                    - cell [ref=f20e668]:
+                      - link "changelog.html, (File)" [ref=f20e675] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/changelog.html
+                        - text: changelog.html
+                    - cell [ref=f20e676]
+                    - cell [ref=f20e678]
+                  - row [ref=f20e681]:
+                    - cell [ref=f20e682]:
+                      - link "create-placeholders.html, (File)" [ref=f20e689] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/create-placeholders.html
+                        - text: create-placeholders.html
+                    - cell [ref=f20e690]
+                    - cell [ref=f20e692]
+                  - row [ref=f20e695]:
+                    - cell [ref=f20e696]:
+                      - link "debug-language.html, (File)" [ref=f20e703] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/debug-language.html
+                        - text: debug-language.html
+                    - cell [ref=f20e704]
+                    - cell [ref=f20e706]
+                  - row [ref=f20e709]:
+                    - cell [ref=f20e710]:
+                      - link "feedback.html, (File)" [ref=f20e717] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/feedback.html
+                        - text: feedback.html
+                    - cell [ref=f20e718]
+                    - cell [ref=f20e720]
+                  - row [ref=f20e723]:
+                    - cell [ref=f20e724]:
+                      - link "firebase.json, (File)" [ref=f20e731] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/firebase.json
+                        - text: firebase.json
+                    - cell [ref=f20e732]
+                    - cell [ref=f20e734]
+                  - row [ref=f20e737]:
+                    - cell [ref=f20e738]:
+                      - link "firestore.indexes.json, (File)" [ref=f20e745] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/firestore.indexes.json
+                        - text: firestore.indexes.json
+                    - cell [ref=f20e746]
+                    - cell [ref=f20e748]
+                  - row [ref=f20e751]:
+                    - cell [ref=f20e752]:
+                      - link "firestore.rules, (File)" [ref=f20e759] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/firestore.rules
+                        - text: firestore.rules
+                    - cell [ref=f20e760]
+                    - cell [ref=f20e762]
+                  - row [ref=f20e765]:
+                    - cell [ref=f20e766]:
+                      - link "gallery.html, (File)" [ref=f20e773] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/gallery.html
+                        - text: gallery.html
+                    - cell [ref=f20e774]
+                    - cell [ref=f20e776]
+                  - row [ref=f20e779]:
+                    - cell [ref=f20e780]:
+                      - link "image_attachments_preview_test.md, (File)" [ref=f20e787] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/image_attachments_preview_test.md
+                        - text: image_attachments_preview_test.md
+                    - cell [ref=f20e788]
+                    - cell [ref=f20e790]
+                  - row [ref=f20e793]:
+                    - cell [ref=f20e794]:
+                      - link "index.html, (File)" [ref=f20e801] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/index.html
+                        - text: index.html
+                    - cell [ref=f20e802]
+                    - cell [ref=f20e804]
+                  - row [ref=f20e807]:
+                    - cell [ref=f20e808]:
+                      - link "language-test.html, (File)" [ref=f20e815] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/language-test.html
+                        - text: language-test.html
+                    - cell [ref=f20e816]
+                    - cell [ref=f20e818]
+                  - row [ref=f20e821]:
+                    - cell [ref=f20e822]:
+                      - link "manifest.json, (File)" [ref=f20e829] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/manifest.json
+                        - text: manifest.json
+                    - cell [ref=f20e830]
+                    - cell [ref=f20e832]
+                  - row [ref=f20e835]:
+                    - cell [ref=f20e836]:
+                      - link "offline.html, (File)" [ref=f20e843] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/offline.html
+                        - text: offline.html
+                    - cell [ref=f20e844]
+                    - cell [ref=f20e846]
+                  - row [ref=f20e849]:
+                    - cell [ref=f20e850]:
+                      - link "privacy.html, (File)" [ref=f20e857] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/privacy.html
+                        - text: privacy.html
+                    - cell [ref=f20e858]
+                    - cell [ref=f20e860]
+                  - row [ref=f20e863]:
+                    - cell [ref=f20e864]:
+                      - link "pubspec.lock, (File)" [ref=f20e871] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/pubspec.lock
+                        - text: pubspec.lock
+                    - cell [ref=f20e872]
+                    - cell [ref=f20e874]
+                  - row [ref=f20e877]:
+                    - cell [ref=f20e878]:
+                      - link "pubspec.yaml, (File)" [ref=f20e885] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/pubspec.yaml
+                        - text: pubspec.yaml
+                    - cell [ref=f20e886]
+                    - cell [ref=f20e888]
+                  - row [ref=f20e891]:
+                    - cell [ref=f20e892]:
+                      - link "rules.md, (File)" [ref=f20e899] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/rules.md
+                        - text: rules.md
+                    - cell [ref=f20e900]
+                    - cell [ref=f20e902]
+                  - row [ref=f20e905]:
+                    - cell [ref=f20e906]:
+                      - link "search-test.html, (File)" [ref=f20e913] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/search-test.html
+                        - text: search-test.html
+                    - cell [ref=f20e914]
+                    - cell [ref=f20e916]
+                  - row [ref=f20e919]:
+                    - cell [ref=f20e920]:
+                      - link "sw.js, (File)" [ref=f20e927] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/sw.js
+                        - text: sw.js
+                    - cell [ref=f20e928]
+                    - cell [ref=f20e930]
+                  - row [ref=f20e933]:
+                    - cell [ref=f20e934]:
+                      - link "temp.gradle, (File)" [ref=f20e941] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/temp.gradle
+                        - text: temp.gradle
+                    - cell [ref=f20e942]
+                    - cell [ref=f20e944]
+                  - row [ref=f20e947]:
+                    - cell [ref=f20e948]:
+                      - link "terms.html, (File)" [ref=f20e955] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/terms.html
+                        - text: terms.html
+                    - cell [ref=f20e956]
+                    - cell [ref=f20e958]
+                  - row [ref=f20e961]:
+                    - cell [ref=f20e962]:
+                      - link "test-all-pages.html, (File)" [ref=f20e969] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/test-all-pages.html
+                        - text: test-all-pages.html
+                    - cell [ref=f20e970]
+                    - cell [ref=f20e972]
+                  - row [ref=f20e975]:
+                    - cell [ref=f20e976]:
+                      - link "test_accessibility_features.md, (File)" [ref=f20e983] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/test_accessibility_features.md
+                        - text: test_accessibility_features.md
+                    - cell [ref=f20e984]
+                    - cell [ref=f20e986]
+                  - row [ref=f20e989]:
+                    - cell [ref=f20e990]:
+                      - link "test_music_library_actions.md, (File)" [ref=f20e997] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/test_music_library_actions.md
+                        - text: test_music_library_actions.md
+                    - cell [ref=f20e998]
+                    - cell [ref=f20e1000]
+                  - row [ref=f20e1003]:
+                    - cell [ref=f20e1004]:
+                      - link "test_runner.dart, (File)" [ref=f20e1011] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/test_runner.dart
+                        - text: test_runner.dart
+                    - cell [ref=f20e1012]
+                    - cell [ref=f20e1014]
+                  - row [ref=f20e1017]:
+                    - cell [ref=f20e1018]:
+                      - link "test_voice_notes.md, (File)" [ref=f20e1025] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/test_voice_notes.md
+                        - text: test_voice_notes.md
+                    - cell [ref=f20e1026]
+                    - cell [ref=f20e1028]
+                  - row [ref=f20e1031]:
+                    - cell [ref=f20e1032]:
+                      - link "userinput.py, (File)" [ref=f20e1039] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/userinput.py
+                        - text: userinput.py
+                    - cell [ref=f20e1040]
+                    - cell [ref=f20e1042]
+                  - row [ref=f20e1045]:
+                    - cell [ref=f20e1046]:
+                      - link "voice_note_attachments_test.md, (File)" [ref=f20e1053] [cursor=pointer]:
+                        - /url: /VarianRasa/FocusBro/blob/main/voice_note_attachments_test.md
+                        - text: voice_note_attachments_test.md
+                    - cell [ref=f20e1054]
+                    - cell [ref=f20e1056]
+            - generic [ref=f20e1060]:
+              - generic [ref=f20e1061]:
+                - heading "Repository files navigation" [level=2] [ref=f20e1062]
+                - navigation "Repository files" [ref=f20e1063]:
+                  - list [ref=f20e1064]:
+                    - listitem [ref=f20e1065]:
+                      - link "README" [ref=f20e1066] [cursor=pointer]:
+                        - /url: "#"
+                    - listitem [ref=f20e1071]:
+                      - link "Security" [ref=f20e1072] [cursor=pointer]:
+                        - /url: "#"
+                - button "Outline" [ref=f20e1077] [cursor=pointer]
+              - article [ref=f20e1081]:
+                - generic [ref=f20e1082]:
+                  - heading "FocusBro" [level=1] [ref=f20e1083]
+                  - 'link "Permalink: FocusBro" [ref=f20e1084] [cursor=pointer]':
+                    - /url: "#focusbro"
+                - paragraph [ref=f20e1087]:
+                  - text: FocusBro is a Flutter productivity and focus application for mobile, desktop, and web. This repository also contains documentation website pages and a separate
+                  - code [ref=f20e1088]: web_app/
+                  - text: Flutter package.
+                - generic [ref=f20e1089]:
+                  - heading "🌟 Features" [level=2] [ref=f20e1090]
+                  - 'link "Permalink: 🌟 Features" [ref=f20e1091] [cursor=pointer]':
+                    - /url: "#-features"
+                - list [ref=f20e1094]:
+                  - listitem [ref=f20e1095]:
+                    - strong [ref=f20e1096]: Modern Design
+                    - text: ": Clean, responsive design with Material Design principles"
+                  - listitem [ref=f20e1097]:
+                    - strong [ref=f20e1098]: Multilingual Support
+                    - text: ": English and Indonesian language support"
+                  - listitem [ref=f20e1099]:
+                    - strong [ref=f20e1100]: Comprehensive Documentation
+                    - text: ": Complete guides for all app features"
+                  - listitem [ref=f20e1101]:
+                    - strong [ref=f20e1102]: Mobile-First
+                    - text: ": Optimized for all device sizes"
+                  - listitem [ref=f20e1103]:
+                    - strong [ref=f20e1104]: Fast Loading
+                    - text: ": Optimized performance with minimal dependencies"
+                - generic [ref=f20e1105]:
+                  - heading "📁 Project Structure" [level=2] [ref=f20e1106]
+                  - 'link "Permalink: 📁 Project Structure" [ref=f20e1107] [cursor=pointer]':
+                    - /url: "#-project-structure"
+                - generic [ref=f20e1110]:
+                  - code [ref=f20e1112]: "focusbro-website/ ├── index.html # Homepage ├── docs/ # Documentation pages │ ├── getting-started.html # Installation and setup guide │ ├── features.html # Comprehensive features guide │ ├── user-guide.html # Step-by-step tutorials │ └── faq.html # Frequently asked questions ├── assets/ │ ├── css/ │ │ ├── style.css # Main styles │ │ ├── responsive.css # Responsive design │ │ └── docs.css # Documentation-specific styles │ ├── js/ │ │ └── main.js # JavaScript functionality │ ├── images/ # Images and icons │ └── downloads/ # APK files ├── privacy.html # Privacy Policy ├── terms.html # Terms of Service └── README.md # This file"
+                  - button "Copy code to clipboard" [ref=f20e1114] [cursor=pointer]
+                - generic [ref=f20e1118]:
+                  - heading "Dart Formatting" [level=2] [ref=f20e1119]
+                  - 'link "Permalink: Dart Formatting" [ref=f20e1120] [cursor=pointer]':
+                    - /url: "#dart-formatting"
+                - paragraph [ref=f20e1123]: "Configure the repository pre-commit hook once per clone:"
+                - generic [ref=f20e1124]:
+                  - generic [ref=f20e1125]: git config core.hooksPath .githooks
+                  - button "Copy code to clipboard" [ref=f20e1127] [cursor=pointer]
+                - paragraph [ref=f20e1131]:
+                  - text: The hook checks staged Dart files with the Dart SDK formatter and blocks commits when they need formatting. Ensure
+                  - code [ref=f20e1132]: dart
+                  - text: is available on
+                  - code [ref=f20e1133]: PATH
+                  - text: for Git.
+                - paragraph [ref=f20e1134]: "Format the Flutter application and web package with the Dart SDK formatter:"
+                - generic [ref=f20e1135]:
+                  - generic [ref=f20e1136]: dart format lib test integration_test test_driver web_app/lib
+                  - button "Copy code to clipboard" [ref=f20e1138] [cursor=pointer]
+                - paragraph [ref=f20e1142]: "Check formatting without modifying files:"
+                - generic [ref=f20e1143]:
+                  - generic [ref=f20e1144]: dart format --output=none --set-exit-if-changed lib test integration_test test_driver web_app/lib
+                  - button "Copy code to clipboard" [ref=f20e1146] [cursor=pointer]
+                - paragraph [ref=f20e1150]: Run the check before submitting changes. A non-zero exit means at least one Dart file needs formatting.
+                - generic [ref=f20e1151]:
+                  - heading "🚀 Getting Started" [level=2] [ref=f20e1152]
+                  - 'link "Permalink: 🚀 Getting Started" [ref=f20e1153] [cursor=pointer]':
+                    - /url: "#-getting-started"
+                - generic [ref=f20e1156]:
+                  - heading "Flutter Application" [level=3] [ref=f20e1157]
+                  - 'link "Permalink: Flutter Application" [ref=f20e1158] [cursor=pointer]':
+                    - /url: "#flutter-application"
+                - paragraph [ref=f20e1161]:
+                  - text: The repository root is the primary Flutter application. Install Flutter for the SDK range in
+                  - code [ref=f20e1162]: pubspec.yaml
+                  - text: ", then run:"
+                - generic [ref=f20e1163]:
+                  - generic [ref=f20e1164]: flutter pub get flutter analyze flutter test
+                  - button "Copy code to clipboard" [ref=f20e1166] [cursor=pointer]
+                - paragraph [ref=f20e1170]:
+                  - code [ref=f20e1171]: web_app/
+                  - text: is a separate Flutter package. Run
+                  - code [ref=f20e1172]: flutter pub get
+                  - text: ","
+                  - code [ref=f20e1173]: flutter analyze
+                  - text: ", and"
+                  - code [ref=f20e1174]: flutter test
+                  - text: from that directory. Device QA and Firebase emulator instructions are in
+                  - code [ref=f20e1175]: docs/android-smoke-qa.md
+                  - text: and
+                  - code [ref=f20e1176]: docs/firebase-development.md
+                  - text: .
+                - generic [ref=f20e1177]:
+                  - heading "Documentation Website" [level=3] [ref=f20e1178]
+                  - 'link "Permalink: Documentation Website" [ref=f20e1179] [cursor=pointer]':
+                    - /url: "#documentation-website"
+                - list [ref=f20e1182]:
+                  - listitem [ref=f20e1183]: Clone or download the website files
+                  - listitem [ref=f20e1184]:
+                    - text: Open
+                    - code [ref=f20e1185]: index.html
+                    - text: in a web browser
+                  - listitem [ref=f20e1186]:
+                    - text: "For local server (recommended):"
+                    - generic [ref=f20e1187]:
+                      - generic [ref=f20e1188]:
+                        - generic [ref=f20e1189]: "# Using Python"
+                        - text: python -m http.server 8000
+                        - generic [ref=f20e1190]: "# Using Node.js"
+                        - text: npx serve .
+                        - generic [ref=f20e1191]: "# Using PHP"
+                        - text: php -S localhost:8000
+                      - button "Copy code to clipboard" [ref=f20e1193] [cursor=pointer]
+                - generic [ref=f20e1197]:
+                  - heading "Deployment" [level=3] [ref=f20e1198]
+                  - 'link "Permalink: Deployment" [ref=f20e1199] [cursor=pointer]':
+                    - /url: "#deployment"
+                - generic [ref=f20e1202]:
+                  - heading "GitHub Pages (Recommended)" [level=4] [ref=f20e1203]
+                  - 'link "Permalink: GitHub Pages (Recommended)" [ref=f20e1204] [cursor=pointer]':
+                    - /url: "#github-pages-recommended"
+                - list [ref=f20e1207]:
+                  - listitem [ref=f20e1208]: Create a new repository on GitHub
+                  - listitem [ref=f20e1209]: Upload all website files
+                  - listitem [ref=f20e1210]: Go to Settings > Pages
+                  - listitem [ref=f20e1211]:
+                    - text: Select source branch (usually
+                    - code [ref=f20e1212]: main
+                    - text: )
+                  - listitem [ref=f20e1213]:
+                    - text: Your site will be available at
+                    - code [ref=f20e1214]: https://username.github.io/repository-name
+                - generic [ref=f20e1215]:
+                  - heading "Netlify" [level=4] [ref=f20e1216]
+                  - 'link "Permalink: Netlify" [ref=f20e1217] [cursor=pointer]':
+                    - /url: "#netlify"
+                - list [ref=f20e1220]:
+                  - listitem [ref=f20e1221]:
+                    - text: Drag and drop the website folder to
+                    - link "Netlify" [ref=f20e1222] [cursor=pointer]:
+                      - /url: https://netlify.com
+                  - listitem [ref=f20e1223]: Your site will be deployed automatically
+                - generic [ref=f20e1224]:
+                  - heading "Vercel" [level=4] [ref=f20e1225]
+                  - 'link "Permalink: Vercel" [ref=f20e1226] [cursor=pointer]':
+                    - /url: "#vercel"
+                - list [ref=f20e1229]:
+                  - listitem [ref=f20e1230]:
+                    - text: "Install Vercel CLI:"
+                    - code [ref=f20e1231]: npm i -g vercel
+                  - listitem [ref=f20e1232]:
+                    - text: Run
+                    - code [ref=f20e1233]: vercel
+                    - text: in the website directory
+                  - listitem [ref=f20e1234]: Follow the deployment prompts
+                - generic [ref=f20e1235]:
+                  - heading "🎨 Customization" [level=2] [ref=f20e1236]
+                  - 'link "Permalink: 🎨 Customization" [ref=f20e1237] [cursor=pointer]':
+                    - /url: "#-customization"
+                - generic [ref=f20e1240]:
+                  - heading "Colors" [level=3] [ref=f20e1241]
+                  - 'link "Permalink: Colors" [ref=f20e1242] [cursor=pointer]':
+                    - /url: "#colors"
+                - paragraph [ref=f20e1245]:
+                  - text: Edit CSS custom properties in
+                  - code [ref=f20e1246]: assets/css/style.css
+                  - text: ":"
+                - generic [ref=f20e1247]:
+                  - generic [ref=f20e1248]:
+                    - text: ":root { --primary-color:"
+                    - generic [ref=f20e1249]: "#6366f1"
+                    - text: "; --secondary-color:"
+                    - generic [ref=f20e1250]: "#10b981"
+                    - text: "; --accent-color:"
+                    - generic [ref=f20e1251]: "#f59e0b"
+                    - text: "; /* ... other colors */ }"
+                  - button "Copy code to clipboard" [ref=f20e1253] [cursor=pointer]
+                - generic [ref=f20e1257]:
+                  - heading "Content" [level=3] [ref=f20e1258]
+                  - 'link "Permalink: Content" [ref=f20e1259] [cursor=pointer]':
+                    - /url: "#content"
+                - list [ref=f20e1262]:
+                  - listitem [ref=f20e1263]:
+                    - strong [ref=f20e1264]: Homepage
+                    - text: ": Edit"
+                    - code [ref=f20e1265]: index.html
+                  - listitem [ref=f20e1266]:
+                    - strong [ref=f20e1267]: Documentation
+                    - text: ": Edit files in"
+                    - code [ref=f20e1268]: docs/
+                    - text: folder
+                  - listitem [ref=f20e1269]:
+                    - strong [ref=f20e1270]: Translations
+                    - text: ": Update the"
+                    - code [ref=f20e1271]: translations
+                    - text: object in
+                    - code [ref=f20e1272]: assets/js/main.js
+                - generic [ref=f20e1273]:
+                  - heading "Images" [level=3] [ref=f20e1274]
+                  - 'link "Permalink: Images" [ref=f20e1275] [cursor=pointer]':
+                    - /url: "#images"
+                - paragraph [ref=f20e1278]:
+                  - text: Replace images in
+                  - code [ref=f20e1279]: assets/images/
+                  - text: ":"
+                - list [ref=f20e1280]:
+                  - listitem [ref=f20e1281]:
+                    - code [ref=f20e1282]: focusbro-logo.png
+                    - text: "- Main logo"
+                  - listitem [ref=f20e1283]:
+                    - code [ref=f20e1284]: favicon.png
+                    - text: "- Browser favicon"
+                  - listitem [ref=f20e1285]:
+                    - code [ref=f20e1286]: app-mockup.png
+                    - text: "- App screenshot for hero section"
+                  - listitem [ref=f20e1287]:
+                    - code [ref=f20e1288]: qr-code.png
+                    - text: "- QR code for download"
+                - generic [ref=f20e1289]:
+                  - heading "📱 APK Management" [level=2] [ref=f20e1290]
+                  - 'link "Permalink: 📱 APK Management" [ref=f20e1291] [cursor=pointer]':
+                    - /url: "#-apk-management"
+                - generic [ref=f20e1294]:
+                  - heading "Adding New APK Version" [level=3] [ref=f20e1295]
+                  - 'link "Permalink: Adding New APK Version" [ref=f20e1296] [cursor=pointer]':
+                    - /url: "#adding-new-apk-version"
+                - list [ref=f20e1299]:
+                  - listitem [ref=f20e1300]:
+                    - text: "Build new APK from Flutter project:"
+                    - generic [ref=f20e1301]:
+                      - generic [ref=f20e1302]: flutter build apk --release --no-tree-shake-icons
+                      - button "Copy code to clipboard" [ref=f20e1304] [cursor=pointer]
+                  - listitem [ref=f20e1308]:
+                    - text: Copy APK to
+                    - code [ref=f20e1309]: assets/downloads/
+                    - text: "with version naming:"
+                    - generic [ref=f20e1310]:
+                      - generic [ref=f20e1311]: cp build/app/outputs/flutter-apk/app-release.apk assets/downloads/focusbro-v1.1.0.apk
+                      - button "Copy code to clipboard" [ref=f20e1313] [cursor=pointer]
+                  - listitem [ref=f20e1317]: Update download links in HTML files
+                  - listitem [ref=f20e1318]: Update version information in documentation
+                - generic [ref=f20e1319]:
+                  - heading "APK Size Optimization" [level=3] [ref=f20e1320]
+                  - 'link "Permalink: APK Size Optimization" [ref=f20e1321] [cursor=pointer]':
+                    - /url: "#apk-size-optimization"
+                - list [ref=f20e1324]:
+                  - listitem [ref=f20e1325]:
+                    - text: Use
+                    - code [ref=f20e1326]: "--split-per-abi"
+                    - text: "for smaller APKs:"
+                    - generic [ref=f20e1327]:
+                      - generic [ref=f20e1328]: flutter build apk --release --split-per-abi --no-tree-shake-icons
+                      - button "Copy code to clipboard" [ref=f20e1330] [cursor=pointer]
+                - generic [ref=f20e1334]:
+                  - heading "🌐 Multilingual Support" [level=2] [ref=f20e1335]
+                  - 'link "Permalink: 🌐 Multilingual Support" [ref=f20e1336] [cursor=pointer]':
+                    - /url: "#-multilingual-support"
+                - generic [ref=f20e1339]:
+                  - heading "Adding New Language" [level=3] [ref=f20e1340]
+                  - 'link "Permalink: Adding New Language" [ref=f20e1341] [cursor=pointer]':
+                    - /url: "#adding-new-language"
+                - list [ref=f20e1344]:
+                  - listitem [ref=f20e1345]:
+                    - text: Add language data to
+                    - code [ref=f20e1346]: translations
+                    - text: object in
+                    - code [ref=f20e1347]: assets/js/main.js
+                  - listitem [ref=f20e1348]: Add language button to navigation
+                  - listitem [ref=f20e1349]:
+                    - text: Update
+                    - code [ref=f20e1350]: switchLanguage()
+                    - text: function if needed
+                - generic [ref=f20e1351]:
+                  - heading "Translation Format" [level=3] [ref=f20e1352]
+                  - 'link "Permalink: Translation Format" [ref=f20e1353] [cursor=pointer]':
+                    - /url: "#translation-format"
+                - generic [ref=f20e1356]:
+                  - generic [ref=f20e1357]: "translations: { 'en': { 'key': 'English text' }, 'id': { 'key': 'Indonesian text' }, 'new_lang': { 'key': 'New language text' } }"
+                  - button "Copy code to clipboard" [ref=f20e1359] [cursor=pointer]
+                - generic [ref=f20e1363]:
+                  - heading "🔧 Technical Details" [level=2] [ref=f20e1364]
+                  - 'link "Permalink: 🔧 Technical Details" [ref=f20e1365] [cursor=pointer]':
+                    - /url: "#-technical-details"
+                - generic [ref=f20e1368]:
+                  - heading "Dependencies" [level=3] [ref=f20e1369]
+                  - 'link "Permalink: Dependencies" [ref=f20e1370] [cursor=pointer]':
+                    - /url: "#dependencies"
+                - list [ref=f20e1373]:
+                  - listitem [ref=f20e1374]:
+                    - strong [ref=f20e1375]: Google Fonts
+                    - text: ": Poppins font family"
+                  - listitem [ref=f20e1376]:
+                    - strong [ref=f20e1377]: Font Awesome
+                    - text: ": Icons (CDN)"
+                  - listitem [ref=f20e1378]:
+                    - strong [ref=f20e1379]: No JavaScript frameworks
+                    - text: ": Vanilla JS for better performance"
+                - generic [ref=f20e1380]:
+                  - heading "Browser Support" [level=3] [ref=f20e1381]
+                  - 'link "Permalink: Browser Support" [ref=f20e1382] [cursor=pointer]':
+                    - /url: "#browser-support"
+                - list [ref=f20e1385]:
+                  - listitem [ref=f20e1386]: Chrome 60+
+                  - listitem [ref=f20e1387]: Firefox 60+
+                  - listitem [ref=f20e1388]: Safari 12+
+                  - listitem [ref=f20e1389]: Edge 79+
+                - generic [ref=f20e1390]:
+                  - heading "Performance" [level=3] [ref=f20e1391]
+                  - 'link "Permalink: Performance" [ref=f20e1392] [cursor=pointer]':
+                    - /url: "#performance"
+                - list [ref=f20e1395]:
+                  - listitem [ref=f20e1396]: Optimized images
+                  - listitem [ref=f20e1397]: Minified CSS/JS (for production)
+                  - listitem [ref=f20e1398]: Lazy loading for images
+                  - listitem [ref=f20e1399]: Efficient animations
+                - generic [ref=f20e1400]:
+                  - heading "📊 Analytics (Optional)" [level=2] [ref=f20e1401]
+                  - 'link "Permalink: 📊 Analytics (Optional)" [ref=f20e1402] [cursor=pointer]':
+                    - /url: "#-analytics-optional"
+                - paragraph [ref=f20e1405]: "To add Google Analytics:"
+                - list [ref=f20e1406]:
+                  - listitem [ref=f20e1407]: Get tracking ID from Google Analytics
+                  - listitem [ref=f20e1408]:
+                    - text: Add tracking code to all HTML files before
+                    - code [ref=f20e1409]: </head>
+                    - text: ":"
+                - generic [ref=f20e1410]:
+                  - generic [ref=f20e1411]: "<!-- Google Analytics --> <script async src=\"https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID\"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'GA_TRACKING_ID'); </script>"
+                  - button "Copy code to clipboard" [ref=f20e1413] [cursor=pointer]
+                - generic [ref=f20e1417]:
+                  - heading "🛠️ Maintenance" [level=2] [ref=f20e1418]
+                  - 'link "Permalink: 🛠️ Maintenance" [ref=f20e1419] [cursor=pointer]':
+                    - /url: "#️-maintenance"
+                - generic [ref=f20e1422]:
+                  - heading "Regular Updates" [level=3] [ref=f20e1423]
+                  - 'link "Permalink: Regular Updates" [ref=f20e1424] [cursor=pointer]':
+                    - /url: "#regular-updates"
+                - list [ref=f20e1427]:
+                  - listitem [ref=f20e1428]: Update APK files when new app versions are released
+                  - listitem [ref=f20e1429]: Update documentation when new features are added
+                  - listitem [ref=f20e1430]: Check and update external CDN links
+                  - listitem [ref=f20e1431]: Test website on different devices and browsers
+                - generic [ref=f20e1432]:
+                  - heading "SEO Optimization" [level=3] [ref=f20e1433]
+                  - 'link "Permalink: SEO Optimization" [ref=f20e1434] [cursor=pointer]':
+                    - /url: "#seo-optimization"
+                - list [ref=f20e1437]:
+                  - listitem [ref=f20e1438]: Update meta descriptions for better search visibility
+                  - listitem [ref=f20e1439]: Add structured data markup
+                  - listitem [ref=f20e1440]: Optimize images with proper alt tags
+                  - listitem [ref=f20e1441]: Ensure fast loading times
+                - generic [ref=f20e1442]:
+                  - heading "📄 License" [level=2] [ref=f20e1443]
+                  - 'link "Permalink: 📄 License" [ref=f20e1444] [cursor=pointer]':
+                    - /url: "#-license"
+                - paragraph [ref=f20e1447]: This website is part of the FocusBro project. All rights reserved.
+                - generic [ref=f20e1448]:
+                  - heading "🤝 Contributing" [level=2] [ref=f20e1449]
+                  - 'link "Permalink: 🤝 Contributing" [ref=f20e1450] [cursor=pointer]':
+                    - /url: "#-contributing"
+                - paragraph [ref=f20e1453]: "To contribute to the website:"
+                - list [ref=f20e1454]:
+                  - listitem [ref=f20e1455]: Fork the repository
+                  - listitem [ref=f20e1456]: Create a feature branch
+                  - listitem [ref=f20e1457]: Make your changes
+                  - listitem [ref=f20e1458]: Test thoroughly
+                  - listitem [ref=f20e1459]: Submit a pull request
+                - generic [ref=f20e1460]:
+                  - heading "📞 Support" [level=2] [ref=f20e1461]
+                  - 'link "Permalink: 📞 Support" [ref=f20e1462] [cursor=pointer]':
+                    - /url: "#-support"
+                - paragraph [ref=f20e1465]: "For website issues or suggestions:"
+                - list [ref=f20e1466]:
+                  - listitem [ref=f20e1467]: Create an issue in the repository
+                  - listitem [ref=f20e1468]: Contact the development team
+                  - listitem [ref=f20e1469]: Check the FAQ section
+                - separator [ref=f20e1470]
+                - paragraph [ref=f20e1471]:
+                  - strong [ref=f20e1472]: FocusBro Website
+                  - text: "- Boost your productivity with the ultimate focus and task management app."
+        - generic [ref=f20e1475]:
+          - generic [ref=f20e1476]:
+            - heading "About" [level=2] [ref=f20e1477]
+            - paragraph [ref=f20e1478]: A Productivity and Focus Enhancement Application
+            - heading "Resources" [level=3] [ref=f20e1479]
+            - link "Readme" [ref=f20e1481] [cursor=pointer]:
+              - /url: "#readme-ov-file"
+            - heading "Security policy" [level=3] [ref=f20e1484]
+            - link "Security policy" [ref=f20e1486] [cursor=pointer]:
+              - /url: "#security-ov-file"
+            - generic [ref=f20e1489]:
+              - link "Activity" [ref=f20e1492] [cursor=pointer]:
+                - /url: /VarianRasa/FocusBro/activity
+              - generic [ref=f20e1495]:
+                - heading "Stars" [level=3] [ref=f20e1496]
+                - generic [ref=f20e1498]:
+                  - strong [ref=f20e1501]: "1"
+                  - text: star
+                - heading "Watchers" [level=3] [ref=f20e1502]
+                - generic [ref=f20e1504]:
+                  - strong [ref=f20e1507]: "1"
+                  - text: watching
+                - heading "Forks" [level=3] [ref=f20e1508]
+                - link [ref=f20e1510] [cursor=pointer]:
+                  - /url: /VarianRasa/FocusBro/forks
+                  - strong [ref=f20e1514]: "0"
+                  - text: forks
+            - link "Report repository" [ref=f20e1516] [cursor=pointer]:
+              - /url: /contact/report-content?content_url=https%3A%2F%2Fgithub.com%2FVarianRasa%2FFocusBro&report=VarianRasa+%28user%29
+          - heading "Releases" [level=2] [ref=f20e1518]
+          - heading "Packages" [level=2] [ref=f20e1522]
+          - heading "Contributors" [level=2] [ref=f20e1525]
+          - heading "Languages" [level=2] [ref=f20e1528]
+  - contentinfo [ref=f20e1531]:
+    - heading "Footer" [level=2] [ref=f20e1532]
+    - generic [ref=f20e1533]:
+      - generic [ref=f20e1534]:
+        - link "GitHub Homepage" [ref=f20e1535] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f20e1538]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f20e1539]:
+        - heading "Footer navigation" [level=3] [ref=f20e1540]
+        - list "Footer navigation" [ref=f20e1541]:
+          - listitem [ref=f20e1542]:
+            - link "Terms" [ref=f20e1543] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f20e1544]:
+            - link "Privacy" [ref=f20e1545] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f20e1546]:
+            - link "Security" [ref=f20e1547] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f20e1548]:
+            - link "Status" [ref=f20e1549] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f20e1550]:
+            - link "Community" [ref=f20e1551] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f20e1552]:
+            - link "Docs" [ref=f20e1553] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f20e1554]:
+            - link "Contact" [ref=f20e1555] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f20e1556]:
+            - button "Manage cookies" [ref=f20e1558] [cursor=pointer]
+          - listitem [ref=f20e1559]:
+            - button "Do not share my personal information" [ref=f20e1561] [cursor=pointer]

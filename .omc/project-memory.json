@@ -1,0 +1,600 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1795085386479,
+  "projectRoot": "C:\\Users\\MP2N2\\Flutter Projek\\wryck_porto",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "assets",
+      "docs",
+      "lib",
+      "scripts",
+      "test"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "android": {
+      "path": "android",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1795085386408,
+      "keyFiles": [
+        "build.gradle.kts",
+        "gradle.properties",
+        "gradlew",
+        "gradlew.bat",
+        "local.properties"
+      ]
+    },
+    "assets": {
+      "path": "assets",
+      "purpose": "Static assets",
+      "fileCount": 0,
+      "lastAccessed": 1795085386409,
+      "keyFiles": []
+    },
+    "build": {
+      "path": "build",
+      "purpose": "Build output",
+      "fileCount": 51,
+      "lastAccessed": 1795085386410,
+      "keyFiles": [
+        "b70f9274ac3b5ec9754be8774a3c9a1c.cache.dill.track.dill",
+        "canvaskit-contrast.wasm",
+        "e09161ed6a8240f7110db5db6f6e90b3.cache.dill.track.dill",
+        "editorial-final-detail.png",
+        "editorial-final-home.png"
+      ]
+    },
+    "build-current-validation-20261014": {
+      "path": "build-current-validation-20261014",
+      "purpose": null,
+      "fileCount": 12,
+      "lastAccessed": 1795085386411,
+      "keyFiles": [
+        "e09161ed6a8240f7110db5db6f6e90b3.cache.dill.track.dill",
+        "qa04-fresh-1024.png",
+        "qa04-fresh-current-viewport.png",
+        "qa04-fresh-dark-760.png",
+        "qa04-fresh-desktop-final.png"
+      ]
+    },
+    "build-current-validation-review-20261031": {
+      "path": "build-current-validation-review-20261031",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1795085386412,
+      "keyFiles": [
+        "a67c9e5c8172460853d6677b3fd65b93.cache.dill.track.dill",
+        "ccf0a39a3f7452681a5270cab0fb5cc6.cache.dill.track.dill",
+        "e09161ed6a8240f7110db5db6f6e90b3.cache.dill.track.dill",
+        "qa-gallery-caption-01-current-20261101.png",
+        "qa-gallery-caption-02-current-20261101.png"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1795085386412,
+      "keyFiles": []
+    },
+    "firebase": {
+      "path": "firebase",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795085386413,
+      "keyFiles": [
+        "firestore.rules",
+        "storage.rules"
+      ]
+    },
+    "ios": {
+      "path": "ios",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1795085386413,
+      "keyFiles": []
+    },
+    "lib": {
+      "path": "lib",
+      "purpose": "Library code",
+      "fileCount": 1,
+      "lastAccessed": 1795085386414,
+      "keyFiles": [
+        "main.dart"
+      ]
+    },
+    "linux": {
+      "path": "linux",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795085386414,
+      "keyFiles": [
+        "CMakeLists.txt"
+      ]
+    },
+    "macos": {
+      "path": "macos",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1795085386415,
+      "keyFiles": []
+    },
+    "output": {
+      "path": "output",
+      "purpose": null,
+      "fileCount": 10,
+      "lastAccessed": 1795085386416,
+      "keyFiles": [
+        "baseline-desktop.png",
+        "qa02-firebase-off-mobile-splash.png",
+        "qa02-firebase-off-reduced-motion-mobile.png",
+        "qa04-dark-reduced-1440x900.png",
+        "qa04-mobile-320x568.png"
+      ]
+    },
+    "qa-visual": {
+      "path": "qa-visual",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1795085386416,
+      "keyFiles": [
+        "hero-overlap-desktop-2026-11-02.png"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 0,
+      "lastAccessed": 1795085386417,
+      "keyFiles": []
+    },
+    "test": {
+      "path": "test",
+      "purpose": "Test files",
+      "fileCount": 34,
+      "lastAccessed": 1795085386417,
+      "keyFiles": [
+        "contact_form_dialog_test.dart",
+        "document_shell_test.dart",
+        "editorial_detail_test.dart",
+        "editorial_hero_test.dart",
+        "editorial_home_test.dart"
+      ]
+    },
+    "test-results": {
+      "path": "test-results",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1795085386418,
+      "keyFiles": []
+    },
+    "tmp": {
+      "path": "tmp",
+      "purpose": null,
+      "fileCount": 21,
+      "lastAccessed": 1795085386419,
+      "keyFiles": [
+        "admin-screen-inspection.json",
+        "admin-signin-desktop.png",
+        "detail-controls.json",
+        "detail-desktop-measurements.json",
+        "detail-wryck-desktop.json"
+      ]
+    },
+    "varian-capture-build-o": {
+      "path": "varian-capture-build-o",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1795085386420,
+      "keyFiles": [
+        "e09161ed6a8240f7110db5db6f6e90b3.cache.dill.track.dill"
+      ]
+    },
+    "web": {
+      "path": "web",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1795085386420,
+      "keyFiles": [
+        "cv_muhammad_varian_warrick.pdf",
+        "favicon.png",
+        "index.html",
+        "manifest.json"
+      ]
+    },
+    "windows": {
+      "path": "windows",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795085386421,
+      "keyFiles": [
+        "CMakeLists.txt"
+      ]
+    },
+    "android\\app": {
+      "path": "android\\app",
+      "purpose": "Application code",
+      "fileCount": 1,
+      "lastAccessed": 1795085386421,
+      "keyFiles": [
+        "build.gradle.kts"
+      ]
+    },
+    "lib\\controllers": {
+      "path": "lib\\controllers",
+      "purpose": "Controllers",
+      "fileCount": 1,
+      "lastAccessed": 1795085386424,
+      "keyFiles": [
+        "portfolio_controller.dart"
+      ]
+    },
+    "lib\\data": {
+      "path": "lib\\data",
+      "purpose": "Data files",
+      "fileCount": 1,
+      "lastAccessed": 1795085386424,
+      "keyFiles": [
+        "portfolio_content.dart"
+      ]
+    },
+    "lib\\models": {
+      "path": "lib\\models",
+      "purpose": "Data models",
+      "fileCount": 1,
+      "lastAccessed": 1795085386425,
+      "keyFiles": [
+        "portfolio_models.dart"
+      ]
+    },
+    "lib\\services": {
+      "path": "lib\\services",
+      "purpose": "Business logic services",
+      "fileCount": 2,
+      "lastAccessed": 1795085386425,
+      "keyFiles": [
+        "firebase_portfolio_backend.dart",
+        "profile_quote_service.dart"
+      ]
+    },
+    "lib\\utils": {
+      "path": "lib\\utils",
+      "purpose": "Utility functions",
+      "fileCount": 1,
+      "lastAccessed": 1795085386426,
+      "keyFiles": [
+        "link_preview.dart"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "",
+      "accessCount": 14.490350101324626,
+      "lastAccessed": 1795112087120,
+      "type": "directory"
+    },
+    {
+      "path": "lib",
+      "accessCount": 2.1696310141685533,
+      "lastAccessed": 1795087249395,
+      "type": "directory"
+    },
+    {
+      "path": "lib/screens/home_screen.dart",
+      "accessCount": 3.2206471101367136,
+      "lastAccessed": 1795087839866,
+      "type": "directory"
+    },
+    {
+      "path": "lib/main.dart",
+      "accessCount": 1.0929055519552875,
+      "lastAccessed": 1795087253983,
+      "type": "file"
+    },
+    {
+      "path": "lib/data/portfolio_content.dart",
+      "accessCount": 2.9072595097146925,
+      "lastAccessed": 1795088090865,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-12-benji-portfolio-redesign.md",
+      "accessCount": 1.0326126963190558,
+      "lastAccessed": 1795088297470,
+      "type": "file"
+    },
+    {
+      "path": "test/portfolio_content_test.dart",
+      "accessCount": 1.389148380719728,
+      "lastAccessed": 1795087198271,
+      "type": "file"
+    },
+    {
+      "path": "lib/services/firebase_portfolio_backend.dart",
+      "accessCount": 2.6265108285122016,
+      "lastAccessed": 1794507823584,
+      "type": "file"
+    },
+    {
+      "path": "lib/widgets/editorial/quiet_editorial_home.dart",
+      "accessCount": 3.266628302826825,
+      "lastAccessed": 1795087843980,
+      "type": "directory"
+    },
+    {
+      "path": "lib/controllers/portfolio_controller.dart",
+      "accessCount": 2.076656072892539,
+      "lastAccessed": 1795087260030,
+      "type": "file"
+    },
+    {
+      "path": "pubspec.yaml",
+      "accessCount": 1.033741584460762,
+      "lastAccessed": 1795085589144,
+      "type": "directory"
+    },
+    {
+      "path": "test",
+      "accessCount": 2.0481549607987146,
+      "lastAccessed": 1795087835154,
+      "type": "directory"
+    },
+    {
+      "path": "lib/screens/detail_screen.dart",
+      "accessCount": 92.14216568564747,
+      "lastAccessed": 1794508280904,
+      "type": "file"
+    },
+    {
+      "path": ".superpowers/brainstorm/1142-1794450901/content/portfolio-hover-toc-typography-v7.html",
+      "accessCount": 2.7711380389400047,
+      "lastAccessed": 1794508548834,
+      "type": "file"
+    },
+    {
+      "path": "lib/widgets/editorial",
+      "accessCount": 1.017832509193635,
+      "lastAccessed": 1795087693663,
+      "type": "directory"
+    },
+    {
+      "path": "lib/screens/edit_panel_screen.dart",
+      "accessCount": 105.22449151336335,
+      "lastAccessed": 1794508298317,
+      "type": "file"
+    },
+    {
+      "path": "test/quiet_editorial_admin_test.dart",
+      "accessCount": 2.9206187214279047,
+      "lastAccessed": 1794507866159,
+      "type": "file"
+    },
+    {
+      "path": "AGENTS.md",
+      "accessCount": 1.0096713662690524,
+      "lastAccessed": 1795085701307,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1.009688286430943,
+      "lastAccessed": 1795085586216,
+      "type": "file"
+    },
+    {
+      "path": "test/widget_test.dart",
+      "accessCount": 7.977443653093896,
+      "lastAccessed": 1794508349292,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-27-editorial-portfolio-progress.md",
+      "accessCount": 1,
+      "lastAccessed": 1794507869775,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-desktop.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508129523,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-dom-inspection.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508132615,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-home-desktop.png",
+      "accessCount": 1,
+      "lastAccessed": 1794508139630,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-render-state.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508151679,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-a11y-state.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508161368,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-mobile-state.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508184437,
+      "type": "file"
+    },
+    {
+      "path": "tmp/detail-wryck-desktop.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508196541,
+      "type": "file"
+    },
+    {
+      "path": "tmp/detail-controls.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508248272,
+      "type": "file"
+    },
+    {
+      "path": "tmp/detail-desktop-measurements.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508407369,
+      "type": "file"
+    },
+    {
+      "path": "tmp/toc-anchor-result.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508434896,
+      "type": "file"
+    },
+    {
+      "path": "tmp/admin-screen-inspection.json",
+      "accessCount": 1,
+      "lastAccessed": 1794508447114,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-console.log",
+      "accessCount": 1,
+      "lastAccessed": 1794508518435,
+      "type": "file"
+    },
+    {
+      "path": "tmp/portfolio-home-populated.yml",
+      "accessCount": 1,
+      "lastAccessed": 1794508529530,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-27-editorial-portfolio-redesign-design.md",
+      "accessCount": 1,
+      "lastAccessed": 1795085737196,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-28-landonorris-fidelity-redesign-design.md",
+      "accessCount": 1,
+      "lastAccessed": 1795085740795,
+      "type": "file"
+    },
+    {
+      "path": "analysis_options.yaml",
+      "accessCount": 1,
+      "lastAccessed": 1795085818328,
+      "type": "file"
+    },
+    {
+      "path": "PRODUCT.md",
+      "accessCount": 1,
+      "lastAccessed": 1795086006003,
+      "type": "file"
+    },
+    {
+      "path": "TASKS.md",
+      "accessCount": 3.908287182463642,
+      "lastAccessed": 1795090866283,
+      "type": "directory"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-22-moru-design-system-migration-design.md",
+      "accessCount": 1,
+      "lastAccessed": 1795086923553,
+      "type": "file"
+    },
+    {
+      "path": "docs",
+      "accessCount": 1,
+      "lastAccessed": 1795087611104,
+      "type": "directory"
+    },
+    {
+      "path": "lib/widgets/editorial/editorial_hero.dart",
+      "accessCount": 2.9999069971166916,
+      "lastAccessed": 1795088103880,
+      "type": "directory"
+    },
+    {
+      "path": "baseline-desktop.yml",
+      "accessCount": 1,
+      "lastAccessed": 1795090703188,
+      "type": "file"
+    },
+    {
+      "path": "baseline-desktop.png",
+      "accessCount": 1,
+      "lastAccessed": 1795090737213,
+      "type": "file"
+    },
+    {
+      "path": "benji-home.yml",
+      "accessCount": 1,
+      "lastAccessed": 1795091154309,
+      "type": "file"
+    },
+    {
+      "path": "benji-v2-dark-check.json",
+      "accessCount": 1,
+      "lastAccessed": 1795091158511,
+      "type": "file"
+    },
+    {
+      "path": "drawesome.png",
+      "accessCount": 1,
+      "lastAccessed": 1795111443714,
+      "type": "file"
+    },
+    {
+      "path": "landonorris-ref-snapshot.txt",
+      "accessCount": 1,
+      "lastAccessed": 1795112081155,
+      "type": "file"
+    },
+    {
+      "path": "benji-home.png",
+      "accessCount": 1,
+      "lastAccessed": 1795112211055,
+      "type": "file"
+    },
+    {
+      "path": "deployed-preview-page.yml",
+      "accessCount": 1,
+      "lastAccessed": 1795112352020,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

@@ -1,0 +1,607 @@
+- generic [ref=f5e2]:
+  - generic [ref=f5e3]:
+    - link "Skip to content" [ref=f5e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f5e9]:
+      - heading "Navigation Menu" [level=2] [ref=f5e10]
+      - generic [ref=f5e11]:
+        - link "Homepage" [ref=f5e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f5e17]:
+          - navigation "Global" [ref=f5e18]:
+            - list [ref=f5e19]:
+              - listitem [ref=f5e20]:
+                - button "Products" [ref=f5e22] [cursor=pointer]
+              - listitem [ref=f5e25]:
+                - button "Developers" [ref=f5e27] [cursor=pointer]
+              - listitem [ref=f5e30]:
+                - button "Businesses" [ref=f5e32] [cursor=pointer]
+              - listitem [ref=f5e35]:
+                - button "Resources" [ref=f5e37] [cursor=pointer]
+              - listitem [ref=f5e40]:
+                - link "Pricing" [ref=f5e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=f5e42]:
+            - button "Search or jump to, type / to search" [ref=f5e44] [cursor=pointer]:
+              - generic [ref=f5e47]:
+                - generic [ref=f5e48]: Search
+                - generic [aria-hidden] [ref=f5e49]: /
+            - generic [ref=f5e50]:
+              - link "Sign in" [ref=f5e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%3Ftab%3Drepositories
+              - link "Sign up" [ref=f5e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2FVarianRasa&source=header
+              - button "Appearance settings" [ref=f5e58] [cursor=pointer]
+  - main [ref=f5e64]:
+    - generic [ref=f5e67]:
+      - generic [ref=f5e68]:
+        - generic:
+          - generic:
+            - generic:
+              - img "@VarianRasa"
+            - generic:
+              - strong: VarianRasa
+              - generic:
+                - generic:
+                  - link "Follow":
+                    - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%3Ftab%3Drepositories
+      - navigation "User profile" [ref=f5e71]:
+        - link "Overview" [ref=f5e72] [cursor=pointer]:
+          - /url: /VarianRasa
+        - link "Repositories 54" [ref=f5e75] [cursor=pointer]:
+          - /url: /VarianRasa?tab=repositories
+          - text: Repositories
+          - generic "54" [ref=f5e78]
+        - link "Projects" [ref=f5e79] [cursor=pointer]:
+          - /url: /VarianRasa?tab=projects
+        - link "Packages" [ref=f5e82] [cursor=pointer]:
+          - /url: /VarianRasa?tab=packages
+        - link "Stars 377" [ref=f5e85] [cursor=pointer]:
+          - /url: /VarianRasa?tab=stars
+          - text: Stars
+          - generic "377" [ref=f5e88]
+    - generic [ref=f5e90]:
+      - generic [ref=f5e92]:
+        - generic:
+          - generic:
+            - generic:
+              - img "@VarianRasa"
+            - generic:
+              - generic:
+                - strong: VarianRasa
+            - generic:
+              - generic:
+                - generic:
+                  - link "Follow":
+                    - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%3Ftab%3Drepositories
+        - generic [ref=f5e93]:
+          - generic [ref=f5e94]:
+            - generic [ref=f5e95]:
+              - link [ref=f5e96] [cursor=pointer]:
+                - /url: https://avatars.githubusercontent.com/u/70459370?v=4
+                - img "View VarianRasa's full-sized avatar" [ref=f5e97]
+              - generic [ref=f5e100]:
+                - generic [ref=f5e101]: 💭
+                - generic: Bricked
+            - heading "Varian Warrick VarianRasa" [level=1] [ref=f5e104]:
+              - generic [ref=f5e105]: Varian Warrick
+              - generic [ref=f5e106]: VarianRasa
+          - generic [ref=f5e107]:
+            - link "Follow" [ref=f5e114] [cursor=pointer]:
+              - /url: /login?return_to=https%3A%2F%2Fgithub.com%2FVarianRasa%3Ftab%3Drepositories
+            - generic [ref=f5e115]:
+              - generic [ref=f5e116]: UI/UX Designer | Former UI/UX Designer Intern @ Jakarta Smart City | Information Systems Graduate | UX Research • Usability Evaluation • Prototyping
+              - generic [ref=f5e119]:
+                - link "3 followers" [ref=f5e120] [cursor=pointer]:
+                  - /url: https://github.com/VarianRasa?tab=followers
+                - text: ·
+                - link "2 following" [ref=f5e123] [cursor=pointer]:
+                  - /url: https://github.com/VarianRasa?tab=following
+              - list [ref=f5e124]:
+                - 'listitem "Home location: 12520" [ref=f5e125]':
+                  - generic [ref=f5e128]: "12520"
+                - listitem [ref=f5e129]:
+                  - generic [ref=f5e132]: 09:50 - same time
+                - listitem [ref=f5e133]:
+                  - link "https://varianwarrick.web.app/" [ref=f5e136] [cursor=pointer]:
+                    - /url: https://varianwarrick.web.app/
+                - listitem [ref=f5e137]:
+                  - img "Instagram" [ref=f5e138]
+                  - link "warrieck" [ref=f5e141] [cursor=pointer]:
+                    - /url: https://www.instagram.com/warrieck/
+                - listitem [ref=f5e142]:
+                  - img "LinkedIn" [ref=f5e143]
+                  - link "in/muhammad-varian-warrick-4887431b7" [ref=f5e146] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
+          - button "Block or report user" [ref=f5e148] [cursor=pointer]
+      - generic [ref=f5e153]:
+        - search "Repositories" [ref=f5e156]:
+          - generic [ref=f5e157]:
+            - searchbox "Find a repository…" [ref=f5e159]
+            - generic [ref=f5e160]:
+              - group [ref=f5e161]:
+                - button "Type" [ref=f5e162] [cursor=pointer]
+              - group [ref=f5e164]:
+                - button "Language" [ref=f5e165] [cursor=pointer]
+              - group [ref=f5e167]:
+                - button "Sort" [ref=f5e168] [cursor=pointer]
+        - generic [ref=f5e170]:
+          - list [ref=f5e171]:
+            - listitem [ref=f5e172]:
+              - generic [ref=f5e173]:
+                - heading "varian Public" [level=3] [ref=f5e175]:
+                  - link "varian" [ref=f5e176] [cursor=pointer]:
+                    - /url: /VarianRasa/varian
+                  - generic [ref=f5e177]: Public
+                - paragraph [ref=f5e179]: Open-source Flutter canvas and creative collaboration app
+                - generic [ref=f5e180]:
+                  - generic [ref=f5e181]: Dart
+                  - link [ref=f5e183] [cursor=pointer]:
+                    - /url: /VarianRasa/varian/stargazers
+                    - img "star" [ref=f5e184]
+                    - text: "1"
+                  - generic [ref=f5e186]: MIT License
+                  - text: Updated 2 days ago
+            - listitem [ref=f5e190]:
+              - generic [ref=f5e191]:
+                - heading "warrieck Public" [level=3] [ref=f5e193]:
+                  - link "warrieck" [ref=f5e194] [cursor=pointer]:
+                    - /url: /VarianRasa/warrieck
+                  - generic [ref=f5e195]: Public
+                - paragraph [ref=f5e197]: A Flutter workout timer with local-first storage and optional Firebase sync.
+                - generic [ref=f5e198]:
+                  - generic [ref=f5e199]: Dart
+                  - generic [ref=f5e201]: MIT License
+                  - text: Updated 2 weeks ago
+            - listitem [ref=f5e205]:
+              - generic [ref=f5e206]:
+                - heading "FocusBro Public" [level=3] [ref=f5e208]:
+                  - link "FocusBro" [ref=f5e209] [cursor=pointer]:
+                    - /url: /VarianRasa/FocusBro
+                  - generic [ref=f5e210]: Public
+                - paragraph [ref=f5e212]: A Productivity and Focus Enhancement Application
+                - generic [ref=f5e213]:
+                  - generic [ref=f5e214]: Dart
+                  - link [ref=f5e216] [cursor=pointer]:
+                    - /url: /VarianRasa/FocusBro/stargazers
+                    - img "star" [ref=f5e217]
+                    - text: "1"
+                  - text: Updated on Oct 31
+            - listitem [ref=f5e220]:
+              - generic [ref=f5e221]:
+                - heading "mastering_git Public" [level=3] [ref=f5e223]:
+                  - link "mastering_git" [ref=f5e224] [cursor=pointer]:
+                    - /url: /VarianRasa/mastering_git
+                  - generic [ref=f5e225]: Public
+                - generic [ref=f5e226]: Updated on Oct 29
+            - listitem [ref=f5e228]:
+              - generic [ref=f5e229]:
+                - heading "wryck_porto Public" [level=3] [ref=f5e231]:
+                  - link "wryck_porto" [ref=f5e232] [cursor=pointer]:
+                    - /url: /VarianRasa/wryck_porto
+                  - generic [ref=f5e233]: Public
+                - paragraph [ref=f5e235]: Open-source Flutter web portfolio for Muhammad Varian Warrick
+                - generic [ref=f5e236]:
+                  - generic [ref=f5e237]: Dart
+                  - link [ref=f5e239] [cursor=pointer]:
+                    - /url: /VarianRasa/wryck_porto/stargazers
+                    - img "star" [ref=f5e240]
+                    - text: "1"
+                  - generic [ref=f5e242]: MIT License
+                  - text: Updated on Oct 20
+            - listitem [ref=f5e246]:
+              - generic [ref=f5e247]:
+                - heading "VarianRasa Public" [level=3] [ref=f5e249]:
+                  - link "VarianRasa" [ref=f5e250] [cursor=pointer]:
+                    - /url: /VarianRasa/VarianRasa
+                  - generic [ref=f5e251]: Public
+                - generic [ref=f5e252]:
+                  - generic [ref=f5e253]: Python
+                  - text: Updated on Sep 26
+            - listitem [ref=f5e256]:
+              - generic [ref=f5e257]:
+                - heading "var-lifeos Public" [level=3] [ref=f5e259]:
+                  - link "var-lifeos" [ref=f5e260] [cursor=pointer]:
+                    - /url: /VarianRasa/var-lifeos
+                  - generic [ref=f5e261]: Public
+                - paragraph [ref=f5e263]: Local-first calendar, mindmap, and life OS built with Flutter
+                - generic [ref=f5e264]:
+                  - link "productivity" [ref=f5e265] [cursor=pointer]:
+                    - /url: /topics/productivity
+                  - link "flutter" [ref=f5e266] [cursor=pointer]:
+                    - /url: /topics/flutter
+                  - link "mindmap" [ref=f5e267] [cursor=pointer]:
+                    - /url: /topics/mindmap
+                  - link "local-first" [ref=f5e268] [cursor=pointer]:
+                    - /url: /topics/local-first
+                  - link "life-os" [ref=f5e269] [cursor=pointer]:
+                    - /url: /topics/life-os
+                - generic [ref=f5e270]:
+                  - generic [ref=f5e271]: Dart
+                  - link [ref=f5e273] [cursor=pointer]:
+                    - /url: /VarianRasa/var-lifeos/stargazers
+                    - img "star" [ref=f5e274]
+                    - text: "1"
+                  - generic [ref=f5e276]: Other
+                  - text: Updated on Aug 15
+            - listitem [ref=f5e280]:
+              - generic [ref=f5e281]:
+                - generic [ref=f5e282]:
+                  - heading "30-Days-Of-JavaScript Public" [level=3] [ref=f5e283]:
+                    - link "30-Days-Of-JavaScript" [ref=f5e284] [cursor=pointer]:
+                      - /url: /VarianRasa/30-Days-Of-JavaScript
+                    - generic [ref=f5e285]: Public
+                  - generic [ref=f5e286]:
+                    - text: Forked from
+                    - link "Asabeneh/30-Days-Of-JavaScript" [ref=f5e287] [cursor=pointer]:
+                      - /url: /Asabeneh/30-Days-Of-JavaScript
+                - paragraph [ref=f5e289]: 30 days of JavaScript programming challenge is a step-by-step guide to learn JavaScript programming language in 30 days. This challenge may take more than 100 days, please just follow your own pace.
+                - generic [ref=f5e290]:
+                  - generic [ref=f5e291]: JavaScript
+                  - text: Updated on Jul 8
+            - listitem [ref=f5e294]:
+              - generic [ref=f5e295]:
+                - generic [ref=f5e296]:
+                  - heading "Python-Platformer Public" [level=3] [ref=f5e297]:
+                    - link "Python-Platformer" [ref=f5e298] [cursor=pointer]:
+                      - /url: /VarianRasa/Python-Platformer
+                    - generic [ref=f5e299]: Public
+                  - generic [ref=f5e300]:
+                    - text: Forked from
+                    - link "techwithtim/Python-Platformer" [ref=f5e301] [cursor=pointer]:
+                      - /url: /techwithtim/Python-Platformer
+                - generic [ref=f5e302]:
+                  - generic [ref=f5e303]: Python
+                  - text: Updated on Jun 1, 2024
+            - listitem [ref=f5e306]:
+              - generic [ref=f5e307]:
+                - generic [ref=f5e308]:
+                  - heading "PygameForBeginners Public" [level=3] [ref=f5e309]:
+                    - link "PygameForBeginners" [ref=f5e310] [cursor=pointer]:
+                      - /url: /VarianRasa/PygameForBeginners
+                    - generic [ref=f5e311]: Public
+                  - generic [ref=f5e312]:
+                    - text: Forked from
+                    - link "techwithtim/PygameForBeginners" [ref=f5e313] [cursor=pointer]:
+                      - /url: /techwithtim/PygameForBeginners
+                - paragraph [ref=f5e315]: A simple 2D python game designed to teach you the pygame module.
+                - generic [ref=f5e316]:
+                  - generic [ref=f5e317]: Python
+                  - text: Updated on Feb 10, 2024
+            - listitem [ref=f5e320]:
+              - generic [ref=f5e321]:
+                - generic [ref=f5e322]:
+                  - heading "Books Public" [level=3] [ref=f5e323]:
+                    - link "Books" [ref=f5e324] [cursor=pointer]:
+                      - /url: /VarianRasa/Books
+                    - generic [ref=f5e325]: Public
+                  - generic [ref=f5e326]:
+                    - text: Forked from
+                    - link "varunkashyapks/Books" [ref=f5e327] [cursor=pointer]:
+                      - /url: /varunkashyapks/Books
+                - paragraph [ref=f5e329]: Books related to AI/ML/DL/GENAI
+                - generic [ref=f5e330]:
+                  - link [ref=f5e331] [cursor=pointer]:
+                    - /url: /VarianRasa/Books/stargazers
+                    - img "star" [ref=f5e332]
+                    - text: "1"
+                  - text: Updated on Oct 15, 2023
+            - listitem [ref=f5e335]:
+              - generic [ref=f5e336]:
+                - generic [ref=f5e337]:
+                  - heading "handson-ml Public" [level=3] [ref=f5e338]:
+                    - link "handson-ml" [ref=f5e339] [cursor=pointer]:
+                      - /url: /VarianRasa/handson-ml
+                    - generic [ref=f5e340]: Public
+                  - generic [ref=f5e341]:
+                    - text: Forked from
+                    - link "ageron/handson-ml" [ref=f5e342] [cursor=pointer]:
+                      - /url: /ageron/handson-ml
+                - paragraph [ref=f5e344]: ⛔️ DEPRECATED – See https://github.com/ageron/handson-ml3 instead.
+                - generic [ref=f5e345]:
+                  - generic [ref=f5e346]: Jupyter Notebook
+                  - generic [ref=f5e348]: Apache License 2.0
+                  - text: Updated on Oct 4, 2023
+            - listitem [ref=f5e352]:
+              - generic [ref=f5e353]:
+                - generic [ref=f5e354]:
+                  - heading "awesome-public-datasets Public" [level=3] [ref=f5e355]:
+                    - link "awesome-public-datasets" [ref=f5e356] [cursor=pointer]:
+                      - /url: /VarianRasa/awesome-public-datasets
+                    - generic [ref=f5e357]: Public
+                  - generic [ref=f5e358]:
+                    - text: Forked from
+                    - link "awesomedata/awesome-public-datasets" [ref=f5e359] [cursor=pointer]:
+                      - /url: /awesomedata/awesome-public-datasets
+                - paragraph [ref=f5e361]: A topic-centric list of HQ open datasets.
+                - generic [ref=f5e362]:
+                  - generic [ref=f5e363]: MIT License
+                  - text: Updated on Jul 5, 2023
+            - listitem [ref=f5e367]:
+              - generic [ref=f5e368]:
+                - generic [ref=f5e369]:
+                  - heading "openmeetings-docker Public" [level=3] [ref=f5e370]:
+                    - link "openmeetings-docker" [ref=f5e371] [cursor=pointer]:
+                      - /url: /VarianRasa/openmeetings-docker
+                    - generic [ref=f5e372]: Public
+                  - generic [ref=f5e373]:
+                    - text: Forked from
+                    - link "openmeetings/openmeetings-docker" [ref=f5e374] [cursor=pointer]:
+                      - /url: /openmeetings/openmeetings-docker
+                - paragraph [ref=f5e376]: Docker image for OM
+                - generic [ref=f5e377]:
+                  - generic [ref=f5e378]: Shell
+                  - generic [ref=f5e380]: Apache License 2.0
+                  - text: Updated on May 10, 2023
+            - listitem [ref=f5e384]:
+              - generic [ref=f5e385]:
+                - generic [ref=f5e386]:
+                  - heading "handson-ml2 Public" [level=3] [ref=f5e387]:
+                    - link "handson-ml2" [ref=f5e388] [cursor=pointer]:
+                      - /url: /VarianRasa/handson-ml2
+                    - generic [ref=f5e389]: Public
+                  - generic [ref=f5e390]:
+                    - text: Forked from
+                    - link "ageron/handson-ml2" [ref=f5e391] [cursor=pointer]:
+                      - /url: /ageron/handson-ml2
+                - paragraph [ref=f5e393]: A series of Jupyter notebooks that walk you through the fundamentals of Machine Learning and Deep Learning in Python using Scikit-Learn, Keras and TensorFlow 2.
+                - generic [ref=f5e394]:
+                  - generic [ref=f5e395]: Jupyter Notebook
+                  - generic [ref=f5e397]: Apache License 2.0
+                  - text: Updated on May 3, 2023
+            - listitem [ref=f5e401]:
+              - generic [ref=f5e402]:
+                - generic [ref=f5e403]:
+                  - heading "voice_assistant Public" [level=3] [ref=f5e404]:
+                    - link "voice_assistant" [ref=f5e405] [cursor=pointer]:
+                      - /url: /VarianRasa/voice_assistant
+                    - generic [ref=f5e406]: Public
+                  - generic [ref=f5e407]:
+                    - text: Forked from
+                    - link "RivaanRanawat/voice_assistant" [ref=f5e408] [cursor=pointer]:
+                      - /url: /RivaanRanawat/voice_assistant
+                - generic [ref=f5e409]:
+                  - generic [ref=f5e410]: C++
+                  - text: Updated on Mar 27, 2023
+            - listitem [ref=f5e413]:
+              - generic [ref=f5e414]:
+                - generic [ref=f5e415]:
+                  - heading "react-course-v3 Public" [level=3] [ref=f5e416]:
+                    - link "react-course-v3" [ref=f5e417] [cursor=pointer]:
+                      - /url: /VarianRasa/react-course-v3
+                    - generic [ref=f5e418]: Public
+                  - generic [ref=f5e419]:
+                    - text: Forked from
+                    - link "john-smilga/react-course-v3" [ref=f5e420] [cursor=pointer]:
+                      - /url: /john-smilga/react-course-v3
+                - generic [ref=f5e421]:
+                  - generic [ref=f5e422]: CSS
+                  - link [ref=f5e424] [cursor=pointer]:
+                    - /url: /VarianRasa/react-course-v3/stargazers
+                    - img "star" [ref=f5e425]
+                    - text: "1"
+                  - text: Updated on Mar 25, 2023
+            - listitem [ref=f5e428]:
+              - generic [ref=f5e429]:
+                - generic [ref=f5e430]:
+                  - heading "developer-roadmap Public" [level=3] [ref=f5e431]:
+                    - link "developer-roadmap" [ref=f5e432] [cursor=pointer]:
+                      - /url: /VarianRasa/developer-roadmap
+                    - generic [ref=f5e433]: Public
+                  - generic [ref=f5e434]:
+                    - text: Forked from
+                    - link "nilbuild/developer-roadmap" [ref=f5e435] [cursor=pointer]:
+                      - /url: /nilbuild/developer-roadmap
+                - paragraph [ref=f5e437]: Interactive roadmaps, guides and other educational content to help developers grow in their careers.
+                - generic [ref=f5e438]:
+                  - generic [ref=f5e439]: Astro
+                  - generic [ref=f5e441]: Other
+                  - text: Updated on Mar 5, 2023
+            - listitem [ref=f5e445]:
+              - generic [ref=f5e446]:
+                - heading "NeclivProject Public" [level=3] [ref=f5e448]:
+                  - link "NeclivProject" [ref=f5e449] [cursor=pointer]:
+                    - /url: /VarianRasa/NeclivProject
+                  - generic [ref=f5e450]: Public
+                - generic [ref=f5e451]:
+                  - generic [ref=f5e452]: Kotlin
+                  - text: Updated on Feb 26, 2023
+            - listitem [ref=f5e455]:
+              - generic [ref=f5e456]:
+                - heading "neclivbeta Public" [level=3] [ref=f5e458]:
+                  - link "neclivbeta" [ref=f5e459] [cursor=pointer]:
+                    - /url: /VarianRasa/neclivbeta
+                  - generic [ref=f5e460]: Public
+                - generic [ref=f5e461]:
+                  - generic [ref=f5e462]: Kotlin
+                  - text: Updated on Feb 26, 2023
+            - listitem [ref=f5e465]:
+              - generic [ref=f5e466]:
+                - heading "varian_careers_website Public" [level=3] [ref=f5e468]:
+                  - link "varian_careers_website" [ref=f5e469] [cursor=pointer]:
+                    - /url: /VarianRasa/varian_careers_website
+                  - generic [ref=f5e470]: Public
+                - paragraph [ref=f5e472]: A careers website for Varian
+                - generic [ref=f5e473]:
+                  - generic [ref=f5e474]: MIT License
+                  - text: Updated on Feb 17, 2023
+            - listitem [ref=f5e478]:
+              - generic [ref=f5e479]:
+                - generic [ref=f5e480]:
+                  - heading "python-math Public" [level=3] [ref=f5e481]:
+                    - link "python-math" [ref=f5e482] [cursor=pointer]:
+                      - /url: /VarianRasa/python-math
+                    - generic [ref=f5e483]: Public
+                  - generic [ref=f5e484]:
+                    - text: Forked from
+                    - link "edatfreecodecamp/python-math" [ref=f5e485] [cursor=pointer]:
+                      - /url: /edatfreecodecamp/python-math
+                - generic [ref=f5e486]:
+                  - generic [ref=f5e487]: Jupyter Notebook
+                  - text: Updated on Feb 4, 2023
+            - listitem [ref=f5e490]:
+              - generic [ref=f5e491]:
+                - generic [ref=f5e492]:
+                  - heading "Data-Engineering-with-Python Public" [level=3] [ref=f5e493]:
+                    - link "Data-Engineering-with-Python" [ref=f5e494] [cursor=pointer]:
+                      - /url: /VarianRasa/Data-Engineering-with-Python
+                    - generic [ref=f5e495]: Public
+                  - generic [ref=f5e496]:
+                    - text: Forked from
+                    - link "PacktPublishing/Data-Engineering-with-Python" [ref=f5e497] [cursor=pointer]:
+                      - /url: /PacktPublishing/Data-Engineering-with-Python
+                - paragraph [ref=f5e499]: Data Engineering with Python, published by Packt
+                - generic [ref=f5e500]:
+                  - generic [ref=f5e501]: Python
+                  - link [ref=f5e503] [cursor=pointer]:
+                    - /url: /VarianRasa/Data-Engineering-with-Python/stargazers
+                    - img "star" [ref=f5e504]
+                    - text: "1"
+                  - generic [ref=f5e506]: MIT License
+                  - text: Updated on Jan 30, 2023
+            - listitem [ref=f5e510]:
+              - generic [ref=f5e511]:
+                - generic [ref=f5e512]:
+                  - heading "ML001-Project-Sources-Code-and-Learning-Materials Public" [level=3] [ref=f5e513]:
+                    - link "ML001-Project-Sources-Code-and-Learning-Materials" [ref=f5e514] [cursor=pointer]:
+                      - /url: /VarianRasa/ML001-Project-Sources-Code-and-Learning-Materials
+                    - generic [ref=f5e515]: Public
+                  - generic [ref=f5e516]:
+                    - text: Forked from
+                    - link "ayush714/ML001-Project-Sources-Code-and-Learning-Materials" [ref=f5e517] [cursor=pointer]:
+                      - /url: /ayush714/ML001-Project-Sources-Code-and-Learning-Materials
+                - paragraph [ref=f5e519]: ML001 Sources Code and Learning Materials
+                - generic [ref=f5e520]:
+                  - generic [ref=f5e521]: Jupyter Notebook
+                  - text: Updated on Jan 18, 2023
+            - listitem [ref=f5e524]:
+              - generic [ref=f5e525]:
+                - generic [ref=f5e526]:
+                  - heading "matplotlib Public" [level=3] [ref=f5e527]:
+                    - link "matplotlib" [ref=f5e528] [cursor=pointer]:
+                      - /url: /VarianRasa/matplotlib
+                    - generic [ref=f5e529]: Public
+                  - generic [ref=f5e530]:
+                    - text: Forked from
+                    - link "matplotlib/matplotlib" [ref=f5e531] [cursor=pointer]:
+                      - /url: /matplotlib/matplotlib
+                - paragraph [ref=f5e533]: "matplotlib: plotting with Python"
+                - generic [ref=f5e534]:
+                  - generic [ref=f5e535]: Python
+                  - text: Updated on Jan 15, 2023
+            - listitem [ref=f5e538]:
+              - generic [ref=f5e539]:
+                - generic [ref=f5e540]:
+                  - heading "pytorch-deep-learning Public" [level=3] [ref=f5e541]:
+                    - link "pytorch-deep-learning" [ref=f5e542] [cursor=pointer]:
+                      - /url: /VarianRasa/pytorch-deep-learning
+                    - generic [ref=f5e543]: Public
+                  - generic [ref=f5e544]:
+                    - text: Forked from
+                    - link "mrdbourke/pytorch-deep-learning" [ref=f5e545] [cursor=pointer]:
+                      - /url: /mrdbourke/pytorch-deep-learning
+                - paragraph [ref=f5e547]: "Materials for the Learn PyTorch for Deep Learning: Zero to Mastery course."
+                - generic [ref=f5e548]:
+                  - generic [ref=f5e549]: Jupyter Notebook
+                  - generic [ref=f5e551]: MIT License
+                  - text: Updated on Oct 12, 2022
+            - listitem [ref=f5e555]:
+              - generic [ref=f5e556]:
+                - generic [ref=f5e557]:
+                  - heading "dasarpemrogramangolang Public" [level=3] [ref=f5e558]:
+                    - link "dasarpemrogramangolang" [ref=f5e559] [cursor=pointer]:
+                      - /url: /VarianRasa/dasarpemrogramangolang
+                    - generic [ref=f5e560]: Public
+                  - generic [ref=f5e561]:
+                    - text: Forked from
+                    - link "novalagung/dasarpemrogramangolang" [ref=f5e562] [cursor=pointer]:
+                      - /url: /novalagung/dasarpemrogramangolang
+                - paragraph [ref=f5e564]: 📖 Source Code E-book Dasar Pemrograman Golang
+                - generic [ref=f5e565]:
+                  - generic [ref=f5e566]: Go
+                  - generic [ref=f5e568]: Creative Commons Attribution Share Alike 4.0 International
+                  - text: Updated on Sep 23, 2022
+            - listitem [ref=f5e572]:
+              - generic [ref=f5e573]:
+                - generic [ref=f5e574]:
+                  - heading "Hands-On-Machine-Learning-with-Scikit-Learn-Keras-and-TensorFlow-3rd-Edition Public" [level=3] [ref=f5e575]:
+                    - link "Hands-On-Machine-Learning-with-Scikit-Learn-Keras-and-TensorFlow-3rd-Edition" [ref=f5e576] [cursor=pointer]:
+                      - /url: /VarianRasa/Hands-On-Machine-Learning-with-Scikit-Learn-Keras-and-TensorFlow-3rd-Edition
+                    - generic [ref=f5e577]: Public
+                  - generic [ref=f5e578]:
+                    - text: Forked from
+                    - link "tuitet/Hands-On-Machine-Learning-with-Scikit-Learn-Keras-and-TensorFlow-3rd-Edition" [ref=f5e579] [cursor=pointer]:
+                      - /url: /tuitet/Hands-On-Machine-Learning-with-Scikit-Learn-Keras-and-TensorFlow-3rd-Edition
+                - paragraph [ref=f5e581]: A series of Jupyter notebooks that walk you through the fundamentals of Machine Learning and Deep Learning in Python using Scikit-Learn, Keras and TensorFlow 2.
+                - generic [ref=f5e582]:
+                  - generic [ref=f5e583]: Jupyter Notebook
+                  - generic [ref=f5e585]: Apache License 2.0
+                  - text: Updated on Sep 20, 2022
+            - listitem [ref=f5e589]:
+              - generic [ref=f5e590]:
+                - generic [ref=f5e591]:
+                  - heading "flutter-google-docs-clone Public" [level=3] [ref=f5e592]:
+                    - link "flutter-google-docs-clone" [ref=f5e593] [cursor=pointer]:
+                      - /url: /VarianRasa/flutter-google-docs-clone
+                    - generic [ref=f5e594]: Public
+                  - generic [ref=f5e595]:
+                    - text: Forked from
+                    - link "RivaanRanawat/flutter-google-docs-clone" [ref=f5e596] [cursor=pointer]:
+                      - /url: /RivaanRanawat/flutter-google-docs-clone
+                - paragraph [ref=f5e598]: Responsive Google Docs Clone Tutorial Source Code developed using Flutter & Nodejs.
+                - generic [ref=f5e599]:
+                  - generic [ref=f5e600]: Dart
+                  - text: Updated on Sep 9, 2022
+            - listitem [ref=f5e603]:
+              - generic [ref=f5e604]:
+                - generic [ref=f5e605]:
+                  - heading "Data-Engineer-Books Public" [level=3] [ref=f5e606]:
+                    - link "Data-Engineer-Books" [ref=f5e607] [cursor=pointer]:
+                      - /url: /VarianRasa/Data-Engineer-Books
+                    - generic [ref=f5e608]: Public
+                  - generic [ref=f5e609]:
+                    - text: Forked from
+                    - link "nguyensyduc060299/Data-Engineer-Books" [ref=f5e610] [cursor=pointer]:
+                      - /url: /nguyensyduc060299/Data-Engineer-Books
+                - paragraph [ref=f5e612]: This repo contains some of the most famous books on Data Engineering
+                - generic [ref=f5e613]: Updated on Aug 7, 2022
+          - navigation "Pagination" [ref=f5e616]:
+            - link "Previous page" [disabled] [ref=f5e617]: Previous
+            - link "Next page" [ref=f5e618] [cursor=pointer]:
+              - /url: /VarianRasa?page=2&tab=repositories
+              - text: Next
+  - contentinfo [ref=f5e619]:
+    - heading "Footer" [level=2] [ref=f5e620]
+    - generic [ref=f5e621]:
+      - generic [ref=f5e622]:
+        - link "GitHub Homepage" [ref=f5e623] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f5e626]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f5e627]:
+        - heading "Footer navigation" [level=3] [ref=f5e628]
+        - list "Footer navigation" [ref=f5e629]:
+          - listitem [ref=f5e630]:
+            - link "Terms" [ref=f5e631] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f5e632]:
+            - link "Privacy" [ref=f5e633] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f5e634]:
+            - link "Security" [ref=f5e635] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f5e636]:
+            - link "Status" [ref=f5e637] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f5e638]:
+            - link "Community" [ref=f5e639] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f5e640]:
+            - link "Docs" [ref=f5e641] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f5e642]:
+            - link "Contact" [ref=f5e643] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f5e644]:
+            - button "Manage cookies" [ref=f5e646] [cursor=pointer]
+          - listitem [ref=f5e647]:
+            - button "Do not share my personal information" [ref=f5e649] [cursor=pointer]

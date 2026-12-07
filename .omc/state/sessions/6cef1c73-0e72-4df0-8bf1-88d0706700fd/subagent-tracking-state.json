@@ -1,0 +1,164 @@
+{
+  "agents": [
+    {
+      "agent_id": "a53f82e69362f5d9a",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:12:09.715Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 1568092,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "ac1fb32ed1602ab1b",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:12:14.706Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 1563101,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "abc8d861db712ba52",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:12:14.773Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 1563034,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "a53d1a694606f5096",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:12:14.942Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:15:14.281Z",
+      "duration_ms": 179339
+    },
+    {
+      "agent_id": "ad4a2009a3711c26e",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:12:14.835Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 1562972,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "a68cfb7d6b4a9e2d4",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:25:29.220Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:33:13.487Z",
+      "duration_ms": 464267
+    },
+    {
+      "agent_id": "a024aba325365dbc2",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:25:34.175Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 763632,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "ab495fd9d9546387e",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:25:34.247Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "duration_ms": 763560,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "a7caf31929d2a06c9",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-10-27T17:38:17.807Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:38:17.807Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a9d73c65a49c3fa36",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:49:10.085Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:50:34.428Z",
+      "duration_ms": 84343
+    },
+    {
+      "agent_id": "ac03bb5e65f5a2c5f",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:49:10.146Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:51:32.705Z",
+      "duration_ms": 142559
+    },
+    {
+      "agent_id": "aef96bb63eee6ca35",
+      "agent_type": "general-purpose",
+      "started_at": "2026-10-27T17:51:33.064Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:54:43.670Z",
+      "duration_ms": 190606
+    },
+    {
+      "agent_id": "a162769f49168db9c",
+      "agent_type": "workflow-subagent",
+      "started_at": "2026-10-27T17:54:44.020Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T17:57:04.728Z",
+      "duration_ms": 140708
+    },
+    {
+      "agent_id": "ad06c8f907dee6117",
+      "agent_type": "oh-my-claudecode:code-reviewer",
+      "started_at": "2026-10-27T20:12:58.271Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T20:17:48.711Z",
+      "duration_ms": 290440
+    },
+    {
+      "agent_id": "a73951582ae4ec44a",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-10-27T20:51:02.160Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-27T20:51:02.160Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a5058c9ef4b19a573",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-10-28T03:24:36.195Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-10-28T03:24:36.195Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    }
+  ],
+  "total_spawned": 9,
+  "total_completed": 11,
+  "total_failed": 6,
+  "last_updated": "2026-10-28T03:24:36.241Z"
+}

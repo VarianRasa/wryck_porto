@@ -1,0 +1,375 @@
+{
+  "date": "2026-10-27",
+  "browser": "Local Chrome, headless SwiftShader; CDP native input/media emulation",
+  "passed": 59,
+  "failed": 0,
+  "results": [
+    {
+      "name": "WebGL initialized",
+      "pass": true,
+      "details": "webgl"
+    },
+    {
+      "name": "Test page is visible",
+      "pass": true,
+      "details": "visible"
+    },
+    {
+      "name": "No external media requests",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Desktop has no horizontal overflow",
+      "pass": true,
+      "details": "1425/1425"
+    },
+    {
+      "name": "Arrow key changes rendered pixels",
+      "pass": true,
+      "details": "0.3500,0.0000"
+    },
+    {
+      "name": "Home resets pose exactly",
+      "pass": true,
+      "details": "0.0000,0.0000"
+    },
+    {
+      "name": "Fine pointer changes pose",
+      "pass": true,
+      "details": "0.9711,-0.8410"
+    },
+    {
+      "name": "Pointer leave returns to rest",
+      "pass": true,
+      "details": "0.0000,0.0000"
+    },
+    {
+      "name": "Demo animates",
+      "pass": true,
+      "details": "0.5382,0.1574"
+    },
+    {
+      "name": "Demo stops and returns to rest",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Demo completes once without looping",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Motion toggle uses static image",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Motion can resume",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Accessory asset loads independently",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Glasses toggle changes actual WebGL pixels",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Glasses toggle returns to original pixels",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Hover over face reveals accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Leaving portrait removes unpinned accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Transparent photo margin does not trigger accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "G key pins glasses",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Escape removes glasses",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Dark theme toggle works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Light theme toggle works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Desktop scroll affects framing",
+      "pass": true,
+      "details": "translateX(-50%) translate(0px, -3.16623px)"
+    },
+    {
+      "name": "Context loss uses visible static fallback",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "320px has no horizontal overflow",
+      "pass": true,
+      "details": "305/305"
+    },
+    {
+      "name": "320px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "390px has no horizontal overflow",
+      "pass": true,
+      "details": "375/375"
+    },
+    {
+      "name": "390px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "760px has no horizontal overflow",
+      "pass": true,
+      "details": "745/745"
+    },
+    {
+      "name": "760px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "1024px has no horizontal overflow",
+      "pass": true,
+      "details": "1009/1009"
+    },
+    {
+      "name": "1024px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Touch does not rotate or lock scrolling",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced motion starts static",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced motion does not request depth",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced-motion JS path enables static glasses",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Explicit static mode works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing WebGL keeps photograph",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Glasses remain usable without WebGL",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing depth keeps photograph",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing accessory does not break 2.5D",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing portrait shows honest error and retry",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Retry reloads document",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native pointer input changes pose in both directions",
+      "pass": true,
+      "details": {
+        "right": "0.6842,-0.3773",
+        "left": "-0.6912,-0.3773"
+      }
+    },
+    {
+      "name": "Native face hover reveals sunglasses",
+      "pass": true
+    },
+    {
+      "name": "Native pointer exit removes sunglasses",
+      "pass": true
+    },
+    {
+      "name": "Mobile button pins glasses without scroll lock",
+      "pass": true
+    },
+    {
+      "name": "Native reduced-motion media emulation uses static image",
+      "pass": true
+    },
+    {
+      "name": "Native reduced motion switches glasses without transition",
+      "pass": true
+    },
+    {
+      "name": "Native Tab reaches identity, theme, motion, portrait and demo with focus outline",
+      "pass": true,
+      "details": [
+        {
+          "tag": "A",
+          "id": "",
+          "href": "#portrait",
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "theme",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "motion",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "tag": "SECTION",
+          "id": "portrait",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "demo",
+          "href": null,
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "name": "Native Enter starts demo",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "type": "keypress",
+            "key": "Enter",
+            "trusted": true
+          },
+          {
+            "type": "click",
+            "trusted": true
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "trusted": true
+          }
+        ],
+        "hidden": false,
+        "active": "demo",
+        "renderer": "webgl",
+        "disabled": false
+      }
+    },
+    {
+      "name": "Native Tab and Enter operate glasses control",
+      "pass": true
+    },
+    {
+      "name": "Native Space removes pinned glasses",
+      "pass": true
+    },
+    {
+      "name": "Depth-map link opens actual SVG",
+      "pass": true
+    },
+    {
+      "name": "Back-to-portrait link navigates to real section",
+      "pass": true
+    },
+    {
+      "name": "No uncaught JavaScript exceptions",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "No console.error calls",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "Only intentional missing-media or SVG favicon HTTP errors",
+      "pass": true,
+      "details": [
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-depth.svg",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-accessory.svg",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-portrait.png",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-portrait.png",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/favicon.ico",
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

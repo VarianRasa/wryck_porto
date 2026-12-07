@@ -1,0 +1,221 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e3]:
+    - complementary [ref=f18e4]:
+      - link "Index" [ref=f18e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f18e9]:
+        - heading [level=2] [ref=f18e10] [cursor=pointer]: Morphing icons with Claude
+        - list [ref=f18e11]:
+          - listitem [ref=f18e12]:
+            - link [ref=f18e13] [cursor=pointer]:
+              - /url: "#setting-constraints"
+              - text: Setting constraints
+          - listitem [ref=f18e14]:
+            - link [ref=f18e15] [cursor=pointer]:
+              - /url: "#rotation-groups"
+              - text: Rotation groups
+          - listitem [ref=f18e16]:
+            - link [ref=f18e17] [cursor=pointer]:
+              - /url: "#crossgroup-morphs"
+              - text: Cross-group morphs
+          - listitem [ref=f18e18]:
+            - link [ref=f18e19] [cursor=pointer]:
+              - /url: "#leveraging-custom-tools"
+              - text: Leveraging custom tools
+          - listitem [ref=f18e20]:
+            - link [ref=f18e21] [cursor=pointer]:
+              - /url: "#reflections"
+              - text: Reflections
+          - listitem [ref=f18e22]:
+            - link [ref=f18e23] [cursor=pointer]:
+              - /url: "#acknowledgements"
+              - text: Acknowledgements
+    - main [ref=f18e24]:
+      - article [ref=f18e25]:
+        - generic [ref=f18e26]:
+          - heading "Morphing icons with Claude" [level=1] [ref=f18e27]
+          - time [ref=f18e28]: 13 January, 2026
+        - paragraph [ref=f18e29]:
+          - text: I've been experimenting more with
+          - link "Claude Code" [ref=f18e30] [cursor=pointer]:
+            - /url: https://claude.ai/code
+          - text: lately, trying to push the limits of its animation and craft skills. One thing I've always loved are the small moments in interfaces where icons transform rather than swap. The hamburger menu that rotates into an . The play button that becomes pause. These transitions feel considered in a way that static changes don't.
+        - paragraph [ref=f18e35]:
+          - text: "I wanted to see if Claude could help me build something like this, but with a twist: every icon should be able to become"
+          - emphasis [ref=f18e36]: any
+          - text: other icon. Not through crossfades or opacity tricks, but through actual transformation of the underlying shapes.
+        - generic [ref=f18e37]:
+          - button [ref=f18e41] [cursor=pointer]
+          - generic [ref=f18e44]: click to cycle
+        - paragraph [ref=f18e45]: This is what I ended up with. Twenty-one icons, any of which can morph into any other. The whole thing came together in a single session with Claude Code.
+        - generic [ref=f18e46]:
+          - generic [ref=f18e47]:
+            - separator
+          - heading "Setting constraints" [level=1] [ref=f18e50]
+        - paragraph [ref=f18e51]:
+          - text: The first attempt was predictable. I asked Claude for an icon component with smooth transitions, and it gave me an
+          - code [ref=f18e52]: AnimatePresence
+          - text: wrapper that crossfades between SVGs. Technically correct, but not what I had in mind. The icons fade out and fade in. There's no sense of
+          - emphasis [ref=f18e53]: transformation
+          - text: .
+        - paragraph [ref=f18e54]: I wanted the lines themselves to move. The three lines of a hamburger sliding and rotating into an .
+        - generic [ref=f18e59]:
+          - paragraph [ref=f18e62]:
+            - text: Every icon should use exactly
+            - mark [ref=f18e63]: three SVG lines
+            - text: . Icons that need fewer collapse the extras to invisible points. This means any icon can morph into any other, since they share the same underlying structure.
+          - generic [ref=f18e64]: the key insight
+        - paragraph [ref=f18e65]:
+          - text: I gave Claude this constraint and it ran with it. Every icon, regardless of complexity, would be represented by exactly three lines, with unused lines collapsing to invisible center points.
+          - superscript [ref=f18e66]:
+            - link "1" [ref=f18e67] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+        - paragraph [ref=f18e68]:
+          - text: Some icons mapped naturally. Menu is three horizontal bars. Plus is vertical and horizontal with the third collapsed. Cross is just plus rotated 45°. Others required more creativity. The checkmark uses two lines for its legs and collapses the third. Play is three lines forming a triangle, each sharing endpoints with the others.
+          - superscript [ref=f18e69]:
+            - link "2" [ref=f18e70] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+        - generic [ref=f18e71]:
+          - generic [ref=f18e72]: menu
+          - generic [ref=f18e76]: cross
+          - generic [ref=f18e82]: plus
+          - generic [ref=f18e86]: minus
+          - generic [ref=f18e90]: equals
+          - generic [ref=f18e94]: asterisk
+          - generic [ref=f18e100]: more
+          - generic [ref=f18e104]: check
+          - generic [ref=f18e110]: play
+          - generic [ref=f18e116]: pause
+          - generic [ref=f18e120]: download
+          - generic [ref=f18e126]: upload
+          - generic [ref=f18e132]: external
+          - generic [ref=f18e137]: arrow →
+          - generic [ref=f18e143]: arrow ↓
+          - generic [ref=f18e149]: arrow ←
+          - generic [ref=f18e155]: arrow ↑
+          - generic [ref=f18e161]: chev →
+          - generic [ref=f18e167]: chev ↓
+          - generic [ref=f18e173]: chev ←
+          - generic [ref=f18e179]: chev ↑
+        - generic [ref=f18e185]:
+          - generic [ref=f18e186]:
+            - separator
+          - heading "Rotation groups" [level=1] [ref=f18e189]
+        - paragraph [ref=f18e190]: With the icons defined, I started clicking through transitions. Most looked good, but arrow-right to arrow-down looked janky. The lines were morphing coordinates when they should have been rotating.
+        - paragraph [ref=f18e191]: This is the sort of thing you only notice by playing with it. Arrow-right and arrow-down are the same shape, just rotated 90°. When you morph coordinates, the lines bend and warp. When you rotate, it just works.
+        - paragraph [ref=f18e192]: I described this to Claude and we introduced the concept of rotation groups. Icons in the same group share coordinates and differ only by rotation. Arrows rotate in 90° increments. Chevrons too. Plus and cross are the same shape, 45° apart.
+        - generic [ref=f18e194]:
+          - term [ref=f18e195]: Arrows
+          - definition [ref=f18e196]: Four directions, 90° apart.
+          - term [ref=f18e197]: Chevrons
+          - definition [ref=f18e198]: Same shape as arrows, without the shaft.
+          - term [ref=f18e199]: Plus / Cross
+          - definition [ref=f18e200]: The same perpendicular lines, 45° apart.
+        - generic [ref=f18e201]:
+          - button [ref=f18e202] [cursor=pointer]
+          - button [ref=f18e207] [cursor=pointer]
+          - button [ref=f18e212] [cursor=pointer]
+        - paragraph [ref=f18e215]:
+          - text: Now an arrow pointing right
+          - emphasis [ref=f18e216]: rotates
+          - text: to point down.
+        - generic [ref=f18e217]:
+          - generic [ref=f18e218]:
+            - separator
+          - heading "Cross-group morphs" [level=1] [ref=f18e221]
+        - paragraph [ref=f18e222]:
+          - text: When transitioning between different groups, the lines interpolate through coordinate space.
+          - link "Motion" [ref=f18e223] [cursor=pointer]:
+            - /url: https://motion.dev
+          - text: handles the tweening. These are the transitions that feel most magical. You're watching shapes genuinely transform into other shapes.
+        - generic [ref=f18e224]:
+          - button [ref=f18e225] [cursor=pointer]
+          - button [ref=f18e228] [cursor=pointer]
+          - button [ref=f18e231] [cursor=pointer]
+          - button [ref=f18e236] [cursor=pointer]
+          - button [ref=f18e241] [cursor=pointer]
+          - button [ref=f18e244] [cursor=pointer]
+        - paragraph [ref=f18e249]:
+          - text: Arrow-to-check is my favourite.
+          - superscript [ref=f18e250]:
+            - link "3" [ref=f18e251] [cursor=pointer]:
+              - /url: "#user-content-fn-3"
+        - generic [ref=f18e252]:
+          - generic [ref=f18e253]:
+            - separator
+          - heading "Leveraging custom tools" [level=1] [ref=f18e256]
+        - paragraph [ref=f18e257]: I asked Claude to build this sequencer during development in order to test transitions, which proved to be an incredibly helpful tool for feedback. I could simply point to specific sequences that felt off and explain why.
+        - generic [ref=f18e259]:
+          - button [ref=f18e260] [cursor=pointer]
+          - generic [ref=f18e266]:
+            - button [ref=f18e267] [cursor=pointer]
+            - button [ref=f18e272] [cursor=pointer]
+            - button [ref=f18e277] [cursor=pointer]
+            - button [ref=f18e280] [cursor=pointer]
+            - button [ref=f18e283] [cursor=pointer]
+            - button [ref=f18e286] [cursor=pointer]
+            - button [ref=f18e291] [cursor=pointer]
+            - button [ref=f18e294] [cursor=pointer]
+            - button [ref=f18e299] [cursor=pointer]
+            - button [ref=f18e304] [cursor=pointer]
+            - button [ref=f18e309] [cursor=pointer]
+            - button [ref=f18e314] [cursor=pointer]
+            - button [ref=f18e319] [cursor=pointer]
+            - button [ref=f18e324] [cursor=pointer]
+            - button [ref=f18e329] [cursor=pointer]
+            - button [ref=f18e334] [cursor=pointer]
+            - button [ref=f18e339] [cursor=pointer]
+            - button [ref=f18e342] [cursor=pointer]
+            - button [ref=f18e345] [cursor=pointer]
+            - button [ref=f18e350] [cursor=pointer]
+            - button [ref=f18e355] [cursor=pointer]
+          - generic: Click icons to add/remove · Click preview to cycle
+        - generic [ref=f18e360]:
+          - generic [ref=f18e361]:
+            - separator
+          - heading "Reflections" [level=1] [ref=f18e364]
+        - paragraph [ref=f18e365]: "I'm genuinely impressed with what Claude was able to build here. The core architecture is elegant and extensible: three lines per icon, rotation groups for same-shape icons, coordinate morphing for everything else."
+        - paragraph [ref=f18e366]:
+          - text: With that said, there were limitations. Claude couldn't tell when something looked wrong. The insight that arrows should rotate rather than morph coordinates, for example, had to come from me, even though rotating would have meant smoother, more natural animations. It optimised for
+          - emphasis [ref=f18e367]: working
+          - text: rather than
+          - emphasis [ref=f18e368]: feeling right
+          - text: ", which meant I had to watch the transitions and describe what felt off. Once I did, it started to understand the why."
+        - paragraph [ref=f18e369]: "The underlying approach is sound though. If you want to try something similar, here's a general prompt to get started:"
+        - paragraph [ref=f18e371]:
+          - text: Build an icon component where any icon can smoothly morph into any other. Every icon should use exactly three SVG lines. Icons that need fewer lines collapse the extras to invisible center points. For icons that are the same shape at different rotations (like arrows), use rotation instead of coordinate morphing.
+          - generic [ref=f18e372]: Don't make mistakes plz!
+        - paragraph [ref=f18e373]: From there, it's iteration. Play with the result, notice what's wrong, describe it, repeat.
+        - generic [ref=f18e374]:
+          - heading "Acknowledgements" [level=1] [ref=f18e375]
+          - paragraph [ref=f18e376]:
+            - text: Built with
+            - link "Claude Code" [ref=f18e377] [cursor=pointer]:
+              - /url: https://claude.ai/code
+            - text: ", with a little help from yours truly."
+        - generic [ref=f18e378]:
+          - heading "Footnotes" [level=2] [ref=f18e379]
+          - list [ref=f18e380]:
+            - listitem [ref=f18e381]:
+              - paragraph [ref=f18e382]:
+                - text: "A collapsed line is just a point at the center:"
+                - code [ref=f18e383]: "{ x1: 7, y1: 7, x2: 7, y2: 7 }"
+                - text: . With
+                - code [ref=f18e384]: "opacity: 0"
+                - text: so you don't see a dot.
+                - link "Back to reference 1" [ref=f18e385] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f18e386]:
+              - paragraph [ref=f18e387]:
+                - text: When play morphs to pause, one line collapses while the other two separate into parallel bars.
+                - link "Back to reference 2" [ref=f18e388] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+            - listitem [ref=f18e389]:
+              - paragraph [ref=f18e390]:
+                - text: With hundreds of possible icon pairs, not every transition takes the ideal path. Some morphs have slightly awkward intermediate states, and some rotations overshoot. Nothing that couldn't be fixed with more iteration.
+                - link "Back to reference 3" [ref=f18e391] [cursor=pointer]:
+                  - /url: "#user-content-fnref-3"
+                  - text: ↩
+  - alert [ref=f18e392]

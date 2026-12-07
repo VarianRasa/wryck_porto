@@ -1,0 +1,6 @@
+{
+  "bodyText": "",
+  "canvas": [],
+  "flutter": true,
+  "shadow": "<flt-semantics-placeholder role=\"button\" aria-live=\"polite\" tabindex=\"0\" aria-label=\"Enable accessibility\" style=\"position: absolute; left: -1px; top: -1px; width: 1px; height: 1px;\"></flt-semantics-placeholder>\n  <!--\n    You can customize the \"flutter_bootstrap.js\" script.\n    This is useful to provide a custom configuration to the Flutter loader\n    or to give the user feedback during the initialization process.\n\n    For more details:\n    * https://docs.flutter.dev/platform-integration/web/initialization\n  -->\n  <script src=\"portrait/liquid.js?v=20261104\"></script>\n  <script src=\"portrait/renderer.js?v=20261104\"></script>\n  <script>\n    (() => {\n      const viewportContent =\n        'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes';\n      const observedScrollers = new WeakSet();\n      let resizeObserver;\n      const applyTouchZoomPolicy = () => {\n        const viewport = document.querySelector('meta[flt-viewport]');\n        if (viewport"
+}

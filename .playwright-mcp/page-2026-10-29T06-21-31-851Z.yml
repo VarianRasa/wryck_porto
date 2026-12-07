@@ -1,0 +1,31 @@
+- generic [ref=e4] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - button "CV" [active] [ref=e380]
+            - button [ref=e381]:
+              - text: Tutup menu
+              - generic: Tutup menu
+            - group:
+              - generic [ref=e383]: NAVIGASI
+              - button "Beranda 01 Beranda" [ref=e384]
+              - button "Proyek 02 Proyek" [ref=e385]
+              - button "Tentang 03 Tentang" [ref=e386]
+              - button "Keahlian 04 Keahlian" [ref=e387]
+              - button "Karier 05 Karier" [ref=e388]
+              - button "Kontak 06 Kontak" [ref=e389]
+              - button "Panel Admin" [ref=e390]
+              - button "Kirim pesan" [ref=e391]
+              - button "Buka CV" [ref=e392]
+              - generic [ref=e393]: FILTER & PENGATURAN
+              - textbox "Judul, ringkasan, atau tag" [ref=e395]
+              - button "Saring proyek All" [ref=e396]
+              - generic [ref=e397]: BAHASA
+              - button "Bahasa Indonesia" [ref=e398]
+              - button "English" [ref=e399]
+              - generic [ref=e400]: TEMA
+              - button "System" [ref=e401]
+              - button "Light" [ref=e402]
+              - button "Dark" [ref=e403]

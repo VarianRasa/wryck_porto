@@ -1,0 +1,41 @@
+- generic [ref=e5] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button "CV" [active] [ref=e8]
+              - button [ref=e9]:
+                - text: Tutup menu
+                - generic: Tutup menu
+              - group:
+                - generic [ref=e12]: WRYCK / MENU
+                - generic [ref=e13]: "04"
+                - generic [ref=e14]: WRYCK / MENU
+                - generic [ref=e15]: W
+                - generic [ref=e17]: NAVIGASI
+                - button "Beranda 01 Beranda" [ref=e18]
+                - button "Proyek 02 Proyek" [ref=e19]
+                - button "Tentang 03 Tentang" [ref=e20]
+                - button "Keahlian 04 Keahlian" [ref=e21]
+                - button "Karier 05 Karier" [ref=e22]
+                - button "Kontak 06 Kontak" [ref=e23]
+                - button "Panel Admin" [ref=e24]
+                - button "Kirim pesan" [ref=e25]
+                - button "Buka CV" [ref=e26]
+                - generic [ref=e27]: FILTER & PENGATURAN
+                - textbox "Judul, ringkasan, atau tag" [ref=e29]
+                - group "Tampilkan toga Kunci portrait toga hasil edit." [ref=e30]:
+                  - switch [ref=e31]
+                - switch "Gerak portrait Nonaktif karena reduced motion" [disabled] [ref=e32]
+                - switch "Efek liquid Liquid aktif" [disabled] [ref=e33]
+                - button "Saring proyek All" [ref=e34]
+                - generic [ref=e35]: BAHASA
+                - button "Bahasa Indonesia" [ref=e36]
+                - button "English" [ref=e37]
+                - generic [ref=e38]: TEMA
+                - button "System" [ref=e39]
+                - button "Light" [ref=e40]
+                - button "Dark" [ref=e41]
+                - generic [ref=e42]: Konten dimuat dari Firestore.

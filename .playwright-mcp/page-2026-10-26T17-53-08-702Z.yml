@@ -1,0 +1,128 @@
+- generic [active] [ref=f8e1]:
+  - generic:
+    - generic:
+      - generic [ref=f8e2]:
+        - link "Store" [ref=f8e3] [cursor=pointer]:
+          - /url: https://store.landonorris.com/
+        - button "Open / Close Menu" [ref=f8e11] [cursor=pointer]
+      - link "Go to home" [ref=f8e14] [cursor=pointer]:
+        - /url: /
+  - link "Load Norris" [ref=f8e22] [cursor=pointer]:
+    - /url: "#"
+  - main [ref=f8e27]:
+    - generic [ref=f8e28]:
+      - generic [ref=f8e29]:
+        - generic [ref=f8e32]:
+          - generic [ref=f8e33]:
+            - heading "OFFTRACK" [level=1]
+          - generic [ref=f8e35]:
+            - generic [ref=f8e36]: Lando Norris
+            - generic [ref=f8e37]: 26 y.o
+          - generic [ref=f8e43]:
+            - generic [ref=f8e44]:
+              - generic [ref=f8e45]: bringing the fight
+              - heading "Since his F1 debut with McLaren in 2019, Lando Norris has been all in – pushing limits, chasing podiums, and bringing the fight to every race." [level=2] [ref=f8e48]
+            - paragraph [ref=f8e53]: Recently, Lando has been getting ready for the new season trying the new ways to stay at Hilton hotels.
+        - generic [ref=f8e59]:
+          - generic [ref=f8e60]: mclaren f1 since 2019
+          - generic [ref=f8e66]:
+            - text: Challengingthe
+            - strong [ref=f8e67]: limits
+            - text: ","
+            - strong [ref=f8e68]: winning
+            - text: races. Bringing
+            - strong [ref=f8e69]: it all
+            - text: each and every weekend.
+      - generic [ref=f8e81]:
+        - heading "Personal Projects" [level=2] [ref=f8e89]:
+          - text: Personal
+          - generic [ref=f8e90]: Projects
+        - generic [ref=f8e95]:
+          - heading "padel tennis" [level=3] [ref=f8e97]
+          - generic [ref=f8e98]: When he's away from the track, Lando stays active by playing padel.
+        - generic [ref=f8e100]:
+          - generic [ref=f8e101]: Miami, 2024
+          - generic [ref=f8e106]: It doesn’t matter where you start, it’s how you progress from there.
+        - generic [ref=f8e111]:
+          - generic [ref=f8e112]: Singapore, 2024
+          - generic [ref=f8e117]: Miami, 2024
+        - generic [ref=f8e125]:
+          - heading "photography & film" [level=3] [ref=f8e127]: photography& film
+          - generic [ref=f8e128]: follow lando.jpg
+        - generic [ref=f8e130]:
+          - generic [ref=f8e131]: It doesn’t matter where you start, it’s how you progress from there.
+          - generic [ref=f8e136]: Monaco, 2023
+        - generic [ref=f8e141]:
+          - generic [ref=f8e142]: London, 2024
+          - generic [ref=f8e147]: Miami, 2023
+        - generic [ref=f8e155]:
+          - 'heading "lego: art oF the brick" [level=3] [ref=f8e157]': "lego: art oFthe brick"
+          - generic [ref=f8e158]: with nathan sawaya
+        - generic [ref=f8e160]:
+          - generic [ref=f8e161]: australia, 2024
+          - generic [ref=f8e166]: Inspired by Lando’s 2024 helmet design, a replica was created by world renowned Lego artist Nathan Sawaya
+        - generic [ref=f8e171]:
+          - generic [ref=f8e172]: Australia, 2024
+          - generic [ref=f8e177]: australia, 2024
+        - generic [ref=f8e185]:
+          - heading "Mastering the Green" [level=3] [ref=f8e187]: Masteringthe Green
+          - generic [ref=f8e188]: 2006–current
+        - generic [ref=f8e190]:
+          - generic [ref=f8e191]: It doesn’t matter where you start, it’s how you progress from there.
+          - generic [ref=f8e196]: Australia 2024
+        - generic [ref=f8e201]:
+          - generic [ref=f8e202]: Australia 2024
+          - generic [ref=f8e207]: Australia 2024
+      - generic [ref=f8e216]:
+        - heading "what’s up On Socials" [level=2] [ref=f8e220]:
+          - generic [ref=f8e221]: what’s up
+          - generic [ref=f8e222]: On Socials
+        - generic [ref=f8e238]: Follow Lando on social media
+        - generic [ref=f8e240]:
+          - link "tiktok" [ref=f8e241] [cursor=pointer]:
+            - /url: https://www.tiktok.com/@landonorris
+          - link "instagram" [ref=f8e244] [cursor=pointer]:
+            - /url: https://www.instagram.com/lando
+          - link "Youtube" [ref=f8e247] [cursor=pointer]:
+            - /url: https://www.youtube.com/@LandoNorris
+          - link "Twitch" [ref=f8e250] [cursor=pointer]:
+            - /url: https://www.twitch.tv/landonorris
+      - generic [ref=f8e256]:
+        - generic [ref=f8e258]:
+          - generic [ref=f8e259]:
+            - generic [ref=f8e260]:
+              - generic [ref=f8e261]: pages
+              - generic [ref=f8e263]:
+                - link "Home" [ref=f8e264] [cursor=pointer]:
+                  - /url: /
+                - link "On Track" [ref=f8e267] [cursor=pointer]:
+                  - /url: /on-track
+                - link "Off Track" [ref=f8e270] [cursor=pointer]:
+                  - /url: /off-track
+                - link "Calendar" [ref=f8e273] [cursor=pointer]:
+                  - /url: /calendar
+              - link "Store" [ref=f8e276] [cursor=pointer]:
+                - /url: https://store.landonorris.com/
+            - generic [ref=f8e279]:
+              - generic [ref=f8e280]: Follow On
+              - generic [ref=f8e282]:
+                - link "Tiktok" [ref=f8e283] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/@landonorris
+                - link "Instagram" [ref=f8e286] [cursor=pointer]:
+                  - /url: https://www.instagram.com/lando
+                - link "Youtube" [ref=f8e289] [cursor=pointer]:
+                  - /url: https://www.youtube.com/@LandoNorris
+                - link "Twitch" [ref=f8e292] [cursor=pointer]:
+                  - /url: https://www.twitch.tv/landonorris
+              - link "Sign Up":
+                - /url: "#"
+          - heading "Always bringing the fight." [level=2] [ref=f8e300]
+          - link "business enquiries" [ref=f8e302] [cursor=pointer]:
+            - /url: mailto:business@landonorris.com
+        - generic [ref=f8e361]:
+          - generic [ref=f8e362]: © 2026 Lando Norris. All rights reserved
+          - generic [ref=f8e364]:
+            - link "Privacy Policy" [ref=f8e365] [cursor=pointer]:
+              - /url: /legal/privacy-policy
+            - link "Terms" [ref=f8e368] [cursor=pointer]:
+              - /url: /legal/terms-conditions

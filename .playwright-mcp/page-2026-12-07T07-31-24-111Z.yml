@@ -1,0 +1,54 @@
+- generic [active] [ref=e5]:
+  - iframe [ref=e9]:
+    - button "Enable accessibility" [ref=f1e2]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Kembali" [ref=e10]
+              - generic [ref=e11]: Di halaman ini
+              - button "Pratinjau langsung" [ref=e12]
+              - button "Pratinjau proyek" [ref=e13]
+              - button "Media, dokumen dan link" [ref=e14]
+              - button "Ringkasan" [ref=e15]
+              - button "Kontribusi dan catatan" [ref=e16]
+              - button "Hasil / outcomes" [ref=e17]
+              - button "Hal yang dipelajari" [ref=e18]
+              - button "Skill / tools terkait" [ref=e19]
+            - group:
+              - generic [ref=e20]: Warrieck Timer
+              - generic [ref=e21]: Detail Proyek
+              - generic [ref=e22]: ·
+              - generic [ref=e23]: Workout Timer | AMRAP · For Time · Tabata · EMOM
+              - generic [ref=e24]: Aplikasi web untuk mengatur sesi workout dengan format AMRAP, For Time, Tabata, dan EMOM, serta rutinitas personal dan riwayat sesi.
+              - heading "Pratinjau langsung" [level=2] [ref=e25]
+              - generic [ref=e26]: Jika pratinjau kosong, penyedia mungkin membatasi embed.
+              - button "Perbesar" [ref=e27]
+              - button "Buka sumber" [ref=e28]
+              - heading "Pratinjau proyek" [level=2] [ref=e29]
+              - heading "Media, dokumen dan link" [level=2] [ref=e31]
+              - button "Link Open App" [ref=e32]
+              - button "Link Project Notes in GitHub README" [ref=e33]
+              - heading "Ringkasan" [level=2] [ref=e34]
+              - generic [ref=e35]: Warrieck Timer dirancang untuk membuat sesi latihan lebih terstruktur tanpa perlu merakit timer untuk setiap format secara terpisah.
+              - generic [ref=e36]: Pilihan AMRAP, For Time, Tabata, dan EMOM, ditambah rutinitas personal serta riwayat sesi, menjadikannya alat latihan yang dapat digunakan berulang kali.
+              - heading "Kontribusi dan catatan" [level=2] [ref=e37]
+              - generic [ref=e38]: Mendukung beberapa format latihan interval dan berbasis waktu dalam satu aplikasi.
+              - generic [ref=e39]: Memungkinkan pengguna menyimpan rutinitas workout personal.
+              - generic [ref=e40]: Menyediakan riwayat sesi untuk meninjau latihan yang sudah dilakukan.
+              - heading "Hasil / outcomes" [level=2] [ref=e41]
+              - generic [ref=e42]: Berbagai format latihan waktu tersedia dalam satu alur penggunaan.
+              - generic [ref=e43]: Rutinitas dan riwayat sesi mendukung penggunaan yang berulang dan personal.
+              - heading "Hal yang dipelajari" [level=2] [ref=e44]
+              - generic [ref=e45]: Merancang alur timer yang sesuai untuk beberapa format latihan.
+              - generic [ref=e46]: Menghubungkan rutinitas personal dengan pencatatan riwayat sesi.
+              - heading "Skill / tools terkait" [level=2] [ref=e47]
+              - generic [ref=e48]: "#Fitness"
+              - generic [ref=e49]: "#AMRAP"
+              - generic [ref=e50]: "#ForTime"
+              - generic [ref=e51]: "#Tabata"
+              - generic [ref=e52]: "#EMOM"
+              - generic [ref=e53]: "#Workout"
+              - button "← Kembali ke indeks" [ref=e54]

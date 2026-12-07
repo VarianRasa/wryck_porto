@@ -1,0 +1,54 @@
+- generic [ref=f1e5] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - generic [ref=f1e6]: Muhammad Varian Warrick
+              - button "ID" [ref=f1e7]
+              - button "EN" [ref=f1e8]
+              - button [active] [ref=f1e52]:
+                - text: "Tema: Dark (klik ke Light)"
+                - generic: "Tema: Dark (klik ke Light)"
+              - img "Ilustrasi garis kecil di atas garis pemisah header" [ref=f1e10]
+              - generic [ref=f1e11]: Lulusan Sistem Informasi
+              - generic [ref=f1e12]: Lulusan Program Studi Sistem Informasi, Fakultas Ilmu Komputer, UPN Veteran Jakarta. Saya tertarik pada pengembangan Flutter, rekayasa data, analisis data, sains data, UI/UX, dan desain produk, serta berpengalaman berkolaborasi dalam proyek digital.
+              - button "Profil" [ref=f1e13]
+              - button "Kontak" [ref=f1e14]
+              - button "Salin email" [ref=f1e15]
+              - button "LinkedIn" [ref=f1e16]
+              - button "Buka CV" [ref=f1e17]
+              - generic [ref=f1e18]: Pengalaman
+              - button "Jakarta Smart City, Magang UI/UX Designer. 2024 – 2025 Jakarta Smart City , Magang UI/UX Designer 2024 – 2025" [ref=f1e19]
+              - button "Smart Employee, Evaluasi UX & redesign web └ Smart Employee , Evaluasi UX & redesign web" [ref=f1e20]
+              - button "UPN Veteran Jakarta, S1 Sistem Informasi (IPK 3.89). 2022 – 2026 UPN Veteran Jakarta S1 Sistem Informasi (IPK 3.89) 2022 – 2026" [ref=f1e21]
+              - button "Mabim FIK UPNVJ 2022, Panitia Acara · 150+ peserta. 2022 Mabim FIK UPNVJ 2022 , Panitia Acara · 150+ peserta 2022" [ref=f1e22]
+              - generic [ref=f1e23]: Selected work
+              - textbox "Cari proyek" [ref=f1e25]
+              - button "Semua proyek" [ref=f1e26]
+              - button "Varian, Creative Canvas Workspace | Personal Project. 2026 – Kini Varian Baru Creative Canvas Workspace | Personal Project 2026 – Kini" [ref=f1e27]
+              - button "Var LifeOS, Calendar-Based Productivity App | Personal Project. 2026 – Kini Var LifeOS Calendar-Based Productivity App | Personal Project 2026 – Kini" [ref=f1e28]
+              - button "Wryck Porto, Portofolio Web | Flutter. Kini Wryck Porto , Portofolio Web | Flutter Kini" [ref=f1e29]
+              - button "Warrieck Timer, Workout Timer | AMRAP · For Time · Tabata · EMOM. Kini Warrieck Timer Workout Timer | AMRAP · For Time · Tabata · EMOM Kini" [ref=f1e30]
+              - button "Warrieck Studio, Photo & Video Editing | Upload · Refine · Share. Kini Warrieck Studio Photo & Video Editing | Upload · Refine · Share Kini" [ref=f1e31]
+              - button "FocusBro, Productivity and Focus Application. Kini FocusBro , Productivity and Focus Application Kini" [ref=f1e32]
+              - button "Varian Careers Website, Careers Website. Kini Varian Careers Website , Careers Website Kini" [ref=f1e33]
+              - button "Review/Redesign Smart Employee JSC, Jakarta Smart City. 2024–25 Review/Redesign Smart Employee JSC Jakarta Smart City 2024–25" [ref=f1e34]
+              - button "Necliv Application, HACKFEST. 2023 Necliv Application , HACKFEST 2023" [ref=f1e35]
+              - button "Project Data Warehouse and OLAP, UPNVJ. 2023 Project Data Warehouse and OLAP , UPNVJ 2023" [ref=f1e36]
+              - button "ChemTwist Application UI, UPNVJ. 2022 ChemTwist Application UI , UPNVJ 2022" [ref=f1e37]
+              - generic [ref=f1e38]: Keahlian
+              - button "Skills, Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, PHP, Dart, dan Flutter. Skills Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, PHP, Dart, dan Flutter." [ref=f1e39]
+              - button "Interest, UI/UX Designer, Flutter Developer, Data Engineer, Data Analyst, dan Data Scientist. Interest UI/UX Designer, Flutter Developer, Data Engineer, Data Analyst, dan Data Scientist." [ref=f1e40]
+              - button "Certification, IBM/Hactiv8; BNSP Certification IBM/Hactiv8; BNSP" [ref=f1e41]
+              - button "Tools, VS Code, Figma, Microsoft Office, dan Google Workspace untuk mendukung coding, desain, dokumentasi, dan kolaborasi. Tools VS Code, Figma, Microsoft Office, dan Google Workspace untuk mendukung coding, desain, dokumentasi, dan kolaborasi." [ref=f1e42]
+              - button "Language, Indonesia (Native) dan English (Basic). Language Indonesia (Native) dan English (Basic)." [ref=f1e43]
+              - generic [ref=f1e44]: "Dipelajari: Flutter Development · Data Engineering · UI/UX Design"
+              - generic [ref=f1e45]: Tautan
+              - button "Email, m.varianwarrick04@gmail.com Email , m.varianwarrick04@gmail.com" [ref=f1e46]
+              - button "LinkedIn, /in/muhammad-varian-warrick LinkedIn , /in/muhammad-varian-warrick" [ref=f1e47]
+              - button "CV, Pratinjau PDF CV , Pratinjau PDF" [ref=f1e48]
+              - button "Admin, Panel editor Admin , Panel editor" [ref=f1e49]
+              - generic [ref=f1e50]: "Telepon: +62 817-7415-8611 +62 817-7415-8611"
+              - generic [ref=f1e51]: "Waktu saat ini: 10:45 WIB · Jakarta, Indonesia"

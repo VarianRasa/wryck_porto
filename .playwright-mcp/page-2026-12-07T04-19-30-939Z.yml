@@ -1,0 +1,144 @@
+- generic [ref=e1]:
+  - button "Enable accessibility" [ref=e2]
+  - iframe [ref=e8]:
+    - application:
+      - iframe [aria-hidden] [ref=f1e1]
+      - generic "Menunjukkan penampil." [ref=f1e4]:
+        - generic "Menampilkan IMG_20260426_0001_compressed.pdf."
+        - generic [ref=f1e5]:
+          - generic [ref=f1e6]:
+            - generic "Halaman 1 dari 2" [ref=f1e7]:
+              - generic [ref=f1e8]: Halaman
+              - textbox "Halaman 1" [ref=f1e10]: "1"
+              - generic [ref=f1e11]: /
+              - generic [ref=f1e12]: "2"
+            - generic [ref=f1e13]:
+              - button "Perkecil" [ref=f1e14] [cursor=pointer]
+              - button "Paskan sesuai lebar" [ref=f1e16] [cursor=pointer]
+              - button "Perbesar" [ref=f1e18] [cursor=pointer]
+          - main [ref=f1e20]:
+            - generic [ref=f1e21]:
+              - textbox [aria-hidden] [ref=f1e22]
+              - document [ref=f1e24]:
+                - generic:
+                  - generic:
+                    - heading "Halaman 1 dari 2" [level=2]
+                    - paragraph: t 4ffi3#T;,sX
+                    - paragraph: "i tfi$rfi{ tlxt} ffi*** *lffix tffit$ffilfitB{ffit t$}ffi t{fi ililt"
+                    - paragraph: BADAN NASIOINAL
+                    - paragraph: SERTIFIKASI PROFESI
+                    - paragraph: I N D O N ES,A TV PR OFFSSTO,VA f,
+                    - paragraph: CERT I F I CATI A N AUTH A RITV
+                    - paragraph: SERTIFIKAT KOMPETEN$I
+                    - paragraph: CERT// FI CATE OF GO MPFTE'V CE
+                    - paragraph: "No. : 610{ 0.2$'tr3.000t077 .Bfi?fi"
+                    - paragraph: Denga'',T#m[*T,'n bahws'
+                    - paragraph: ffi U HAffTffi&D VARIAN IffARNiCK
+                    - paragraph: No. Reg. ICT. I 3e8.St 077.20?S
+                    - paragraph: "Tetrah Kompeten pada Bidang :"
+                    - paragraph: fs Compefenf in the areff of .
+                    - paragraph: PEMROGRAMAN
+                    - paragraph: CIengan Kualifikasi I Konnpetensi
+                    - paragraph: With Quafificafion / Son:p aten*y
+                    - paragraph: JUNIOR WEts PROGRAMMER
+                    - paragraph: "$ertifikat ini bertaku untuk 3 {tiga} Tahun"
+                    - paragraph: "This cartificate rs valid for 3 {three) year,s"
+                    - paragraph: 07 November 2025
+                    - paragraph: Atas nama Badan NasionalSertifikasi Profeei (BNSP)
+                    - paragraph: On behalf of lndanesian Professrbnal Certification Authority
+                    - paragraph: Lembaga Sertifikati Profeti Universitas Pembangunan Nasional "Veteran" Jakarta
+                    - paragraph: Universitas Pembangunan Nasional"Veteran" Jakarta ProfessionalCertification Eody
+                    - paragraph: Dr. Kusumajanti, S.Sos., ifr.hfi., ffi.Si
+                    - paragraph: "Ketu a {Chairrnan)"
+                    - paragraph: "6"
+                    - paragraph: t
+                    - paragraph: g
+                - generic:
+                  - generic:
+                    - heading "Halaman 2 dari 2" [level=2]
+                    - paragraph: )
+                    - paragraph: t
+                    - paragraph: Daftar Unit Kompetensi
+                    - paragraph: Lisf of Unit(s) of Competency
+                    - paragraph: I
+                    - paragraph: r)
+                    - paragraph: Judul Unit Kompetensi
+                    - paragraph: Title of Competency Unit No Kode Unit Kompetensi
+                    - paragraph: Code of Campetency Unit
+                    - paragraph: 1 J.620100.004 01 Menggunakan struktur data
+                    - paragraph: 2. J.620100.005.01 Mengimplementasikan User I nterface
+                    - paragraph: 3. J.620100.01 1 01 Melakukan instalasi software tools pemrograman
+                    - paragraph: Menulis kode dengan prinsip se$uai Guidelines dan
+                    - paragraph: Best Practice$ 4. J.620100.016.01
+                    - paragraph: 5. J.620100 .A17 .42 Mengimplementasikan pemrograman telstrul(ur
+                    - paragraph: 6. J 620100 019 .02 Menggunakan library atau komponen pre-existing
+                    - paragraph: t
+                    - paragraph: I
+                    - paragraph: J 620100.023 .A2 Membuat dokumen kode program
+                    - paragraph: I
+                    - paragraph: lLU HAIYI MAp VABIAN WARBIC K
+                    - paragraph: Tanda tangan pemilik
+                    - paragraph: Srgnafu re of trolder
+                    - paragraph: Jakar"ta , A7 November 2025
+                    - paragraph: Atas nama Badan Nasional Sertifikasi Profesi (BNSP)
+                    - paragraph: On behalf of Indonesian Prafessional Certification Authority
+                    - paragraph: Lembaga Sertifikasi Profesi
+                    - paragraph: Universitas Pembangunan Nasional "Veteran" Jakarta
+                    - paragraph: Universifas Pembangunan Nasion al 'Veteran" Ja4arta
+                    - paragraph: Profess ianal Ce rtification BNy
+                    - paragraph: "AN(}G! .A[.|9SA RE$TI, 9,, E...Jy!.,Sl"
+                    - paragraph: Kepala Bidang Sertifikasi
+                    - paragraph: Head of Certifrcafion Department
+                    - paragraph: )
+                    - paragraph: \
+                    - paragraph: (
+                    - paragraph: )
+                    - paragraph: E
+                    - paragraph: 2,
+                    - paragraph: UI !
+                    - paragraph: E
+                    - paragraph: "2"
+                    - paragraph: o
+                    - paragraph: "!"
+                    - paragraph: E
+                    - paragraph: =o
+                    - paragraph: 1,
+                    - paragraph: E
+                    - paragraph: "2"
+                    - paragraph: a
+                    - paragraph: "!"
+                    - paragraph: "4"
+                    - paragraph: (
+                    - paragraph: (.
+                    - paragraph: (
+                    - paragraph: I
+                    - paragraph: (
+                    - paragraph: a')
+                    - paragraph: at
+                    - paragraph: )
+                    - paragraph: I E
+                    - paragraph: ..-UT=
+                    - paragraph: "?"
+                    - paragraph: /'( f
+                    - paragraph: E
+                    - paragraph: z, o
+                    - paragraph: "!"
+                    - paragraph: a- L
+                    - paragraph: It
+                    - paragraph: "*"
+                    - paragraph: Itr
+                    - paragraph: o=
+                    - paragraph: "?"
+                    - paragraph: Ir
+                    - paragraph: o=
+                    - paragraph: 1'
+                    - paragraph: s
+              - generic [aria-hidden] [ref=f1e27]:
+                - textbox [ref=f1e30]:
+                  - /placeholder: Cari dalam dokumen
+                - button [ref=f1e33] [cursor=pointer]
+                - button [ref=f1e35] [cursor=pointer]
+                - button [ref=f1e37] [cursor=pointer]
+        - button "Lepas" [ref=f1e41] [cursor=pointer]
+      - region
+      - generic [ref=f1e43]: Menampilkan IMG_20260426_0001_compressed.pdf. Halaman 1 Halaman 1 dari 2

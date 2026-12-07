@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1448" viewBox="0 0 1086 1448">
+  <title>Original charcoal acetate sunglasses, digital accessory</title>
+  <defs>
+    <linearGradient id="lens" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#263a35"/><stop offset=".48" stop-color="#101816"/><stop offset="1" stop-color="#080d0c"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#303834"/><stop offset=".22" stop-color="#151b18"/><stop offset="1" stop-color="#0b100e"/>
+    </linearGradient>
+    <clipPath id="lenses">
+      <path d="M365 532Q435 518 514 537L508 578Q505 604 473 608L399 602Q380 599 373 574Z"/>
+      <path d="M572 537Q651 518 721 532L713 574Q706 599 687 602L613 608Q581 604 578 578Z"/>
+    </clipPath>
+    <filter id="shadow" x="-10%" y="-30%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <path d="M342 536Q435 505 527 532Q544 522 560 532Q651 505 744 536L729 590Q720 622 686 625L612 630Q572 625 562 590L552 557Q544 548 534 557L524 590Q514 625 474 630L400 625Q366 622 357 590Z" fill="#000" opacity=".2" filter="url(#shadow)" transform="translate(0 6)"/>
+  <path d="M323 536L356 517L368 536L332 555Z M763 536L730 517L718 536L754 555Z" fill="#121915"/>
+  <path d="M345 515Q430 496 520 518L534 524Q544 519 554 524L566 518Q656 496 741 515L744 539L730 547L720 587Q711 616 688 619L612 624Q574 621 566 587L555 549Q544 537 531 549L520 587Q512 621 474 624L398 619Q375 616 366 587L356 547L342 539Z" fill="url(#rim)"/>
+  <g clip-path="url(#lenses)">
+    <rect x="350" y="515" width="390" height="110" fill="url(#lens)"/>
+    <path d="M360 534L481 521L401 608L371 581Z M575 538L668 519L590 608Z" fill="#f3f0e7" opacity=".075"/>
+    <path d="M357 540Q432 521 518 544 M571 544Q654 521 726 540" fill="none" stroke="#9db9ae" stroke-opacity=".2" stroke-width="2"/>
+  </g>
+  <path d="M365 532Q435 518 514 537L508 578Q505 604 473 608L399 602Q380 599 373 574Z M572 537Q651 518 721 532L713 574Q706 599 687 602L613 608Q581 604 578 578Z" fill="none" stroke="#48564f" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M355 519Q431 504 517 524 M569 524Q655 504 731 519" fill="none" stroke="#81958a" stroke-opacity=".25" stroke-width="2"/>
+</svg>

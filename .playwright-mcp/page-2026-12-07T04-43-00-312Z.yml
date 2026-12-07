@@ -1,0 +1,237 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]: "#1 code-gen-ibm-granite.png"
+    - iframe [ref=f1e5]:
+      - application:
+        - iframe [aria-hidden] [ref=f2e1]
+        - region
+        - generic "Menunjukkan penampil." [ref=f2e4]:
+          - generic "Menampilkan code-generation-and-optimization-using-ibm-granite.png."
+          - generic [ref=f2e5]:
+            - generic [ref=f2e7]:
+              - button "Perkecil" [disabled] [ref=f2e8]
+              - button "Reset zoom" [disabled] [ref=f2e10]
+              - button "Perbesar" [ref=f2e12] [cursor=pointer]
+            - main [ref=f2e14]:
+              - img "Menampilkan code-generation-and-optimization-using-ibm-granite.png" [ref=f2e17]
+          - button "Lepas" [ref=f2e21] [cursor=pointer]
+        - generic [ref=f2e23]: Menampilkan code-generation-and-optimization-using-ibm-granite.png.
+  - generic [ref=f1e6]:
+    - generic [ref=f1e7]: "#2 Completion Certificate _ SkillsBuild.pdf"
+    - iframe [ref=f1e8]:
+      - application:
+        - iframe [aria-hidden] [ref=f3e1]
+        - generic "Menunjukkan penampil." [ref=f3e4]:
+          - generic "Menampilkan Completion Certificate _ SkillsBuild.pdf."
+          - generic [ref=f3e5]:
+            - generic [ref=f3e6]:
+              - generic "Halaman 1 dari 1" [ref=f3e7]:
+                - generic [ref=f3e8]: Halaman
+                - textbox "Halaman 1" [ref=f3e10]: "1"
+                - generic [ref=f3e11]: /
+                - generic [ref=f3e12]: "1"
+              - generic [ref=f3e13]:
+                - button "Perkecil" [ref=f3e14] [cursor=pointer]
+                - button "Paskan sesuai lebar" [ref=f3e16] [cursor=pointer]
+                - button "Perbesar" [ref=f3e18] [cursor=pointer]
+            - main [ref=f3e20]:
+              - generic [ref=f3e21]:
+                - textbox [aria-hidden] [ref=f3e22]
+                - document [ref=f3e24]:
+                  - generic:
+                    - generic:
+                      - heading "Halaman 1 dari 1" [level=2]
+                      - paragraph: This certificate is presented to
+                      - paragraph: M. Varian Warrick
+                      - paragraph: for the completion of
+                      - paragraph: Use Generative AI for Software Development
+                      - paragraph: (MDL-504)
+                      - paragraph: According to the Moodle system of record
+                      - paragraph: Completion Certificate
+                      - paragraph: "Completion date: 26 Aug 2025 (GMT) Learning hours: 1 hr"
+                - generic [aria-hidden] [ref=f3e26]:
+                  - textbox [ref=f3e29]:
+                    - /placeholder: Cari dalam dokumen
+                  - button [ref=f3e32] [cursor=pointer]
+                  - button [ref=f3e34] [cursor=pointer]
+                  - button [ref=f3e36] [cursor=pointer]
+          - button "Lepas" [ref=f3e40] [cursor=pointer]
+        - region
+        - generic [ref=f3e42]: Halaman 1 dari 1
+  - generic [ref=f1e9]:
+    - generic [ref=f1e10]: "#3 SkillsBuild_Code Generation.pdf"
+    - iframe [ref=f1e11]:
+      - application:
+        - iframe [aria-hidden] [ref=f4e1]
+        - generic "Menunjukkan penampil." [ref=f4e4]:
+          - generic "Menampilkan Completion Certificate _ SkillsBuild_Code Generation and Optimization Using IBM Granite.pdf."
+          - generic [ref=f4e5]:
+            - generic [ref=f4e6]:
+              - generic "Halaman 1 dari 1" [ref=f4e7]:
+                - generic [ref=f4e8]: Halaman
+                - textbox "Halaman 1" [ref=f4e10]: "1"
+                - generic [ref=f4e11]: /
+                - generic [ref=f4e12]: "1"
+              - generic [ref=f4e13]:
+                - button "Perkecil" [ref=f4e14] [cursor=pointer]
+                - button "Paskan sesuai lebar" [ref=f4e16] [cursor=pointer]
+                - button "Perbesar" [ref=f4e18] [cursor=pointer]
+            - main [ref=f4e20]:
+              - generic [ref=f4e21]:
+                - textbox [aria-hidden] [ref=f4e22]
+                - document [ref=f4e24]:
+                  - generic:
+                    - generic:
+                      - heading "Halaman 1 dari 1" [level=2]
+                      - paragraph: This certificate is presented to
+                      - paragraph: M. Varian Warrick
+                      - paragraph: for the completion of
+                      - paragraph: Code Generation and Optimization Using IBM
+                      - paragraph: Granite
+                      - paragraph: (MDL-566)
+                      - paragraph: According to the Moodle system of record
+                      - paragraph: Completion Certificate
+                      - paragraph: "Completion date: 26 Aug 2025 (GMT) Learning hours: 3 hrs 30 mins"
+                - generic [aria-hidden] [ref=f4e26]:
+                  - textbox [ref=f4e29]:
+                    - /placeholder: Cari dalam dokumen
+                  - button [ref=f4e32] [cursor=pointer]
+                  - button [ref=f4e34] [cursor=pointer]
+                  - button [ref=f4e36] [cursor=pointer]
+          - button "Lepas" [ref=f4e40] [cursor=pointer]
+        - region
+        - generic [ref=f4e42]: Halaman 1 dari 1
+  - generic [ref=f1e12]:
+    - generic [ref=f1e13]: "#4 SkillsBuild_Granite Model.pdf"
+    - iframe [ref=f1e14]:
+      - application:
+        - iframe [aria-hidden] [ref=f5e1]
+        - generic "Menunjukkan penampil." [ref=f5e4]:
+          - generic "Menampilkan Completion Certificate _ SkillsBuild_Granite Model.pdf."
+          - generic [ref=f5e5]:
+            - generic [ref=f5e6]:
+              - generic "Halaman 1 dari 1" [ref=f5e7]:
+                - generic [ref=f5e8]: Halaman
+                - textbox "Halaman 1" [ref=f5e10]: "1"
+                - generic [ref=f5e11]: /
+                - generic [ref=f5e12]: "1"
+              - generic [ref=f5e13]:
+                - button "Perkecil" [ref=f5e14] [cursor=pointer]
+                - button "Paskan sesuai lebar" [ref=f5e16] [cursor=pointer]
+                - button "Perbesar" [ref=f5e18] [cursor=pointer]
+            - main [ref=f5e20]:
+              - generic [ref=f5e21]:
+                - textbox [aria-hidden] [ref=f5e22]
+                - document [ref=f5e24]:
+                  - generic:
+                    - generic:
+                      - heading "Halaman 1 dari 1" [level=2]
+                      - paragraph: This certificate is presented to
+                      - paragraph: M. Varian Warrick
+                      - paragraph: for the completion of
+                      - paragraph: IBM Granite Models for Software Development
+                      - paragraph: (MDL-567)
+                      - paragraph: According to the Moodle system of record
+                      - paragraph: Completion Certificate
+                      - paragraph: "Completion date: 26 Aug 2025 (GMT) Learning hours: 1 hr 30 mins"
+                - generic [aria-hidden] [ref=f5e26]:
+                  - textbox [ref=f5e29]:
+                    - /placeholder: Cari dalam dokumen
+                  - button [ref=f5e32] [cursor=pointer]
+                  - button [ref=f5e34] [cursor=pointer]
+                  - button [ref=f5e36] [cursor=pointer]
+          - button "Lepas" [ref=f5e40] [cursor=pointer]
+        - region
+        - generic [ref=f5e42]: Halaman 1 dari 1
+  - generic [ref=f1e15]:
+    - generic [ref=f1e16]: "#5 Digital Sticker_Granite.png"
+    - iframe [ref=f1e17]:
+      - application:
+        - iframe [aria-hidden] [ref=f6e1]
+        - region
+        - generic "Menunjukkan penampil." [ref=f6e4]:
+          - generic "Menampilkan Digital Sticker_IBM Granite Models for Software Development.png."
+          - generic [ref=f6e5]:
+            - generic [ref=f6e7]:
+              - button "Perkecil" [disabled] [ref=f6e8]
+              - button "Reset zoom" [disabled] [ref=f6e10]
+              - button "Perbesar" [ref=f6e12] [cursor=pointer]
+            - main [ref=f6e14]:
+              - img "Menampilkan Digital Sticker_IBM Granite Models for Software Development.png" [ref=f6e17]
+          - button "Lepas" [ref=f6e21] [cursor=pointer]
+        - generic [ref=f6e23]: Menampilkan Digital Sticker_IBM Granite Models for Software Development.png.
+  - generic [ref=f1e18]:
+    - generic [ref=f1e19]: "#6 IBMDesign20250826-31-ht37so.pdf"
+    - iframe [ref=f1e20]:
+      - application:
+        - iframe [aria-hidden] [ref=f7e1]
+        - generic "Menunjukkan penampil." [ref=f7e4]:
+          - generic "Menampilkan IBMDesign20250826-31-ht37so.pdf."
+          - generic [ref=f7e5]:
+            - generic [ref=f7e6]:
+              - generic "Halaman 1 dari 1" [ref=f7e7]:
+                - generic [ref=f7e8]: Halaman
+                - textbox "Halaman 1" [ref=f7e10]: "1"
+                - generic [ref=f7e11]: /
+                - generic [ref=f7e12]: "1"
+              - generic [ref=f7e13]:
+                - button "Perkecil" [ref=f7e14] [cursor=pointer]
+                - button "Paskan sesuai lebar" [ref=f7e16] [cursor=pointer]
+                - button "Perbesar" [ref=f7e18] [cursor=pointer]
+            - main [ref=f7e20]:
+              - generic [ref=f7e21]:
+                - textbox [aria-hidden] [ref=f7e22]
+                - document [ref=f7e24]:
+                  - generic:
+                    - link "https://www.credly.com/badges/3e235a5e-5395-4d56-9b48-fa82edb08035" [ref=f7e26] [cursor=pointer]:
+                      - /url: https://www.credly.com/badges/3e235a5e-5395-4d56-9b48-fa82edb08035
+                    - generic:
+                      - heading "Halaman 1 dari 1" [level=2]
+                      - paragraph: M. Varian Warrick
+                      - paragraph: Code Generation and Optimization Using IBM Granite
+                      - paragraph: "Issued on: Aug 26, 2025"
+                      - paragraph: "Issued by: IBM SkillsBuild"
+                      - paragraph: "Verify: https://www.credly.com/badges/3e235a5e-5395-4d56-9b48-fa82edb08035"
+                - generic [aria-hidden] [ref=f7e27]:
+                  - textbox [ref=f7e30]:
+                    - /placeholder: Cari dalam dokumen
+                  - button [ref=f7e33] [cursor=pointer]
+                  - button [ref=f7e35] [cursor=pointer]
+                  - button [ref=f7e37] [cursor=pointer]
+          - button "Lepas" [ref=f7e41] [cursor=pointer]
+        - region
+        - generic [ref=f7e43]: Halaman 1 dari 1
+  - generic [ref=f1e21]:
+    - generic [ref=f1e22]: "#7 twcertcoding.jpg"
+    - iframe [ref=f1e23]:
+      - application:
+        - iframe [aria-hidden] [ref=f8e1]
+        - region
+        - generic "Menunjukkan penampil." [ref=f8e4]:
+          - generic "Menampilkan twcertcoding-21b3e96a-6de3-4855-986c-eb117c039eba.jpg."
+          - generic [ref=f8e5]:
+            - generic [ref=f8e7]:
+              - button "Perkecil" [disabled] [ref=f8e8]
+              - button "Reset zoom" [disabled] [ref=f8e10]
+              - button "Perbesar" [ref=f8e12] [cursor=pointer]
+            - main [ref=f8e14]:
+              - img "Menampilkan twcertcoding-21b3e96a-6de3-4855-986c-eb117c039eba.jpg" [ref=f8e17]
+          - button "Lepas" [ref=f8e21] [cursor=pointer]
+        - generic [ref=f8e23]: Menampilkan twcertcoding-21b3e96a-6de3-4855-986c-eb117c039eba.jpg.
+  - generic [ref=f1e24]:
+    - generic [ref=f1e25]: "#8 Use Generative AI for SW Dev.png"
+    - iframe [ref=f1e26]:
+      - application:
+        - iframe [aria-hidden] [ref=f9e1]
+        - region
+        - generic "Menunjukkan penampil." [ref=f9e4]:
+          - generic "Menampilkan Use Generative AI for Software Development.png."
+          - generic [ref=f9e5]:
+            - generic [ref=f9e7]:
+              - button "Perkecil" [disabled] [ref=f9e8]
+              - button "Reset zoom" [disabled] [ref=f9e10]
+              - button "Perbesar" [ref=f9e12] [cursor=pointer]
+            - main [ref=f9e14]:
+              - img "Menampilkan Use Generative AI for Software Development.png" [ref=f9e17]
+          - button "Lepas" [ref=f9e21] [cursor=pointer]
+        - generic [ref=f9e23]: Menampilkan Use Generative AI for Software Development.png.

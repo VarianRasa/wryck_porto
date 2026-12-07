@@ -1,0 +1,86 @@
+- generic [active] [ref=f48e1]:
+  - link "Lewati ke konten" [ref=f48e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f48e3]:
+    - banner [ref=f48e4]:
+      - generic [ref=f48e5]:
+        - heading "Muhammad Varian Warrick" [level=1] [ref=f48e6]
+        - generic [ref=f48e7]: UI/UX & Product Designer · Jakarta Selatan
+      - group "Tema warna" [ref=f48e8]:
+        - button "Light" [pressed] [ref=f48e9] [cursor=pointer]
+        - button "Dark" [ref=f48e10] [cursor=pointer]
+        - button "Auto" [ref=f48e11] [cursor=pointer]
+    - main [ref=f48e12]:
+      - region "Tentang saya" [ref=f48e13]:
+        - paragraph [ref=f48e14]: Saya lulusan Sistem Informasi dari Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat kuat pada UI/UX dan Product Design. Pengalaman saya mencakup desain antarmuka, evaluasi usability, dan pengembangan produk digital melalui internship, proyek akademik, serta proyek mandiri.
+        - paragraph [ref=f48e15]: Saya terbiasa merumuskan kebutuhan produk, merancang antarmuka berpusat pada pengguna, dan mengarahkan pengembangan aplikasi berbantuan AI. Saya senang menyatukan riset, desain, dan pemahaman teknis dalam proses kolaboratif.
+        - paragraph [ref=f48e16]:
+          - text: Lihat
+          - link "proyek pilihan" [ref=f48e17] [cursor=pointer]:
+            - /url: "#selected-work"
+          - text: ", pengalaman, pendidikan, atau"
+          - link "hubungi saya" [ref=f48e18] [cursor=pointer]:
+            - /url: mailto:m.varianwarrick04@gmail.com
+          - text: .
+      - region "Selected work" [ref=f48e19]:
+        - heading "Selected work" [level=2] [ref=f48e20]
+        - generic [ref=f48e21]:
+          - generic [ref=f48e22]: "2026"
+          - generic [ref=f48e23]:
+            - group [ref=f48e24]
+            - group [ref=f48e29]
+        - generic [ref=f48e34]:
+          - generic [ref=f48e35]: 2024–25
+          - group [ref=f48e37]:
+            - generic "Smart Employee · UX Evaluation & Web Redevelopment Jakarta Smart City · Figma Sep–Jan" [ref=f48e38] [cursor=pointer]
+        - generic [ref=f48e42]:
+          - generic [ref=f48e43]: "2023"
+          - group [ref=f48e45]:
+            - generic "Necliv Application HACKFEST · Interface design in FlutterFlow Feb" [ref=f48e46] [cursor=pointer]
+        - generic [ref=f48e50]:
+          - generic [ref=f48e51]: "2022"
+          - group [ref=f48e53]:
+            - generic "ChemTwist Application UPNVJ · Login, registration & play flows May–Jun" [ref=f48e54] [cursor=pointer]
+      - region "Experience" [ref=f48e58]:
+        - heading "Experience" [level=2] [ref=f48e59]
+        - generic [ref=f48e60]:
+          - generic [ref=f48e61]: 2024–25
+          - generic [ref=f48e63]:
+            - generic [ref=f48e64]
+            - time [ref=f48e66]: Sep–Jan
+            - paragraph [ref=f48e68]: Contributed to usability evaluation, responsive web redesign, and improved workflows in cross-functional collaboration.
+      - region "Education" [ref=f48e69]:
+        - heading "Education" [level=2] [ref=f48e70]
+        - generic [ref=f48e71]:
+          - generic [ref=f48e72]: 2022–26
+          - generic [ref=f48e74]:
+            - generic [ref=f48e75]
+            - time [ref=f48e77]: Aug 2022–Sep 2026
+            - generic [ref=f48e78]: GPA 3.89 / 4.00 · DKI Jakarta, Indonesia
+        - paragraph [ref=f48e80]: "Relevant study: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures & Algorithms, Web Programming, and Mobile Development."
+      - region "Skills & interests" [ref=f48e81]:
+        - heading "Skills & interests" [level=2] [ref=f48e82]
+        - generic [ref=f48e83]:
+          - paragraph [ref=f48e84]: UI/UX design · Product design · Figma · Python · HTML · CSS · JavaScript · Dart · Flutter
+          - paragraph [ref=f48e85]: Teamwork · Adaptability · Problem-solving · Communication
+      - region "Additional experience" [ref=f48e86]:
+        - heading "Additional experience" [level=2] [ref=f48e87]
+        - generic [ref=f48e88]:
+          - generic [ref=f48e89]: "2022"
+          - generic [ref=f48e91]:
+            - generic [ref=f48e92]
+            - time [ref=f48e94]: Oct
+        - generic [ref=f48e95]:
+          - paragraph [ref=f48e96]: "Certifications: Code Generation & Optimization · Generative AI for Software Development · IBM Granite · Junior Web Programmer."
+          - paragraph [ref=f48e97]: "Tools: VS Code, Figma, Canva, Draw.io, Lucidchart, Adobe, CapCut, Microsoft Office, Google Workspace, Zoom, Trello, Notion, Claude Code, Codex, and Opencode."
+          - paragraph [ref=f48e98]: "Languages: Indonesian (native) · English (intermediate)"
+    - contentinfo [ref=f48e99]:
+      - text: Jakarta Selatan · Indonesia
+      - generic [ref=f48e100]:
+        - link "Email" [ref=f48e101] [cursor=pointer]:
+          - /url: mailto:m.varianwarrick04@gmail.com
+        - link "+62 817-7415-8611" [ref=f48e102] [cursor=pointer]:
+          - /url: tel:+6281774158611
+        - link "LinkedIn" [ref=f48e103] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
+      - generic [ref=f48e104]: Portfolio content transcribed from the latest CV provided; selected project order and wording can still be reviewed.

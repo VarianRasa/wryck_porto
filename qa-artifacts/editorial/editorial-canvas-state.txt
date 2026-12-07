@@ -1,0 +1,40 @@
+{
+  "w": 390,
+  "h": 844,
+  "scrollY": 0,
+  "docH": 844,
+  "bodyH": 844,
+  "canvases": [
+    {
+      "w": 362,
+      "h": 720,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 776,
+        "top": 0,
+        "right": 390,
+        "bottom": 776,
+        "left": 0
+      }
+    },
+    {
+      "w": 342,
+      "h": 456,
+      "rect": {
+        "x": 24,
+        "y": 320,
+        "width": 342,
+        "height": 456,
+        "top": 320,
+        "right": 366,
+        "bottom": 776,
+        "left": 24
+      }
+    }
+  ],
+  "errors": [
+    null
+  ]
+}

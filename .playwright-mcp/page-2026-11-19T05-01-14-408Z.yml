@@ -1,0 +1,142 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - article [ref=e4]:
+      - generic [ref=e5]:
+        - heading "Benji Taylor" [level=1] [ref=e6]
+        - time [ref=e7]: Updated Aug 22, 2026
+      - paragraph [ref=e8]: I was born in London and now live in Los Angeles.
+      - paragraph [ref=e9]:
+        - text: I currently work at
+        - link "SpaceX" [ref=e10] [cursor=pointer]:
+          - /url: https://spacex.com
+        - text: as Head of Design for
+        - link "X" [ref=e11] [cursor=pointer]:
+          - /url: https://x.com
+        - text: and
+        - link "SpaceXSI" [ref=e12] [cursor=pointer]:
+          - /url: https://x.ai
+        - text: .
+      - paragraph [ref=e13]:
+        - text: Previously, I led design at
+        - link "Base" [ref=e14] [cursor=pointer]:
+          - /url: https://base.org
+        - text: ", a division of Coinbase. Before that, I founded"
+        - link "Los Feliz Engineering" [ref=e15] [cursor=pointer]:
+          - /url: https://lfe.org
+        - text: ", a consumer software company that created"
+        - link "Honk" [ref=e16] [cursor=pointer]:
+          - /url: https://honk.me
+        - text: ", a real-time messaging app, and"
+        - link "Family" [ref=e17] [cursor=pointer]:
+          - /url: https://family.co
+        - text: ", a self-custody crypto wallet. LFE was acquired by"
+        - link "Aave Labs" [ref=e18] [cursor=pointer]:
+          - /url: https://aave.com
+        - text: ", where I served as CPO."
+      - paragraph [ref=e19]:
+        - text: I enjoy building and maintaining open source tools for interface excellence, such as
+        - link "cmdk" [ref=e20] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/cmdk
+        - text: ","
+        - link "Agentation" [ref=e21] [cursor=pointer]:
+          - /url: https://agentation.com
+        - text: ","
+        - link "Liveline" [ref=e22] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/liveline
+        - text: ", and"
+        - link "Drawesome" [ref=e23] [cursor=pointer]:
+          - /url: https://www.npmjs.com/package/drawesome
+        - text: .
+      - paragraph [ref=e24]:
+        - text: You can find me on
+        - link "X" [ref=e25] [cursor=pointer]:
+          - /url: https://x.com/benjitaylor
+        - text: and
+        - link "Instagram" [ref=e26] [cursor=pointer]:
+          - /url: https://instagram.com/benjitaylor
+        - text: ", or reach me via"
+        - link "email" [ref=e27] [cursor=pointer]:
+          - /url: mailto:benji@benji.org
+        - text: .
+    - generic [ref=e29]:
+      - heading "Writing" [level=3] [ref=e30]
+      - list [ref=e31]:
+        - listitem [ref=e32]:
+          - list [ref=e33]:
+            - listitem [ref=e34]:
+              - link "Stageshow New 31/10 / 2026" [ref=e35] [cursor=pointer]:
+                - /url: /stageshow
+                - heading [level=2] [ref=e36]:
+                  - text: Stageshow
+                  - generic [ref=e37]: New
+                - time [ref=e39]:
+                  - generic [ref=e40]: 31/10
+                  - generic: /
+                  - generic [ref=e41]: "2026"
+            - listitem [ref=e42]:
+              - link "Drawesome 29/07 /" [ref=e43] [cursor=pointer]:
+                - /url: /drawesome
+                - heading "Drawesome" [level=2] [ref=e44]
+                - time [ref=e45]:
+                  - generic [ref=e46]: 29/07
+                  - generic: /
+            - listitem [ref=e47]:
+              - link "Liveline 16/02 /" [ref=e48] [cursor=pointer]:
+                - /url: /liveline
+                - heading "Liveline" [level=2] [ref=e49]
+                - time [ref=e50]:
+                  - generic [ref=e51]: 16/02
+                  - generic: /
+            - listitem [ref=e52]:
+              - link "Agentation 21/01 /" [ref=e53] [cursor=pointer]:
+                - /url: /agentation
+                - heading "Agentation" [level=2] [ref=e54]
+                - time [ref=e55]:
+                  - generic [ref=e56]: 21/01
+                  - generic: /
+            - listitem [ref=e57]:
+              - link "Annotating for agents 16/01 /" [ref=e58] [cursor=pointer]:
+                - /url: /annotating
+                - heading "Annotating for agents" [level=2] [ref=e59]
+                - time [ref=e60]:
+                  - generic [ref=e61]: 16/01
+                  - generic: /
+            - listitem [ref=e62]:
+              - link "Morphing icons with Claude 13/01 /" [ref=e63] [cursor=pointer]:
+                - /url: /morphing-icons-with-claude
+                - heading "Morphing icons with Claude" [level=2] [ref=e64]
+                - time [ref=e65]:
+                  - generic [ref=e66]: 13/01
+                  - generic: /
+        - listitem [ref=e67]:
+          - list [ref=e68]:
+            - listitem [ref=e69]:
+              - link "Honkish 23/05 / 2025" [ref=e70] [cursor=pointer]:
+                - /url: /honkish
+                - heading "Honkish" [level=2] [ref=e71]
+                - time [ref=e72]:
+                  - generic [ref=e73]: 23/05
+                  - generic: /
+                  - generic [ref=e74]: "2025"
+        - listitem [ref=e75]:
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link "Family Values 08/07 / 2024" [ref=e78] [cursor=pointer]:
+                - /url: /family-values
+                - heading "Family Values" [level=2] [ref=e79]
+                - time [ref=e80]:
+                  - generic [ref=e81]: 08/07
+                  - generic: /
+                  - generic [ref=e82]: "2024"
+    - contentinfo [ref=e83]:
+      - paragraph [ref=e86]:
+        - generic [ref=e87]:
+          - generic [ref=e91]:
+            - generic [ref=e92]: "1"
+            - generic [ref=e94]: "2"
+          - text: ":"
+          - generic [ref=e99]:
+            - generic [ref=e100]: "0"
+            - generic [ref=e102]: "0"
+          - text: am in Los Angeles, California
+  - alert [ref=e114]

@@ -1,0 +1,40 @@
+- generic [ref=e4]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - button "Kembali" [ref=e120]
+              - generic [ref=e121]: Di halaman ini
+              - button "Ringkasan" [active] [ref=e122]
+              - button "Kontribusi dan catatan" [ref=e123]
+              - button "Hasil" [ref=e124]
+              - button "Hal yang dipelajari" [ref=e125]
+              - button "Keahlian dan alat terkait" [ref=e126]
+              - generic [ref=e127]: Detail Proyek
+              - generic [ref=e128]: Project Data Warehouse and OLAP
+              - generic [ref=e129]: UPNVJ
+              - generic [ref=e130]: ·
+              - generic [ref=e131]: 16 Maret - 29 Maret 2023
+              - generic [ref=e132]: Menyelesaikan implementasi data warehouse dan OLAP, termasuk desain database, ETL, dan analisis data dengan Pentaho Data Integration.
+              - generic [ref=e72]: RINGKASAN
+              - generic [ref=e133]: Proyek Data Warehouse and OLAP berfokus pada penyusunan solusi data end-to-end, mulai dari perancangan database, proses ETL, hingga analisis untuk menghasilkan insight.
+              - generic [ref=e134]: Pentaho Data Integration digunakan dalam proses ETL. Proyek ini memperkuat pemahaman tentang bagaimana data disiapkan, ditransformasikan, dan dianalisis untuk mendukung pengambilan keputusan.
+              - generic [ref=e75]: KONTRIBUSI DAN CATATAN
+              - generic [ref=e135]: Menyelesaikan implementasi end-to-end data warehouse dan OLAP solution.
+              - generic [ref=e136]: Melakukan database design dan ETL process menggunakan Pentaho Data Integration.
+              - generic [ref=e137]: Melakukan data analysis untuk mengekstraksi insight dan mendukung decision-making process.
+              - generic [ref=e79]: HASIL / OUTCOMES
+              - generic [ref=e138]: Solusi data warehouse dan OLAP selesai dari desain database sampai ETL.
+              - generic [ref=e139]: Analisis data digunakan untuk mendukung proses pengambilan keputusan.
+              - generic [ref=e82]: HAL YANG DIPELAJARI
+              - generic [ref=e140]: Mendesain pipeline ETL dengan Pentaho Data Integration.
+              - generic [ref=e141]: Menghubungkan struktur data warehouse dengan kebutuhan analisis.
+              - generic [ref=e85]: SKILL / TOOLS TERKAIT
+              - generic [ref=e142]: "#DataWarehouse"
+              - generic [ref=e143]: "#OLAP"
+              - generic [ref=e144]: "#ETL"
+              - generic [ref=e145]: "#Pentaho"
+              - generic [ref=e146]: "#DataAnalysis"
+              - button "← Kembali ke indeks" [ref=e147]

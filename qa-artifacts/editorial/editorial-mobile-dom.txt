@@ -1,0 +1,71 @@
+{
+  "width": 390,
+  "height": 844,
+  "scrollHeight": 844,
+  "bodyScroll": 844,
+  "canvases": [
+    {
+      "w": 362,
+      "h": 720,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 776,
+        "top": 0,
+        "right": 390,
+        "bottom": 776,
+        "left": 0
+      }
+    },
+    {
+      "w": 342,
+      "h": 456,
+      "rect": {
+        "x": 24,
+        "y": 320,
+        "width": 342,
+        "height": 456,
+        "top": 320,
+        "right": 366,
+        "bottom": 776,
+        "left": 24
+      }
+    }
+  ],
+  "flutter": [
+    {
+      "tag": "FLT-SEMANTICS-PLACEHOLDER",
+      "rect": {
+        "x": -1,
+        "y": -1,
+        "width": 1,
+        "height": 1,
+        "top": -1,
+        "right": 0,
+        "bottom": 0,
+        "left": -1
+      },
+      "scrollHeight": 1,
+      "scrollTop": 0,
+      "cls": ""
+    },
+    {
+      "tag": "FLT-GLASS-PANE",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "scrollHeight": 0,
+      "scrollTop": 0,
+      "cls": ""
+    }
+  ],
+  "text": ""
+}

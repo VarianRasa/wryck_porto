@@ -1,0 +1,43 @@
+- generic [active] [ref=f3e7] [box=0,0,1440,1000]:
+  - generic [box=0,0,0,0]:
+    - generic [box=0,0,1440,1000]:
+      - generic [box=0,0,1440,1000]:
+        - generic [box=0,0,1440,1000]:
+          - generic [box=0,0,1440,1000]:
+            - group [box=112,64,176,912]:
+              - button "Index" [ref=f3e43] [box=112,64,95,36]
+              - generic [ref=f3e44] [box=112,132,94,20]: Di halaman ini
+              - button "Media, dokumen dan tautan" [ref=f3e45] [box=112,160,176,20]
+              - button "Ringkasan" [ref=f3e46] [box=112,188,70,20]
+              - button "Kontribusi dan catatan" [ref=f3e47] [box=112,216,153,20]
+              - button "Hasil" [ref=f3e48] [box=112,244,33,20]
+              - button "Hal yang dipelajari" [ref=f3e49] [box=112,272,125,20]
+              - button "Keahlian dan alat terkait" [ref=f3e50] [box=112,300,162,20]
+            - group [box=0,0,1440,1000]:
+              - generic [ref=f3e51] [box=400,64,89,20]: Detail Proyek
+              - generic [ref=f3e52] [box=400,96,186,39]: Wryck Porto
+              - generic [ref=f3e53] [box=400,145,170,24]: Portofolio Web | Flutter
+              - generic [ref=f3e54] [box=400,193,640,52]: Portofolio web Flutter dengan profil, proyek, pencarian, filter, halaman detail yang dapat dibagikan, serta dukungan bahasa Indonesia dan Inggris.
+              - generic [ref=f3e20] [box=400,293,205,20]: MEDIA, DOKUMEN DAN LINK
+              - button "Link Live Portfolio" [ref=f3e55] [box=400,337,314,79]
+              - button "Link GitHub Repository" [ref=f3e56] [box=726,337,314,79]
+              - generic [ref=f3e23] [box=400,464,87,20]: RINGKASAN
+              - generic [ref=f3e57] [box=400,508,640,48]: Wryck Porto adalah proyek portofolio web berbasis Flutter untuk menampilkan profil, pengalaman, dan karya dengan konten yang dikelola melalui panel admin.
+              - generic [ref=f3e58] [box=400,568,640,72]: Pencarian dan filter proyek, rute detail yang dapat dibagikan, tema terang dan gelap, bahasa Indonesia dan Inggris, serta pratinjau lampiran membantu pengunjung menemukan informasi relevan.
+              - generic [ref=f3e26] [box=400,700,196,20]: KONTRIBUSI DAN CATATAN
+              - generic [ref=f3e59] [box=428,744,612,48]: Menyusun Featured Projects, pencarian, filter proyek, dan tautan detail yang mudah dibagikan.
+              - generic [ref=f3e60] [box=428,802,612,24]: Menyediakan pilihan Bahasa Indonesia dan Inggris serta tema terang dan gelap.
+              - generic [ref=f3e61] [box=428,836,612,48]: Membangun panel admin untuk memperbarui konten portofolio dan lampiran media.
+              - generic [ref=f3e30] [box=400,942,142,20]: HASIL / OUTCOMES
+              - generic [ref=f3e62] [box=428,986,612,14]: Informasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.
+              - generic [ref=f3e63] [box=428,1044,612,48]: Konten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.
+              - generic [ref=f3e33] [box=400,1150,164,20]: HAL YANG DIPELAJARI
+              - generic [ref=f3e64] [box=428,1194,612,24]: Mengelola konten portofolio melalui backend Firebase.
+              - generic [ref=f3e65] [box=428,1228,612,24]: Membangun navigasi dan kontrol responsif untuk pengalaman Flutter Web.
+              - generic [ref=f3e36] [box=400,1310,170,20]: SKILL / TOOLS TERKAIT
+              - generic [ref=f3e66] [box=400,1354,48,18]: "#Flutter"
+              - generic [ref=f3e67] [box=456,1354,34,18]: "#Dart"
+              - generic [ref=f3e68] [box=498,1354,61,18]: "#Firebase"
+              - generic [ref=f3e69] [box=567,1354,60,18]: "#Portfolio"
+              - generic [ref=f3e70] [box=635,1354,105,18]: "#ResponsiveWeb"
+              - button "← Kembali ke indeks" [ref=f3e71] [box=400,1412,171,36]

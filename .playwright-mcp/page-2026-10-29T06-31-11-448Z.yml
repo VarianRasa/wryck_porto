@@ -1,0 +1,35 @@
+- generic [ref=e5] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - button "CV" [active] [ref=e141]
+            - button [ref=e142]:
+              - text: Tutup menu
+              - generic: Tutup menu
+            - group:
+              - generic [ref=e145]: WRYCK / MENU
+              - generic [ref=e146]: W
+              - generic [ref=e147]: NAVIGASI
+              - button "Beranda 01 Beranda" [ref=e148]
+              - button "Proyek 02 Proyek" [ref=e149]
+              - button "Tentang 03 Tentang" [ref=e150]
+              - button "Keahlian 04 Keahlian" [ref=e151]
+              - button "Karier 05 Karier" [ref=e152]
+              - generic [ref=e153]: WRYCK / MENU
+              - generic [ref=e154]: "04"
+              - button "Kontak 06 Kontak" [ref=e156]
+              - button "Panel Admin" [ref=e157]
+              - button "Kirim pesan" [ref=e158]
+              - generic [ref=e159]: FILTER & PENGATURAN
+              - textbox "Judul, ringkasan, atau tag" [ref=e161]
+              - button "Saring proyek All" [ref=e162]
+              - generic [ref=e163]: BAHASA
+              - button "Bahasa Indonesia" [ref=e164]
+              - button "Buka CV" [ref=e165]
+              - button "English" [ref=e166]
+              - generic [ref=e167]: TEMA
+              - button "System" [ref=e168]
+              - button "Light" [ref=e169]
+              - button "Dark" [ref=e170]

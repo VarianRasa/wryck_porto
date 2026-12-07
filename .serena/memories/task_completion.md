@@ -1,0 +1,5 @@
+# Task completion checks
+- Existing baseline observed 2026-10-28: `flutter analyze --no-pub` passed with no issues; `flutter test --no-pub` passed all 90 tests. This records only this observed checkout, not a guarantee for future edits.
+- After Dart/UI changes, run `flutter test --no-pub` and `flutter analyze --no-pub`; add a release web build with a new output directory for broad UI/renderer/platform changes.
+- For visual redesign, automated widget tests are not full browser QA. Inspect actual desktop/mobile layout, keyboard/focus, touch, reduced motion, both themes, language/content edge cases, loading/error and renderer fallback; report any unavailable browser/device checks honestly.
+- Before finishing, inspect working tree/diff to ensure user modifications and untracked work were preserved; do not stage, commit, deploy or modify Firebase unless asked.

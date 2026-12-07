@@ -1,0 +1,459 @@
+- generic [active] [ref=f3e1]:
+  - generic:
+    - generic:
+      - link "Lando Home" [ref=f3e2] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f3e7]:
+        - link "Store" [ref=f3e8] [cursor=pointer]:
+          - /url: https://store.landonorris.com/
+        - button "Open / Close Menu" [ref=f3e16] [cursor=pointer]
+      - link "Go to home" [ref=f3e19] [cursor=pointer]:
+        - /url: /
+  - link "Load Norris" [ref=f3e27] [cursor=pointer]:
+    - /url: "#"
+  - main [ref=f3e32]:
+    - generic [ref=f3e34]:
+      - heading "Upcoming 2026 calendar" [level=1] [ref=f3e39]: Upcoming2026 calendar
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - heading "The Formula 1 season is underway, view Lando’s schedule below." [level=2] [ref=f3e48]
+            - generic [ref=f3e49]:
+              - generic [ref=f3e51]:
+                - generic [ref=f3e52]:
+                  - generic [ref=f3e53]: Standing
+                  - generic [ref=f3e57]:
+                    - list [ref=f3e59]:
+                      - listitem [ref=f3e60]:
+                        - generic [ref=f3e61]: "6"
+                    - generic [ref=f3e62]: Th
+                - generic [ref=f3e63]:
+                  - generic [ref=f3e64]: Round
+                  - list [ref=f3e69]:
+                    - listitem [ref=f3e70]:
+                      - generic [ref=f3e71]: "19"
+              - generic [ref=f3e72]:
+                - link "track visualiser" [ref=f3e73] [cursor=pointer]:
+                  - /url: "#track-vis"
+                - link "calendar list" [ref=f3e80] [cursor=pointer]:
+                  - /url: "#calendar-upcoming"
+          - generic [ref=f3e88]:
+            - generic [ref=f3e90]:
+              - generic:
+                - generic:
+                  - generic [ref=f3e91]:
+                    - generic [ref=f3e92]: When
+                    - generic [ref=f3e94]:
+                      - generic [ref=f3e95]: 04-06
+                      - generic [ref=f3e96]: July
+                  - generic:
+                    - generic [ref=f3e97]:
+                      - generic [ref=f3e98]: Length
+                      - generic [ref=f3e101]:
+                        - generic [ref=f3e102]: "5.891"
+                        - generic [ref=f3e103]: km
+                    - generic [ref=f3e104]:
+                      - generic [ref=f3e105]: First Competed
+                      - generic [ref=f3e107]: "2019"
+                  - generic:
+                    - generic [ref=f3e110]:
+                      - generic [ref=f3e111]: Distance
+                      - generic [ref=f3e114]:
+                        - generic [ref=f3e115]: "306.198"
+                        - generic [ref=f3e116]: km
+                    - generic [ref=f3e117]:
+                      - generic [ref=f3e118]: Laps
+                      - generic [ref=f3e120]: "52"
+                - generic:
+                  - generic [ref=f3e123]:
+                    - generic [ref=f3e124]:
+                      - generic [ref=f3e125]: lando at
+                      - generic [ref=f3e126]: silverstone
+                    - paragraph [ref=f3e131]: First held in 1926, Lando Norris has had podium finishes in the last two Silverstone races, with an average finish of 5.71.
+                  - generic [ref=f3e132]:
+                    - generic [ref=f3e133]:
+                      - generic [ref=f3e134]: Schedule
+                      - generic [ref=f3e136]: Result
+                      - generic [ref=f3e138]: Time/Gap
+                    - generic [ref=f3e140]:
+                      - generic [ref=f3e141]:
+                        - generic [ref=f3e142]: Practice 1
+                        - generic [ref=f3e143]: 4 July
+                        - generic [ref=f3e145]: "12.30"
+                      - generic [ref=f3e147]:
+                        - generic [ref=f3e148]: Practice 2
+                        - generic [ref=f3e149]: 4 July
+                        - generic [ref=f3e151]: "12.30"
+                      - generic [ref=f3e153]:
+                        - generic [ref=f3e154]: Practice 3
+                        - generic [ref=f3e155]: 4 July
+                        - generic [ref=f3e157]: "12.30"
+                      - generic [ref=f3e159]:
+                        - generic [ref=f3e160]: Qualifying
+                        - generic [ref=f3e161]: 4 July
+                        - generic [ref=f3e163]: "12.30"
+                      - generic [ref=f3e165]:
+                        - generic [ref=f3e166]: Race
+                        - generic [ref=f3e167]: 4 July
+                        - generic [ref=f3e169]: "15.30"
+                      - generic [ref=f3e171]: "*uk time"
+            - generic [ref=f3e181]:
+              - generic [ref=f3e182]: Silverstone
+              - img "Australian flag" [ref=f3e184]
+            - generic [ref=f3e185]:
+              - link [ref=f3e187] [cursor=pointer]:
+                - /url: "#"
+              - link [ref=f3e191] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=f3e194]:
+          - generic [ref=f3e195]:
+            - generic:
+              - generic:
+                - generic: Round
+                - generic: Location
+                - generic: When
+                - generic: Finish
+                - generic: fastest lap
+              - list [ref=f3e197]:
+                - listitem [ref=f3e198]:
+                  - generic [ref=f3e199]: "1"
+                  - generic [ref=f3e205]: Australia
+                  - generic [ref=f3e208]:
+                    - generic [ref=f3e209]: 8 Mar
+                    - generic [ref=f3e210]: "26"
+                  - generic [ref=f3e211]: 5th
+                  - generic [ref=f3e215]:
+                    - generic [ref=f3e216]: 1:22.358
+                    - generic [ref=f3e217]: s
+                - listitem [ref=f3e219]:
+                  - generic [ref=f3e220]: "2"
+                  - generic [ref=f3e226]: China
+                  - generic [ref=f3e229]:
+                    - generic [ref=f3e230]: 15 Mar
+                    - generic [ref=f3e231]: "26"
+                  - generic [ref=f3e232]: DNS
+                  - generic [ref=f3e235]: "-"
+                - listitem [ref=f3e239]:
+                  - generic [ref=f3e240]: "3"
+                  - generic [ref=f3e246]: Japan
+                  - generic [ref=f3e249]:
+                    - generic [ref=f3e250]: 29 Mar
+                    - generic [ref=f3e251]: "26"
+                  - generic [ref=f3e252]: 5th
+                  - generic [ref=f3e256]:
+                    - generic [ref=f3e257]: 1:33.208
+                    - generic [ref=f3e258]: s
+                - listitem [ref=f3e260]:
+                  - generic [ref=f3e261]: "5"
+                  - generic [ref=f3e267]: Saudi Arabia
+                  - generic [ref=f3e270]:
+                    - generic [ref=f3e271]: 19 Apr
+                    - generic [ref=f3e272]: "26"
+                  - generic [ref=f3e273]: NS
+                  - generic [ref=f3e276]: "-"
+                - listitem [ref=f3e280]:
+                  - generic [ref=f3e281]: "4"
+                  - generic [ref=f3e287]: Miami
+                  - generic [ref=f3e290]:
+                    - generic [ref=f3e291]: 3 May
+                    - generic [ref=f3e292]: "26"
+                  - generic [ref=f3e293]: 2nd
+                  - generic [ref=f3e298]:
+                    - generic [ref=f3e299]: 1:31.869
+                    - generic [ref=f3e300]: s
+                - listitem [ref=f3e302]:
+                  - generic [ref=f3e303]: "5"
+                  - generic [ref=f3e309]: Canada
+                  - generic [ref=f3e312]:
+                    - generic [ref=f3e313]: 24 May
+                    - generic [ref=f3e314]: "26"
+                  - generic [ref=f3e315]: DNF
+                  - generic [ref=f3e319]:
+                    - generic [ref=f3e320]: 1:15.845
+                    - generic [ref=f3e321]: s
+                - listitem [ref=f3e323]:
+                  - generic [ref=f3e324]: "6"
+                  - generic [ref=f3e330]: Monaco
+                  - generic [ref=f3e333]:
+                    - generic [ref=f3e334]: 7 Jun
+                    - generic [ref=f3e335]: "26"
+                  - generic [ref=f3e336]: DNF
+                  - generic [ref=f3e340]:
+                    - generic [ref=f3e341]: 1:17.670
+                    - generic [ref=f3e342]: s
+                - listitem [ref=f3e344]:
+                  - generic [ref=f3e345]: "7"
+                  - generic [ref=f3e351]: Catalunya
+                  - generic [ref=f3e354]:
+                    - generic [ref=f3e355]: 14 Jun
+                    - generic [ref=f3e356]: "26"
+                  - generic [ref=f3e357]: 3rd
+                  - generic [ref=f3e362]:
+                    - generic [ref=f3e363]: 1:20.232
+                    - generic [ref=f3e364]: s
+                - listitem [ref=f3e366]:
+                  - generic [ref=f3e367]: "8"
+                  - generic [ref=f3e373]: Austria
+                  - generic [ref=f3e376]:
+                    - generic [ref=f3e377]: 28 Jun
+                    - generic [ref=f3e378]: "26"
+                  - generic [ref=f3e379]: 7th
+                  - generic [ref=f3e383]:
+                    - generic [ref=f3e384]: 1:10.652
+                    - generic [ref=f3e385]: s
+                - listitem [ref=f3e387]:
+                  - generic [ref=f3e388]: "9"
+                  - generic [ref=f3e394]: United Kingdom
+                  - generic [ref=f3e397]:
+                    - generic [ref=f3e398]: 5 Jul
+                    - generic [ref=f3e399]: "26"
+                  - generic [ref=f3e400]: 4th
+                  - generic [ref=f3e404]:
+                    - generic [ref=f3e405]: 1:32.625
+                    - generic [ref=f3e406]: s
+                - listitem [ref=f3e408]:
+                  - generic [ref=f3e409]: "10"
+                  - generic [ref=f3e415]: Belgium
+                  - generic [ref=f3e418]:
+                    - generic [ref=f3e419]: 19 Jul
+                    - generic [ref=f3e420]: "26"
+                  - generic [ref=f3e421]: 7th
+                  - generic [ref=f3e425]:
+                    - generic [ref=f3e426]: 1:48.890
+                    - generic [ref=f3e427]: s
+                - listitem [ref=f3e429]:
+                  - generic [ref=f3e430]: "11"
+                  - generic [ref=f3e436]: Hungary
+                  - generic [ref=f3e439]:
+                    - generic [ref=f3e440]: 26 Jul
+                    - generic [ref=f3e441]: "26"
+                  - generic [ref=f3e442]: 1st
+                  - generic [ref=f3e447]:
+                    - generic [ref=f3e448]: 1:22.491
+                    - generic [ref=f3e449]: s
+                - listitem [ref=f3e451]:
+                  - generic [ref=f3e452]: "12"
+                  - generic [ref=f3e458]: Netherlands
+                  - generic [ref=f3e461]:
+                    - generic [ref=f3e462]: 23 Aug
+                    - generic [ref=f3e463]: "26"
+                  - generic [ref=f3e464]: 1st
+                  - generic [ref=f3e469]:
+                    - generic [ref=f3e470]: 1:14.321
+                    - generic [ref=f3e471]: s
+                - listitem [ref=f3e473]:
+                  - generic [ref=f3e474]: "13"
+                  - generic [ref=f3e480]: Italy
+                  - generic [ref=f3e483]:
+                    - generic [ref=f3e484]: 6 Sep
+                    - generic [ref=f3e485]: "26"
+                  - generic [ref=f3e486]: 4th
+                  - generic [ref=f3e490]:
+                    - generic [ref=f3e491]: 1:24.864
+                    - generic [ref=f3e492]: s
+                - listitem [ref=f3e494]:
+                  - generic [ref=f3e495]: "14"
+                  - generic [ref=f3e501]: Spain
+                  - generic [ref=f3e504]:
+                    - generic [ref=f3e505]: 13 Sep
+                    - generic [ref=f3e506]: "26"
+                  - generic [ref=f3e507]: 3rd
+                  - generic [ref=f3e512]:
+                    - generic [ref=f3e513]: 1:36.680
+                    - generic [ref=f3e514]: s
+                - listitem [ref=f3e516]:
+                  - generic [ref=f3e517]: "15"
+                  - generic [ref=f3e523]: Azerbaijan
+                  - generic [ref=f3e526]:
+                    - generic [ref=f3e527]: 26 Sep
+                    - generic [ref=f3e528]: "26"
+                  - generic [ref=f3e529]: DNF
+                  - generic [ref=f3e533]:
+                    - generic [ref=f3e534]: 1:47.761
+                    - generic [ref=f3e535]: s
+                - listitem [ref=f3e537]:
+                  - generic [ref=f3e538]: "16"
+                  - generic [ref=f3e544]: Bahrain
+                  - generic [ref=f3e547]:
+                    - generic [ref=f3e548]: 4 Oct
+                    - generic [ref=f3e549]: "26"
+                  - generic [ref=f3e550]: 9th
+                  - generic [ref=f3e554]:
+                    - generic [ref=f3e555]: 1:39.970
+                    - generic [ref=f3e556]: s
+                - listitem [ref=f3e558]:
+                  - generic [ref=f3e559]: "17"
+                  - generic [ref=f3e565]: Singapore
+                  - generic [ref=f3e568]:
+                    - generic [ref=f3e569]: 11 Oct
+                    - generic [ref=f3e570]: "26"
+                  - generic [ref=f3e571]: 4th
+                  - generic [ref=f3e575]:
+                    - generic [ref=f3e576]: 1:36.282
+                    - generic [ref=f3e577]: s
+                - listitem [ref=f3e579]:
+                  - generic [ref=f3e580]: "18"
+                  - generic [ref=f3e586]: United States
+                  - generic [ref=f3e589]:
+                    - generic [ref=f3e590]: 25 Oct
+                    - generic [ref=f3e591]: "26"
+                  - generic [ref=f3e592]: NS
+                  - generic [ref=f3e595]: "-"
+          - generic [ref=f3e602]:
+            - generic [ref=f3e603]:
+              - generic [ref=f3e604]: Round
+              - generic [ref=f3e606]: Location
+              - generic [ref=f3e608]: When
+              - generic [ref=f3e610]: Laps
+              - generic [ref=f3e612]: Distance
+            - generic:
+              - list [ref=f3e615]:
+                - listitem "View this track" [ref=f3e616] [cursor=pointer]:
+                  - generic [ref=f3e617]: "19"
+                  - generic [ref=f3e619]: Mexico
+                  - generic [ref=f3e622]:
+                    - generic [ref=f3e623]: 30-01
+                    - generic [ref=f3e624]: Nov
+                  - generic [ref=f3e625]: "71"
+                  - generic [ref=f3e629]:
+                    - generic [ref=f3e630]: "305.584"
+                    - generic [ref=f3e631]: km
+                - listitem "View this track" [ref=f3e633] [cursor=pointer]:
+                  - generic [ref=f3e634]: "20"
+                  - generic [ref=f3e636]: Brazil
+                  - generic [ref=f3e639]:
+                    - generic [ref=f3e640]: 06-08
+                    - generic [ref=f3e641]: Nov
+                  - generic [ref=f3e642]: "71"
+                  - generic [ref=f3e646]:
+                    - generic [ref=f3e647]: "305.939"
+                    - generic [ref=f3e648]: km
+                - listitem "View this track" [ref=f3e650] [cursor=pointer]:
+                  - generic [ref=f3e651]: "21"
+                  - generic [ref=f3e653]: Las Vegas
+                  - generic [ref=f3e656]:
+                    - generic [ref=f3e657]: 19-21
+                    - generic [ref=f3e658]: Nov
+                  - generic [ref=f3e659]: "50"
+                  - generic [ref=f3e663]:
+                    - generic [ref=f3e664]: "310.05"
+                    - generic [ref=f3e665]: km
+                - listitem "View this track" [ref=f3e667] [cursor=pointer]:
+                  - generic [ref=f3e668]: "22"
+                  - generic [ref=f3e670]: Qatar
+                  - generic [ref=f3e673]:
+                    - generic [ref=f3e674]: 27-29
+                    - generic [ref=f3e675]: Nov
+                  - generic [ref=f3e676]: "57"
+                  - generic [ref=f3e680]:
+                    - generic [ref=f3e681]: "308.883"
+                    - generic [ref=f3e682]: km
+                - listitem "View this track" [ref=f3e684] [cursor=pointer]:
+                  - generic [ref=f3e685]: "23"
+                  - generic [ref=f3e687]: Abu Dhabi
+                  - generic [ref=f3e690]:
+                    - generic [ref=f3e691]: 04-06
+                    - generic [ref=f3e692]: Dec
+                  - generic [ref=f3e693]: "58"
+                  - generic [ref=f3e697]:
+                    - generic [ref=f3e698]: "306.298"
+                    - generic [ref=f3e699]: km
+              - generic [ref=f3e701]: circuit
+      - generic [ref=f3e709]:
+        - generic [ref=f3e711]:
+          - heading "Formula 1 All Results" [level=2] [ref=f3e713]:
+            - generic [ref=f3e714]: Formula 1
+            - generic [ref=f3e715]: All Results
+          - paragraph [ref=f3e718]: The new Formula 1 year is underway, view Lando’s schedule below.
+        - generic [ref=f3e720]:
+          - generic:
+            - generic:
+              - generic: Round
+              - generic: Location
+              - generic: Finish
+              - generic: Podiums
+            - generic [ref=f3e721]:
+              - generic [ref=f3e724] [cursor=pointer]:
+                - heading "2025" [level=3] [ref=f3e729]
+                - generic [ref=f3e730]: 1st
+                - generic [ref=f3e736]: "18"
+              - generic [ref=f3e740] [cursor=pointer]:
+                - heading "2024" [level=3] [ref=f3e745]
+                - generic [ref=f3e746]: 2nd
+                - generic [ref=f3e752]: "13"
+              - generic [ref=f3e756] [cursor=pointer]:
+                - heading "2023" [level=3] [ref=f3e761]
+                - generic [ref=f3e762]: 6th
+                - generic [ref=f3e765]: "7"
+              - generic [ref=f3e769] [cursor=pointer]:
+                - heading "2022" [level=3] [ref=f3e774]
+                - generic [ref=f3e775]: 7th
+                - generic [ref=f3e778]: "1"
+              - generic [ref=f3e782] [cursor=pointer]:
+                - heading "2021" [level=3] [ref=f3e787]
+                - generic [ref=f3e788]: 6th
+                - generic [ref=f3e791]: "4"
+              - generic [ref=f3e795] [cursor=pointer]:
+                - heading "2020" [level=3] [ref=f3e800]
+                - generic [ref=f3e801]: 9th
+                - generic [ref=f3e804]: "1"
+              - generic [ref=f3e808] [cursor=pointer]:
+                - heading "2019" [level=3] [ref=f3e813]
+                - generic [ref=f3e814]: 11th
+                - generic [ref=f3e817]: "0"
+      - generic [ref=f3e823]:
+        - list [ref=f3e826]:
+          - listitem [ref=f3e827]:
+            - generic [ref=f3e831]: next race begins in...
+        - generic [ref=f3e833]:
+          - generic [ref=f3e835]:
+            - generic [ref=f3e836]: "00"
+            - generic [ref=f3e837]: D
+          - generic [ref=f3e838]:
+            - generic [ref=f3e839]: "00"
+            - generic [ref=f3e840]: h
+          - generic [ref=f3e841]:
+            - generic [ref=f3e842]: "00"
+            - generic [ref=f3e843]: m
+          - generic [ref=f3e844]:
+            - generic [ref=f3e845]: "00"
+            - generic [ref=f3e846]: s
+      - generic [ref=f3e850]:
+        - generic [ref=f3e852]:
+          - generic [ref=f3e853]:
+            - generic [ref=f3e854]:
+              - generic [ref=f3e855]: pages
+              - generic [ref=f3e857]:
+                - link "Home" [ref=f3e858] [cursor=pointer]:
+                  - /url: /
+                - link "On Track" [ref=f3e861] [cursor=pointer]:
+                  - /url: /on-track
+                - link "Off Track" [ref=f3e864] [cursor=pointer]:
+                  - /url: /off-track
+                - link "Calendar" [ref=f3e867] [cursor=pointer]:
+                  - /url: /calendar
+              - link "Store" [ref=f3e870] [cursor=pointer]:
+                - /url: https://store.landonorris.com/
+            - generic [ref=f3e873]:
+              - generic [ref=f3e874]: Follow On
+              - generic [ref=f3e876]:
+                - link "Tiktok" [ref=f3e877] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/@landonorris
+                - link "Instagram" [ref=f3e880] [cursor=pointer]:
+                  - /url: https://www.instagram.com/lando
+                - link "Youtube" [ref=f3e883] [cursor=pointer]:
+                  - /url: https://www.youtube.com/@LandoNorris
+                - link "Twitch" [ref=f3e886] [cursor=pointer]:
+                  - /url: https://www.twitch.tv/landonorris
+              - link "Sign Up":
+                - /url: "#"
+          - heading "Always bringing the fight." [level=2] [ref=f3e894]
+          - link "business enquiries" [ref=f3e896] [cursor=pointer]:
+            - /url: mailto:business@landonorris.com
+        - generic [ref=f3e955]:
+          - generic [ref=f3e956]: © 2026 Lando Norris. All rights reserved
+          - generic [ref=f3e958]:
+            - link "Privacy Policy" [ref=f3e959] [cursor=pointer]:
+              - /url: /legal/privacy-policy
+            - link "Terms" [ref=f3e962] [cursor=pointer]:
+              - /url: /legal/terms-conditions

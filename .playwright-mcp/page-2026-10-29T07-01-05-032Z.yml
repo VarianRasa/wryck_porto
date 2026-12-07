@@ -1,0 +1,10 @@
+- generic [ref=f1e488]:
+  - group:
+    - generic:
+      - generic [ref=f1e489]: Kontak langsung
+      - button "Tutup formulir kontak" [ref=f1e490]
+      - textbox "Nama" [ref=f1e492]
+      - textbox "Email" [ref=f1e494]
+      - textbox "Subjek" [ref=f1e496]
+      - textbox "Pesan" [ref=f1e498]
+      - button "Kirim pesan" [ref=f1e499]

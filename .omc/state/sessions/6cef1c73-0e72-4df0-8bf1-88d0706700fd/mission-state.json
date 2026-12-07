@@ -1,0 +1,205 @@
+{
+  "updatedAt": "2026-10-28T03:24:36.195Z",
+  "missions": [
+    {
+      "id": "session:6cef1c73-0e72-4df0-8bf1-88d0706700fd:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-10-27T17:12:09.715Z",
+      "updatedAt": "2026-10-28T03:24:36.195Z",
+      "status": "running",
+      "workerCount": 13,
+      "taskCounts": {
+        "total": 13,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 5,
+        "completed": 8,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "workflow-subagent:a53f82e",
+          "role": "workflow-subagent",
+          "ownership": "a53f82e69362f5d9a",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-28T03:24:36.195Z"
+        },
+        {
+          "name": "workflow-subagent:ac1fb32",
+          "role": "workflow-subagent",
+          "ownership": "ac1fb32ed1602ab1b",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:12:14.706Z"
+        },
+        {
+          "name": "workflow-subagent:abc8d86",
+          "role": "workflow-subagent",
+          "ownership": "abc8d861db712ba52",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:12:14.773Z"
+        },
+        {
+          "name": "workflow-subagent:ad4a200",
+          "role": "workflow-subagent",
+          "ownership": "ad4a2009a3711c26e",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:12:14.835Z"
+        },
+        {
+          "name": "workflow-subagent:a53d1a6",
+          "role": "workflow-subagent",
+          "ownership": "a53d1a694606f5096",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:15:14.281Z"
+        },
+        {
+          "name": "workflow-subagent:a68cfb7",
+          "role": "workflow-subagent",
+          "ownership": "a68cfb7d6b4a9e2d4",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:33:13.487Z"
+        },
+        {
+          "name": "workflow-subagent:a024aba",
+          "role": "workflow-subagent",
+          "ownership": "a024aba325365dbc2",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:25:34.175Z"
+        },
+        {
+          "name": "workflow-subagent:ab495fd",
+          "role": "workflow-subagent",
+          "ownership": "ab495fd9d9546387e",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:25:34.247Z"
+        },
+        {
+          "name": "workflow-subagent:a9d73c6",
+          "role": "workflow-subagent",
+          "ownership": "a9d73c65a49c3fa36",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:50:34.428Z"
+        },
+        {
+          "name": "workflow-subagent:ac03bb5",
+          "role": "workflow-subagent",
+          "ownership": "ac03bb5e65f5a2c5f",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:51:32.705Z"
+        },
+        {
+          "name": "workflow-subagent:aef96bb",
+          "role": "workflow-subagent",
+          "ownership": "aef96bb63eee6ca35",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:54:43.670Z"
+        },
+        {
+          "name": "workflow-subagent:a162769",
+          "role": "workflow-subagent",
+          "ownership": "a162769f49168db9c",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T17:57:04.728Z"
+        },
+        {
+          "name": "code-reviewer:ad06c8f",
+          "role": "code-reviewer",
+          "ownership": "ad06c8f907dee6117",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-10-27T20:17:48.711Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:a162769f49168db9c:2026-10-27T17:54:44.020Z",
+          "at": "2026-10-27T17:54:44.020Z",
+          "kind": "update",
+          "agent": "workflow-subagent:a162769",
+          "detail": "started workflow-subagent:a162769",
+          "sourceKey": "session-start:a162769f49168db9c"
+        },
+        {
+          "id": "session-stop:a162769f49168db9c:2026-10-27T17:57:04.728Z",
+          "at": "2026-10-27T17:57:04.728Z",
+          "kind": "completion",
+          "agent": "workflow-subagent:a162769",
+          "detail": "completed",
+          "sourceKey": "session-stop:a162769f49168db9c"
+        },
+        {
+          "id": "session-start:ad06c8f907dee6117:2026-10-27T20:12:58.271Z",
+          "at": "2026-10-27T20:12:58.271Z",
+          "kind": "update",
+          "agent": "code-reviewer:ad06c8f",
+          "detail": "started code-reviewer:ad06c8f",
+          "sourceKey": "session-start:ad06c8f907dee6117"
+        },
+        {
+          "id": "session-stop:ad06c8f907dee6117:2026-10-27T20:17:48.711Z",
+          "at": "2026-10-27T20:17:48.711Z",
+          "kind": "completion",
+          "agent": "code-reviewer:ad06c8f",
+          "detail": "completed",
+          "sourceKey": "session-stop:ad06c8f907dee6117"
+        },
+        {
+          "id": "session-stop:a73951582ae4ec44a:2026-10-27T20:51:02.160Z",
+          "at": "2026-10-27T20:51:02.160Z",
+          "kind": "completion",
+          "agent": "workflow-subagent:a53f82e",
+          "detail": "completed",
+          "sourceKey": "session-stop:a73951582ae4ec44a"
+        },
+        {
+          "id": "session-stop:a5058c9ef4b19a573:2026-10-28T03:24:36.195Z",
+          "at": "2026-10-28T03:24:36.195Z",
+          "kind": "completion",
+          "agent": "workflow-subagent:a53f82e",
+          "detail": "completed",
+          "sourceKey": "session-stop:a5058c9ef4b19a573"
+        }
+      ]
+    }
+  ]
+}

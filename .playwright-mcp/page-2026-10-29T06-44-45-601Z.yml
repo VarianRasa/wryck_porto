@@ -1,0 +1,154 @@
+- generic [ref=e4]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - group:
+              - 'generic "Portrait toga: edit AI kiriman pemilik. Tekan G untuk mengganti outfit; Escape kembali ke jas."':
+                - group "Muhammad Varian Warrick. Portrait mengenakan jas. PORTOFOLIO / 2026 M. Varian Warrick TERBUKA KERJA JAKARTA, ID":
+                  - button "ID / EN" [ref=e171]
+                  - button "Buka CV" [ref=e172]
+                  - 'button "Karya pilihan: Review/Redesign Smart Employee JSC PROYEK TERBARU Review/Redesign Smart Employee JSC Melakukan review dan redesign Smart Employee JSC untuk meningkatkan UX, scalability, performance, dan responsivitas desain." [ref=e174]'
+                  - button "Menu" [active] [ref=e175]
+                - button "Tampilkan toga" [ref=e176]
+                - button "Gerak aktif" [ref=e177]
+                - button "Liquid aktif" [ref=e178]
+              - generic [ref=e179]: MOBILE
+              - generic [ref=e180]: WEB
+              - generic [ref=e181]: DATA
+              - generic [ref=e182]: JAKARTA
+              - generic [ref=e183]: SISTEM INFORMASI
+              - generic [ref=e184]: UI/UX
+              - generic [ref=e185]: MOBILE
+              - generic [ref=e186]: (01) MANIFESTO
+              - generic [ref=e187]: JAKARTA / 2026
+              - generic [ref=e188]: Lulusan Sistem Informasi
+              - generic [ref=e189]: Saya merancang dan membangun pengalaman digital yang user-centered , data-driven , dan rapi di detail — dari riset sampai rilis.
+              - generic [ref=e190]: Wryck
+              - generic [ref=e191]: lulusan Sistem Informasi dari UPN Veteran Jakarta dengan minat pada UI/UX Design, Mobile Development, Web Development, Database Management, dan Data Analytics. Terbiasa berkolaborasi, beradaptasi, berkomunikasi, serta memecahkan masalah untuk membangun solusi yang berpusat pada pengguna dan berbasis data.
+              - generic [ref=e193]: KAMPUS / 2026
+              - generic [ref=e194]: (02) GALERI
+              - generic [ref=e195]: MOMEN PILIHAN
+              - generic [ref=e196]: "Contact sheet: tempat, proses, dan sosok di balik karya."
+              - generic [ref=e197]: JAKARTA / 2026
+              - generic [ref=e199]: WRYCK / 04
+              - generic [ref=e200]: JAKARTA 6°12′S 106°49′E
+              - generic [ref=e201]: 04 — Poster, 2026
+              - generic [ref=e202]: W
+              - generic [ref=e203]: "01"
+              - generic [ref=e204]: Potret, 2025
+              - generic [ref=e205]: "02"
+              - generic [ref=e206]: Perjalanan, 2026
+              - generic [ref=e209]: "03"
+              - generic [ref=e210]: Kampus, 2026
+              - button "KARYA 01 KARYA Proyek, internship, dan proses di baliknya." [ref=e211]
+              - button "PERSONAL 02 PERSONAL Momen, tempat, dan sosok di balik karya." [ref=e212]
+              - generic [ref=e213]: KARYA PILIHAN
+              - generic [ref=e214]: (08)
+              - group "01 UI/UX / INTERNSHIP Review/Redesign Smart Employee JSC LIHAT PROYEK ↗ (01) Review/Redesign Smart Employee JSC 24 Sept 2024 - 10 Jan 2025 / UI/UX / Internship Melakukan review dan redesign Smart Employee JSC untuk meningkatkan UX, scalability, performance, dan responsivitas desain.":
+                - button "Buka proyek" [ref=e215]
+              - group "(02) Project Data Warehouse and OLAP 16 Maret - 29 Maret 2023 / Data Menyelesaikan implementasi data warehouse dan OLAP, termasuk desain database, ETL, dan analisis data dengan Pentaho Data Integration. 02 DATA Project Data Warehouse and OLAP LIHAT PROYEK ↗":
+                - button "Buka proyek" [ref=e216]
+              - group "03 UI/UX / MOBILE/WEB Necliv Application LIHAT PROYEK ↗ (03) Necliv Application Februari 2023 / UI/UX / Mobile/Web Membuat UI/UX menu Necliv berisi Learn Page, Community Page, Career Page, dan Profile Page dengan FlutterFlow.":
+                - button "Buka proyek" [ref=e217]
+              - group "(04) Wryck Porto Web / UI/UX Membangun portofolio web interaktif dengan Flutter untuk menampilkan pengalaman, kemampuan, dan proyek dalam satu pengalaman yang mudah dijelajahi. 04 WEB / UI/UX Wryck Porto LIHAT PROYEK ↗":
+                - button "Buka proyek" [ref=e218]
+              - group "05 MOBILE/WEB / UI/UX Varian LIHAT PROYEK ↗ (05) Varian Mobile/Web / UI/UX Aplikasi canvas kreatif untuk menyusun ide dan media dalam satu ruang kerja, dengan fitur kolaborasi serta alur local-first.":
+                - button "Buka proyek" [ref=e219]
+              - group "(06) Var LifeOS Mobile/Web / Productivity Aplikasi produktivitas yang menjadikan kalender sebagai pusat untuk mengelola tugas, rencana, kebiasaan, dan catatan melalui mindmap harian. 06 MOBILE/WEB / PRODUCTIVITY Var LifeOS LIHAT PROYEK ↗":
+                - button "Buka proyek" [ref=e220]
+              - group "07 FITNESS / MOBILE/WEB Warrieck Timer LIHAT PROYEK ↗ (07) Warrieck Timer Fitness / Mobile/Web Timer latihan yang membantu menjaga ritme workout, dari AMRAP dan For Time hingga Tabata dan EMOM, dengan rutinitas personal serta riwayat sesi.":
+                - button "Buka proyek" [ref=e221]
+              - group "(08) Warrieck Studio Creative Tools / Mobile/Web Studio web untuk mengunggah foto dan video, menyempurnakan tampilannya, lalu membagikannya lewat tautan publik. 08 CREATIVE TOOLS / MOBILE/WEB Warrieck Studio LIHAT PROYEK ↗":
+                - button "Buka proyek" [ref=e222]
+              - button "Lihat semua proyek" [ref=e223]
+              - generic [ref=e224]: KARYA
+              - generic [ref=e225]: Daftar proyek lengkap, dapat dicari dan disaring.
+              - generic [ref=e226]: "ChemTwist Application UI Mei 2022 - Juni 2022 UPNVJ Merancang UI/UX menu aplikasi ChemTwist untuk halaman Login, Register, dan Play menggunakan Figma. #Figma #UI/UX #LoginPage #RegisterPage #PlayPage"
+              - generic [ref=e227]: "Necliv Application Februari 2023 HACKFEST Membuat UI/UX menu Necliv berisi Learn Page, Community Page, Career Page, dan Profile Page dengan FlutterFlow. #FlutterFlow #UI/UX #LearnPage #Community #Career"
+              - generic [ref=e228]: "Project Data Warehouse and OLAP 16 Maret - 29 Maret 2023 UPNVJ Menyelesaikan implementasi data warehouse dan OLAP, termasuk desain database, ETL, dan analisis data dengan Pentaho Data Integration. #DataWarehouse #OLAP #ETL #Pentaho #DataAnalysis"
+              - generic [ref=e229]: "Review/Redesign Smart Employee JSC 24 Sept 2024 - 10 Jan 2025 Jakarta Smart City Melakukan review dan redesign Smart Employee JSC untuk meningkatkan UX, scalability, performance, dan responsivitas desain. #JakartaSmartCity #UI/UX #ResponsiveDesign #Review"
+              - generic [ref=e230]: "Wryck Porto Personal Portfolio | Flutter Web Membangun portofolio web interaktif dengan Flutter untuk menampilkan pengalaman, kemampuan, dan proyek dalam satu pengalaman yang mudah dijelajahi. #Flutter #Dart #Firebase #Portfolio #ResponsiveWeb"
+              - generic [ref=e231]: "Varian Creative Canvas & Collaboration | Flutter Aplikasi canvas kreatif untuk menyusun ide dan media dalam satu ruang kerja, dengan fitur kolaborasi serta alur local-first. #Flutter #Dart #Supabase #Canvas #Collaboration"
+              - generic [ref=e232]: "Var LifeOS Local-first Productivity App | Flutter Aplikasi produktivitas yang menjadikan kalender sebagai pusat untuk mengelola tugas, rencana, kebiasaan, dan catatan melalui mindmap harian. #Flutter #Dart #Riverpod #Sembast #Local-first"
+              - generic [ref=e233]: "Warrieck Timer Workout Timer | AMRAP · For Time · Tabata · EMOM Timer latihan yang membantu menjaga ritme workout, dari AMRAP dan For Time hingga Tabata dan EMOM, dengan rutinitas personal serta riwayat sesi. #Fitness #AMRAP #ForTime #Tabata #EMOM"
+              - generic [ref=e234]: "Warrieck Studio Photo & Video Editing | Upload · Refine · Share Studio web untuk mengunggah foto dan video, menyempurnakan tampilannya, lalu membagikannya lewat tautan publik. #CreativeTools #PhotoEditing #VideoEditing #Crop #ColorControls"
+              - generic [ref=e235]: (05) DALAM ANGKA
+              - generic [ref=e236]: "09"
+              - generic [ref=e237]: "01"
+              - generic [ref=e238]: "05"
+              - generic [ref=e239]: "04"
+              - generic [ref=e240]: PROYEK
+              - generic [ref=e241]: INTERNSHIP
+              - generic [ref=e242]: SERTIFIKASI
+              - generic [ref=e243]: TAHUN
+              - generic [ref=e244]: Dihitung dari arsip portofolio, 2022–2026.
+              - generic [ref=e245]: TENTANG
+              - generic [ref=e246]: Latar belakang dan cara saya mendekati pekerjaan.
+              - generic [ref=e247]: PROFIL
+              - generic [ref=e248]: Lulusan Sistem Informasi
+              - generic [ref=e249]: lulusan Sistem Informasi dari UPN Veteran Jakarta dengan minat pada UI/UX Design, Mobile Development, Web Development, Database Management, dan Data Analytics. Terbiasa berkolaborasi, beradaptasi, berkomunikasi, serta memecahkan masalah untuk membangun solusi yang berpusat pada pengguna dan berbasis data.
+              - 'group "Kutipan: Old age is honourable. Old age is honourable. ENGLISH PROVERB"':
+                - button "SUMBER" [ref=e250]
+              - generic [ref=e251]: PENDIDIKAN
+              - generic [ref=e252]: "01"
+              - generic [ref=e253]: "Universitas Pembangunan Nasional Veteran Jakarta Jul 2022 - Sept 2026 Bachelor of Information Systems Lulusan Sistem Informasi dengan GPA 3.89/4.00 dan fokus pada UI/UX, mobile development, web development, database management, dan data analytics. #GPA3.89/4.00 #DataEngineering #HCI #Database #Flutter"
+              - generic [ref=e254]: KEAHLIAN
+              - generic [ref=e255]: Kemampuan dan hal yang sedang saya pelajari.
+              - generic [ref=e256]: Currently Exploring
+              - generic [ref=e257]: Mobile Development
+              - generic [ref=e258]: Data Engineering
+              - generic [ref=e259]: UI/UX Design
+              - generic [ref=e260]: SKILLS, INTEREST, AND OTHER EXPERIENCE
+              - generic [ref=e261]: "03"
+              - generic [ref=e262]: "Skills Teamwork, Adaptation, Problem Solving, Figma, serta bahasa pemrograman Python, HTML, CSS, JS, Dart, dan Flutter. #Teamwork #ProblemSolving #Figma #Dart #Flutter"
+              - generic [ref=e263]: "Interest UI/UX Designer, Mobile Developer, Web Developer, Data Analyst, dan Database Management. #UI/UX #Mobile #Web #DataAnalyst #DatabaseManagement"
+              - generic [ref=e264]: "Certification Code Generations and Optimization, Generative AI, IBM Granite, dan Junior Web Programmer certificates. #GenerativeAI #IBMGranite #WebDevelopment"
+              - generic [ref=e265]: TOOLKIT / KUALIFIKASI TAMBAHAN
+              - generic [ref=e266]: "02"
+              - generic [ref=e267]: "Tools VS Code, Figma, Microsoft Office, Google Workspace, dan AI Agent seperti Claude Code dan Codex. #VSCode #Figma #MicrosoftOffice #GoogleWorkspace #AIAgent"
+              - generic [ref=e268]: "Language Indonesia (Native) dan English (Basic). #Indonesia #English"
+              - generic [ref=e269]: PENGALAMAN
+              - generic [ref=e270]: Kontribusi profesional dan kegiatan sukarela.
+              - generic [ref=e271]: INTERNSHIP EXPERIENCE
+              - generic [ref=e272]: "01"
+              - generic [ref=e273]: "Intern Sept 2024 - Jan 2025 Jakarta Smart City Terlibat dalam review dan redesign sistem Smart Employee JSC untuk meningkatkan usability, performa, dan kualitas pengalaman pengguna. #UI/UX #SystemReview #Redesign #Collaboration"
+              - generic [ref=e274]: VOLUNTEERING EXPERIENCE
+              - generic [ref=e275]: "01"
+              - generic [ref=e276]: "Mabim FIK UPNVJ 2022 Oktober 2022 BEM FIK UPNVJ - Event Committee Menjadi event committee untuk kegiatan yang melibatkan 150+ peserta, termasuk fun games dan pembagian job description staff. #EventCommittee #Teamwork #150+peserta #Coordination"
+              - generic [ref=e277]: DI LUAR KARYA
+              - generic [ref=e278]: TETAP TERHUBUNG
+              - generic [ref=e279]: Ikuti cerita dan perjalanan saya.
+              - button "X" [ref=e280]
+              - button "Instagram" [ref=e281]
+              - button "Facebook" [ref=e282]
+              - generic [ref=e283]: (06) PROSES
+              - generic [ref=e284]: DARI IDE ke rilis.
+              - generic [ref=e285]: Portofolio hanya berguna kalau menunjukkan cara berpikir di balik karyanya. Mulai dari proyek, lalu prosesnya.
+              - button "Lihat karya" [ref=e286]
+              - button "Unduh CV" [ref=e287]
+              - generic [ref=e288]: (12) KONTAK
+              - generic [ref=e289]: JAKARTA, ID / GMT+7
+              - generic [ref=e290]: Punya ide?
+              - generic [ref=e291]: Mari diwujudkan.
+              - generic [ref=e292]: Terbuka untuk magang, pekerjaan produk, dan kolaborasi yang menempatkan desain antarmuka yang matang sebagai prioritas.
+              - button "Hubungi" [ref=e293]
+              - button "Buka CV" [ref=e294]
+              - button "Salin email" [ref=e295]
+              - button "LinkedIn" [ref=e296]
+              - generic [ref=e297]: VARIAN WARRICK
+              - generic [ref=e298]: SISTEM INFORMASI / UI-UX / JAKARTA
+              - generic [ref=e299]: JELAJAH
+              - generic [ref=e300]: KONTAK
+              - generic [ref=e301]: SOCIAL
+              - button "BERANDA" [ref=e302]
+              - button "CV" [ref=e303]
+              - button "LINKEDIN ↗" [ref=e304]
+              - button "PROYEK" [ref=e305]
+              - button "Kirim pesan" [ref=e306]
+              - button "Kembali ke atas" [ref=e307]
+              - button "PROFIL" [ref=e308]
+              - button "KONTAK" [ref=e309]
+              - generic [ref=e310]: © 2026 MUHAMMAD VARIAN WARRICK
+              - generic [ref=e311]: DIBUAT DENGAN FLUTTER

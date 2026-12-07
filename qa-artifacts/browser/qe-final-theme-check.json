@@ -1,0 +1,72 @@
+{
+  "light": {
+    "background": "rgb(253, 253, 252)",
+    ".qe-bio": {
+      "foreground": "rgb(17, 17, 17)",
+      "contrast": 18.55
+    },
+    ".qe-role": {
+      "foreground": "rgb(79, 80, 77)",
+      "contrast": 7.98
+    },
+    ".qe-aside-label": {
+      "foreground": "rgb(79, 80, 77)",
+      "contrast": 7.98
+    },
+    ".qe-link": {
+      "foreground": "rgb(27, 101, 190)",
+      "contrast": 5.65
+    },
+    ".qe-provisional": {
+      "foreground": "rgb(79, 80, 77)",
+      "contrast": 7.98
+    },
+    ".qe-meta": {
+      "foreground": "rgb(101, 102, 96)",
+      "contrast": 5.7
+    },
+    ".qe-toggle button[aria-pressed=\"true\"]": {
+      "foreground": "rgb(17, 17, 17)",
+      "contrast": 18.55
+    },
+    "toggle": {
+      "theme": "light",
+      "active": "true"
+    }
+  },
+  "dark": {
+    "background": "rgb(253, 253, 252)",
+    ".qe-bio": {
+      "foreground": "rgb(17, 17, 17)",
+      "contrast": 18.55
+    },
+    ".qe-role": {
+      "foreground": "rgb(208, 209, 203)",
+      "contrast": 1.51
+    },
+    ".qe-aside-label": {
+      "foreground": "rgb(208, 209, 203)",
+      "contrast": 1.51
+    },
+    ".qe-link": {
+      "foreground": "rgb(169, 192, 255)",
+      "contrast": 1.77
+    },
+    ".qe-provisional": {
+      "foreground": "rgb(208, 209, 203)",
+      "contrast": 1.51
+    },
+    ".qe-meta": {
+      "foreground": "rgb(177, 179, 170)",
+      "contrast": 2.08
+    },
+    ".qe-toggle button[aria-pressed=\"true\"]": {
+      "foreground": "rgb(245, 244, 239)",
+      "contrast": 1.08
+    },
+    "toggle": {
+      "theme": "dark",
+      "active": "true"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# React Fitness Dashboard
+
+- [ ] Inspect the repository and available tooling, then establish a standalone React application for a fitness tracker dashboard without changing the existing Flutter portfolio. Reuse any existing React setup if present; otherwise scaffold the smallest suitable React + TypeScript app in `fitness-dashboard/`. Record the actual run, test, and build commands in the app README. Verify the app starts and its production build succeeds.
+
+ - [ ] Implement the dashboard's clean, minimal dark UI in the React app: responsive overview cards for daily steps, daily calories, workout frequency, and workout duration; interactive weekly and monthly trend charts for daily activity and workouts; a workout history view; and a manual workout-entry flow. Include useful empty states and validation, and persist manually entered workout history using the simplest storage already available in the chosen app setup. Verify core interactions and weekly/monthly chart data rendering with focused automated tests.
+
+- [ ] Investigate fitness-data API options compatible with the available project setup and the requested daily steps and calories. Select a provider only if its API can be implemented with available public documentation and credentials; otherwise implement a typed provider boundary, clearly document the missing provider/credential prerequisite, and keep manual workout tracking fully usable. Add loading, empty, and error states, and test metric rendering and failure behavior without exposing secrets.
+
+- [ ] Run the documented tests, static checks, and production build for the fitness dashboard. Start the app and exercise the manual workout-entry and dashboard-summary path using a local smoke check; fix any failures and update the README with setup, data-source limitations, and verification commands.

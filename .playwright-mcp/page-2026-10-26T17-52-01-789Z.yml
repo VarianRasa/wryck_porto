@@ -1,0 +1,251 @@
+- generic [active] [ref=f6e1]:
+  - generic:
+    - generic:
+      - generic [ref=f6e2]:
+        - link "Store" [ref=f6e3] [cursor=pointer]:
+          - /url: https://store.landonorris.com/
+        - button "Open / Close Menu" [ref=f6e11] [cursor=pointer]
+      - link "Go to home" [ref=f6e14] [cursor=pointer]:
+        - /url: /
+  - link "Load Norris" [ref=f6e22] [cursor=pointer]:
+    - /url: "#"
+  - main [ref=f6e27]:
+    - generic [ref=f6e28]:
+      - generic:
+        - heading "Lando Norris" [level=1] [ref=f6e29]
+        - heading "2025 Mclaren Formula 1 Driver" [level=2] [ref=f6e30]
+      - generic [ref=f6e32]:
+        - generic [ref=f6e34]:
+          - generic [ref=f6e36]:
+            - img "Lando Norris Text" [ref=f6e38]
+            - generic [ref=f6e39]: mclaren f1 since 2019
+          - generic [ref=f6e41]:
+            - button "Toggle Swipe" [ref=f6e42] [cursor=pointer]
+            - generic:
+              - generic [ref=f6e45]: tap to lock
+              - generic [ref=f6e47]: Back to scroll
+        - generic [ref=f6e49]: Message from lando
+      - generic [ref=f6e63]:
+        - generic [ref=f6e64]: mclaren f1 since 2019
+        - generic [ref=f6e69]:
+          - strong [ref=f6e70]: Redefining
+          - text: limits, fighting for
+          - strong [ref=f6e71]: wins
+          - text: ", bringing it all in all ways. Defining a"
+          - strong [ref=f6e72]: legacy
+          - text: in Formula 1 on and off the track.
+      - generic [ref=f6e78]:
+        - generic [ref=f6e79]:
+          - generic [ref=f6e81]:
+            - generic [ref=f6e82]: Qatar, 2024
+            - generic [ref=f6e84]:
+              - img "Lando in casual clothes walking through paddock"
+          - generic [ref=f6e86]:
+            - generic [ref=f6e87]: FIA Prize Giving, 2024
+            - generic [ref=f6e89]:
+              - img "Lando lifting trophy in tux"
+        - generic [ref=f6e90]:
+          - generic [ref=f6e93]:
+            - generic [ref=f6e94]: It doesn’t matter where you start, it’s how you progress from there.
+            - img "Lando's signature in lime color" [ref=f6e96]
+          - generic [ref=f6e98]:
+            - generic [ref=f6e99]: Miami GP, 2024
+            - generic [ref=f6e101]:
+              - img "Lando lifting tophy"
+        - generic [ref=f6e102]:
+          - generic [ref=f6e104]:
+            - generic [ref=f6e105]: Monaco, 2023
+            - generic [ref=f6e107]:
+              - img "Lando playing golf"
+          - generic [ref=f6e109]:
+            - generic [ref=f6e110]: Britain, 2025
+            - generic [ref=f6e112]:
+              - img "Lando in f1 car"
+        - generic [ref=f6e115]:
+          - generic [ref=f6e116]: Battersea, 2024
+          - generic [ref=f6e118]:
+            - img "Lando holding dog smiling"
+        - generic [ref=f6e121]:
+          - generic [ref=f6e122]: High Performance Gala, 2024
+          - generic [ref=f6e124]:
+            - img "Lando in tux"
+        - generic [ref=f6e125]:
+          - generic [ref=f6e127]:
+            - generic [ref=f6e128]: Barcelona, 2024
+            - generic [ref=f6e130]:
+              - img "Lando taking photo out of a plane"
+          - generic [ref=f6e131]: Since I was 7 years old and had my first experience with kart racing, I’ve worked tirelessly to make that dream come true.
+        - generic [ref=f6e136]:
+          - generic [ref=f6e138]:
+            - generic [ref=f6e139]: austria, 2020
+            - generic [ref=f6e141]:
+              - img "Lando lifting trophy"
+          - generic [ref=f6e143]:
+            - generic [ref=f6e144]: US, 2024
+            - generic [ref=f6e146]:
+              - img "Lando celebrating a win"
+      - generic [ref=f6e147]:
+        - generic [ref=f6e150]:
+          - generic [ref=f6e152]:
+            - generic [ref=f6e153]:
+              - generic [ref=f6e154]:
+                - heading "ON" [level=2] [ref=f6e155]
+                - heading "TRACK" [level=2] [ref=f6e156]
+              - paragraph [ref=f6e160]:
+                - text: Most recent
+                - strong [ref=f6e161]: results
+                - text: ", career stats and photos from trackside."
+              - link "On Track page" [ref=f6e163] [cursor=pointer]:
+                - /url: /on-track
+            - generic [ref=f6e166]:
+              - generic [ref=f6e167]:
+                - heading "OFF" [level=2] [ref=f6e168]
+                - heading "TRACK" [level=2] [ref=f6e169]
+              - paragraph [ref=f6e171]:
+                - strong [ref=f6e172]: Campaigns
+                - text: ", shoots and other such promotional materials for fans"
+              - link "Off Track Page" [ref=f6e174] [cursor=pointer]:
+                - /url: /off-track
+          - generic [ref=f6e177]:
+            - img "Lando Norris wearing a lime helmet, side profile" [ref=f6e179]
+            - img "Lando Norris wearing a fleece side profile" [ref=f6e181]
+        - img "Lando lifting helmet up" [ref=f6e184]
+      - generic [ref=f6e185]:
+        - generic [ref=f6e187]:
+          - generic [ref=f6e188]:
+            - generic [ref=f6e189]:
+              - heading "Helmets" [level=2] [ref=f6e190]
+              - heading "Hall of Fame" [level=2] [ref=f6e191]
+            - paragraph [ref=f6e193]: From his iconic blobs to innovative one-off designs, Lando has always been passionate about designing innovative and memorable helmets.
+          - list [ref=f6e196]:
+            - listitem [ref=f6e197]:
+              - generic [ref=f6e201]:
+                - heading "Season" [level=3] [ref=f6e202]
+                - generic [ref=f6e203]: "2025"
+            - listitem [ref=f6e205]:
+              - generic [ref=f6e209]:
+                - heading "Discoball" [level=3] [ref=f6e210]
+                - generic [ref=f6e211]: "2025"
+            - listitem [ref=f6e213]:
+              - generic [ref=f6e217]:
+                - heading "Dark Glitter" [level=3] [ref=f6e218]
+                - generic [ref=f6e219]: "2025"
+            - listitem [ref=f6e221]:
+              - generic [ref=f6e225]:
+                - heading "Season" [level=3] [ref=f6e226]
+                - generic [ref=f6e227]: "2024"
+            - listitem [ref=f6e229]:
+              - generic [ref=f6e233]:
+                - heading "Porcelain" [level=3] [ref=f6e234]
+                - generic [ref=f6e235]: "2024"
+            - listitem [ref=f6e237]:
+              - generic [ref=f6e241]:
+                - heading "Japan" [level=3] [ref=f6e242]
+                - generic [ref=f6e243]: "2024"
+            - listitem [ref=f6e245]:
+              - generic [ref=f6e249]:
+                - heading "GIF" [level=3] [ref=f6e250]
+                - generic [ref=f6e251]: "2024"
+            - listitem [ref=f6e253]:
+              - generic [ref=f6e257]:
+                - heading "Dark Mode" [level=3] [ref=f6e258]
+                - generic [ref=f6e259]: "2024"
+            - listitem [ref=f6e261]:
+              - generic [ref=f6e265]:
+                - heading "Race" [level=3] [ref=f6e266]
+                - generic [ref=f6e267]: "2023"
+            - listitem [ref=f6e269]:
+              - generic [ref=f6e273]:
+                - heading "Las Vegas" [level=3] [ref=f6e274]
+                - generic [ref=f6e275]: "2023"
+            - listitem [ref=f6e277]:
+              - generic [ref=f6e281]:
+                - heading "Chrome" [level=3] [ref=f6e282]
+                - generic [ref=f6e283]: "2023"
+            - listitem [ref=f6e285]:
+              - generic [ref=f6e289]:
+                - heading "Beachball" [level=3] [ref=f6e290]
+                - generic [ref=f6e291]: "2023"
+            - listitem [ref=f6e293]:
+              - generic [ref=f6e297]:
+                - heading "Basketball" [level=3] [ref=f6e298]
+                - generic [ref=f6e299]: "2022"
+            - listitem [ref=f6e301]:
+              - generic [ref=f6e305]:
+                - heading "Season" [level=3] [ref=f6e306]
+                - generic [ref=f6e307]: "2021"
+            - listitem [ref=f6e309]:
+              - generic [ref=f6e313]:
+                - heading "Silverstone" [level=3] [ref=f6e314]
+                - generic [ref=f6e315]: "2020"
+            - listitem [ref=f6e317]:
+              - generic [ref=f6e321]:
+                - heading "Season" [level=3] [ref=f6e322]
+                - generic [ref=f6e323]: "2019"
+        - generic [ref=f6e327]:
+          - generic [ref=f6e331]: See more helmets and highlights from Lando on the track
+          - link "view on track" [ref=f6e333] [cursor=pointer]:
+            - /url: /on-track
+      - generic [ref=f6e346]:
+        - heading "World Drivers' Champion" [level=2] [ref=f6e348]
+        - paragraph [ref=f6e350]: Celebrate this incredible moment with a collection designed for the fans who never stopped believing. Wear it, frame it, treasure it forever.
+        - link "Visit the store" [ref=f6e351] [cursor=pointer]:
+          - /url: https://landonorris.store/
+      - generic [ref=f6e366]:
+        - generic [ref=f6e367]:
+          - heading "partners" [level=2] [ref=f6e368]
+          - heading "&campaigns" [level=2] [ref=f6e369]
+        - paragraph [ref=f6e372]: Lando is proud to collaborate with a range of partners, who share his passion for performance across a range of industries.
+      - generic [ref=f6e396]:
+        - heading "what’s up On Socials" [level=2] [ref=f6e400]:
+          - generic [ref=f6e401]: what’s up
+          - generic [ref=f6e402]: On Socials
+        - generic [ref=f6e418]: Follow Lando on social media
+        - generic [ref=f6e420]:
+          - link "tiktok" [ref=f6e421] [cursor=pointer]:
+            - /url: https://www.tiktok.com/@landonorris
+          - link "instagram" [ref=f6e424] [cursor=pointer]:
+            - /url: https://www.instagram.com/lando
+          - link "Youtube" [ref=f6e427] [cursor=pointer]:
+            - /url: https://www.youtube.com/@LandoNorris
+          - link "Twitch" [ref=f6e430] [cursor=pointer]:
+            - /url: https://www.twitch.tv/landonorris
+      - generic [ref=f6e436]:
+        - generic [ref=f6e438]:
+          - generic [ref=f6e439]:
+            - generic [ref=f6e440]:
+              - generic [ref=f6e441]: pages
+              - generic [ref=f6e443]:
+                - link "Home" [ref=f6e444] [cursor=pointer]:
+                  - /url: /
+                - link "On Track" [ref=f6e447] [cursor=pointer]:
+                  - /url: /on-track
+                - link "Off Track" [ref=f6e450] [cursor=pointer]:
+                  - /url: /off-track
+                - link "Calendar" [ref=f6e453] [cursor=pointer]:
+                  - /url: /calendar
+              - link "Store" [ref=f6e456] [cursor=pointer]:
+                - /url: https://store.landonorris.com/
+            - generic [ref=f6e459]:
+              - generic [ref=f6e460]: Follow On
+              - generic [ref=f6e462]:
+                - link "Tiktok" [ref=f6e463] [cursor=pointer]:
+                  - /url: https://www.tiktok.com/@landonorris
+                - link "Instagram" [ref=f6e466] [cursor=pointer]:
+                  - /url: https://www.instagram.com/lando
+                - link "Youtube" [ref=f6e469] [cursor=pointer]:
+                  - /url: https://www.youtube.com/@LandoNorris
+                - link "Twitch" [ref=f6e472] [cursor=pointer]:
+                  - /url: https://www.twitch.tv/landonorris
+              - link "Sign Up":
+                - /url: "#"
+          - heading "Always bringing the fight." [level=2] [ref=f6e480]
+          - link "business enquiries" [ref=f6e482] [cursor=pointer]:
+            - /url: mailto:business@landonorris.com
+        - generic [ref=f6e541]:
+          - generic [ref=f6e542]: © 2026 Lando Norris. All rights reserved
+          - generic [ref=f6e544]:
+            - link "Privacy Policy" [ref=f6e545] [cursor=pointer]:
+              - /url: /legal/privacy-policy
+            - link "Terms" [ref=f6e548] [cursor=pointer]:
+              - /url: /legal/terms-conditions

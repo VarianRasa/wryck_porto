@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Portrait 2.5D verification</title>
+<style>
+  body{font:16px Arial;margin:24px;background:#f3f0e7;color:#172321}
+  iframe{display:block;border:1px solid #0f766e;margin-top:20px;max-width:none}
+  pre{white-space:pre-wrap;line-height:1.5}
+</style>
+<h1>Local browser verification</h1>
+<p>Tests exercise the real study in same-origin frames. Reduced motion uses an explicit matchMedia stub; native OS emulation must be checked separately.</p>
+<pre id="results">Running…</pre>
+<script>
+(async () => {
+  const results = [], output = document.querySelector('#results');
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function settle(condition) {
+    for(let index=0;index<60;index++) {
+      if(condition()) return;
+      await pause(50);
+    }
+  }
+  const assert = (name, condition, details = '') => {
+    results.push({name, pass:Boolean(condition), details});
+    output.textContent = JSON.stringify(results, null, 2);
+  };
+  const html = await (await fetch('index.html')).text();
+  let frame;
+  async function open(width, query = '', reduce = false) {
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.width = width; frame.height = 900;
+    frame.title = 'Study under test';
+    document.body.append(frame);
+    if (reduce) {
+      const stub = `<base href="${location.origin}/depth-study/"><script>
+        const nativeMatchMedia = window.matchMedia.bind(window);
+        window.matchMedia = query => query.includes('prefers-reduced-motion') ?
+          {matches:true,media:query,addEventListener(){},removeEventListener(){}} : nativeMatchMedia(query);
+      <\/script>`;
+      frame.srcdoc = html.replace('<head>', '<head>' + stub);
+    } else frame.src = 'index.html' + query;
+    await new Promise(resolve => frame.onload = resolve);
+    for (let i = 0; i < 80; i++) {
+      const renderer = frame.contentDocument.querySelector('.stage')?.dataset.renderer;
+      if (renderer && renderer !== 'loading') break;
+      await pause(50);
+    }
+    return {w:frame.contentWindow,d:frame.contentDocument};
+  }
+  try {
+    let {w,d} = await open(1440);
+    let stage = d.querySelector('.stage');
+    assert('WebGL initialized', stage.dataset.renderer === 'webgl', stage.dataset.renderer);
+    assert('Test page is visible', !d.hidden, d.visibilityState);
+    assert('No external media requests', w.performance.getEntriesByType('resource').every(entry => new URL(entry.name).origin === location.origin));
+    assert('Desktop has no horizontal overflow', d.documentElement.scrollWidth <= d.documentElement.clientWidth, `${d.documentElement.scrollWidth}/${d.documentElement.clientWidth}`);
+    const first = d.querySelector('canvas').toDataURL();
+    stage.focus();
+    stage.dispatchEvent(new w.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true}));
+    await pause(650);
+    const second = d.querySelector('canvas').toDataURL();
+    assert('Arrow key changes rendered pixels', first !== second && Number(stage.dataset.pose.split(',')[0]) > .3, stage.dataset.pose);
+    stage.dispatchEvent(new w.KeyboardEvent('keydown', {key:'Home',bubbles:true}));
+    assert('Home resets pose exactly', stage.dataset.pose === '0.0000,0.0000', stage.dataset.pose);
+    const rect = stage.getBoundingClientRect();
+    stage.dispatchEvent(new w.PointerEvent('pointermove', {clientX:rect.right-20,clientY:rect.top+60,pointerType:'mouse',bubbles:true}));
+    await pause(650);
+    assert('Fine pointer changes pose', Number(stage.dataset.pose.split(',')[0]) > .85, stage.dataset.pose);
+    stage.dispatchEvent(new w.PointerEvent('pointerleave'));
+    await settle(() => stage.dataset.pose === '0.0000,0.0000');
+    assert('Pointer leave returns to rest', stage.dataset.pose === '0.0000,0.0000', stage.dataset.pose);
+    d.querySelector('#demo').click();
+    await pause(1100);
+    assert('Demo animates', d.querySelector('#demo').getAttribute('aria-pressed') === 'true' && stage.dataset.pose !== '0.0000,0.0000', stage.dataset.pose);
+    d.querySelector('#demo').click();
+    await settle(() => stage.dataset.pose === '0.0000,0.0000');
+    assert('Demo stops and returns to rest', d.querySelector('#demo').getAttribute('aria-pressed') === 'false' && stage.dataset.pose === '0.0000,0.0000', stage.dataset.pose);
+    d.querySelector('#demo').click();
+    await pause(6100);
+    assert('Demo completes once without looping', d.querySelector('#demo').getAttribute('aria-pressed') === 'false' && stage.dataset.pose === '0.0000,0.0000');
+    d.querySelector('#motion').click();
+    assert('Motion toggle uses static image', stage.dataset.renderer === 'static' && d.querySelector('#demo').disabled && getComputedStyle(d.querySelector('#photo')).opacity === '1');
+    d.querySelector('#motion').click();
+    assert('Motion can resume', stage.dataset.renderer === 'webgl' && !d.querySelector('#demo').disabled);
+    await settle(() => d.querySelector('#toga-toggle').disabled === false);
+    assert('Accessory asset loads independently', stage.dataset.accessoryState === 'ready');
+    const withoutToga = d.querySelector('canvas').toDataURL();
+    d.querySelector('#toga-toggle').click();
+    await pause(900);
+    assert('Toga toggle changes actual WebGL pixels', stage.dataset.accessory === 'true' && d.querySelector('#toga-toggle').getAttribute('aria-pressed') === 'true' && withoutToga !== d.querySelector('canvas').toDataURL());
+    d.querySelector('#toga-toggle').click();
+    await pause(900);
+    assert('Toga toggle returns to original pixels', stage.dataset.accessory === 'false' && withoutToga === d.querySelector('canvas').toDataURL());
+    const subjectRect = d.querySelector('.subject').getBoundingClientRect();
+    stage.dispatchEvent(new w.PointerEvent('pointermove',{clientX:subjectRect.left+subjectRect.width*.5,clientY:subjectRect.top+subjectRect.height*.39,pointerType:'mouse'}));
+    assert('Hover over face reveals accessory', stage.dataset.accessory === 'true');
+    stage.dispatchEvent(new w.PointerEvent('pointerleave'));
+    assert('Leaving portrait removes unpinned accessory', stage.dataset.accessory === 'false');
+    stage.dispatchEvent(new w.PointerEvent('pointermove',{clientX:subjectRect.left+subjectRect.width*.05,clientY:subjectRect.top+subjectRect.height*.2,pointerType:'mouse'}));
+    assert('Transparent photo margin does not trigger accessory', stage.dataset.accessory === 'false');
+    stage.dispatchEvent(new w.PointerEvent('pointerleave'));
+    stage.dispatchEvent(new w.KeyboardEvent('keydown',{key:'g',bubbles:true}));
+    assert('G key pins toga', stage.dataset.accessory === 'true');
+    stage.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    assert('Escape removes toga', stage.dataset.accessory === 'false');
+    await settle(() => stage.dataset.pose === '0.0000,0.0000');
+    d.querySelector('#theme').click();
+    assert('Dark theme toggle works', d.body.classList.contains('dark') && d.querySelector('#theme').getAttribute('aria-pressed') === 'true');
+    d.querySelector('#theme').click();
+    assert('Light theme toggle works', !d.body.classList.contains('dark'));
+    w.scrollTo(0,200); await pause(100);
+    assert('Desktop scroll affects framing', new w.DOMMatrix(getComputedStyle(d.querySelector('.subject')).transform).m42 < -1, d.querySelector('.subject').style.transform);
+    const context = d.querySelector('canvas').getContext('webgl');
+    const loss = context.getExtension('WEBGL_lose_context');
+    if (loss) {loss.loseContext(); await pause(150);}
+    assert('Context loss uses visible static fallback', Boolean(loss) && stage.dataset.renderer === 'fallback' && !d.querySelector('#retry').hidden);
+    for (const width of [320,390,760,1024]) {
+      ({w,d} = await open(width));
+      assert(`${width}px has no horizontal overflow`, d.documentElement.scrollWidth <= d.documentElement.clientWidth, `${d.documentElement.scrollWidth}/${d.documentElement.clientWidth}`);
+      assert(`${width}px controls meet 44px height`, [...d.querySelectorAll('button:not([hidden])')].every(button => button.getBoundingClientRect().height >= 44));
+    }
+    ({w,d} = await open(390));
+    stage = d.querySelector('.stage');
+    stage.dispatchEvent(new w.PointerEvent('pointermove', {clientX:350,clientY:250,pointerType:'touch',bubbles:true}));
+    await pause(200);
+    assert('Touch does not rotate or lock scrolling', stage.dataset.pose === '0.0000,0.0000' && getComputedStyle(stage).touchAction === 'pan-y');
+    ({w,d} = await open(1440,'',true));
+    assert('Reduced motion starts static', d.querySelector('.stage').dataset.renderer === 'static' && d.querySelector('#motion').disabled && d.querySelector('#demo').disabled);
+    assert('Reduced motion does not request depth', !w.performance.getEntriesByType('resource').some(entry => entry.name.includes('depth-map.svg')));
+    await settle(() => !d.querySelector('#toga-toggle').disabled);
+    d.querySelector('#toga-toggle').click();
+    assert('Reduced-motion JS path enables static toga', d.querySelector('.stage').dataset.accessory === 'true' && d.querySelector('.stage').dataset.renderer === 'static');
+    ({w,d} = await open(1440,'?static=1'));
+    assert('Explicit static mode works', d.querySelector('.stage').dataset.renderer === 'static');
+    ({w,d} = await open(1440,'?noWebgl=1'));
+    assert('Missing WebGL keeps photograph', d.querySelector('.stage').dataset.renderer === 'fallback' && d.querySelector('#photo').naturalWidth === 1086);
+    await settle(() => !d.querySelector('#toga-toggle').disabled);
+    d.querySelector('#toga-toggle').click();
+    await pause(250);
+    assert('Toga remain usable without WebGL', d.querySelector('.stage').dataset.accessory === 'true' && getComputedStyle(d.querySelector('#accessory')).opacity === '1');
+    ({w,d} = await open(1440,'?fail=depth'));
+    assert('Missing depth keeps photograph', d.querySelector('.stage').dataset.renderer === 'fallback' && d.querySelector('#photo').naturalWidth === 1086);
+    ({w,d} = await open(1440,'?fail=accessory'));
+    assert('Missing accessory does not break 2.5D', d.querySelector('.stage').dataset.renderer === 'webgl' && d.querySelector('.stage').dataset.accessoryState === 'unavailable' && d.querySelector('#toga-toggle').disabled);
+    ({w,d} = await open(390,'?fail=portrait'));
+    assert('Missing portrait shows honest error and retry', d.querySelector('.stage').dataset.renderer === 'missing' && !d.querySelector('#retry').hidden);
+    const before = frame.contentDocument;
+    d.querySelector('#retry').click();
+    await pause(500);
+    assert('Retry reloads document', frame.contentDocument !== before);
+    await open(1440);
+  } catch (error) { assert('Unexpected exception', false, error.message); }
+  output.dataset.complete = 'true';
+  output.dataset.passed = String(results.filter(result => result.pass).length);
+  output.dataset.failed = String(results.filter(result => !result.pass).length);
+  document.title = `Verification: ${output.dataset.passed} passed, ${output.dataset.failed} failed`;
+})();
+</script>
+</html>

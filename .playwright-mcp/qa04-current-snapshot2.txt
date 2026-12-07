@@ -1,0 +1,5 @@
+uid=58_0 RootWebArea "Muhammad Varian Warrick Portfolio" url="http://127.0.0.1:8799/?qa=final-raster-review-20261030"
+  uid=58_1 button "Enable accessibility" live="polite" relevant="additions text"
+  uid=58_2 generic live="polite" relevant="additions text"
+  uid=58_3 generic live="assertive" relevant="additions text"
+  uid=58_4 generic focusable focused

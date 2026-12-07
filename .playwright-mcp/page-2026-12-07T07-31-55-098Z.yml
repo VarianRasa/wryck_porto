@@ -1,0 +1,8 @@
+- generic [ref=e5]:
+  - iframe [active] [ref=e64]:
+    - button "Enable accessibility" [ref=f2e1]
+  - generic [ref=e68]:
+    - dialog:
+      - button "Buka link" [ref=e69]
+      - button "Tutup pratinjau" [ref=e70]
+      - button "Kembali ke info link" [ref=e71]

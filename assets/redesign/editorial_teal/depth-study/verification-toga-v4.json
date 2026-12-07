@@ -1,0 +1,1231 @@
+{
+  "date": "2026-10-27T10:30:25.557Z",
+  "browser": "Local Chrome headless SwiftShader; CDP native input/media",
+  "results": [
+    {
+      "name": "WebGL initialized",
+      "pass": true,
+      "details": "webgl"
+    },
+    {
+      "name": "Test page is visible",
+      "pass": true,
+      "details": "visible"
+    },
+    {
+      "name": "No external media requests",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Desktop has no horizontal overflow",
+      "pass": true,
+      "details": "1425/1425"
+    },
+    {
+      "name": "Arrow key changes rendered pixels",
+      "pass": true,
+      "details": "0.3500,0.0000"
+    },
+    {
+      "name": "Home resets pose exactly",
+      "pass": true,
+      "details": "0.0000,0.0000"
+    },
+    {
+      "name": "Fine pointer changes pose",
+      "pass": true,
+      "details": "0.9699,-0.8399"
+    },
+    {
+      "name": "Pointer leave returns to rest",
+      "pass": true,
+      "details": "0.0000,0.0000"
+    },
+    {
+      "name": "Demo animates",
+      "pass": true,
+      "details": "0.5359,0.1579"
+    },
+    {
+      "name": "Demo stops and returns to rest",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Demo completes once without looping",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Motion toggle uses static image",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Motion can resume",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Accessory asset loads independently",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Toga toggle changes actual WebGL pixels",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Toga toggle returns to original pixels",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Hover over face reveals accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Leaving portrait removes unpinned accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Transparent photo margin does not trigger accessory",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "G key pins toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Escape removes toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Dark theme toggle works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Light theme toggle works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Desktop scroll affects framing",
+      "pass": true,
+      "details": "translateX(-50%) translate(0px, -3.16623px)"
+    },
+    {
+      "name": "Context loss uses visible static fallback",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "320px has no horizontal overflow",
+      "pass": true,
+      "details": "305/305"
+    },
+    {
+      "name": "320px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "390px has no horizontal overflow",
+      "pass": true,
+      "details": "375/375"
+    },
+    {
+      "name": "390px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "760px has no horizontal overflow",
+      "pass": true,
+      "details": "745/745"
+    },
+    {
+      "name": "760px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "1024px has no horizontal overflow",
+      "pass": true,
+      "details": "1009/1009"
+    },
+    {
+      "name": "1024px controls meet 44px height",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Touch does not rotate or lock scrolling",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced motion starts static",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced motion does not request depth",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Reduced-motion JS path enables static toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Explicit static mode works",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing WebGL keeps photograph",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Toga remain usable without WebGL",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing depth keeps photograph",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing accessory does not break 2.5D",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Missing portrait shows honest error and retry",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Retry reloads document",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native pointer input changes pose in both directions",
+      "pass": true,
+      "details": {
+        "right": "0.6842,-0.3773",
+        "left": "-0.6905,-0.3773"
+      }
+    },
+    {
+      "name": "Native face hover reveals toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native pointer exit removes toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Mobile button pins toga without scroll lock",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native reduced-motion media emulation uses static image",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native reduced motion switches toga without transition",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native Tab reaches identity, theme, motion, portrait and demo with focus outline",
+      "pass": true,
+      "details": [
+        {
+          "id": "",
+          "href": "#portrait",
+          "outline": "solid"
+        },
+        {
+          "id": "theme",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "id": "motion",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "id": "portrait",
+          "href": null,
+          "outline": "solid"
+        },
+        {
+          "id": "demo",
+          "href": null,
+          "outline": "solid"
+        }
+      ]
+    },
+    {
+      "name": "Native Enter starts demo",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native Tab and Enter operate toga control",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native Space removes pinned toga",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Depth-map link opens actual SVG",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Back-to-portrait link navigates to real section",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Idle liquid changes actual background pixels",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "active",
+          "time": "0.0737",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "visible"
+        },
+        "after": {
+          "liquid": "active",
+          "time": "1.2252",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "visible"
+        }
+      }
+    },
+    {
+      "name": "Idle liquid changes actual photo pixels at identical rest pose",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "active",
+          "time": "0.0737",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "visible"
+        },
+        "after": {
+          "liquid": "active",
+          "time": "1.2252",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "visible"
+        }
+      }
+    },
+    {
+      "name": "Native pointer creates liquid trail",
+      "pass": true,
+      "details": {
+        "liquid": "active",
+        "time": "2.2251",
+        "trail": "0.8891",
+        "pose": "0.3578,-0.2421",
+        "renderer": "webgl",
+        "visibility": "visible"
+      }
+    },
+    {
+      "name": "Pointer trail decays while idle time continues",
+      "pass": true,
+      "details": {
+        "wake": {
+          "liquid": "active",
+          "time": "2.2251",
+          "trail": "0.8891",
+          "pose": "0.3578,-0.2421",
+          "renderer": "webgl",
+          "visibility": "visible"
+        },
+        "decay": {
+          "liquid": "active",
+          "time": "4.5959",
+          "trail": "0.0232",
+          "pose": "0.5439,-0.2454",
+          "renderer": "webgl",
+          "visibility": "visible"
+        }
+      }
+    },
+    {
+      "name": "Liquid pause freezes time and both pixel buffers",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "paused",
+          "time": "4.8279",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "paused",
+          "time": "4.8279",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Native Liquid button resumes time",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native Space pauses liquid with visible keyboard focus",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native Enter resumes liquid",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Global motion off freezes liquid and exposes static photograph",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "paused",
+          "time": "4.9501",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "static",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "paused",
+          "time": "4.9501",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "static",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Live reduced motion freezes liquid without a reload",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "reduced",
+          "time": "4.9501",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "static",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "reduced",
+          "time": "4.9501",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "static",
+          "visibility": "hidden"
+        },
+        "error": "",
+        "nativeMedia": true
+      }
+    },
+    {
+      "name": "Removing reduced motion resumes liquid",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Liquid initialization failure preserves depth portrait and accessory controls",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "unavailable",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "unavailable",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Liquid context loss stops liquid without breaking depth portrait",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "unavailable",
+          "time": "0.1320",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "unavailable",
+          "time": "0.1320",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Depth context loss also freezes liquid",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "paused",
+          "time": "0.1320",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "fallback",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "paused",
+          "time": "0.1320",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "fallback",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Offscreen intersection freezes liquid time and pixel buffers",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "offscreen",
+          "time": "0.1426",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "offscreen",
+          "time": "0.1426",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "name": "Returning onscreen resumes idle liquid",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Visibility handler freezes hidden document time and buffers",
+      "pass": true,
+      "details": {
+        "before": {
+          "liquid": "hidden",
+          "time": "0.1655",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "after": {
+          "liquid": "hidden",
+          "time": "0.1655",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "hidden"
+        },
+        "method": "document.hidden override; not OS tab backgrounding"
+      }
+    },
+    {
+      "name": "Visibility handler resumes after foregrounding",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "Native touch swipe scrolls without pointer trail or pose",
+      "pass": true,
+      "details": {
+        "start": {
+          "liquid": "active",
+          "time": "0.0320",
+          "trail": "0.0000",
+          "pose": "0.0000,0.0000",
+          "renderer": "webgl",
+          "visibility": "visible"
+        },
+        "scrollY": 350
+      }
+    },
+    {
+      "name": "320px light layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "scrollWidth": 305,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 103.734375,
+            "right": 193.78125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 199.78125,
+            "right": 285.8125,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 53.1875
+          },
+          {
+            "id": "toga-toggle",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 53.1875
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 4.803135813524605
+      }
+    },
+    {
+      "name": "320px dark layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "scrollWidth": 305,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 99.078125,
+            "right": 193.78125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 199.78125,
+            "right": 285.8125,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 53.1875
+          },
+          {
+            "id": "toga-toggle",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 53.1875
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 185.921875,
+            "right": 285.8125,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 10.929856474252947
+      }
+    },
+    {
+      "name": "390px light layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 375,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 169.53125,
+            "right": 259.578125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 265.578125,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 4.803135813524605
+      }
+    },
+    {
+      "name": "390px dark layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 375,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 164.875,
+            "right": 259.578125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 265.578125,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 227.5625,
+            "right": 351.609375,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 10.929856474252947
+      }
+    },
+    {
+      "name": "760px light layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 760,
+        "scrollWidth": 745,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 517.328125,
+            "right": 607.375,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 613.375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 4.803135813524605
+      }
+    },
+    {
+      "name": "760px dark layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 760,
+        "scrollWidth": 745,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 512.671875,
+            "right": 607.375,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 613.375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 575.359375,
+            "right": 699.40625,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 10.929856474252947
+      }
+    },
+    {
+      "name": "1024px light layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 1024,
+        "scrollWidth": 1009,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 731.875,
+            "right": 846.59375,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 854.59375,
+            "right": 963.953125,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 539.765625,
+            "right": 699.828125,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 707.828125,
+            "right": 847.453125,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 855.453125,
+            "right": 963.953125,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 4.803135813524605
+      }
+    },
+    {
+      "name": "1024px dark layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 1024,
+        "scrollWidth": 1009,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 725.65625,
+            "right": 846.59375,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 854.59375,
+            "right": 963.953125,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 539.765625,
+            "right": 699.828125,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 707.828125,
+            "right": 847.453125,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 855.453125,
+            "right": 963.953125,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 10.929856474252947
+      }
+    },
+    {
+      "name": "1440px light layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1425,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 1129.5625,
+            "right": 1244.28125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 1252.28125,
+            "right": 1361.640625,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 937.453125,
+            "right": 1097.515625,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 1105.515625,
+            "right": 1245.140625,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 1253.140625,
+            "right": 1361.640625,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 4.803135813524605
+      }
+    },
+    {
+      "name": "1440px dark layout, 44px controls and text/accent contrast",
+      "pass": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1425,
+        "controls": [
+          {
+            "id": "theme",
+            "x": 1123.34375,
+            "right": 1244.28125,
+            "height": 44
+          },
+          {
+            "id": "motion",
+            "x": 1252.28125,
+            "right": 1361.640625,
+            "height": 44
+          },
+          {
+            "id": "demo",
+            "x": 937.453125,
+            "right": 1097.515625,
+            "height": 44
+          },
+          {
+            "id": "toga-toggle",
+            "x": 1105.515625,
+            "right": 1245.140625,
+            "height": 44
+          },
+          {
+            "id": "liquid-toggle",
+            "x": 1253.140625,
+            "right": 1361.640625,
+            "height": 44
+          }
+        ],
+        "contrast": 14.189097116717496,
+        "accent": 10.929856474252947
+      }
+    },
+    {
+      "name": "Full toga removes suit-only silhouette pixels",
+      "pass": true,
+      "details": [
+        {
+          "x": 330,
+          "y": 390,
+          "alpha": 0
+        },
+        {
+          "x": 340,
+          "y": 390,
+          "alpha": 0
+        },
+        {
+          "x": 320,
+          "y": 400,
+          "alpha": 0
+        },
+        {
+          "x": 330,
+          "y": 400,
+          "alpha": 0
+        },
+        {
+          "x": 340,
+          "y": 400,
+          "alpha": 0
+        },
+        {
+          "x": 350,
+          "y": 400,
+          "alpha": 0
+        },
+        {
+          "x": 320,
+          "y": 410,
+          "alpha": 0
+        },
+        {
+          "x": 330,
+          "y": 410,
+          "alpha": 0
+        },
+        {
+          "x": 340,
+          "y": 410,
+          "alpha": 0
+        },
+        {
+          "x": 350,
+          "y": 410,
+          "alpha": 0
+        },
+        {
+          "x": 310,
+          "y": 420,
+          "alpha": 0
+        },
+        {
+          "x": 320,
+          "y": 420,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "name": "Full toga adds opaque cap and robe silhouette pixels",
+      "pass": true,
+      "details": [
+        {
+          "x": 520,
+          "y": 140,
+          "alpha": 255
+        },
+        {
+          "x": 530,
+          "y": 140,
+          "alpha": 255
+        },
+        {
+          "x": 540,
+          "y": 140,
+          "alpha": 255
+        },
+        {
+          "x": 550,
+          "y": 140,
+          "alpha": 255
+        },
+        {
+          "x": 560,
+          "y": 140,
+          "alpha": 255
+        },
+        {
+          "x": 490,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 500,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 510,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 520,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 530,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 540,
+          "y": 150,
+          "alpha": 255
+        },
+        {
+          "x": 550,
+          "y": 150,
+          "alpha": 255
+        }
+      ]
+    },
+    {
+      "name": "Mobile graduation cap fits stage without clipping",
+      "pass": true,
+      "details": {
+        "left": 16.38749999999999,
+        "right": 366.51,
+        "top": 207.074,
+        "stageTop": 146,
+        "width": 375
+      }
+    },
+    {
+      "name": "Static toga replaces base photograph rather than overlays suit",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "No uncaught JavaScript exceptions",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "No console.error calls",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "Only intentional missing-media or SVG favicon HTTP errors",
+      "pass": true,
+      "details": [
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-depth.svg",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-accessory.svg",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-portrait.png",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/depth-study/missing-portrait.png",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:8766/favicon.ico",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "name": "No external HTTP requests",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "regressionCount": 59,
+  "limitations": [
+    "Visibility uses document.hidden override and real visibilitychange handler, not OS tab backgrounding.",
+    "Contrast samples solid text/accent tokens; screenshot review still required for the translucent liquid field."
+  ],
+  "passed": 93,
+  "failed": 0
+}

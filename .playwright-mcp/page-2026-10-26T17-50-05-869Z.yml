@@ -1,0 +1,1108 @@
+- generic [active] [ref=f1e1]:
+  - generic:
+    - generic:
+      - link "Lando Home" [ref=f1e2] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f1e7]:
+        - link "Store" [ref=f1e8] [cursor=pointer]:
+          - /url: https://store.landonorris.com/
+          - generic [ref=f1e14]:
+            - generic [ref=f1e15]: Store
+            - generic [aria-hidden] [ref=f1e16]:
+              - generic [aria-hidden] [ref=f1e17]: S
+              - generic [aria-hidden] [ref=f1e18]: t
+              - generic [aria-hidden] [ref=f1e19]: o
+              - generic [aria-hidden] [ref=f1e20]: r
+              - generic [aria-hidden] [ref=f1e21]: e
+        - button "Open menu" [ref=f1e1282] [cursor=pointer]
+      - link "Go to home" [ref=f1e25] [cursor=pointer]:
+        - /url: /
+  - main [ref=f1e30]:
+    - generic [ref=f1e1288]:
+      - generic [ref=f1e1290]:
+        - generic [ref=f1e1292]:
+          - heading "On Track" [level=1] [ref=f1e1294]
+          - generic [ref=f1e1295]:
+            - generic [ref=f1e1296]:
+              - generic [ref=f1e1300]: TRACK
+              - generic [aria-hidden]:
+                - generic:
+                  - generic:
+                    - generic [aria-hidden]:
+                      - generic [aria-hidden]: T
+                      - generic [aria-hidden]: R
+                      - generic [aria-hidden]: A
+                      - generic [aria-hidden]: C
+                      - generic [aria-hidden]: K
+            - generic [ref=f1e1302]:
+              - generic [ref=f1e1303]: last lap lando
+              - generic [aria-hidden] [ref=f1e1305]: last lap lando
+              - generic [ref=f1e1307]:
+                - generic [ref=f1e1308]: 26 y.o
+                - generic [aria-hidden] [ref=f1e1310]: 26 y.o
+                - generic [ref=f1e1312]:
+                  - generic [ref=f1e1313]: Bristol, UK
+                  - generic [aria-hidden] [ref=f1e1315]: Bristol, UK
+                  - img "UK Flag" [ref=f1e1318]
+            - generic [ref=f1e1321]:
+              - generic [ref=f1e1322]:
+                - generic [ref=f1e1323]: bringing the fight
+                - generic [aria-hidden] [ref=f1e1325]: bringing the fight
+              - generic [ref=f1e1327]:
+                - heading "Since his F1 debut with McLaren in 2019, Lando Norris has been all in – pushing limits, chasing wins, and bringing the fight to every race." [level=2] [ref=f1e1328]
+                - heading [level=2] [aria-hidden] [ref=f1e1329]:
+                  - generic [aria-hidden] [ref=f1e1330]: Since his F1 debut with McLaren in 2019,
+                  - generic [aria-hidden] [ref=f1e1332]: Lando Norris has been all in – pushing
+                  - generic [aria-hidden] [ref=f1e1334]: limits, chasing wins, and bringing the
+                  - generic [aria-hidden] [ref=f1e1336]: fight to every race.
+              - generic [ref=f1e1338]:
+                - list [ref=f1e1340]:
+                  - listitem [ref=f1e1341]:
+                    - generic [ref=f1e1342]:
+                      - generic [ref=f1e1346]:
+                        - generic [ref=f1e1347]: previous
+                        - generic [aria-hidden] [ref=f1e1349]: previous
+                      - generic [ref=f1e1355]:
+                        - generic [ref=f1e1356]: United States
+                        - generic [aria-hidden] [ref=f1e1358]: United States
+                        - generic [ref=f1e1360]: gp
+                        - generic [aria-hidden] [ref=f1e1362]: gp
+                - list [ref=f1e1368]:
+                  - listitem [ref=f1e1369]:
+                    - generic [ref=f1e1370]:
+                      - generic [ref=f1e1372]:
+                        - generic [ref=f1e1373]: Next
+                        - generic [aria-hidden] [ref=f1e1375]: Next
+                      - generic [ref=f1e1377]:
+                        - generic [ref=f1e1378]:
+                          - generic [ref=f1e1379]:
+                            - generic [ref=f1e1380]: Rnd.
+                            - generic [aria-hidden] [ref=f1e1382]: Rnd.
+                            - generic [ref=f1e1384]: "19"
+                            - generic [aria-hidden] [ref=f1e1385]: "19"
+                          - generic [ref=f1e1387]:
+                            - generic [ref=f1e1389]: Mexico
+                            - generic [aria-hidden] [ref=f1e1391]: Mexico
+                        - generic [ref=f1e1397]:
+                          - generic [ref=f1e1398]: mclaren f1 since 2019
+                          - generic [aria-hidden] [ref=f1e1399]:
+                            - generic [aria-hidden] [ref=f1e1400]: mclaren f1
+                            - generic [aria-hidden] [ref=f1e1402]: since 2019
+                - list [ref=f1e1406]:
+                  - listitem [ref=f1e1407]:
+                    - generic [ref=f1e1414]:
+                      - generic [ref=f1e1415]:
+                        - generic [ref=f1e1416]: Mexico
+                        - generic [aria-hidden] [ref=f1e1418]: Mexico
+                      - generic [ref=f1e1420]:
+                        - generic [ref=f1e1421]: 30-01
+                        - generic [aria-hidden] [ref=f1e1423]: 30-01
+                        - generic [ref=f1e1425]: Nov
+                        - generic [aria-hidden] [ref=f1e1427]: Nov
+        - generic [ref=f1e1441]:
+          - generic [ref=f1e1446]:
+            - generic [ref=f1e1447]: mclaren f1 since 2019
+            - generic [aria-hidden] [ref=f1e1449]: mclaren f1 since 2019
+          - generic [ref=f1e1452]:
+            - generic [ref=f1e1453]:
+              - text: Challengingthe
+              - strong [ref=f1e1454]: limits
+              - text: ","
+              - strong [ref=f1e1455]: winning
+              - text: races. Bringing
+              - strong [ref=f1e1456]: it all
+              - text: each and every weekend.
+            - generic [aria-hidden] [ref=f1e1457]:
+              - generic [aria-hidden] [ref=f1e1458]: Challenging
+              - generic [aria-hidden] [ref=f1e1460]:
+                - text: the
+                - strong [ref=f1e1461]: limits
+                - text: ","
+              - generic [aria-hidden] [ref=f1e1463]:
+                - strong [ref=f1e1464]: winning
+                - text: races.
+              - generic [aria-hidden] [ref=f1e1466]:
+                - text: Bringing
+                - strong [ref=f1e1467]: it all
+              - generic [aria-hidden] [ref=f1e1469]: each and every
+              - generic [aria-hidden] [ref=f1e1471]: weekend.
+      - generic [ref=f1e1478]:
+        - generic [ref=f1e1480]:
+          - generic [ref=f1e1482]:
+            - list [ref=f1e1484]:
+              - listitem [ref=f1e1485]:
+                - generic [ref=f1e1486]: "49"
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: "4"
+                  - generic [aria-hidden]: "9"
+            - generic [ref=f1e1487]: podiums
+          - generic [ref=f1e1490]:
+            - generic [ref=f1e1491]:
+              - heading "f1 career ‍since 2019" [level=2] [ref=f1e1492]: f1 career‍since 2019
+              - heading [level=2] [aria-hidden] [ref=f1e1493]:
+                - generic [aria-hidden] [ref=f1e1494]: f1 career
+                - generic [aria-hidden] [ref=f1e1496]: since 2019
+              - img "Lando in F1 car" [ref=f1e1500]
+            - generic [ref=f1e1502]:
+              - generic [ref=f1e1503]:
+                - generic [ref=f1e1504]:
+                  - heading "formula 1 wins" [level=3] [ref=f1e1505]
+                  - heading [level=3] [aria-hidden] [ref=f1e1506]:
+                    - generic [aria-hidden] [ref=f1e1507]: formula 1
+                    - generic [aria-hidden] [ref=f1e1509]: wins
+                - list [ref=f1e1513]:
+                  - listitem [ref=f1e1514]:
+                    - generic [ref=f1e1515]: "00"
+              - generic [ref=f1e1516]:
+                - generic [ref=f1e1517]:
+                  - heading "pole positions" [level=3] [ref=f1e1518]
+                  - heading [level=3] [aria-hidden] [ref=f1e1519]:
+                    - generic [aria-hidden] [ref=f1e1520]: pole
+                    - generic [aria-hidden] [ref=f1e1522]: positions
+                - list [ref=f1e1526]:
+                  - listitem [ref=f1e1527]:
+                    - generic [ref=f1e1528]: "00"
+              - generic [ref=f1e1529]:
+                - generic [ref=f1e1530]:
+                  - heading "average finish" [level=3] [ref=f1e1531]
+                  - heading [level=3] [aria-hidden] [ref=f1e1532]:
+                    - generic [aria-hidden] [ref=f1e1533]: average
+                    - generic [aria-hidden] [ref=f1e1535]: finish
+                - generic [ref=f1e1537]:
+                  - generic [ref=f1e1538]: "0"
+                  - generic [ref=f1e1539]:
+                    - generic [ref=f1e1540]: .
+                    - generic [ref=f1e1541]: "00"
+              - generic [ref=f1e1542]:
+                - generic [ref=f1e1543]:
+                  - heading "fastest laps" [level=3] [ref=f1e1544]
+                  - heading [level=3] [aria-hidden] [ref=f1e1545]:
+                    - generic [aria-hidden] [ref=f1e1546]: fastest laps
+                - list [ref=f1e1550]:
+                  - listitem [ref=f1e1551]:
+                    - generic [ref=f1e1552]: "00"
+              - generic [ref=f1e1553]:
+                - generic [ref=f1e1554]:
+                  - heading "F1 Seasons" [level=3] [ref=f1e1555]
+                  - heading [level=3] [aria-hidden] [ref=f1e1556]:
+                    - generic [aria-hidden] [ref=f1e1557]: F1 Seasons
+                - generic [ref=f1e1559]:
+                  - generic [ref=f1e1561]:
+                    - generic [ref=f1e1562]: Year
+                    - generic [aria-hidden] [ref=f1e1564]: Year
+                  - generic [ref=f1e1567]:
+                    - generic [ref=f1e1568]: Finish
+                    - generic [aria-hidden] [ref=f1e1570]: Finish
+                  - generic [ref=f1e1573]:
+                    - generic [ref=f1e1574]: Podiums
+                    - generic [aria-hidden] [ref=f1e1576]: Podiums
+                - generic [ref=f1e1578]:
+                  - generic [ref=f1e1579]:
+                    - heading "2024" [level=3] [ref=f1e1581]
+                    - generic [ref=f1e1582]:
+                      - generic [ref=f1e1583]: "2"
+                      - heading "nd" [level=3] [ref=f1e1584]
+                    - generic [ref=f1e1585]: "13"
+                  - generic [ref=f1e1588]:
+                    - heading "2023" [level=3] [ref=f1e1590]
+                    - generic [ref=f1e1591]:
+                      - generic [ref=f1e1592]: "6"
+                      - heading "th" [level=3] [ref=f1e1593]
+                    - generic [ref=f1e1594]: "7"
+                  - generic [ref=f1e1597]:
+                    - heading "2022" [level=3] [ref=f1e1599]
+                    - generic [ref=f1e1600]:
+                      - generic [ref=f1e1601]: "7"
+                      - heading "th" [level=3] [ref=f1e1602]
+                    - generic [ref=f1e1603]: "1"
+                  - generic [ref=f1e1606]:
+                    - heading "2021" [level=3] [ref=f1e1608]
+                    - generic [ref=f1e1609]:
+                      - generic [ref=f1e1610]: "6"
+                      - heading "th" [level=3] [ref=f1e1611]
+                    - generic [ref=f1e1612]: "4"
+                  - generic [ref=f1e1615]:
+                    - heading "2020" [level=3] [ref=f1e1617]
+                    - generic [ref=f1e1618]:
+                      - generic [ref=f1e1619]: "9"
+                      - heading "th" [level=3] [ref=f1e1620]
+                    - generic [ref=f1e1621]: "1"
+                  - generic [ref=f1e1624]:
+                    - heading "2019" [level=3] [ref=f1e1626]
+                    - generic [ref=f1e1627]:
+                      - generic [ref=f1e1628]: "11"
+                      - heading "th" [level=3] [ref=f1e1629]
+                    - generic [ref=f1e1630]: "0"
+                - link "full schedule & results" [ref=f1e1633] [cursor=pointer]:
+                  - /url: /calendar
+                  - generic [ref=f1e1635]:
+                    - generic [ref=f1e1636]: full schedule & results
+                    - generic [aria-hidden] [ref=f1e1637]:
+                      - generic [aria-hidden] [ref=f1e1638]: f
+                      - generic [aria-hidden] [ref=f1e1639]: u
+                      - generic [aria-hidden] [ref=f1e1640]: l
+                      - generic [aria-hidden] [ref=f1e1641]: l
+                      - generic [aria-hidden] [ref=f1e1642]: s
+                      - generic [aria-hidden] [ref=f1e1643]: c
+                      - generic [aria-hidden] [ref=f1e1644]: h
+                      - generic [aria-hidden] [ref=f1e1645]: e
+                      - generic [aria-hidden] [ref=f1e1646]: d
+                      - generic [aria-hidden] [ref=f1e1647]: u
+                      - generic [aria-hidden] [ref=f1e1648]: l
+                      - generic [aria-hidden] [ref=f1e1649]: e
+                      - generic [aria-hidden] [ref=f1e1650]: "&"
+                      - generic [aria-hidden] [ref=f1e1651]: r
+                      - generic [aria-hidden] [ref=f1e1652]: e
+                      - generic [aria-hidden] [ref=f1e1653]: s
+                      - generic [aria-hidden] [ref=f1e1654]: u
+                      - generic [aria-hidden] [ref=f1e1655]: l
+                      - generic [aria-hidden] [ref=f1e1656]: t
+                      - generic [aria-hidden] [ref=f1e1657]: s
+        - generic [ref=f1e1662]:
+          - generic [ref=f1e1665]:
+            - generic [ref=f1e1666]:
+              - heading "f1 resulthighlights" [level=2] [ref=f1e1667]
+              - heading [level=2] [aria-hidden] [ref=f1e1668]:
+                - generic [aria-hidden] [ref=f1e1669]: f1 result
+                - generic [aria-hidden] [ref=f1e1671]: highlights
+            - generic [ref=f1e1673]:
+              - paragraph [ref=f1e1674]: Throughout his seven seasons in Formula 1, Lando has achieved a range of memorable results on tracks across the world.
+              - paragraph [aria-hidden] [ref=f1e1675]:
+                - generic [aria-hidden] [ref=f1e1676]: Throughout his seven seasons in
+                - generic [aria-hidden] [ref=f1e1678]: Formula 1, Lando has achieved a range
+                - generic [aria-hidden] [ref=f1e1680]: of memorable results on tracks across
+                - generic [aria-hidden] [ref=f1e1682]: the world.
+          - generic:
+            - generic:
+              - generic: series
+              - generic [aria-hidden]:
+                - generic [aria-hidden]: series
+            - generic:
+              - generic: Name
+              - generic [aria-hidden]:
+                - generic [aria-hidden]: Name
+            - generic:
+              - generic: When
+              - generic [aria-hidden]:
+                - generic [aria-hidden]: When
+            - generic:
+              - generic: Finish
+              - generic [aria-hidden]:
+                - generic [aria-hidden]: Finish
+            - generic:
+              - generic: Time / Gap
+              - generic [aria-hidden]:
+                - generic [aria-hidden]: Time / Gap
+          - list [ref=f1e1686]:
+            - listitem [ref=f1e1687]:
+              - generic [ref=f1e1688]: F1
+              - generic [ref=f1e1690]: Brazil
+              - generic [ref=f1e1693]:
+                - generic [ref=f1e1694]: 9 Nov
+                - generic [ref=f1e1695]: "25"
+              - generic [ref=f1e1698]:
+                - text: "1"
+                - generic [ref=f1e1699]: st
+              - generic [ref=f1e1701]: 1:32:01.596
+            - listitem [ref=f1e1706]:
+              - generic [ref=f1e1707]: F1
+              - generic [ref=f1e1709]: United Kingdom
+              - generic [ref=f1e1712]:
+                - generic [ref=f1e1713]: 6 Jul
+                - generic [ref=f1e1714]: "25"
+              - generic [ref=f1e1717]:
+                - text: "1"
+                - generic [ref=f1e1718]: st
+              - generic [ref=f1e1720]: 1:37:15.735
+            - listitem [ref=f1e1725]:
+              - generic [ref=f1e1726]: F1
+              - generic [ref=f1e1728]: Monaco
+              - generic [ref=f1e1731]:
+                - generic [ref=f1e1732]: 25 May
+                - generic [ref=f1e1733]: "25"
+              - generic [ref=f1e1736]:
+                - text: "1"
+                - generic [ref=f1e1737]: st
+              - generic [ref=f1e1739]: 1:40:33.843
+            - listitem [ref=f1e1744]:
+              - generic [ref=f1e1745]: F1
+              - generic [ref=f1e1747]: Australia
+              - generic [ref=f1e1750]:
+                - generic [ref=f1e1751]: 16 Mar
+                - generic [ref=f1e1752]: "25"
+              - generic [ref=f1e1755]:
+                - text: "1"
+                - generic [ref=f1e1756]: st
+              - generic [ref=f1e1758]: 1:42:06.304
+            - listitem [ref=f1e1763]:
+              - generic [ref=f1e1764]: F1
+              - generic [ref=f1e1766]: Abu Dhabi
+              - generic [ref=f1e1769]:
+                - generic [ref=f1e1770]: 8 Dec
+                - generic [ref=f1e1771]: "24"
+              - generic [ref=f1e1774]:
+                - text: "1"
+                - generic [ref=f1e1775]: st
+              - generic [ref=f1e1777]: 1:26:33.291
+            - listitem [ref=f1e1782]:
+              - generic [ref=f1e1783]: F1
+              - generic [ref=f1e1785]: Singapore
+              - generic [ref=f1e1788]:
+                - generic [ref=f1e1789]: 22 Sep
+                - generic [ref=f1e1790]: "24"
+              - generic [ref=f1e1793]:
+                - text: "1"
+                - generic [ref=f1e1794]: st
+              - generic [ref=f1e1796]: 1:40:52.571
+            - listitem [ref=f1e1801]:
+              - generic [ref=f1e1802]: F1
+              - generic [ref=f1e1804]: Miami
+              - generic [ref=f1e1807]:
+                - generic [ref=f1e1808]: 5 May
+                - generic [ref=f1e1809]: "24"
+              - generic [ref=f1e1812]:
+                - text: "1"
+                - generic [ref=f1e1813]: st
+              - generic [ref=f1e1815]: 1:30:49.876
+        - generic [ref=f1e1826]:
+          - generic [ref=f1e1827]:
+            - generic [ref=f1e1829]:
+              - generic [ref=f1e1830]:
+                - generic [ref=f1e1831]: Miami, 2024
+                - generic [aria-hidden] [ref=f1e1833]: Miami, 2024
+              - generic [ref=f1e1835]:
+                - img "Lando lifting trophy"
+            - generic [ref=f1e1837]:
+              - generic [ref=f1e1838]:
+                - generic [ref=f1e1839]: netherlands, 2024
+                - generic [aria-hidden] [ref=f1e1841]: netherlands, 2024
+              - generic [ref=f1e1843]:
+                - img "Lando in F1 car"
+          - generic [ref=f1e1845]:
+            - generic [ref=f1e1848]:
+              - generic [ref=f1e1849]: It doesn’t matter where you start, it’s how you progress from there.
+              - generic [aria-hidden] [ref=f1e1850]:
+                - generic [aria-hidden] [ref=f1e1851]: It doesn’t matter where
+                - generic [aria-hidden] [ref=f1e1852]: you start, it’s how you
+                - generic [aria-hidden] [ref=f1e1854]: progress from there.
+              - img "Lando's signature in lime color" [ref=f1e1857]
+            - generic [ref=f1e1859]:
+              - generic [ref=f1e1860]:
+                - generic [ref=f1e1861]: miami, 2024
+                - generic [aria-hidden] [ref=f1e1863]: miami, 2024
+              - generic [ref=f1e1865]:
+                - img "Lando drenching self in champagne"
+          - generic [ref=f1e1867]:
+            - generic [ref=f1e1869]:
+              - generic [ref=f1e1870]:
+                - generic [ref=f1e1871]: US GP, 2024
+                - generic [aria-hidden] [ref=f1e1873]: US GP, 2024
+              - generic [ref=f1e1875]:
+                - img "Lando in F1 helmet"
+            - generic [ref=f1e1877]:
+              - generic [ref=f1e1878]:
+                - generic [ref=f1e1879]: Abu Dhabi GP, 2024
+                - generic [aria-hidden] [ref=f1e1881]: Abu Dhabi GP, 2024
+              - generic [ref=f1e1883]:
+                - img "Lando lifting Abu Dhabi trophy"
+              - generic [ref=f1e1885]:
+                - generic [ref=f1e1886]: "1"
+                - generic [ref=f1e1888]:
+                  - img "checkered flags icon"
+        - generic [ref=f1e1890]:
+          - generic [ref=f1e1892]:
+            - generic [ref=f1e1893]:
+              - heading "pre-f1 career2007-2019" [level=2] [ref=f1e1894]
+              - heading [level=2] [aria-hidden] [ref=f1e1895]:
+                - generic [aria-hidden] [ref=f1e1896]: pre-f1 career
+                - generic [aria-hidden] [ref=f1e1898]: 2007-2019
+            - generic [ref=f1e1900]:
+              - paragraph [ref=f1e1901]: Prior to starting his Formula 1 career, Lando had an illustrious junior career in karting and junior formulae, winning multiple titles on his way to the pinnacle of motorsport.
+              - paragraph [aria-hidden] [ref=f1e1902]:
+                - generic [aria-hidden] [ref=f1e1903]: Prior to starting his Formula 1 career,
+                - generic [aria-hidden] [ref=f1e1905]: Lando had an illustrious junior career
+                - generic [aria-hidden] [ref=f1e1907]: in karting and junior formulae, winning
+                - generic [aria-hidden] [ref=f1e1909]: multiple titles on his way to the pinnacle
+                - generic [aria-hidden] [ref=f1e1911]: of motorsport.
+          - generic [ref=f1e1914]:
+            - img "Lando in celebrating win" [ref=f1e1918]
+            - generic [ref=f1e1921]:
+              - generic [ref=f1e1925]:
+                - generic [ref=f1e1926]: fia formula 3 eu champion
+                - generic [aria-hidden] [ref=f1e1927]: fia formula 3 eu champion
+                - generic [ref=f1e1928]:
+                  - generic [ref=f1e1929]: "2017"
+                  - generic [aria-hidden] [ref=f1e1931]: "2017"
+              - generic [ref=f1e1936]:
+                - generic [ref=f1e1937]: formula 2 2nd place
+                - generic [aria-hidden] [ref=f1e1938]: formula 2 2nd place
+                - generic [ref=f1e1939]:
+                  - generic [ref=f1e1940]: "2018"
+                  - generic [aria-hidden] [ref=f1e1942]: "2018"
+              - generic [ref=f1e1947]:
+                - generic [ref=f1e1948]: renault 2.0 nec champion
+                - generic [aria-hidden] [ref=f1e1949]: renault 2.0 nec champion
+                - generic [ref=f1e1950]:
+                  - generic [ref=f1e1951]: "2016"
+                  - generic [aria-hidden] [ref=f1e1953]: "2016"
+              - generic [ref=f1e1958]:
+                - generic [ref=f1e1959]: renault 2.0 eurocup champion
+                - generic [aria-hidden] [ref=f1e1960]: renault 2.0 eurocup champion
+                - generic [ref=f1e1961]:
+                  - generic [ref=f1e1962]: "2016"
+                  - generic [aria-hidden] [ref=f1e1964]: "2016"
+              - generic [ref=f1e1969]:
+                - generic [ref=f1e1970]: toyota series champion
+                - generic [aria-hidden] [ref=f1e1971]: toyota series champion
+                - generic [ref=f1e1972]:
+                  - generic [ref=f1e1973]: "2016"
+                  - generic [aria-hidden] [ref=f1e1975]: "2016"
+              - generic [ref=f1e1980]:
+                - generic [ref=f1e1981]: cik-fia karting world champion
+                - generic [aria-hidden] [ref=f1e1982]: cik-fia karting world champion
+                - generic [ref=f1e1983]:
+                  - generic [ref=f1e1984]: "2014"
+                  - generic [aria-hidden] [ref=f1e1986]: "2014"
+              - generic [ref=f1e1991]:
+                - generic [ref=f1e1992]: MSA Formula (british f4) champion
+                - generic [aria-hidden] [ref=f1e1993]: MSA Formula (british f4) champion
+                - generic [ref=f1e1994]:
+                  - generic [ref=f1e1995]: "2015"
+                  - generic [aria-hidden] [ref=f1e1997]: "2015"
+              - generic [ref=f1e2002]:
+                - generic [ref=f1e2003]: World Karting (KFJ) champion
+                - generic [aria-hidden] [ref=f1e2004]: World Karting (KFJ) champion
+                - generic [ref=f1e2005]:
+                  - generic [ref=f1e2006]: "2013"
+                  - generic [aria-hidden] [ref=f1e2008]: "2013"
+        - generic [ref=f1e2014]:
+          - list [ref=f1e2017]:
+            - listitem [ref=f1e2018]:
+              - generic [ref=f1e2022]:
+                - generic [ref=f1e2023]: next race begins in...
+                - generic [aria-hidden] [ref=f1e2025]: next race begins in...
+          - generic [ref=f1e2027]:
+            - generic [ref=f1e2029]:
+              - generic [ref=f1e2030]: "06"
+              - generic [ref=f1e2031]: D
+            - generic [ref=f1e2032]:
+              - generic [ref=f1e2033]: "02"
+              - generic [ref=f1e2034]: h
+            - generic [ref=f1e2035]:
+              - generic [ref=f1e2036]: "09"
+              - generic [ref=f1e2037]: m
+            - generic [ref=f1e2038]:
+              - generic [ref=f1e2039]: "54"
+              - generic [ref=f1e2040]: s
+        - generic [ref=f1e2041]:
+          - generic [ref=f1e2042]:
+            - generic [ref=f1e2044]:
+              - generic [ref=f1e2045]:
+                - generic [ref=f1e2046]:
+                  - generic:
+                    - generic:
+                      - generic [ref=f1e2047]:
+                        - generic [ref=f1e2048]:
+                          - generic [ref=f1e2049]: When
+                          - generic [aria-hidden] [ref=f1e2051]: When
+                        - generic [ref=f1e2053]:
+                          - generic [ref=f1e2054]: 30-01
+                          - generic [ref=f1e2057]: Nov
+                      - generic:
+                        - generic [ref=f1e2060]:
+                          - generic [ref=f1e2061]:
+                            - generic [ref=f1e2062]: Length
+                            - generic [aria-hidden] [ref=f1e2064]: Length
+                          - generic [ref=f1e2068]:
+                            - generic [ref=f1e2069]: "4.304"
+                            - generic [ref=f1e2072]: km
+                        - generic [ref=f1e2074]:
+                          - generic [ref=f1e2075]:
+                            - generic [ref=f1e2076]: First Competed
+                            - generic [aria-hidden] [ref=f1e2078]: First Competed
+                          - generic [ref=f1e2080]: "2019"
+                      - generic:
+                        - generic [ref=f1e2085]:
+                          - generic [ref=f1e2086]:
+                            - generic [ref=f1e2087]: Distance
+                            - generic [aria-hidden] [ref=f1e2089]: Distance
+                          - generic [ref=f1e2093]:
+                            - generic [ref=f1e2094]: "305.584"
+                            - generic [ref=f1e2097]: km
+                        - generic [ref=f1e2099]:
+                          - generic [ref=f1e2100]:
+                            - generic [ref=f1e2101]: Laps
+                            - generic [aria-hidden] [ref=f1e2103]: Laps
+                          - generic [ref=f1e2105]: "71"
+                    - generic:
+                      - generic [ref=f1e2110]:
+                        - generic [ref=f1e2111]:
+                          - generic [ref=f1e2112]: lando at
+                          - generic [aria-hidden] [ref=f1e2114]: lando at
+                          - generic [ref=f1e2116]: Mexico
+                          - generic [ref=f1e2121]: Mexico
+                        - paragraph [ref=f1e2128]: Lando handles the high-altitude challenge of the Mexico City GP well, with solid results including 2nd in 2024.
+                      - generic [ref=f1e2130]:
+                        - generic [ref=f1e2131]:
+                          - generic [ref=f1e2132]:
+                            - generic [ref=f1e2133]: Schedule
+                            - generic [aria-hidden] [ref=f1e2135]: Schedule
+                          - generic [ref=f1e2137]: Result
+                          - generic [ref=f1e2139]: Time/Gap
+                        - generic [ref=f1e2141]:
+                          - generic [ref=f1e2143]:
+                            - generic [ref=f1e2144]: Practice 1
+                            - generic [ref=f1e2145]: 30 Oct
+                            - generic [ref=f1e2149]: 18:30
+                          - generic [ref=f1e2155]:
+                            - generic [ref=f1e2156]: Practice 2
+                            - generic [ref=f1e2157]: 30 Oct
+                            - generic [ref=f1e2161]: 22:00
+                          - generic [ref=f1e2167]:
+                            - generic [ref=f1e2168]: Practice 3
+                            - generic [ref=f1e2169]: 31 Oct
+                            - generic [ref=f1e2173]: 17:30
+                          - generic [ref=f1e2179]:
+                            - generic [ref=f1e2180]: Qualifying
+                            - generic [ref=f1e2181]: 31 Oct
+                            - generic [ref=f1e2185]: 21:00
+                          - generic [ref=f1e2191]:
+                            - generic [ref=f1e2192]: Race
+                            - generic [ref=f1e2193]: 1 Nov
+                            - generic [ref=f1e2197]: 20:00
+                          - generic [ref=f1e2202]: "*uk time"
+                - generic [ref=f1e2212]:
+                  - generic [ref=f1e2235]:
+                    - paragraph [ref=f1e2236]: "01"
+                    - paragraph
+                  - generic [ref=f1e2237]:
+                    - paragraph [ref=f1e2238]: "02"
+                    - paragraph
+                  - generic [ref=f1e2239]:
+                    - paragraph [ref=f1e2240]: "03"
+                    - paragraph
+                  - generic [ref=f1e2241]:
+                    - paragraph [ref=f1e2242]: "04"
+                    - paragraph
+                  - generic [ref=f1e2243]:
+                    - paragraph [ref=f1e2244]: "05"
+                    - paragraph
+                  - generic [ref=f1e2245]:
+                    - paragraph [ref=f1e2246]: "06"
+                    - paragraph
+                  - generic [ref=f1e2247]:
+                    - paragraph [ref=f1e2248]: "07"
+                    - paragraph
+                  - generic [ref=f1e2249]:
+                    - paragraph [ref=f1e2250]: "08"
+                    - paragraph
+                  - generic [ref=f1e2251]:
+                    - paragraph [ref=f1e2252]: "09"
+                    - paragraph
+                  - generic [ref=f1e2253]:
+                    - paragraph [ref=f1e2254]: DRS
+                    - paragraph [ref=f1e2255]: "01"
+                  - generic [ref=f1e2256]:
+                    - paragraph [ref=f1e2257]: "10"
+                    - paragraph
+                  - generic [ref=f1e2258]:
+                    - paragraph [ref=f1e2259]: "11"
+                    - paragraph
+                  - generic [ref=f1e2260]:
+                    - paragraph [ref=f1e2261]: "12"
+                    - paragraph
+                  - generic [ref=f1e2262]:
+                    - paragraph [ref=f1e2263]: "13"
+                    - paragraph
+                  - generic [ref=f1e2264]:
+                    - paragraph [ref=f1e2265]: "14"
+                    - paragraph
+                  - generic [ref=f1e2266]:
+                    - paragraph [ref=f1e2267]: "15"
+                    - paragraph
+                  - generic [ref=f1e2268]:
+                    - paragraph [ref=f1e2269]: DRS
+                    - paragraph [ref=f1e2270]: "02"
+                  - generic [ref=f1e2271]:
+                    - paragraph [ref=f1e2272]: "16"
+                    - paragraph
+                  - generic [ref=f1e2273]:
+                    - paragraph [ref=f1e2274]: "17"
+                    - paragraph
+              - generic [ref=f1e2276]:
+                - generic [ref=f1e2277]: Mexico
+                - generic [ref=f1e2280]:
+                  - generic:
+                    - img "Australian flag"
+              - generic [ref=f1e2281]:
+                - link "next item" [ref=f1e2283] [cursor=pointer]:
+                  - /url: "#"
+                - link "previous item" [ref=f1e2288] [cursor=pointer]:
+                  - /url: "#"
+            - generic [ref=f1e2292]:
+              - generic [ref=f1e2293]:
+                - heading "upcominG2026 schedule" [level=2] [ref=f1e2294]
+                - heading [level=2] [aria-hidden] [ref=f1e2295]:
+                  - generic [aria-hidden] [ref=f1e2296]: upcominG
+                  - generic [aria-hidden] [ref=f1e2298]: 2026 schedule
+              - generic [ref=f1e2300]:
+                - generic [ref=f1e2301]:
+                  - paragraph [ref=f1e2302]: Lando's upcoming racing schedule, as he takes on the 2025 Formula 1 season.
+                  - paragraph [aria-hidden] [ref=f1e2303]:
+                    - generic [aria-hidden] [ref=f1e2304]: Lando's upcoming racing schedule, as he
+                    - generic [aria-hidden] [ref=f1e2306]: takes on the 2025 Formula 1 season.
+                  - generic [ref=f1e2308]:
+                    - generic [ref=f1e2309]:
+                      - generic [ref=f1e2310]:
+                        - generic [ref=f1e2311]: Standing
+                        - generic [aria-hidden] [ref=f1e2313]: Standing
+                      - generic [ref=f1e2317]:
+                        - list [ref=f1e2319]:
+                          - listitem [ref=f1e2320]:
+                            - generic [ref=f1e2321]: "6"
+                        - generic [ref=f1e2322]: th
+                    - generic [ref=f1e2323]:
+                      - generic [ref=f1e2324]:
+                        - generic [ref=f1e2325]: Round
+                        - generic [aria-hidden] [ref=f1e2327]: Round
+                      - list [ref=f1e2332]:
+                        - listitem [ref=f1e2333]:
+                          - generic [ref=f1e2334]: "19"
+                - link "see full schedule" [ref=f1e2336] [cursor=pointer]:
+                  - /url: /calendar
+                  - generic [ref=f1e2338]:
+                    - generic [ref=f1e2339]: see full schedule
+                    - generic [aria-hidden] [ref=f1e2340]:
+                      - generic [aria-hidden] [ref=f1e2341]: s
+                      - generic [aria-hidden] [ref=f1e2342]: e
+                      - generic [aria-hidden] [ref=f1e2343]: e
+                      - generic [aria-hidden] [ref=f1e2344]: f
+                      - generic [aria-hidden] [ref=f1e2345]: u
+                      - generic [aria-hidden] [ref=f1e2346]: l
+                      - generic [aria-hidden] [ref=f1e2347]: l
+                      - generic [aria-hidden] [ref=f1e2348]: s
+                      - generic [aria-hidden] [ref=f1e2349]: c
+                      - generic [aria-hidden] [ref=f1e2350]: h
+                      - generic [aria-hidden] [ref=f1e2351]: e
+                      - generic [aria-hidden] [ref=f1e2352]: d
+                      - generic [aria-hidden] [ref=f1e2353]: u
+                      - generic [aria-hidden] [ref=f1e2354]: l
+                      - generic [aria-hidden] [ref=f1e2355]: e
+          - generic [ref=f1e2360]:
+            - generic:
+              - generic:
+                - generic: Rnd
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: Rnd
+              - generic:
+                - generic: Location
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: Location
+              - generic:
+                - generic: When
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: When
+              - generic:
+                - generic: Laps
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: Laps
+              - generic:
+                - generic: Distance
+                - generic [aria-hidden]:
+                  - generic [aria-hidden]: Distance
+            - generic:
+              - list [ref=f1e2362]:
+                - listitem "View this track" [ref=f1e2363] [cursor=pointer]:
+                  - generic [ref=f1e2364]: "19"
+                  - generic [ref=f1e2366]: Mexico
+                  - generic [ref=f1e2369]:
+                    - generic [ref=f1e2370]: 30-01
+                    - generic [ref=f1e2371]: Nov
+                  - generic [ref=f1e2372]: "71"
+                  - generic [ref=f1e2376]:
+                    - generic [ref=f1e2377]: "305.584"
+                    - generic [ref=f1e2378]: km
+                - listitem "View this track" [ref=f1e2381] [cursor=pointer]:
+                  - generic [ref=f1e2382]: "20"
+                  - generic [ref=f1e2384]: Brazil
+                  - generic [ref=f1e2387]:
+                    - generic [ref=f1e2388]: 06-08
+                    - generic [ref=f1e2389]: Nov
+                  - generic [ref=f1e2390]: "71"
+                  - generic [ref=f1e2394]:
+                    - generic [ref=f1e2395]: "305.939"
+                    - generic [ref=f1e2396]: km
+                - listitem "View this track" [ref=f1e2399] [cursor=pointer]:
+                  - generic [ref=f1e2400]: "21"
+                  - generic [ref=f1e2402]: Las Vegas
+                  - generic [ref=f1e2405]:
+                    - generic [ref=f1e2406]: 19-21
+                    - generic [ref=f1e2407]: Nov
+                  - generic [ref=f1e2408]: "50"
+                  - generic [ref=f1e2412]:
+                    - generic [ref=f1e2413]: "310.05"
+                    - generic [ref=f1e2414]: km
+                - listitem "View this track" [ref=f1e2417] [cursor=pointer]:
+                  - generic [ref=f1e2418]: "22"
+                  - generic [ref=f1e2420]: Qatar
+                  - generic [ref=f1e2423]:
+                    - generic [ref=f1e2424]: 27-29
+                    - generic [ref=f1e2425]: Nov
+                  - generic [ref=f1e2426]: "57"
+                  - generic [ref=f1e2430]:
+                    - generic [ref=f1e2431]: "308.883"
+                    - generic [ref=f1e2432]: km
+                - listitem "View this track" [ref=f1e2435] [cursor=pointer]:
+                  - generic [ref=f1e2436]: "23"
+                  - generic [ref=f1e2438]: Abu Dhabi
+                  - generic [ref=f1e2441]:
+                    - generic [ref=f1e2442]: 04-06
+                    - generic [ref=f1e2443]: Dec
+                  - generic [ref=f1e2444]: "58"
+                  - generic [ref=f1e2448]:
+                    - generic [ref=f1e2449]: "306.298"
+                    - generic [ref=f1e2450]: km
+              - link "view full schedule" [ref=f1e2454] [cursor=pointer]:
+                - /url: /calendar
+                - generic [ref=f1e2456]:
+                  - generic [ref=f1e2457]: view full schedule
+                  - generic [aria-hidden] [ref=f1e2458]:
+                    - generic [aria-hidden] [ref=f1e2459]: v
+                    - generic [aria-hidden] [ref=f1e2460]: i
+                    - generic [aria-hidden] [ref=f1e2461]: e
+                    - generic [aria-hidden] [ref=f1e2462]: w
+                    - generic [aria-hidden] [ref=f1e2463]: f
+                    - generic [aria-hidden] [ref=f1e2464]: u
+                    - generic [aria-hidden] [ref=f1e2465]: l
+                    - generic [aria-hidden] [ref=f1e2466]: l
+                    - generic [aria-hidden] [ref=f1e2467]: s
+                    - generic [aria-hidden] [ref=f1e2468]: c
+                    - generic [aria-hidden] [ref=f1e2469]: h
+                    - generic [aria-hidden] [ref=f1e2470]: e
+                    - generic [aria-hidden] [ref=f1e2471]: d
+                    - generic [aria-hidden] [ref=f1e2472]: u
+                    - generic [aria-hidden] [ref=f1e2473]: l
+                    - generic [aria-hidden] [ref=f1e2474]: e
+              - generic:
+                - generic:
+                  - generic: circuit
+                  - generic [aria-hidden]: circuit
+        - img "Lando Norris hodling up a helmet with flight cases in the background" [ref=f1e2481]
+        - generic [ref=f1e2482]:
+          - generic [ref=f1e2484]:
+            - generic [ref=f1e2485]:
+              - generic [ref=f1e2486]:
+                - heading "HelmetsHall of Fame" [level=2] [ref=f1e2487]
+                - heading [level=2] [aria-hidden] [ref=f1e2488]:
+                  - generic [aria-hidden] [ref=f1e2489]: Helmets
+                  - generic [aria-hidden] [ref=f1e2491]: Hall of Fame
+              - generic [ref=f1e2493]:
+                - paragraph [ref=f1e2494]: From his iconic blobs to innovative one-off designs, Lando has always been passionate about designing innovative and memorable helmets.
+                - paragraph [aria-hidden] [ref=f1e2495]:
+                  - generic [aria-hidden] [ref=f1e2496]: From his iconic blobs to innovative one-off
+                  - generic [aria-hidden] [ref=f1e2498]: designs, Lando has always been
+                  - generic [aria-hidden] [ref=f1e2500]: passionate about designing innovative
+                  - generic [aria-hidden] [ref=f1e2502]: and memorable helmets.
+            - list [ref=f1e2506]:
+              - listitem [ref=f1e2507]:
+                - generic [ref=f1e2512]:
+                  - heading "Season" [level=3] [ref=f1e2513]
+                  - generic [ref=f1e2514]: "2025"
+              - listitem [ref=f1e2516]:
+                - generic [ref=f1e2521]:
+                  - heading "Discoball" [level=3] [ref=f1e2522]
+                  - generic [ref=f1e2523]: "2025"
+              - listitem [ref=f1e2525]:
+                - generic [ref=f1e2530]:
+                  - heading "Dark Glitter" [level=3] [ref=f1e2531]
+                  - generic [ref=f1e2532]: "2025"
+              - listitem [ref=f1e2534]:
+                - generic [ref=f1e2539]:
+                  - heading "Season" [level=3] [ref=f1e2540]
+                  - generic [ref=f1e2541]: "2024"
+              - listitem [ref=f1e2543]:
+                - generic [ref=f1e2548]:
+                  - heading "Porcelain" [level=3] [ref=f1e2549]
+                  - generic [ref=f1e2550]: "2024"
+              - listitem [ref=f1e2552]:
+                - generic [ref=f1e2557]:
+                  - heading "Japan" [level=3] [ref=f1e2558]
+                  - generic [ref=f1e2559]: "2024"
+              - listitem [ref=f1e2561]:
+                - generic [ref=f1e2566]:
+                  - heading "GIF" [level=3] [ref=f1e2567]
+                  - generic [ref=f1e2568]: "2024"
+              - listitem [ref=f1e2570]:
+                - generic [ref=f1e2575]:
+                  - heading "Dark Mode" [level=3] [ref=f1e2576]
+                  - generic [ref=f1e2577]: "2024"
+              - listitem [ref=f1e2579]:
+                - generic [ref=f1e2584]:
+                  - heading "Race" [level=3] [ref=f1e2585]
+                  - generic [ref=f1e2586]: "2023"
+              - listitem [ref=f1e2588]:
+                - generic [ref=f1e2593]:
+                  - heading "Las Vegas" [level=3] [ref=f1e2594]
+                  - generic [ref=f1e2595]: "2023"
+              - listitem [ref=f1e2597]:
+                - generic [ref=f1e2602]:
+                  - heading "Chrome" [level=3] [ref=f1e2603]
+                  - generic [ref=f1e2604]: "2023"
+              - listitem [ref=f1e2606]:
+                - generic [ref=f1e2611]:
+                  - heading "Beachball" [level=3] [ref=f1e2612]
+                  - generic [ref=f1e2613]: "2023"
+              - listitem [ref=f1e2615]:
+                - generic [ref=f1e2620]:
+                  - heading "Basketball" [level=3] [ref=f1e2621]
+                  - generic [ref=f1e2622]: "2022"
+              - listitem [ref=f1e2624]:
+                - generic [ref=f1e2629]:
+                  - heading "Season" [level=3] [ref=f1e2630]
+                  - generic [ref=f1e2631]: "2021"
+              - listitem [ref=f1e2633]:
+                - generic [ref=f1e2638]:
+                  - heading "Silverstone" [level=3] [ref=f1e2639]
+                  - generic [ref=f1e2640]: "2020"
+              - listitem [ref=f1e2642]:
+                - generic [ref=f1e2647]:
+                  - heading "Season" [level=3] [ref=f1e2648]
+                  - generic [ref=f1e2649]: "2019"
+          - generic [ref=f1e2655]:
+            - heading "what’s upOn Socials" [level=2] [ref=f1e2659]
+            - heading [level=2] [aria-hidden] [ref=f1e2660]:
+              - generic [ref=f1e2661]:
+                - generic [aria-hidden] [ref=f1e2663]: what’s up
+                - generic [aria-hidden] [ref=f1e2665]: On Socials
+            - img "Lando lifting Abu Dhabi trophy" [ref=f1e2681]
+            - generic [ref=f1e2682]:
+              - generic [ref=f1e2683]: Follow Lando on social media
+              - generic [aria-hidden] [ref=f1e2685]: Follow Lando on social media
+            - generic [ref=f1e2687]:
+              - link "tiktok" [ref=f1e2688] [cursor=pointer]:
+                - /url: https://www.tiktok.com/@landonorris
+                - generic [ref=f1e2689]:
+                  - generic [ref=f1e2690]: tiktok
+                  - generic [aria-hidden] [ref=f1e2692]:
+                    - generic [aria-hidden] [ref=f1e2693]: t
+                    - generic [aria-hidden] [ref=f1e2694]: i
+                    - generic [aria-hidden] [ref=f1e2695]: k
+                    - generic [aria-hidden] [ref=f1e2696]: t
+                    - generic [aria-hidden] [ref=f1e2697]: o
+                    - generic [aria-hidden] [ref=f1e2698]: k
+              - link "instagram" [ref=f1e2700] [cursor=pointer]:
+                - /url: https://www.instagram.com/lando
+                - generic [ref=f1e2701]:
+                  - generic [ref=f1e2702]: instagram
+                  - generic [aria-hidden] [ref=f1e2704]:
+                    - generic [aria-hidden] [ref=f1e2705]: i
+                    - generic [aria-hidden] [ref=f1e2706]: "n"
+                    - generic [aria-hidden] [ref=f1e2707]: s
+                    - generic [aria-hidden] [ref=f1e2708]: t
+                    - generic [aria-hidden] [ref=f1e2709]: a
+                    - generic [aria-hidden] [ref=f1e2710]: g
+                    - generic [aria-hidden] [ref=f1e2711]: r
+                    - generic [aria-hidden] [ref=f1e2712]: a
+                    - generic [aria-hidden] [ref=f1e2713]: m
+              - link "Youtube" [ref=f1e2715] [cursor=pointer]:
+                - /url: https://www.youtube.com/@LandoNorris
+                - generic [ref=f1e2716]:
+                  - generic [ref=f1e2717]: Youtube
+                  - generic [aria-hidden] [ref=f1e2719]:
+                    - generic [aria-hidden] [ref=f1e2720]: "Y"
+                    - generic [aria-hidden] [ref=f1e2721]: o
+                    - generic [aria-hidden] [ref=f1e2722]: u
+                    - generic [aria-hidden] [ref=f1e2723]: t
+                    - generic [aria-hidden] [ref=f1e2724]: u
+                    - generic [aria-hidden] [ref=f1e2725]: b
+                    - generic [aria-hidden] [ref=f1e2726]: e
+              - link "Twitch" [ref=f1e2728] [cursor=pointer]:
+                - /url: https://www.twitch.tv/landonorris
+                - generic [ref=f1e2729]:
+                  - generic [ref=f1e2730]: Twitch
+                  - generic [aria-hidden] [ref=f1e2732]:
+                    - generic [aria-hidden] [ref=f1e2733]: T
+                    - generic [aria-hidden] [ref=f1e2734]: w
+                    - generic [aria-hidden] [ref=f1e2735]: i
+                    - generic [aria-hidden] [ref=f1e2736]: t
+                    - generic [aria-hidden] [ref=f1e2737]: c
+                    - generic [aria-hidden] [ref=f1e2738]: h
+          - generic [ref=f1e2742]:
+            - generic [ref=f1e2746]:
+              - generic [ref=f1e2747]: Explore the exclusive collection of 1:2 and 1:5 scale replicas
+              - generic [aria-hidden] [ref=f1e2748]:
+                - generic [aria-hidden] [ref=f1e2749]: Explore the exclusive collection
+                - generic [aria-hidden] [ref=f1e2751]: of 1:2 and 1:5 scale replicas
+            - link "buy minis" [ref=f1e2753] [cursor=pointer]:
+              - /url: https://store.landonorris.com/
+              - generic [ref=f1e2755]:
+                - generic [ref=f1e2756]: buy minis
+                - generic [aria-hidden] [ref=f1e2757]:
+                  - generic [aria-hidden] [ref=f1e2758]: b
+                  - generic [aria-hidden] [ref=f1e2759]: u
+                  - generic [aria-hidden] [ref=f1e2760]: "y"
+                  - generic [aria-hidden] [ref=f1e2761]: m
+                  - generic [aria-hidden] [ref=f1e2762]: i
+                  - generic [aria-hidden] [ref=f1e2763]: "n"
+                  - generic [aria-hidden] [ref=f1e2764]: i
+                  - generic [aria-hidden] [ref=f1e2765]: s
+        - generic [ref=f1e2772]:
+          - generic [ref=f1e2774]:
+            - generic [ref=f1e2775]:
+              - generic [ref=f1e2776]:
+                - generic [ref=f1e2777]: pages
+                - generic [ref=f1e2779]:
+                  - link "Home" [ref=f1e2780] [cursor=pointer]:
+                    - /url: /
+                    - generic [ref=f1e2781]:
+                      - generic [ref=f1e2782]: Home
+                      - generic [aria-hidden] [ref=f1e2784]:
+                        - generic [aria-hidden] [ref=f1e2785]: H
+                        - generic [aria-hidden] [ref=f1e2786]: o
+                        - generic [aria-hidden] [ref=f1e2787]: m
+                        - generic [aria-hidden] [ref=f1e2788]: e
+                  - link "On Track" [ref=f1e2790] [cursor=pointer]:
+                    - /url: /on-track
+                    - generic [ref=f1e2791]:
+                      - generic [ref=f1e2792]: On Track
+                      - generic [aria-hidden] [ref=f1e2794]:
+                        - generic [aria-hidden] [ref=f1e2795]: O
+                        - generic [aria-hidden] [ref=f1e2796]: "n"
+                        - generic [aria-hidden] [ref=f1e2797]: T
+                        - generic [aria-hidden] [ref=f1e2798]: r
+                        - generic [aria-hidden] [ref=f1e2799]: a
+                        - generic [aria-hidden] [ref=f1e2800]: c
+                        - generic [aria-hidden] [ref=f1e2801]: k
+                  - link "Off Track" [ref=f1e2803] [cursor=pointer]:
+                    - /url: /off-track
+                    - generic [ref=f1e2804]:
+                      - generic [ref=f1e2805]: Off Track
+                      - generic [aria-hidden] [ref=f1e2807]:
+                        - generic [aria-hidden] [ref=f1e2808]: O
+                        - generic [aria-hidden] [ref=f1e2809]: f
+                        - generic [aria-hidden] [ref=f1e2810]: f
+                        - generic [aria-hidden] [ref=f1e2811]: T
+                        - generic [aria-hidden] [ref=f1e2812]: r
+                        - generic [aria-hidden] [ref=f1e2813]: a
+                        - generic [aria-hidden] [ref=f1e2814]: c
+                        - generic [aria-hidden] [ref=f1e2815]: k
+                  - link "Calendar" [ref=f1e2817] [cursor=pointer]:
+                    - /url: /calendar
+                    - generic [ref=f1e2818]:
+                      - generic [ref=f1e2819]: Calendar
+                      - generic [aria-hidden] [ref=f1e2821]:
+                        - generic [aria-hidden] [ref=f1e2822]: C
+                        - generic [aria-hidden] [ref=f1e2823]: a
+                        - generic [aria-hidden] [ref=f1e2824]: l
+                        - generic [aria-hidden] [ref=f1e2825]: e
+                        - generic [aria-hidden] [ref=f1e2826]: "n"
+                        - generic [aria-hidden] [ref=f1e2827]: d
+                        - generic [aria-hidden] [ref=f1e2828]: a
+                        - generic [aria-hidden] [ref=f1e2829]: r
+                - link "Store" [ref=f1e2831] [cursor=pointer]:
+                  - /url: https://store.landonorris.com/
+                  - generic [ref=f1e2832]:
+                    - generic [ref=f1e2833]: Store
+                    - generic [aria-hidden] [ref=f1e2835]:
+                      - generic [aria-hidden] [ref=f1e2836]: S
+                      - generic [aria-hidden] [ref=f1e2837]: t
+                      - generic [aria-hidden] [ref=f1e2838]: o
+                      - generic [aria-hidden] [ref=f1e2839]: r
+                      - generic [aria-hidden] [ref=f1e2840]: e
+              - generic [ref=f1e2842]:
+                - generic [ref=f1e2843]: Follow On
+                - generic [ref=f1e2845]:
+                  - link "Tiktok" [ref=f1e2846] [cursor=pointer]:
+                    - /url: https://www.tiktok.com/@landonorris
+                    - generic [ref=f1e2847]:
+                      - generic [ref=f1e2848]: Tiktok
+                      - generic [aria-hidden] [ref=f1e2850]:
+                        - generic [aria-hidden] [ref=f1e2851]: T
+                        - generic [aria-hidden] [ref=f1e2852]: i
+                        - generic [aria-hidden] [ref=f1e2853]: k
+                        - generic [aria-hidden] [ref=f1e2854]: t
+                        - generic [aria-hidden] [ref=f1e2855]: o
+                        - generic [aria-hidden] [ref=f1e2856]: k
+                  - link "Instagram" [ref=f1e2858] [cursor=pointer]:
+                    - /url: https://www.instagram.com/lando
+                    - generic [ref=f1e2859]:
+                      - generic [ref=f1e2860]: Instagram
+                      - generic [aria-hidden] [ref=f1e2862]:
+                        - generic [aria-hidden] [ref=f1e2863]: I
+                        - generic [aria-hidden] [ref=f1e2864]: "n"
+                        - generic [aria-hidden] [ref=f1e2865]: s
+                        - generic [aria-hidden] [ref=f1e2866]: t
+                        - generic [aria-hidden] [ref=f1e2867]: a
+                        - generic [aria-hidden] [ref=f1e2868]: g
+                        - generic [aria-hidden] [ref=f1e2869]: r
+                        - generic [aria-hidden] [ref=f1e2870]: a
+                        - generic [aria-hidden] [ref=f1e2871]: m
+                  - link "Youtube" [ref=f1e2873] [cursor=pointer]:
+                    - /url: https://www.youtube.com/@LandoNorris
+                    - generic [ref=f1e2874]:
+                      - generic [ref=f1e2875]: Youtube
+                      - generic [aria-hidden] [ref=f1e2877]:
+                        - generic [aria-hidden] [ref=f1e2878]: "Y"
+                        - generic [aria-hidden] [ref=f1e2879]: o
+                        - generic [aria-hidden] [ref=f1e2880]: u
+                        - generic [aria-hidden] [ref=f1e2881]: t
+                        - generic [aria-hidden] [ref=f1e2882]: u
+                        - generic [aria-hidden] [ref=f1e2883]: b
+                        - generic [aria-hidden] [ref=f1e2884]: e
+                  - link "Twitch" [ref=f1e2886] [cursor=pointer]:
+                    - /url: https://www.twitch.tv/landonorris
+                    - generic [ref=f1e2887]:
+                      - generic [ref=f1e2888]: Twitch
+                      - generic [aria-hidden] [ref=f1e2890]:
+                        - generic [aria-hidden] [ref=f1e2891]: T
+                        - generic [aria-hidden] [ref=f1e2892]: w
+                        - generic [aria-hidden] [ref=f1e2893]: i
+                        - generic [aria-hidden] [ref=f1e2894]: t
+                        - generic [aria-hidden] [ref=f1e2895]: c
+                        - generic [aria-hidden] [ref=f1e2896]: h
+                - link "Sign Up":
+                  - /url: "#"
+                  - generic:
+                    - generic: Sign Up
+                    - generic [aria-hidden]:
+                      - generic [aria-hidden]:
+                        - generic [aria-hidden]: S
+                        - generic [aria-hidden]: i
+                        - generic [aria-hidden]: g
+                        - generic [aria-hidden]: "n"
+                        - generic [aria-hidden]: U
+                        - generic [aria-hidden]: p
+            - generic [ref=f1e2899]:
+              - heading "Always bringing the fight." [level=2] [ref=f1e2903]
+              - heading [level=2] [aria-hidden] [ref=f1e2904]:
+                - generic [aria-hidden] [ref=f1e2905]: Always bringing
+                - generic [aria-hidden] [ref=f1e2907]: the fight.
+            - link "business enquiries" [ref=f1e2910] [cursor=pointer]:
+              - /url: mailto:business@landonorris.com
+              - generic [ref=f1e2912]:
+                - generic [ref=f1e2913]: business enquiries
+                - generic [aria-hidden] [ref=f1e2914]:
+                  - generic [aria-hidden] [ref=f1e2915]: b
+                  - generic [aria-hidden] [ref=f1e2916]: u
+                  - generic [aria-hidden] [ref=f1e2917]: s
+                  - generic [aria-hidden] [ref=f1e2918]: i
+                  - generic [aria-hidden] [ref=f1e2919]: "n"
+                  - generic [aria-hidden] [ref=f1e2920]: e
+                  - generic [aria-hidden] [ref=f1e2921]: s
+                  - generic [aria-hidden] [ref=f1e2922]: s
+                  - generic [aria-hidden] [ref=f1e2923]: e
+                  - generic [aria-hidden] [ref=f1e2924]: "n"
+                  - generic [aria-hidden] [ref=f1e2925]: q
+                  - generic [aria-hidden] [ref=f1e2926]: u
+                  - generic [aria-hidden] [ref=f1e2927]: i
+                  - generic [aria-hidden] [ref=f1e2928]: r
+                  - generic [aria-hidden] [ref=f1e2929]: i
+                  - generic [aria-hidden] [ref=f1e2930]: e
+                  - generic [aria-hidden] [ref=f1e2931]: s
+          - generic [ref=f1e2987]:
+            - generic [ref=f1e2988]: © 2026 Lando Norris. All rights reserved
+            - generic [ref=f1e2990]:
+              - link "Privacy Policy" [ref=f1e2991] [cursor=pointer]:
+                - /url: /legal/privacy-policy
+              - link "Terms" [ref=f1e2994] [cursor=pointer]:
+                - /url: /legal/terms-conditions

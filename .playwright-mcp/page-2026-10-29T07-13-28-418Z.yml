@@ -1,0 +1,33 @@
+- generic [ref=e4] [cursor=pointer]:
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - button "CV" [ref=e285]
+            - button "Close menu" [ref=e316]
+            - group:
+              - generic [ref=e289]: WRYCK / MENU
+              - generic [ref=e290]: W
+              - generic [ref=e291]: NAVIGATION
+              - button "Home 01 Home" [ref=e317]
+              - button "Work 02 Work" [ref=e318]
+              - button "About 03 About" [ref=e319]
+              - button "Skills 04 Skills" [ref=e320]
+              - button "Career 05 Career" [ref=e321]
+              - generic [ref=e297]: WRYCK / MENU
+              - generic [ref=e298]: "04"
+              - button "Contact 06 Contact" [ref=e322]
+              - button "Edit Panel" [ref=e323]
+              - button "Write a message" [ref=e324]
+              - generic [ref=e303]: FILTER & SETTINGS
+              - textbox "Title, summary, or tag" [ref=e325]
+              - button "Filter projects All" [ref=e326]
+              - generic [ref=e307]: LANGUAGE
+              - button "Bahasa Indonesia" [ref=e308]
+              - button "Open CV" [ref=e327]
+              - button "English" [ref=e310]
+              - generic [ref=e311]: THEME
+              - button "System" [ref=e312]
+              - button "Light" [ref=e313]
+              - button "Dark" [active] [ref=e314]

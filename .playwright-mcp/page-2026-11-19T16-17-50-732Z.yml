@@ -1,0 +1,680 @@
+- generic [active] [ref=f20e1]:
+  - generic [ref=f20e3]:
+    - complementary [ref=f20e4]:
+      - link "Index" [ref=f20e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f20e9]:
+        - heading [level=2] [ref=f20e10] [cursor=pointer]: Family Values
+        - list [ref=f20e11]:
+          - listitem [ref=f20e12]:
+            - link [ref=f20e13] [cursor=pointer]:
+              - /url: "#what-makes-family-family"
+              - text: What makes Family, Family
+          - listitem [ref=f20e14]:
+            - link [ref=f20e15] [cursor=pointer]:
+              - /url: "#simplicity-through-gradual-revelation"
+              - text: Simplicity through gradual revelation
+          - listitem [ref=f20e16]:
+            - link [ref=f20e17] [cursor=pointer]:
+              - /url: "#fluidity-through-seamless-transitions"
+              - text: Fluidity through seamless transitions
+          - listitem [ref=f20e18]:
+            - link [ref=f20e19] [cursor=pointer]:
+              - /url: "#delight-through-selective-emphasis"
+              - text: Delight through selective emphasis
+          - listitem [ref=f20e20]:
+            - link [ref=f20e21] [cursor=pointer]:
+              - /url: "#family-comes-first"
+              - text: Family comes first
+          - listitem [ref=f20e22]:
+            - link [ref=f20e23] [cursor=pointer]:
+              - /url: "#acknowledgements"
+              - text: Acknowledgements
+    - main [ref=f20e24]:
+      - article [ref=f20e25]:
+        - generic [ref=f20e26]:
+          - heading "Family Values" [level=1] [ref=f20e27]
+          - time [ref=f20e28]: 8 July, 2024
+        - paragraph [ref=f20e29]:
+          - link "Family" [ref=f20e30] [cursor=pointer]:
+            - /url: https://family.co
+          - text: is a self-custody crypto wallet for iOS that I’ve been working on for the past ~2 years.
+        - paragraph [ref=f20e31]:
+          - text: It has been (very graciously, I might add!) praised for its unique feel and sensibilities. I've stumbled upon multiple recreations of Family's individual components for both mobile and even the web, many executed with
+          - link "exceptional skill" [ref=f20e32] [cursor=pointer]:
+            - /url: https://emilkowal.ski/ui/family-tray-system
+          - text: .
+        - paragraph [ref=f20e33]: Seeing this prompted me to sit down and try to share the essence behind Family, which is as much about connection and experience as it is about technology and design.
+        - paragraph [ref=f20e34]:
+          - text: This is not a technical post or tutorial. There are many good resources about how to craft smooth animations or design pixel perfect UI, by people much smarter than I am.
+          - superscript [ref=f20e35]:
+            - link "1" [ref=f20e36] [cursor=pointer]:
+              - /url: "#user-content-fn-1"
+        - generic [ref=f20e37]:
+          - paragraph [ref=f20e40]: This is about how we made something complex feel welcoming. It’s about what makes Family feel familiar.
+          - generic [ref=f20e41]: I also just want to document our nice interactions…
+        - generic [ref=f20e42]:
+          - generic [ref=f20e43]:
+            - separator
+          - heading "What makes Family, Family" [level=1] [ref=f20e46]
+        - paragraph [ref=f20e47]:
+          - text: "The journey of developing Family led us to naturally form a set of guiding principles. These values emerged over time as we tackled the challenges of designing a new kind of crypto wallet. Throughout our team discussions and early iterations, we established three core principles:"
+          - strong [ref=f20e48]: simplicity
+          - text: ","
+          - strong [ref=f20e49]: fluidity
+          - text: ", and"
+          - strong [ref=f20e50]: delight
+          - text: .
+        - paragraph [ref=f20e51]: Simplicity ensures accessibility, fluidity maintains continuity of experience, and delight fosters meaningful connections.
+        - paragraph [ref=f20e52]: This approach is how we respect the user's time, intelligence, and experience. It's how we create an environment within Family where every interaction feels considered and worthwhile.
+        - heading "Simplicity" [level=2] [ref=f20e53]
+        - paragraph [ref=f20e54]: Many complex products often present all features at once, including crypto wallets. Everything is right there, all the time, whether you need it or not.
+        - paragraph [ref=f20e55]: We wanted to take a different approach where the fundamentals would be at your fingertips, but everything else would appear as it became most relevant to you.
+        - paragraph [ref=f20e56]: Our desire was to make Family accessible to newcomers without sacrificing depth or power for experienced users. This was particularly crucial for intricate flows like onboarding, which had many potential paths and edge cases. We wanted to avoid turning critical flows into daunting tasks and overwhelming the user.
+        - paragraph [ref=f20e78]: Family has hundreds of potential paths, requiring intentional design to achieve simplicity.
+        - heading "Fluidity" [level=2] [ref=f20e79]
+        - paragraph [ref=f20e80]: We decided to focus on fluidity after observing how static transitions can disrupt the user’s sense of flow and orientation. Staticity can also leave a product feeling lifeless, which we didn’t want. A lifeless product feels like a dead product, and a dead product feels uncared for.
+        - paragraph [ref=f20e81]: We didn’t plan to add motion for the sake of it, but rather to create a seamless journey through the entire app. We wanted each transition to feel like a natural progression, smoothly guiding the user from one point to the next.
+        - generic [ref=f20e82]:
+          - img [ref=f20e85]:
+            - generic [ref=f20e102]: Transaction
+            - generic [ref=f20e104]: Analyzing
+            - generic [ref=f20e106]: Safe
+            - generic [ref=f20e108]: Warning
+          - paragraph [ref=f20e110]: Fluidity touches every interaction and component in Family.
+        - heading "Delight" [level=2] [ref=f20e111]
+        - paragraph [ref=f20e112]: Our team’s shared passion for designing enjoyable experiences meant that incorporating delightful moments into Family was a natural step. These moments can transform ordinary products into extraordinary ones.
+        - paragraph [ref=f20e113]: Delight is of course subjective and styles may vary in creating these special touches. The important part is the deliberate effort to try and make something special at all.
+        - paragraph [ref=f20e119]: We previously worked on Honk, a real-time messaging app full of delight.
+        - heading "Building Family" [level=2] [ref=f20e120]
+        - paragraph [ref=f20e121]: With our key principles established, the challenge became tangibly incorporating them in Family.
+        - paragraph [ref=f20e122]: What does a fluid interface look like in action? How do we ensure that delight is not just a buzzword, but a real feeling for everyone who uses Family?
+        - generic [ref=f20e123]:
+          - generic [ref=f20e124]:
+            - separator
+          - heading "Simplicity through gradual revelation" [level=1] [ref=f20e127]
+        - paragraph [ref=f20e128]:
+          - text: Our pursuit of simplicity led us to explore unique approaches to core navigation — maintaining a streamlined interface that is uncluttered yet powerful. After experimenting with various patterns, we arrived at our
+          - mark [ref=f20e129]: dynamic tray system
+          - text: .
+          - superscript [ref=f20e130]:
+            - link "2" [ref=f20e131] [cursor=pointer]:
+              - /url: "#user-content-fn-2"
+        - generic [ref=f20e133]:
+          - button "1x 0.5x" [ref=f20e135] [cursor=pointer]:
+            - generic [ref=f20e136]: 1x
+            - generic [ref=f20e137]: 0.5x
+          - generic [ref=f20e139]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e141]: Family's dynamic tray system comprises components housed within trays that can effortlessly expand, contract, and adapt in response to a user’s actions. Trays can appear on the fly and function as a condensed version of the app, with a specific set of constraints and capabilities.
+        - generic [ref=f20e143]:
+          - button "1x 0.5x" [ref=f20e145] [cursor=pointer]:
+            - generic [ref=f20e146]: 1x
+            - generic [ref=f20e147]: 0.5x
+          - generic [ref=f20e149]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e151]: The tray system follows certain rules to function in a way that feels natural. Trays are initiated by the user by tapping buttons, icons, or opening push notifications. They can manifest either as standalone entities on top of any app content, or emerge from within other components like buttons.
+        - generic [ref=f20e153]:
+          - button "1x 0.5x" [ref=f20e155] [cursor=pointer]:
+            - generic [ref=f20e156]: 1x
+            - generic [ref=f20e157]: 0.5x
+          - generic [ref=f20e159]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e161]: To prevent any confusion during transitions, each subsequent tray is designed to vary in height. This makes the progression or change unmistakably clear. This constraint occasionally requires us to rewrite content or tweak the design of a tray slightly to make a transition apparent.
+        - generic [ref=f20e163]:
+          - button "1x 0.5x" [ref=f20e165] [cursor=pointer]:
+            - generic [ref=f20e166]: 1x
+            - generic [ref=f20e167]: 0.5x
+          - generic [ref=f20e169]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e171]: "Every tray is equipped with a title that succinctly captures its function or contents, alongside an icon. This icon serves a dual purpose: it allows users to dismiss the tray if it's the initial one shown, or navigate back through a sequence of trays that have been presented one-by-one."
+        - generic [ref=f20e177]:
+          - button "1x 0.5x" [ref=f20e179] [cursor=pointer]:
+            - generic [ref=f20e180]: 1x
+            - generic [ref=f20e181]: 0.5x
+          - generic [ref=f20e183]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e185]: Each tray displayed is typically dedicated to a singular piece of content — like educational text explaining a feature — or a primary action, such as completing a checklist before a transaction.
+        - generic [ref=f20e187]:
+          - button "1x 0.5x" [ref=f20e189] [cursor=pointer]:
+            - generic [ref=f20e190]: 1x
+            - generic [ref=f20e191]: 0.5x
+          - generic [ref=f20e193]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e195]: Finally, the tray's visual theme adapts to the current context — within a dark-themed flow, trays adopt a darker colour scheme.
+        - generic [ref=f20e197]:
+          - button "1x 0.5x" [ref=f20e199] [cursor=pointer]:
+            - generic [ref=f20e200]: 1x
+            - generic [ref=f20e201]: 0.5x
+          - generic [ref=f20e203]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e205]: When deciding whether to implement a tray or full screen flow, we decided to utilise trays for transient actions that don't need to be permanently on display within the app.
+        - paragraph [ref=f20e206]: This can be especially helpful for confirmation steps and warnings, which appear in the right place at the right time.
+        - generic [ref=f20e208]:
+          - button "1x 0.5x" [ref=f20e210] [cursor=pointer]:
+            - generic [ref=f20e211]: 1x
+            - generic [ref=f20e212]: 0.5x
+          - generic [ref=f20e214]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e216]: Trays can also function as the starting point for more elaborate flows that ultimately transition to a full screen format.
+        - generic [ref=f20e218]:
+          - button "1x 0.5x" [ref=f20e220] [cursor=pointer]:
+            - generic [ref=f20e221]: 1x
+            - generic [ref=f20e222]: 0.5x
+          - generic [ref=f20e224]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e226]: One advantage of leveraging trays over full screen flows is the preservation of context. Unlike full screen transitions that can displace users from where they just were, trays overlay content directly onto the current interface.
+        - generic [ref=f20e228]:
+          - button "1x 0.5x" [ref=f20e230] [cursor=pointer]:
+            - generic [ref=f20e231]: 1x
+            - generic [ref=f20e232]: 0.5x
+          - generic [ref=f20e234]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e236]: This maintains a seamless connection between actions without removing users from their initial context.
+        - paragraph [ref=f20e237]: For example, when a user initiates a swap approval, it unfolds from the swap interface itself. This kind of contextual continuity keeps the flow feeling integrated rather than disjointed. Even the tutorial shown to users the first time they use the feature is blended in.
+        - generic [ref=f20e239]:
+          - button "1x 0.5x" [ref=f20e241] [cursor=pointer]:
+            - generic [ref=f20e242]: 1x
+            - generic [ref=f20e243]: 0.5x
+          - generic [ref=f20e245]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e247]:
+          - text: By encapsulating complex flows or information within compact, step-by-step trays, we distil
+          - emphasis [ref=f20e248]: overwhelming actions into manageable interactions
+          - text: .
+        - paragraph [ref=f20e249]: The compact nature of trays signals to users that each task is approachable. It encourages engagement without the intimidation of a full screen commitment.
+        - generic [ref=f20e251]:
+          - button "1x 0.5x" [ref=f20e253] [cursor=pointer]:
+            - generic [ref=f20e254]: 1x
+            - generic [ref=f20e255]: 0.5x
+          - generic [ref=f20e257]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e259]: Users are guided through actions with the reassurance that they're not veering off course, but rather diving deeper into their current context. This simplifies the user's journey and reinforces the fluidity and coherence of the overall experience.
+        - generic [ref=f20e261]:
+          - button "1x 0.5x" [ref=f20e263] [cursor=pointer]:
+            - generic [ref=f20e264]: 1x
+            - generic [ref=f20e265]: 0.5x
+          - generic [ref=f20e267]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e269]: Our tray system is a staple throughout the Family app. It isn’t confined by the nature of the content within or the number of steps involved. Its versatility allows for any information or action to be shown, provided it maintains focus on a singular piece of information or action per tray.
+        - generic [ref=f20e271]:
+          - button "1x 0.5x" [ref=f20e273] [cursor=pointer]:
+            - generic [ref=f20e274]: 1x
+            - generic [ref=f20e275]: 0.5x
+          - generic [ref=f20e277]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e279]: In many ways, the system mirrors aspects of the natural way we perceive our surroundings.
+        - paragraph [ref=f20e280]: Imagine seeing parts of a room through an open doorway. From a few metres away, you’re able to catch a glimpse of what’s inside. As you approach and enter, the space and its contents are gradually revealed.
+        - paragraph [ref=f20e281]: Each action by the user makes the interface unfold and evolve, much like walking through a series of interconnected rooms. As a user, I get to see where I’m going as I go there. It’s this dynamic that allows Family to remain simple and keep complexity out of sight and out of mind until required.
+        - generic [ref=f20e283]:
+          - button "1x 0.5x" [ref=f20e285] [cursor=pointer]:
+            - generic [ref=f20e286]: 1x
+            - generic [ref=f20e287]: 0.5x
+          - generic [ref=f20e288]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e289]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e291]: In designing the dynamic tray system, our goal was not just to streamline the user interface but to acknowledge that users deserve an uncluttered and focused experience.
+        - paragraph [ref=f20e292]: By presenting information and options as they become relevant, we respect the user's journey and cognitive load. We ensure that Family simplifies actions rather than complicates them.
+        - generic [ref=f20e293]:
+          - generic [ref=f20e294]:
+            - separator
+          - heading "Fluidity through seamless transitions" [level=1] [ref=f20e297]
+        - paragraph [ref=f20e298]: Our second principle builds upon similar themes to our dynamic tray system and pushes the concept even further. It envisions the entire app as a constantly evolving space, where any element can theoretically transform into another, given there's a strong enough rationale for the transition.
+        - generic [ref=f20e300]:
+          - button "1x 0.5x" [ref=f20e302] [cursor=pointer]:
+            - generic [ref=f20e303]: 1x
+            - generic [ref=f20e304]: 0.5x
+          - generic [ref=f20e306]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e308]: My definition of a fluid interface is akin to moving through water — you float rather than walk through it. In practice, this means creating visible links between various screens, components, and features in a way that feels natural.
+        - paragraph [ref=f20e309]: Each animation serves a purpose from an architectural perspective, aiding users in understanding their path from A → B.
+        - generic [ref=f20e311]:
+          - button "1x 0.5x" [ref=f20e313] [cursor=pointer]:
+            - generic [ref=f20e314]: 1x
+            - generic [ref=f20e315]: 0.5x
+          - generic [ref=f20e316]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e317]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e319]: Similar to our tray system, we aim for a sense of dimensionality throughout the app. Our goal is to create a coherent journey that users are able to follow easily. Every movement feels like a logical step forward to resemble what we experience in physical spaces.
+        - paragraph [ref=f20e320]: In Family, this concept of fluid transitions becomes apparent from the moment you begin onboarding.
+        - paragraph [ref=f20e321]: As you move past the splash screen, you’re guided through multiple layers with an animation that moves a stack of cards to map out the journey.
+        - paragraph [ref=f20e322]: This helps users grasp where they’re heading while also illustrating how choosing a different path could lead them in another direction. The app transforms in a way that avoids any sense of being lost.
+        - generic [ref=f20e324]:
+          - button "1x 0.5x" [ref=f20e326] [cursor=pointer]:
+            - generic [ref=f20e327]: 1x
+            - generic [ref=f20e328]: 0.5x
+          - generic [ref=f20e330]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e332]: These fluid transitions in Family affect entire views and their success relies on us deeply understanding the app’s navigation. We need to know how and why a transition makes sense before adding it. We treat the app as having unbreakable physical rules when navigating its space.
+        - generic [ref=f20e334]:
+          - button "1x 0.5x" [ref=f20e336] [cursor=pointer]:
+            - generic [ref=f20e337]: 1x
+            - generic [ref=f20e338]: 0.5x
+          - generic [ref=f20e340]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e342]: Many products default to static transitions, prioritising speed above all else. While speed is important, I believe applying motion thoughtfully can enhance clarity and feel just as fast.
+        - paragraph [ref=f20e343]: For example, switching tabs in Family includes a flash of directional motion. If you tap on a tab on the left, the transition moves left, and vice versa for the right. This creates a subtle yet helpful sense of space and movement. We fly instead of teleport.
+        - generic [ref=f20e345]:
+          - button "1x 0.5x" [ref=f20e347] [cursor=pointer]:
+            - generic [ref=f20e348]: 1x
+            - generic [ref=f20e349]: 0.5x
+          - generic [ref=f20e351]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e353]:
+          - text: This philosophy of
+          - emphasis [ref=f20e354]: ‘avoiding static transitions’
+          - text: as I’ve often referred to it internally, can extend to even the smallest details.
+        - paragraph [ref=f20e355]: Let’s take the transformation of a chevron in a multi-step flow; something that would typically be static.
+        - paragraph [ref=f20e356]: In Family, we saw an opportunity when transitioning between screens for a simple but effective animation — from an to a . This tiny detail, coupled with the broader view transition, clarifies the navigation action taken. Details such as this contribute to a sense of fluidity throughout the app and quickly compound over time.
+        - generic [ref=f20e365]:
+          - button "1x 0.5x" [ref=f20e367] [cursor=pointer]:
+            - generic [ref=f20e368]: 1x
+            - generic [ref=f20e369]: 0.5x
+          - generic [ref=f20e371]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e373]: Applying this principle to text introduces yet another layer of fluidity.
+        - paragraph [ref=f20e374]:
+          - text: We’re able to apply our approach to the transformation of button labels, like evolving
+          - generic [ref=f20e375]: Continue
+          - text: into
+          - generic [ref=f20e378]: Confirm
+          - text: . In a static interface, this change would happen instantly. This could leave the user unaware of the significant step they're about to take — in this case confirming a transaction.
+        - paragraph [ref=f20e381]: To address this, we visually morph the text. This highlights the transition in a way that’s both noticeable and smooth.
+        - generic [ref=f20e383]:
+          - button "1x 0.5x" [ref=f20e385] [cursor=pointer]:
+            - generic [ref=f20e386]: 1x
+            - generic [ref=f20e387]: 0.5x
+          - generic [ref=f20e389]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e391]:
+          - text: This effect is achieved through a system we created that leverages shared letters — such as the
+          - emphasis [ref=f20e392]: "\"Con\""
+          - text: in both words. By animating the change, we reinforce the user's awareness of their action.
+        - generic [ref=f20e394]:
+          - button "1x 0.5x" [ref=f20e396] [cursor=pointer]:
+            - generic [ref=f20e397]: 1x
+            - generic [ref=f20e398]: 0.5x
+          - generic [ref=f20e400]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e402]: We try to use text transformations whenever possible to improve interactions. Another example of this is adding wallets from an existing index. As the user adds more, the number and text displayed on the button adjust effortlessly.
+        - generic [ref=f20e404]:
+          - button "1x 0.5x" [ref=f20e406] [cursor=pointer]:
+            - generic [ref=f20e407]: 1x
+            - generic [ref=f20e408]: 0.5x
+          - generic [ref=f20e410]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e412]:
+          - text: One effective way to ensure fluidity is to avoid
+          - emphasis [ref=f20e413]: redundant
+          - text: animations.
+        - paragraph [ref=f20e414]: A pet peeve of mine is when a component already visible on the screen unnecessarily duplicates itself during an animation.
+        - paragraph [ref=f20e415]:
+          - text: If a component occupies a space and will persist in the next phase of the user's journey,
+          - strong [ref=f20e416]: it should remain consistent
+          - text: .
+        - paragraph [ref=f20e417]: As an example, the wallet cards within Family often move seamlessly between screens.
+        - generic [ref=f20e419]:
+          - button "1x 0.5x" [ref=f20e421] [cursor=pointer]:
+            - generic [ref=f20e422]: 1x
+            - generic [ref=f20e423]: 0.5x
+          - generic [ref=f20e425]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e427]: This approach to continuity is consistently applied across Family.
+        - paragraph [ref=f20e428]: You can see this in action on something as simple as our empty states. By keeping most of the text unchanged and constant when only a portion needs updating, we avoid the jarring effect of altering the whole sentence abruptly.
+        - paragraph [ref=f20e429]: This is very similar to our Continue → Confirm transitions, but applied to any component that ‘travels' between screens.
+        - generic [ref=f20e431]:
+          - button "1x 0.5x" [ref=f20e433] [cursor=pointer]:
+            - generic [ref=f20e434]: 1x
+            - generic [ref=f20e435]: 0.5x
+          - generic [ref=f20e437]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f20e439]:
+          - paragraph [ref=f20e442]: Crafting a fluid interface such as Family is the result of hundreds of small, deliberate decisions woven together. A single fluid transition, while worth adding, doesn't alone create a fluid interface.
+          - generic [ref=f20e443]: "correction: thousands*"
+        - paragraph [ref=f20e444]: This concept of fluidity goes hand in hand with our dynamic tray system. We’re able to create interactions of trays morphing into full screen views, buttons gliding across trays, buttons morphing into trays and back again, and so on. Every interaction feeds into the next.
+        - generic [ref=f20e446]:
+          - button "1x 0.5x" [ref=f20e448] [cursor=pointer]:
+            - generic [ref=f20e449]: 1x
+            - generic [ref=f20e450]: 0.5x
+          - generic [ref=f20e451]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e452]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e454]: If reading all of this is making your head spin slightly, I can relate. Immersing ourselves in this idea was equally tedious at times. Achieving the level of fluidity we wanted demands a certain obsessiveness, but the effort pays off in the experience.
+        - generic [ref=f20e455]:
+          - paragraph [ref=f20e458]:
+            - text: To really highlight the value added here, I went ahead and
+            - emphasis [ref=f20e459]: reduced
+            - text: the fluidity of certain interactions within Family purely for demonstration purposes (this wasn’t merged!).
+          - generic [ref=f20e460]: prepare for max pain
+        - paragraph [ref=f20e461]: Let's revisit our earlier example of the swap approval flow, where the tray emerges from within the swap interface itself. Here's a side-by-side comparison of the interaction with and without the added layer of fluidity.
+        - generic [ref=f20e463]:
+          - button "1x 0.5x" [ref=f20e465] [cursor=pointer]:
+            - generic [ref=f20e466]: 1x
+            - generic [ref=f20e467]: 0.5x
+          - generic [ref=f20e468]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e469]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e471]: With the animation removed, the sense of connection is lost and the contextual continuity is gone. It’s not bad per-se, but it’s certainly not as good.
+        - paragraph [ref=f20e472]: Another example is our wallet grouping feature, which allows users to quickly sort and view their wallet addresses by their associated seed phrases.
+        - paragraph [ref=f20e473]: The addition of a simple animation, where addresses visually organise themselves into place, significantly enhances the user's understanding of what's happening.
+        - paragraph [ref=f20e474]: Here’s a comparison with and without the animation.
+        - generic [ref=f20e476]:
+          - button "1x 0.5x" [ref=f20e478] [cursor=pointer]:
+            - generic [ref=f20e479]: 1x
+            - generic [ref=f20e480]: 0.5x
+          - generic [ref=f20e481]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e482]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e484]: Without the animation, the action's intent and outcome become much less clear. The static approach feels like digital whiplash.
+        - paragraph [ref=f20e485]: Price charts are another area where fluidity enhances the perception of speed. Instead of reducing motion in Family, I’ll use Cash App as a real contrasting example.
+        - generic [ref=f20e486]:
+          - paragraph [ref=f20e489]: While Cash App is beautifully designed, integrating seamless movements in its price charts could make the app feel faster.
+          - generic [ref=f20e490]: (please don't hate me Cash App team!)
+        - generic [ref=f20e492]:
+          - button "1x 0.5x" [ref=f20e494] [cursor=pointer]:
+            - generic [ref=f20e495]: 1x
+            - generic [ref=f20e496]: 0.5x
+          - generic [ref=f20e497]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e498]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e500]: Finally, let’s look at sending tokens. This is a core feature where understanding every action is crucial. Money is quite literally on the line.
+        - paragraph [ref=f20e501]:
+          - text: We’ve seen how button labels smoothly transform, and this overarching concept of fluid motion is applied across
+          - emphasis [ref=f20e502]: all
+          - text: stages of the send flow.
+        - paragraph [ref=f20e503]: It is particularly important as users progress from entering values to confirming them. This visual transition ensures users can see what’s happening between these screens. It gives them confidence that the amount entered is indeed the amount being sent.
+        - paragraph [ref=f20e504]: Here’s a side-by-side comparison to illustrate the clear difference between the two versions.
+        - generic [ref=f20e506]:
+          - button "1x 0.5x" [ref=f20e508] [cursor=pointer]:
+            - generic [ref=f20e509]: 1x
+            - generic [ref=f20e510]: 0.5x
+          - generic [ref=f20e511]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e512]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e514]: Even after the transaction is confirmed, a spinner moves into the bottom navigation to indicate where the user can now find their pending transaction on the activity tab.
+        - generic [ref=f20e516]:
+          - button "1x 0.5x" [ref=f20e518] [cursor=pointer]:
+            - generic [ref=f20e519]: 1x
+            - generic [ref=f20e520]: 0.5x
+          - generic [ref=f20e522]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e524]: If the user takes further action on their pending transaction, those interactions continue to incorporate these same principles. Speeding up a transaction moves the speed up spinner to the original pending tray, to get across the idea that the speed up has been applied to the original transaction.
+        - generic [ref=f20e526]:
+          - button "1x 0.5x" [ref=f20e528] [cursor=pointer]:
+            - generic [ref=f20e529]: 1x
+            - generic [ref=f20e530]: 0.5x
+          - generic [ref=f20e532]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e534]: These interactions aren't easy to create, but the seamless transitions within Family are more than just technical achievements. They're a manifestation of our respect for the user's sense of space and movement within the app.
+        - paragraph [ref=f20e535]: As a user, there's a subconscious reassurance that comes with these fluid animations. Each motion suggests that the app is in tune with my intentions.
+        - generic [ref=f20e537]:
+          - button "1x 0.5x" [ref=f20e539] [cursor=pointer]:
+            - generic [ref=f20e540]: 1x
+            - generic [ref=f20e541]: 0.5x
+          - generic [ref=f20e542]:
+            - generic:
+              - img "Phone"
+          - generic [ref=f20e543]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e545]: In contrast, when my banking app displays a glitchy animation while accessing my checking account, it erodes my trust. It makes me question whether the app truly understands what I'm trying to do or if it can execute my actions accurately.
+        - paragraph [ref=f20e546]: "With Family, the consistent, smooth interactions communicate a clear message: \"I know exactly what you need — let me get that for you…\""
+        - paragraph [ref=f20e547]: Fluidity is what makes sure users don’t feel lost or disoriented. It’s a commitment to comfort, clarity, and continuity.
+        - generic [ref=f20e548]:
+          - generic [ref=f20e549]:
+            - separator
+          - heading "Delight through selective emphasis" [level=1] [ref=f20e552]
+        - paragraph [ref=f20e553]: While simplicity and fluidity lay the groundwork, it's the carefully placed moments of delight that pave the way for emotional connection between the product and the user.
+        - paragraph [ref=f20e554]: Delight is more than just adding fun interactions. It's about creating moments that resonate on a personal level — making software feel more human and responsive.
+        - paragraph [ref=f20e555]:
+          - text: Through delight, we're able to show users that we value their emotional experience as much as their functional needs. Building a great product means respecting not just what someone does, but how they
+          - emphasis [ref=f20e556]: feel
+          - text: while doing it.
+        - paragraph [ref=f20e557]: Placing equal value on every part of the app is important here. Users notice when parts of an app are less polished, which detracts from the overall experience. Therefore, our ability to introduce delight anywhere depends on achieving a consistent level of polish everywhere.
+        - paragraph [ref=f20e558]: Many products neglect their less commonly used features.
+        - generic [ref=f20e559]:
+          - paragraph [ref=f20e562]: This can make the entire product feel unpolished — like going to a fancy restaurant but finding it has a dirty bathroom.
+          - generic [ref=f20e563]: thanks to Paco for this quip
+        - paragraph [ref=f20e564]: Our aim is to ensure that every part of the app, regardless of how often it’s used, receives the same holistic design approach. Every interaction is a potential moment for delight.
+        - paragraph [ref=f20e565]: One prime example of this is the process of setting up a new wallet — a significant, albeit infrequent action for most users. Many wallet apps overlook the potential here. They might streamline the process, but at the cost of making it feel mundane or glossing over the implications of what is happening. We chose to highlight its importance instead, crafting an interactive animation that marks the occasion and makes it memorable.
+        - generic [ref=f20e567]:
+          - button "1x 0.5x" [ref=f20e569] [cursor=pointer]:
+            - generic [ref=f20e570]: 1x
+            - generic [ref=f20e571]: 0.5x
+          - generic [ref=f20e573]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e575]:
+          - text: I believe the key is
+          - emphasis [ref=f20e576]: carefully sprinkling
+          - text: these moments selectively throughout the app. Mastering delight is mastering
+          - emphasis [ref=f20e577]: selective emphasis
+          - text: . It’s about knowing where, when, and how to apply magical moments intentionally across a product.
+        - paragraph [ref=f20e578]: We don’t intentionally diminish moments of delight in our less common features — we try to insert delight with varying degrees of ‘intensity’. This way, even our infrequently used features are never treated as an afterthought.
+        - paragraph [ref=f20e579]:
+          - text: By focusing especially on elevating features that users might not encounter often, we can
+          - emphasis [ref=f20e580]: maximise the impact of delight through surprise and novelty
+          - text: .
+        - paragraph [ref=f20e581]:
+          - emphasis [ref=f20e582]: Surprise
+          - text: can certainly play a key role, which is likely why easter eggs that users come across unexpectedly are often associated with delightful products.
+        - paragraph [ref=f20e583]: We leverage the element of surprise in a few places, such as on the QR code screen in Family. The feature is used just enough to make an easter egg placed here enjoyable rather than annoying. In this instance, the magical moment is hidden in plain sight. When the user taps on the QR code, it triggers a gentle ripple effect.
+        - generic [ref=f20e585]:
+          - button "1x 0.5x" [ref=f20e587] [cursor=pointer]:
+            - generic [ref=f20e588]: 1x
+            - generic [ref=f20e589]: 0.5x
+          - generic [ref=f20e591]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e593]: If users swipe their finger across, they reveal a sequin-like transformation of the dots. This discovery process is the surprise in both of these interactions, leading to the moment of delight.
+        - generic [ref=f20e595]:
+          - button "1x 0.5x" [ref=f20e597] [cursor=pointer]:
+            - generic [ref=f20e598]: 1x
+            - generic [ref=f20e599]: 0.5x
+          - generic [ref=f20e601]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f20e603]:
+          - paragraph [ref=f20e606]:
+            - text: You could think of this as a
+            - emphasis [ref=f20e607]: ‘Delight-Impact Curve’
+            - text: ","
+            - superscript [ref=f20e608]:
+              - link "3" [ref=f20e609] [cursor=pointer]:
+                - /url: "#user-content-fn-3"
+            - text: where the potential for delight increases as the frequency of feature usage decreases.
+          - generic [ref=f20e610]: extremely crude diagram coming in 3, 2, 1…
+        - paragraph [ref=f20e611]: For features encountered less often, the opportunity to inject delight significantly enhances the user experience. For frequently used features, the value of adding further delight gradually diminishes.
+        - paragraph [ref=f20e612]: While our frequently used features are always crafted to be inherently delightful, it's often the delight in the less utilised features that leave a more lasting impression.
+        - paragraph [ref=f20e631]: Delight tends to increase as the frequency of feature usage decreases.
+        - generic [ref=f20e632]:
+          - paragraph [ref=f20e635]: No matter the context, the ‘specialness of a moment' generally decreases with repeated encounters. Eating your favourite candy will get progressively less enjoyable with each piece, etc.
+          - generic [ref=f20e636]: (unless they are Nerds Gummy Clusters)
+        - paragraph [ref=f20e637]: Let’s take a very commonly used feature as an example of where doing too much would quickly diminish potential delight.
+        - paragraph [ref=f20e638]: As mentioned earlier, sending tokens is a core feature and something many users do daily. It’s therefore important for it to be efficient and enjoyable, without being overbearing.
+        - paragraph [ref=f20e639]: Our approach here was to focus on the little things. In this case, the commas when inputting a number shift visually from place to place as the number is inputted.
+        - generic [ref=f20e641]:
+          - button "1x 0.5x" [ref=f20e643] [cursor=pointer]:
+            - generic [ref=f20e644]: 1x
+            - generic [ref=f20e645]: 0.5x
+          - generic [ref=f20e647]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e649]: We also inserted an easter egg if the user enters an amount that exceeds their maximum balance, leveraging surprise once again.
+        - generic [ref=f20e651]:
+          - button "1x 0.5x" [ref=f20e653] [cursor=pointer]:
+            - generic [ref=f20e654]: 1x
+            - generic [ref=f20e655]: 0.5x
+          - generic [ref=f20e657]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e659]: These tiny details do their job without becoming frustrating. This aligns with the 'Delight-Impact Curve' by adding just the right touch of delight to a frequently used feature.
+        - paragraph [ref=f20e660]: Let’s look at a few more quick examples of less frequently used features within Family that have delightful moments inserted throughout.
+        - generic [ref=f20e662]:
+          - separator
+        - paragraph [ref=f20e664]: When adding tokens or collectibles to the trash, they visually tumble into a skeuomorphic trash can.
+        - paragraph [ref=f20e665]:
+          - text: Completing the action plays a satisfying
+          - generic [ref=f20e666]: sound effect
+          - text: .
+        - generic [ref=f20e669]:
+          - button "1x 0.5x" [ref=f20e671] [cursor=pointer]:
+            - generic [ref=f20e672]: 1x
+            - generic [ref=f20e673]: 0.5x
+          - generic [ref=f20e675]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e677]: When using the in-app browser for the first time, users are greeted with an animated arrow in the empty state. This guides them towards creating a new tab and immediately makes the feature feel friendlier.
+        - generic [ref=f20e679]:
+          - button "1x 0.5x" [ref=f20e681] [cursor=pointer]:
+            - generic [ref=f20e682]: 1x
+            - generic [ref=f20e683]: 0.5x
+          - generic [ref=f20e685]:
+            - generic:
+              - img "Phone"
+        - generic [ref=f20e687]:
+          - paragraph [ref=f20e690]: By incorporating smooth drag-and-drop actions and attractive stacking animations, reordering tokens is a satisfying experience rather than a tedious one.
+          - generic [ref=f20e691]: shoutout to Things for the inspo!
+        - generic [ref=f20e693]:
+          - button "1x 0.5x" [ref=f20e695] [cursor=pointer]:
+            - generic [ref=f20e696]: 1x
+            - generic [ref=f20e697]: 0.5x
+          - generic [ref=f20e699]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e701]: Activating stealth mode is accompanied by a gentle shimmer effect when active. This effect signals that although your holdings' values are concealed, they continue to update discreetly in the background.
+        - generic [ref=f20e703]:
+          - button "1x 0.5x" [ref=f20e705] [cursor=pointer]:
+            - generic [ref=f20e706]: 1x
+            - generic [ref=f20e707]: 0.5x
+          - generic [ref=f20e709]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e711]: Scrubbing through price charts visibly flips the arrow direction up or down alongside the changing numbers.
+        - generic [ref=f20e713]:
+          - button "1x 0.5x" [ref=f20e715] [cursor=pointer]:
+            - generic [ref=f20e716]: 1x
+            - generic [ref=f20e717]: 0.5x
+          - generic [ref=f20e719]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e721]: After backing up your wallet successfully, confetti briefly fills the screen. This rewards the user for completing an essential security task.
+        - generic [ref=f20e723]:
+          - button "1x 0.5x" [ref=f20e725] [cursor=pointer]:
+            - generic [ref=f20e726]: 1x
+            - generic [ref=f20e727]: 0.5x
+          - generic [ref=f20e729]:
+            - generic:
+              - img "Phone"
+        - paragraph [ref=f20e731]:
+          - text: In all of these features, we're not just trying to entertain the user
+          - superscript [ref=f20e732]:
+            - link "4" [ref=f20e733] [cursor=pointer]:
+              - /url: "#user-content-fn-4"
+          - text: . These moments are our way of valuing and rewarding the user's time and emotional investment in Family. They transform something mundane into something memorable.
+        - paragraph [ref=f20e734]: The true value of Family lies in making every day interactions with the wallet a little easier, a little more seamless, and a lot more enjoyable. This philosophy shapes every aspect of the product.
+        - paragraph [ref=f20e735]: It’s not just a tool but a familiar, friendly companion.
+        - generic [ref=f20e736]:
+          - generic [ref=f20e737]:
+            - separator
+          - heading "Family comes first" [level=1] [ref=f20e740]
+        - paragraph [ref=f20e741]: Adopting our core principles — simplicity, fluidity, and delight — meant making conscious trade-offs while building Family.
+        - paragraph [ref=f20e742]: We prioritised creating a world-class experience, with the knowledge that it could slow down our pace to launch. Ultimately, our approach was essential to craft exactly what we wanted and give us the chance to stand out among the competition.
+        - paragraph [ref=f20e743]: While simplicity, fluidity, and delight guided our creative process, we also committed to fundamental principles from the beginning. Utility, performance, security, and so on. These principles are table-stakes for any good product. Given their widely acknowledged importance, I focused on them less here, though they are equally vital to the product as a whole.
+        - paragraph [ref=f20e744]: Truly great design transcends aesthetics — it creates a deeper bond between individuals and technology. Our lives are full of digital interactions and infusing these moments with some degree of magic feels essential — at least to me.
+        - paragraph [ref=f20e745]: Despite the significant investment of time and resources required, creating experiences that deeply resonate with users is profoundly gratifying. Thoughtfully crafted software showcases a deep respect for the user.
+        - generic [ref=f20e746]:
+          - paragraph [ref=f20e749]: Our ambition has always been to go above and beyond what someone might expect. That’s what Family is for.
+          - generic [ref=f20e750]: yes, I will continue using Family puns
+        - link [ref=f20e751] [cursor=pointer]:
+          - /url: https://apps.apple.com/us/app/family-crypto-wallet/id1606779267
+          - paragraph [ref=f20e754]: Family is available on the App Store. Download on iOS.
+        - generic [ref=f20e758]:
+          - heading "Acknowledgements" [level=1] [ref=f20e759]
+          - paragraph [ref=f20e760]: Family is the result of countless individuals’ contributions over multiple years. The interactions in this post specifically are the exceptional work of Alex Vanderzon, Miles Vinson, Chris Lang, Benjamin Mayo, Stefano Demicheli, Julia Han, Kyle Howells, Benjamin Zweig, and Shaps Benkau.
+          - paragraph [ref=f20e761]: Special thanks to the entire Family team (both past and present contributors) for bringing these principles to life beautifully.
+          - paragraph [ref=f20e762]: Thanks to Jon-Kyle Mohr, Jason Yuan, Alex Vanderzon, Gavin Atkinson, Emil Kowalski, Yitong Zhang, Dennis Jin, Paco Coursey, and Lochie Axon for reading early drafts of this.
+        - generic [ref=f20e763]:
+          - heading "Footnotes" [level=2] [ref=f20e764]
+          - list [ref=f20e765]:
+            - listitem [ref=f20e766]:
+              - paragraph [ref=f20e767]:
+                - text: Emil Kowalski has an
+                - link "amazing course" [ref=f20e768] [cursor=pointer]:
+                  - /url: https://animations.dev/
+                - text: on crafting great animations for the web
+                - link "Back to reference 1" [ref=f20e773] [cursor=pointer]:
+                  - /url: "#user-content-fnref-1"
+                  - text: ↩
+            - listitem [ref=f20e774]:
+              - paragraph [ref=f20e775]:
+                - text: Our tray system was inspired in part by
+                - link "Craft" [ref=f20e776] [cursor=pointer]:
+                  - /url: https://www.craft.do/
+                - text: and their similar system.
+                - link "Back to reference 2" [ref=f20e781] [cursor=pointer]:
+                  - /url: "#user-content-fnref-2"
+                  - text: ↩
+            - listitem [ref=f20e782]:
+              - paragraph [ref=f20e783]:
+                - text: Rauno Freiberg talks about a very similar concept of frequency and novelty in his great essay on
+                - link "interaction design" [ref=f20e784] [cursor=pointer]:
+                  - /url: https://rauno.me/craft/interaction-design
+                - text: .
+                - link "Back to reference 3" [ref=f20e789] [cursor=pointer]:
+                  - /url: "#user-content-fnref-3"
+                  - text: ↩
+            - listitem [ref=f20e790]:
+              - paragraph [ref=f20e791]:
+                - text: Entertainment is of course a nice side effect. Plus, it has the power to turn an infrequent visit into a regular stop for users — just because they love that one delightful detail.
+                - link "Back to reference 4" [ref=f20e792] [cursor=pointer]:
+                  - /url: "#user-content-fnref-4"
+                  - text: ↩
+  - alert [ref=f20e793]

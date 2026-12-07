@@ -1,0 +1,6 @@
+- generic [active]:
+  - button "Enable accessibility" [ref=f3e1]
+  - generic [ref=f3e2]:
+    - img "Warrieck Studio" [ref=f3e3]
+    - generic [ref=f3e4]: Warrieck Studio
+    - generic [ref=f3e5]: Memuat aplikasi…

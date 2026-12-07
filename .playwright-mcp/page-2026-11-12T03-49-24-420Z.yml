@@ -1,0 +1,138 @@
+- generic [active] [ref=f27e1]:
+  - link "Lewati ke konten" [ref=f27e2] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f27e3]:
+    - banner [ref=f27e4]:
+      - generic [ref=f27e5]:
+        - generic [ref=f27e6]: Muhammad Varian Warrick
+        - generic [ref=f27e7]: UI/UX & Product Designer · Jakarta Selatan
+      - group "Tema warna" [ref=f27e8]:
+        - button "Light" [pressed] [ref=f27e9] [cursor=pointer]
+        - button "Dark" [ref=f27e10] [cursor=pointer]
+        - button "Auto" [ref=f27e11] [cursor=pointer]
+    - generic [ref=f27e12]:
+      - main [ref=f27e13]:
+        - generic [ref=f27e14]:
+          - paragraph [ref=f27e15]: Saya lulusan Sistem Informasi dari Fakultas Ilmu Komputer UPN Veteran Jakarta dengan minat kuat pada UI/UX dan Product Design. Pengalaman saya mencakup desain antarmuka, evaluasi usability, dan pengembangan produk digital melalui internship, proyek akademik, serta proyek mandiri.
+          - paragraph [ref=f27e16]: Saya terbiasa merumuskan kebutuhan produk, merancang antarmuka berpusat pada pengguna, dan mengarahkan pengembangan aplikasi berbantuan AI. Saya senang menyatukan riset, desain, dan pemahaman teknis dalam proses kolaboratif.
+          - paragraph [ref=f27e17]:
+            - text: Lihat
+            - link "proyek pilihan" [ref=f27e18] [cursor=pointer]:
+              - /url: "#selected-work"
+            - text: ", pengalaman, pendidikan, atau"
+            - link "hubungi saya" [ref=f27e19] [cursor=pointer]:
+              - /url: mailto:m.varianwarrick04@gmail.com
+            - text: .
+        - generic [ref=f27e20]:
+          - heading "Selected work" [level=2] [ref=f27e21]
+          - generic [ref=f27e22]:
+            - generic [ref=f27e23]: "2026"
+            - generic [ref=f27e24]:
+              - link "Var · Calendar-Based Productivity App Personal project · Calendar, tasks, kanban & mind maps May–present" [ref=f27e25] [cursor=pointer]:
+                - /url: "#/projects/var-lifeos"
+                - generic [ref=f27e26]:
+                  - text: Var · Calendar-Based Productivity App
+                  - generic [ref=f27e27]: Personal project · Calendar, tasks, kanban & mind maps
+                - time [ref=f27e28]: May–present
+              - link "Varian · Creative Canvas Workspace Personal project · Multimedia & capture workflows Aug–present" [ref=f27e29] [cursor=pointer]:
+                - /url: "#/projects/varian-canvas"
+                - generic [ref=f27e30]:
+                  - text: Varian · Creative Canvas Workspace
+                  - generic [ref=f27e31]: Personal project · Multimedia & capture workflows
+                - time [ref=f27e32]: Aug–present
+          - generic [ref=f27e33]:
+            - generic [ref=f27e34]: 2024–25
+            - link "Smart Employee · UX Evaluation & Web Redevelopment Jakarta Smart City · Figma Sep–Jan" [ref=f27e36] [cursor=pointer]:
+              - /url: "#/projects/smart-employee-jsc-redesign"
+              - generic [ref=f27e37]:
+                - text: Smart Employee · UX Evaluation & Web Redevelopment
+                - generic [ref=f27e38]: Jakarta Smart City · Figma
+              - time [ref=f27e39]: Sep–Jan
+          - generic [ref=f27e40]:
+            - generic [ref=f27e41]: "2023"
+            - generic [ref=f27e42]:
+              - link "Necliv Application HACKFEST · Interface design in FlutterFlow Feb" [ref=f27e43] [cursor=pointer]:
+                - /url: "#/projects/necliv-application"
+                - generic [ref=f27e44]:
+                  - text: Necliv Application
+                  - generic [ref=f27e45]: HACKFEST · Interface design in FlutterFlow
+                - time [ref=f27e46]: Feb
+              - link "Data Warehouse and OLAP UPNVJ · Database, ETL & analytics Mar" [ref=f27e47] [cursor=pointer]:
+                - /url: "#/projects/data-warehouse-olap"
+                - generic [ref=f27e48]:
+                  - text: Data Warehouse and OLAP
+                  - generic [ref=f27e49]: UPNVJ · Database, ETL & analytics
+                - time [ref=f27e50]: Mar
+          - generic [ref=f27e51]:
+            - generic [ref=f27e52]: "2022"
+            - generic [ref=f27e53]:
+              - link "ChemTwist Application UPNVJ · Login, registration & play flows May–Jun" [ref=f27e54] [cursor=pointer]:
+                - /url: "#/projects/chemtwist-application-ui"
+                - generic [ref=f27e55]:
+                  - text: ChemTwist Application
+                  - generic [ref=f27e56]: UPNVJ · Login, registration & play flows
+                - time [ref=f27e57]: May–Jun
+              - link "Mabim FIK UPNVJ Event Committee · 150+ participants Oct" [ref=f27e58] [cursor=pointer]:
+                - /url: "#/projects/mabim-fik-upnvj"
+                - generic [ref=f27e59]:
+                  - text: Mabim FIK UPNVJ
+                  - generic [ref=f27e60]: Event Committee · 150+ participants
+                - time [ref=f27e61]: Oct
+          - generic [ref=f27e62]:
+            - generic [ref=f27e63]: Ongoing
+            - generic [ref=f27e64]:
+              - link "Warrieck Timer Personal GitHub project · Workout timer Personal" [ref=f27e65] [cursor=pointer]:
+                - /url: "#/projects/warrieck-timer"
+                - generic [ref=f27e66]:
+                  - text: Warrieck Timer
+                  - generic [ref=f27e67]: Personal GitHub project · Workout timer
+                - generic [ref=f27e68]: Personal
+              - link "Warrieck Studio Personal GitHub project · Photo & video editing Personal" [ref=f27e69] [cursor=pointer]:
+                - /url: "#/projects/warrieck-studio"
+                - generic [ref=f27e70]:
+                  - text: Warrieck Studio
+                  - generic [ref=f27e71]: Personal GitHub project · Photo & video editing
+                - generic [ref=f27e72]: Personal
+              - link "Wryck Porto Personal GitHub project · Flutter web portfolio Personal" [ref=f27e73] [cursor=pointer]:
+                - /url: "#/projects/wryck-porto"
+                - generic [ref=f27e74]:
+                  - text: Wryck Porto
+                  - generic [ref=f27e75]: Personal GitHub project · Flutter web portfolio
+                - generic [ref=f27e76]: Personal
+        - generic [ref=f27e77]:
+          - heading "Experience" [level=2] [ref=f27e78]
+          - generic [ref=f27e79]:
+            - generic [ref=f27e80]: 2024–25
+            - generic [ref=f27e82]:
+              - generic [ref=f27e83]:
+                - text: Intern · Jakarta Smart City
+                - generic [ref=f27e84]: Smart Employee system review & redesign
+              - time [ref=f27e85]: Sep–Jan
+        - generic [ref=f27e86]:
+          - heading "Education" [level=2] [ref=f27e87]
+          - generic [ref=f27e88]:
+            - generic [ref=f27e89]: 2022–26
+            - generic [ref=f27e91]:
+              - generic [ref=f27e92]:
+                - text: BSc Information Systems
+                - generic [ref=f27e93]: UPN Veteran Jakarta · Faculty of Computer Science
+              - time [ref=f27e94]: Aug 2022–Sep 2026
+          - paragraph [ref=f27e95]: GPA 3.89 / 4.00 · DKI Jakarta, Indonesia
+          - paragraph [ref=f27e97]: "Relevant study: UI/UX Design, Data Engineering, Human-Computer Interaction, Database Systems, Data Structures & Algorithms, Web Programming, and Mobile Development."
+        - generic [ref=f27e98]:
+          - heading "Skills & additional experience" [level=2] [ref=f27e99]
+          - generic [ref=f27e100]:
+            - paragraph [ref=f27e101]: UI/UX design · Product design · Figma · Python · HTML · CSS · JavaScript · Dart · Flutter
+            - paragraph [ref=f27e102]: Teamwork · Adaptability · Problem-solving · Communication
+            - paragraph [ref=f27e103]: "Certifications: Code Generation & Optimization · Generative AI for Software Development · IBM Granite · Junior Web Programmer."
+            - paragraph [ref=f27e104]: "Tools: VS Code, Figma, Canva, Draw.io, Lucidchart, Adobe, CapCut, Microsoft Office, Google Workspace, Zoom, Trello, Notion, Claude Code, Codex, and Opencode."
+            - paragraph [ref=f27e105]: "Languages: Indonesian (native) · English (intermediate)"
+      - contentinfo [ref=f27e106]:
+        - generic [ref=f27e107]: Jakarta Selatan · Indonesia
+        - generic [ref=f27e108]:
+          - link "Email" [ref=f27e109] [cursor=pointer]:
+            - /url: mailto:m.varianwarrick04@gmail.com
+          - link "+62 817-7415-8611" [ref=f27e110] [cursor=pointer]:
+            - /url: tel:+6281774158611
+          - link "LinkedIn" [ref=f27e111] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/muhammad-varian-warrick-4887431b7/
