@@ -90,11 +90,13 @@ class PortfolioMediaItem {
       kind: kind ?? this.kind,
       title: title ?? this.title,
       url: url ?? this.url,
-      description:
-          replaceDescription ? description : description ?? this.description,
+      description: replaceDescription
+          ? description
+          : description ?? this.description,
       fileName: replaceFileName ? fileName : fileName ?? this.fileName,
-      contentType:
-          replaceContentType ? contentType : contentType ?? this.contentType,
+      contentType: replaceContentType
+          ? contentType
+          : contentType ?? this.contentType,
     );
   }
 
@@ -160,6 +162,7 @@ class PortfolioEntry {
     this.learnings = const [],
     this.mediaItems = const [],
     this.previewAssetPath,
+    this.previewItems = const [],
   });
 
   final String slug;
@@ -182,6 +185,11 @@ class PortfolioEntry {
   final List<String> learnings;
   final List<PortfolioMediaItem> mediaItems;
   final String? previewAssetPath;
+
+  /// Gallery items shown in the PROJECT PREVIEW section (big stage +
+  /// thumbnail strip). Local/default content always wins over remote
+  /// Firestore data so a stale doc cannot wipe the gallery.
+  final List<PortfolioMediaItem> previewItems;
 
   String titleFor(PortfolioLanguage language) {
     return language == PortfolioLanguage.en ? titleEn ?? title : title;
@@ -228,6 +236,7 @@ class PortfolioEntry {
     List<String>? learnings,
     List<PortfolioMediaItem>? mediaItems,
     String? previewAssetPath,
+    List<PortfolioMediaItem>? previewItems,
   }) {
     return PortfolioEntry(
       slug: slug ?? this.slug,
@@ -250,6 +259,7 @@ class PortfolioEntry {
       learnings: learnings ?? this.learnings,
       mediaItems: mediaItems ?? this.mediaItems,
       previewAssetPath: previewAssetPath ?? this.previewAssetPath,
+      previewItems: previewItems ?? this.previewItems,
     );
   }
 
@@ -275,6 +285,7 @@ class PortfolioEntry {
       'learnings': learnings,
       'mediaItems': mediaItems.map((item) => item.toJson()).toList(),
       'previewAssetPath': previewAssetPath,
+      'previewItems': previewItems.map((item) => item.toJson()).toList(),
     };
   }
 
@@ -330,6 +341,7 @@ class PortfolioEntry {
         'previewAssetPath',
         fallback?.previewAssetPath,
       ),
+      previewItems: _readPreviewItems(json, fallback?.previewItems ?? const []),
     );
   }
 
@@ -342,9 +354,35 @@ class PortfolioEntry {
       return fallbackValue;
     }
 
-    return value.whereType<Map>().map((rawItem) {
-      return PortfolioMediaItem.fromJson(Map<String, dynamic>.from(rawItem));
-    }).where((item) => item.url.trim().isNotEmpty).toList(growable: false);
+    return value
+        .whereType<Map>()
+        .map((rawItem) {
+          return PortfolioMediaItem.fromJson(
+            Map<String, dynamic>.from(rawItem),
+          );
+        })
+        .where((item) => item.url.trim().isNotEmpty)
+        .toList(growable: false);
+  }
+
+  static List<PortfolioMediaItem> _readPreviewItems(
+    Map<String, dynamic> json,
+    List<PortfolioMediaItem> fallbackValue,
+  ) {
+    final value = json['previewItems'];
+    if (value is! List) {
+      return fallbackValue;
+    }
+
+    return value
+        .whereType<Map>()
+        .map((rawItem) {
+          return PortfolioMediaItem.fromJson(
+            Map<String, dynamic>.from(rawItem),
+          );
+        })
+        .where((item) => item.url.trim().isNotEmpty)
+        .toList(growable: false);
   }
 }
 
@@ -447,11 +485,7 @@ class ContactAction {
   }
 
   Map<String, Object?> toJson() {
-    return {
-      'label': label,
-      'value': value,
-      'uri': uri?.toString(),
-    };
+    return {'label': label, 'value': value, 'uri': uri?.toString()};
   }
 
   static ContactAction fromJson(

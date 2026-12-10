@@ -151,7 +151,13 @@ void main() {
   );
 
   test('every skills-group entry resolves icons and official links', () {
-    for (final slug in ['skills', 'interests', 'certification', 'tools', 'languages']) {
+    for (final slug in [
+      'skills',
+      'interests',
+      'certification',
+      'tools',
+      'languages',
+    ]) {
       final entry = portfolioEntryBySlug[slug]!;
       final groups = SkillDirectory.groupsForEntry(entry, PortfolioLanguage.id);
       expect(groups, isNotEmpty, reason: 'Expected skill links for $slug');
@@ -164,23 +170,61 @@ void main() {
     }
 
     final skills = portfolioEntryBySlug['skills']!;
-    final skillIds = SkillDirectory.groupsForEntry(skills, PortfolioLanguage.en)
-        .expand((g) => g.items)
-        .map((s) => s.id)
-        .toList();
+    final skillIds = SkillDirectory.groupsForEntry(
+      skills,
+      PortfolioLanguage.en,
+    ).expand((g) => g.items).map((s) => s.id).toList();
     expect(
       skillIds,
-      containsAll(['python', 'javascript', 'dart', 'rust', 'html', 'css', 'flutter', 'sql', 'sqlite', 'supabase', 'firebase', 'postgresql']),
+      containsAll([
+        'python',
+        'javascript',
+        'dart',
+        'rust',
+        'html',
+        'css',
+        'flutter',
+        'sql',
+        'sqlite',
+        'supabase',
+        'firebase',
+        'postgresql',
+      ]),
     );
 
     final tools = portfolioEntryBySlug['tools']!;
-    final toolIds = SkillDirectory.groupsForEntry(tools, PortfolioLanguage.en)
-        .expand((g) => g.items)
-        .map((s) => s.id)
-        .toList();
+    final toolIds = SkillDirectory.groupsForEntry(
+      tools,
+      PortfolioLanguage.en,
+    ).expand((g) => g.items).map((s) => s.id).toList();
     expect(
       toolIds,
-      containsAll(['vscode', 'android-studio', 'zed', 'git', 'github', 'figma', 'pencil', 'figcraft', 'canva', 'drawio', 'capcut', 'claude-code', 'codex', 'opencode', 'hermes-agent', 'pi-agent', 'factory-droid', 'word', 'excel', 'powerpoint', 'google-workspace', 'trello', 'notion', 'zoom']),
+      containsAll([
+        'vscode',
+        'android-studio',
+        'zed',
+        'git',
+        'github',
+        'figma',
+        'pencil',
+        'figcraft',
+        'canva',
+        'drawio',
+        'capcut',
+        'claude-code',
+        'codex',
+        'opencode',
+        'hermes-agent',
+        'pi-agent',
+        'factory-droid',
+        'word',
+        'excel',
+        'powerpoint',
+        'google-workspace',
+        'trello',
+        'notion',
+        'zoom',
+      ]),
     );
   });
 
@@ -194,7 +238,10 @@ void main() {
       expect(find.byKey(const ValueKey('skill-link-python')), findsOneWidget);
       expect(find.byKey(const ValueKey('skill-link-rust')), findsOneWidget);
       expect(find.byKey(const ValueKey('skill-link-flutter')), findsOneWidget);
-      expect(find.byKey(const ValueKey('skill-link-postgresql')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('skill-link-postgresql')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(
@@ -208,7 +255,10 @@ void main() {
       expect(find.text('Official links'), findsWidgets);
       expect(find.byKey(const ValueKey('skill-link-vscode')), findsOneWidget);
       expect(find.byKey(const ValueKey('skill-link-pencil')), findsOneWidget);
-      expect(find.byKey(const ValueKey('skill-link-hermes-agent')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('skill-link-hermes-agent')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );
@@ -313,21 +363,26 @@ void main() {
       final web16x9Finder = find.byKey(
         const ValueKey('inline-preview-aspect-16-9'),
       );
-      final videoFinder = find.byKey(
-        const ValueKey('inline-preview-video-9-16'),
-      );
       expect(web16x9Finder, findsOneWidget);
-      expect(videoFinder, findsOneWidget);
       expect(
         tester.getSize(web16x9Finder).width /
             tester.getSize(web16x9Finder).height,
         closeTo(16 / 9, 0.05),
       );
+      // The Android demo video now lives inside the project gallery
+      // (stage + thumbnail strip) instead of a standalone 9:16 frame.
       expect(
-        tester.getSize(videoFinder).width / tester.getSize(videoFinder).height,
-        closeTo(9 / 16, 0.05),
+        find.byKey(const ValueKey('inline-preview-video-9-16')),
+        findsNothing,
       );
-      expect(find.byKey(const ValueKey('inline-preview-maximize')), findsNWidgets(2));
+      expect(
+        find.byKey(const ValueKey('project-gallery-stage')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('inline-preview-maximize')),
+        findsOneWidget,
+      );
 
       for (final slug in [
         'chemtwist-application-ui',
@@ -348,6 +403,95 @@ void main() {
           reason: '$slug should not show an embed preview frame',
         );
       }
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'project gallery switches stage via thumbnails and arrow buttons',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        const MyApp(
+          key: ValueKey('project-gallery-warrieck-timer'),
+          initialRoute: '/projects/warrieck-timer',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pratinjau proyek'), findsWidgets);
+      final stageFinder = find.byKey(const ValueKey('project-gallery-stage'));
+      await tester.ensureVisible(stageFinder);
+      await tester.pumpAndSettle();
+      expect(stageFinder, findsOneWidget);
+      expect(
+        tester.getSize(stageFinder).width / tester.getSize(stageFinder).height,
+        closeTo(16 / 9, 0.05),
+      );
+      expect(find.byKey(const ValueKey('project-gallery-prev')), findsWidgets);
+      expect(find.byKey(const ValueKey('project-gallery-next')), findsWidgets);
+      // First item is the walkthrough video; its caption shows "1 / 19".
+      expect(find.text('1 / 19'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('project-gallery-thumb-0')),
+        findsOneWidget,
+      );
+
+      // Thumbnail tap switches the stage to a still image.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('project-gallery-thumb-2')),
+      );
+      await tester.tap(find.byKey(const ValueKey('project-gallery-thumb-2')));
+      await tester.pumpAndSettle();
+      expect(find.text('3 / 19'), findsOneWidget);
+      expect(find.textContaining('Sesi siap'), findsWidgets);
+
+      // Inactive thumbnails are dimmed (opacity + grayscale wrapper
+      // inside the thumbnail's own subtree).
+      final dimmed = find.descendant(
+        of: find.byKey(const ValueKey('project-gallery-thumb-0')),
+        matching: find.byType(Opacity),
+      );
+      expect(dimmed, findsWidgets);
+      expect(tester.widget<Opacity>(dimmed.first).opacity, lessThan(0.6));
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('project-gallery-thumb-0')),
+          matching: find.byType(ColorFiltered),
+        ),
+        findsWidgets,
+      );
+
+      // Prev button moves back; next wraps around at the end.
+      await tester.ensureVisible(stageFinder);
+      await tester.tap(find.byKey(const ValueKey('project-gallery-prev')));
+      await tester.pumpAndSettle();
+      expect(find.text('2 / 19'), findsOneWidget);
+      expect(find.text('19 / 19'), findsNothing);
+      // Scroll the horizontal strip so the last thumbnail gets built.
+      for (var attempt = 0; attempt < 6; attempt++) {
+        if (find
+            .byKey(const ValueKey('project-gallery-thumb-18'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+        await tester.drag(find.byType(ListView).first, const Offset(-600, 0));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.byKey(const ValueKey('project-gallery-thumb-18')));
+      await tester.pumpAndSettle();
+      expect(find.text('19 / 19'), findsOneWidget);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('project-gallery-next')),
+      );
+      await tester.tap(find.byKey(const ValueKey('project-gallery-next')));
+      await tester.pumpAndSettle();
+      expect(find.text('1 / 19'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

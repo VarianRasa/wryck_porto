@@ -91,6 +91,14 @@ flutter:
     - assets/images/portfolio-mark-transparent.png
     - assets/images/jakarta-smart-city.png
     - assets/images/projects/
+    - assets/images/projects/focusbro/
+    - assets/images/projects/sim-online-ui/
+    - assets/images/projects/smart-employee-jsc-redesign/
+    - assets/images/projects/varian-canvas/
+    - assets/images/projects/var-lifeos/
+    - assets/images/projects/warrieck-studio/
+    - assets/images/projects/warrieck-timer/
+    - assets/images/projects/wryck-porto/
     - assets/animations/warrick_logo_splash.gif
     - assets/fonts/
     - assets/fonts/inter/OFL.txt

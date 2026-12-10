@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_models.dart';
@@ -80,8 +81,9 @@ class EntryDetailView extends StatelessWidget {
       );
       return info.canEmbed && info.type != LinkPreviewType.video;
     });
+    final hasGallery = entry.previewItems.isNotEmpty;
     PortfolioMediaItem? standaloneVideoItem;
-    if (!hasScreenshot && hasLiveNonVideoEmbed) {
+    if (!hasGallery && !hasScreenshot && hasLiveNonVideoEmbed) {
       for (final item in entry.mediaItems) {
         if (item.kind == PortfolioMediaKind.video) {
           standaloneVideoItem = item;
@@ -90,7 +92,29 @@ class EntryDetailView extends StatelessWidget {
       }
     }
     var hasLiveWebFallbackCard = false;
-    final inlineMediaItems = hasScreenshot
+    final inlineMediaItems = hasGallery
+        ? entry.mediaItems
+              .where((item) {
+                if (item.kind == PortfolioMediaKind.image ||
+                    item.kind == PortfolioMediaKind.video) {
+                  return false;
+                }
+                final uri = item.uri;
+                if (uri == null) return false;
+                final info = LinkPreviewInfo.fromUri(
+                  uri,
+                  contentType: item.contentType,
+                  fileName: item.fileName,
+                  mediaKind: item.kind,
+                );
+                if (!info.canEmbed && info.isWebsiteWithPreviewFallback) {
+                  hasLiveWebFallbackCard = true;
+                  return true;
+                }
+                return info.canEmbed;
+              })
+              .toList(growable: false)
+        : hasScreenshot
         ? entry.mediaItems
               .where((item) {
                 if (item.kind == PortfolioMediaKind.image) {
@@ -132,7 +156,8 @@ class EntryDetailView extends StatelessWidget {
         fileName: item.fileName,
         mediaKind: item.kind,
       );
-      return info.canEmbed || (hasScreenshot && info.isWebsiteWithPreviewFallback);
+      return info.canEmbed ||
+          ((hasScreenshot || hasGallery) && info.isWebsiteWithPreviewFallback);
     });
 
     return Column(
@@ -304,7 +329,8 @@ class EntryDetailView extends StatelessWidget {
                   previewAssetPath: entry.previewAssetPath,
                 ),
         ],
-        if ((entry.previewAssetPath != null &&
+        if (hasGallery ||
+            (entry.previewAssetPath != null &&
                 entry.previewAssetPath!.isNotEmpty &&
                 !hasLiveWebFallbackCard) ||
             standaloneVideoItem != null) ...[
@@ -315,7 +341,13 @@ class EntryDetailView extends StatelessWidget {
                 : 'PRATINJAU PROYEK',
             quietEditorial: quietEditorial,
           ),
-          if (standaloneVideoItem != null && quietEditorial)
+          if (hasGallery)
+            _ProjectPreviewGallery(
+              key: ValueKey('project-gallery-${entry.slug}'),
+              items: entry.previewItems,
+              language: language,
+            )
+          else if (standaloneVideoItem != null && quietEditorial)
             _InlineMediaPreview(
               items: [standaloneVideoItem],
               language: language,
@@ -369,8 +401,7 @@ class EntryDetailView extends StatelessWidget {
             language: language,
             accent: accent,
             suppressNetworkImagePreview:
-                hasScreenshot ||
-                entry.kind == PortfolioEntryKind.certification,
+                hasScreenshot || entry.kind == PortfolioEntryKind.certification,
           ),
         ],
         if (entry.detailParagraphsFor(language).isNotEmpty) ...[
@@ -720,7 +751,8 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
             widget.previewAssetPath != null &&
             widget.previewAssetPath!.isNotEmpty &&
             !_forceWebsiteEmbed;
-        final activeEmbedInfo = info != null && !info.canEmbed && _forceWebsiteEmbed
+        final activeEmbedInfo =
+            info != null && !info.canEmbed && _forceWebsiteEmbed
             ? LinkPreviewInfo.fromUri(
                 info.sourceUri,
                 contentType: option.item.contentType,
@@ -730,7 +762,8 @@ class _InlineMediaPreviewState extends State<_InlineMediaPreview> {
               )
             : info;
 
-        final previewContent = option.localImage || info?.type == LinkPreviewType.image
+        final previewContent =
+            option.localImage || info?.type == LinkPreviewType.image
             ? _MediaImagePreview(
                 item: option.item,
                 language: widget.language,
@@ -1153,7 +1186,8 @@ class _CertificationPreviewGroups extends StatelessWidget {
       if (info == null) continue;
       if (lowerTitle.contains('bnsp')) {
         bnspItems.add((item, info));
-      } else if (lowerTitle.contains('ibm') || lowerTitle.contains('hacktiv8')) {
+      } else if (lowerTitle.contains('ibm') ||
+          lowerTitle.contains('hacktiv8')) {
         if (item.kind == PortfolioMediaKind.image) {
           ibmCredentials.add((item, info));
         } else {
@@ -1228,9 +1262,7 @@ class _CertificationPreviewGroups extends StatelessWidget {
                 actionLabel: folderUrl == null
                     ? null
                     : (_isEnglish ? 'Open folder' : 'Buka folder'),
-                onAction: folderUrl == null
-                    ? null
-                    : () => _openUrl(folderUrl),
+                onAction: folderUrl == null ? null : () => _openUrl(folderUrl),
               ),
               const SizedBox(height: 16),
               ..._buildStackedTiles(
@@ -1389,43 +1421,43 @@ class _CertificatePreviewTile extends StatelessWidget {
                 ? CrossAxisAlignment.start
                 : CrossAxisAlignment.center,
             children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.title,
-                    maxLines: compact ? 2 : 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: QuietEditorialTheme.withWeight(
-                      theme.textTheme.titleSmall?.copyWith(
-                        color: tokens.textPrimary,
-                      ),
-                      FontWeight.w500,
-                    ),
-                  ),
-                  if (!compact &&
-                      item.description != null &&
-                      item.description!.trim().isNotEmpty) ...[
-                    const SizedBox(height: 2),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      item.description!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: tokens.textMuted,
+                      item.title,
+                      maxLines: compact ? 2 : 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: QuietEditorialTheme.withWeight(
+                        theme.textTheme.titleSmall?.copyWith(
+                          color: tokens.textPrimary,
+                        ),
+                        FontWeight.w500,
                       ),
                     ),
+                    if (!compact &&
+                        item.description != null &&
+                        item.description!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        item.description!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: tokens.textMuted,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            TextButton.icon(
-              onPressed: onOpenExternal,
-              style: QuietEditorialTheme.textLinkStyle(context),
-              icon: const Icon(QuietEditorialIcons.externalLink, size: 13),
-              label: Text(openLabel),
-            ),
-          ],
+              const SizedBox(width: 8),
+              TextButton.icon(
+                onPressed: onOpenExternal,
+                style: QuietEditorialTheme.textLinkStyle(context),
+                icon: const Icon(QuietEditorialIcons.externalLink, size: 13),
+                label: Text(openLabel),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 8),
@@ -1592,14 +1624,9 @@ class _MediaCardState extends State<_MediaCard> {
               ? widget.quietEditorial
                     ? BoxDecoration(
                         color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(
-                          _focused ? 3 : 0,
-                        ),
+                        borderRadius: BorderRadius.circular(_focused ? 3 : 0),
                         border: _focused && quietTokens != null
-                            ? Border.all(
-                                color: quietTokens.focus,
-                                width: 1.5,
-                              )
+                            ? Border.all(color: quietTokens.focus, width: 1.5)
                             : Border(
                                 bottom: BorderSide(color: theme.dividerColor),
                               ),
@@ -1910,6 +1937,509 @@ class _MetadataLine extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Big stage + horizontal thumbnail strip gallery for the PROJECT PREVIEW
+/// section. Image items use bundled asset paths; video items use absolute
+/// https URLs (classified by [LinkPreviewInfo]) and render through
+/// [PlatformLinkPreview] only for the active item.
+class _ProjectPreviewGallery extends StatefulWidget {
+  const _ProjectPreviewGallery({
+    super.key,
+    required this.items,
+    required this.language,
+  });
+
+  final List<PortfolioMediaItem> items;
+  final PortfolioLanguage language;
+
+  @override
+  State<_ProjectPreviewGallery> createState() => _ProjectPreviewGalleryState();
+}
+
+class _PreviousGalleryItemIntent extends Intent {
+  const _PreviousGalleryItemIntent();
+}
+
+class _NextGalleryItemIntent extends Intent {
+  const _NextGalleryItemIntent();
+}
+
+class _ProjectPreviewGalleryState extends State<_ProjectPreviewGallery> {
+  int _index = 0;
+  final ScrollController _thumbScrollController = ScrollController();
+  static const double _thumbWidth = 128;
+  static const double _thumbSpacing = 8;
+
+  @override
+  void didUpdateWidget(covariant _ProjectPreviewGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_index >= widget.items.length) {
+      _index = widget.items.isEmpty ? 0 : widget.items.length - 1;
+    }
+  }
+
+  @override
+  void dispose() {
+    _thumbScrollController.dispose();
+    super.dispose();
+  }
+
+  bool get _isEnglish => widget.language == PortfolioLanguage.en;
+
+  void _goTo(int index) {
+    if (widget.items.isEmpty) return;
+    final next =
+        ((index % widget.items.length) + widget.items.length) %
+        widget.items.length;
+    setState(() => _index = next);
+    _scrollThumbIntoView(next);
+  }
+
+  void _scrollThumbIntoView(int index) {
+    if (!_thumbScrollController.hasClients) return;
+    final disableAnimations =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final itemExtent = _thumbWidth + _thumbSpacing;
+    final target =
+        (index * itemExtent) -
+        (_thumbScrollController.position.viewportDimension / 2) +
+        (_thumbWidth / 2);
+    final clamped = target.clamp(
+      _thumbScrollController.position.minScrollExtent,
+      _thumbScrollController.position.maxScrollExtent,
+    );
+    if (disableAnimations) {
+      _thumbScrollController.jumpTo(clamped);
+    } else {
+      _thumbScrollController.animateTo(
+        clamped,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
+  String _itemLabel(PortfolioMediaItem item) {
+    final title = item.title.trim();
+    if (title.isNotEmpty) return title;
+    final segment = item.url.split('/').last;
+    return segment.isEmpty ? item.url : segment;
+  }
+
+  Widget _stageContent(
+    BuildContext context,
+    PortfolioMediaItem item,
+    QuietEditorialTokens tokens,
+  ) {
+    if (item.kind == PortfolioMediaKind.video) {
+      final uri = item.uri;
+      final info = uri == null
+          ? null
+          : LinkPreviewInfo.fromUri(
+              uri,
+              contentType: item.contentType,
+              fileName: item.fileName,
+              mediaKind: item.kind,
+            );
+      if (info != null && info.canEmbed) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(2),
+          child: PlatformLinkPreview(
+            info: info,
+            label: _itemLabel(item),
+            backgroundColor: tokens.surface,
+          ),
+        );
+      }
+      return _galleryError(context, item, tokens);
+    }
+
+    final isNetwork =
+        item.url.startsWith('http://') || item.url.startsWith('https://');
+    final image = isNetwork
+        ? Image.network(
+            item.url,
+            fit: BoxFit.contain,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) =>
+                _galleryError(context, item, tokens),
+          )
+        : Image.asset(
+            item.url,
+            fit: BoxFit.contain,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) =>
+                _galleryError(context, item, tokens),
+          );
+    return image;
+  }
+
+  Widget _galleryError(
+    BuildContext context,
+    PortfolioMediaItem item,
+    QuietEditorialTokens tokens,
+  ) {
+    return ColoredBox(
+      color: tokens.surface,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            _isEnglish
+                ? 'Image not found:\n${item.url}'
+                : 'Gambar tidak ditemukan:\n${item.url}',
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: tokens.textMuted),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _thumbImage(PortfolioMediaItem item, QuietEditorialTokens tokens) {
+    final isNetwork =
+        item.url.startsWith('http://') || item.url.startsWith('https://');
+    final image = isNetwork
+        ? Image.network(
+            item.url,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) => ColoredBox(
+              color: tokens.surface,
+              child: const Center(
+                child: Icon(Icons.broken_image_outlined, size: 18),
+              ),
+            ),
+          )
+        : Image.asset(
+            item.url,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) => ColoredBox(
+              color: tokens.surface,
+              child: const Center(
+                child: Icon(Icons.broken_image_outlined, size: 18),
+              ),
+            ),
+          );
+    return image;
+  }
+
+  Widget _videoThumb(String posterUrl, QuietEditorialTokens tokens) {
+    final isNetwork =
+        posterUrl.startsWith('http://') || posterUrl.startsWith('https://');
+    return isNetwork
+        ? Image.network(
+            posterUrl,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) => ColoredBox(
+              color: tokens.surface,
+              child: const Center(
+                child: Icon(Icons.videocam_outlined, size: 18),
+              ),
+            ),
+          )
+        : Image.asset(
+            posterUrl,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) => ColoredBox(
+              color: tokens.surface,
+              child: const Center(
+                child: Icon(Icons.videocam_outlined, size: 18),
+              ),
+            ),
+          );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = widget.items;
+    if (items.isEmpty) return const SizedBox.shrink();
+    final tokens = QuietEditorialTokens.of(context);
+    final theme = Theme.of(context);
+    final index = _index.clamp(0, items.length - 1);
+    final active = items[index];
+    final hasMultiple = items.length > 1;
+
+    final stage = Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(2),
+        border: Border.all(color: tokens.borderSubtle),
+        color: tokens.surface,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: AspectRatio(
+        key: const ValueKey('project-gallery-stage'),
+        aspectRatio: 16 / 9,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            GestureDetector(
+              onHorizontalDragEnd: hasMultiple
+                  ? (details) {
+                      if (details.primaryVelocity != null &&
+                          details.primaryVelocity! < -200) {
+                        _goTo(index + 1);
+                      } else if (details.primaryVelocity != null &&
+                          details.primaryVelocity! > 200) {
+                        _goTo(index - 1);
+                      }
+                    }
+                  : null,
+              child: _stageContent(context, active, tokens),
+            ),
+            if (hasMultiple)
+              Positioned(
+                left: 8,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: _GalleryArrowButton(
+                    key: const ValueKey('project-gallery-prev'),
+                    icon: Icons.chevron_left,
+                    tooltip: _isEnglish ? 'Previous' : 'Sebelumnya',
+                    onPressed: () => _goTo(index - 1),
+                    tokens: tokens,
+                  ),
+                ),
+              ),
+            if (hasMultiple)
+              Positioned(
+                right: 8,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: _GalleryArrowButton(
+                    key: const ValueKey('project-gallery-next'),
+                    icon: Icons.chevron_right,
+                    tooltip: _isEnglish ? 'Next' : 'Berikutnya',
+                    onPressed: () => _goTo(index + 1),
+                    tokens: tokens,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    return FocusableActionDetector(
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.arrowLeft):
+            _PreviousGalleryItemIntent(),
+        SingleActivator(LogicalKeyboardKey.arrowRight):
+            _NextGalleryItemIntent(),
+      },
+      actions: {
+        _PreviousGalleryItemIntent: CallbackAction<_PreviousGalleryItemIntent>(
+          onInvoke: (_) {
+            _goTo(index - 1);
+            return null;
+          },
+        ),
+        _NextGalleryItemIntent: CallbackAction<_NextGalleryItemIntent>(
+          onInvoke: (_) {
+            _goTo(index + 1);
+            return null;
+          },
+        ),
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          stage,
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  label: _itemLabel(active),
+                  child: Text(
+                    _itemLabel(active),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.textSecondary,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '${index + 1} / ${items.length}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.textMuted,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+          if (hasMultiple) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 76,
+              child: ListView.separated(
+                controller: _thumbScrollController,
+                scrollDirection: Axis.horizontal,
+                itemCount: items.length,
+                separatorBuilder: (context, _) =>
+                    const SizedBox(width: _thumbSpacing),
+                itemBuilder: (context, thumbIndex) {
+                  final item = items[thumbIndex];
+                  final isActive = thumbIndex == index;
+                  final isVideo = item.kind == PortfolioMediaKind.video;
+                  final poster = item.description;
+                  final label = _itemLabel(item);
+                  final thumbChild = isVideo
+                      ? (poster != null && poster.trim().isNotEmpty
+                            ? _videoThumb(poster, tokens)
+                            : ColoredBox(
+                                color: tokens.surface,
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.play_circle_outline,
+                                    size: 28,
+                                  ),
+                                ),
+                              ))
+                      : _thumbImage(item, tokens);
+                  return Semantics(
+                    button: true,
+                    selected: isActive,
+                    label: label,
+                    child: Tooltip(
+                      message: label,
+                      child: InkWell(
+                        key: ValueKey('project-gallery-thumb-$thumbIndex'),
+                        onTap: () => _goTo(thumbIndex),
+                        child: SizedBox(
+                          width: _thumbWidth,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(2),
+                                    border: Border.all(
+                                      color: isActive
+                                          ? tokens.focus
+                                          : tokens.borderSubtle,
+                                      width: isActive ? 2 : 1,
+                                    ),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(2),
+                                    child: isActive
+                                        ? thumbChild
+                                        : Opacity(
+                                            opacity: 0.45,
+                                            child: ColorFiltered(
+                                              colorFilter:
+                                                  const ColorFilter.matrix(
+                                                    <double>[
+                                                      0.2126,
+                                                      0.7152,
+                                                      0.0722,
+                                                      0,
+                                                      0,
+                                                      0.2126,
+                                                      0.7152,
+                                                      0.0722,
+                                                      0,
+                                                      0,
+                                                      0.2126,
+                                                      0.7152,
+                                                      0.0722,
+                                                      0,
+                                                      0,
+                                                      0,
+                                                      0,
+                                                      0,
+                                                      1,
+                                                      0,
+                                                    ],
+                                                  ),
+                                              child: thumbChild,
+                                            ),
+                                          ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                isVideo
+                                    ? (_isEnglish
+                                          ? 'Video · $label'
+                                          : 'Video · $label')
+                                    : label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: isActive
+                                      ? tokens.textPrimary
+                                      : tokens.textMuted,
+                                  fontWeight: isActive
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _GalleryArrowButton extends StatelessWidget {
+  const _GalleryArrowButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+    required this.tokens,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onPressed;
+  final QuietEditorialTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: tokens.surface.withValues(alpha: 0.88),
+      shape: const CircleBorder(side: BorderSide(color: Colors.transparent)),
+      child: IconButton(
+        icon: Icon(icon, size: 22),
+        color: tokens.textPrimary,
+        tooltip: tooltip,
+        onPressed: onPressed,
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      ),
     );
   }
 }

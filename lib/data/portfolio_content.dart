@@ -421,7 +421,110 @@ final portfolioEntries = <PortfolioEntry>[
             'Desain UI/UX aplikasi SIM Online di Figma (Login Page, Register Page, dan Play Page).',
       ),
     ],
-    tags: const ['Figma', 'UI/UX', 'UPNVJ', 'Login Page', 'Register Page', 'Play Page'],
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Slideshow desain SIM Online (Figma) — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/sim-online-ui/hero.mp4',
+        description: 'assets/images/projects/sim-online-ui/09-home.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Splash screen',
+        url: 'assets/images/projects/sim-online-ui/01-splash.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Onboarding 1',
+        url: 'assets/images/projects/sim-online-ui/02-onboarding-1.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Onboarding 2',
+        url: 'assets/images/projects/sim-online-ui/03-onboarding-2.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Login dengan email',
+        url: 'assets/images/projects/sim-online-ui/04-login-email.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Login dengan nomor HP',
+        url: 'assets/images/projects/sim-online-ui/05-login-phone.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Register',
+        url: 'assets/images/projects/sim-online-ui/06-register.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Verifikasi OTP',
+        url: 'assets/images/projects/sim-online-ui/07-otp.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Lupa kata sandi',
+        url: 'assets/images/projects/sim-online-ui/08-forgot.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Home / beranda',
+        url: 'assets/images/projects/sim-online-ui/09-home.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Popup menu SIM',
+        url: 'assets/images/projects/sim-online-ui/10-popup-menu.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Notifikasi',
+        url: 'assets/images/projects/sim-online-ui/11-notifications.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Mulai ujian (Play)',
+        url: 'assets/images/projects/sim-online-ui/12-exam-start.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Soal ujian',
+        url: 'assets/images/projects/sim-online-ui/13-exam-question.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Navigasi soal',
+        url: 'assets/images/projects/sim-online-ui/14-exam-navigate.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Tinjau jawaban',
+        url: 'assets/images/projects/sim-online-ui/15-exam-review.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Hasil ujian',
+        url: 'assets/images/projects/sim-online-ui/16-exam-result.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Profil pengguna',
+        url: 'assets/images/projects/sim-online-ui/17-profile.webp',
+      ),
+    ],
+    tags: const [
+      'Figma',
+      'UI/UX',
+      'UPNVJ',
+      'Login Page',
+      'Register Page',
+      'Play Page',
+    ],
   ),
   PortfolioEntry(
     slug: 'necliv-application',
@@ -576,6 +679,120 @@ final portfolioEntries = <PortfolioEntry>[
             'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
         description:
             'Rancangan UI/UX dan prototype Smart Employee JSC di Figma.',
+      ),
+    ],
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Slideshow desain Smart Employee (Figma) — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/smart-employee-jsc-redesign/hero.mp4',
+        description:
+            'assets/images/projects/smart-employee-jsc-redesign/03-figma-landing.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — halaman Login',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/01-live-login.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Lupa password',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/02-live-forgot.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Landing page',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/03-figma-landing.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Login',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/04-figma-login.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Dashboard admin',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/05-figma-dashboard.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Dashboard pegawai',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/06-figma-dashboard-2.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Dashboard PIC',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/07-figma-dashboard-3.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Dashboard kasatpel',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/08-figma-dashboard-4.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Kepegawaian',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/09-figma-kepegawaian.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Kalender',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/10-figma-kalender.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Data Persona',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/11-figma-persona.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Laporan',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/12-figma-laporan.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Laporan (arsip)',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/13-figma-laporan-2.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma Mobile — Beranda',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/14-figma-mobile-home.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma Mobile — Dashboard',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/15-figma-mobile-dashboard.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma Mobile — Presensi',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/16-figma-mobile-presensi.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Figma — Alur autentikasi',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/17-figma-auth.webp',
       ),
     ],
     tags: const ['Jakarta Smart City', 'UI/UX', 'Responsive Design', 'Review'],
@@ -801,7 +1018,8 @@ final portfolioEntries = <PortfolioEntry>[
             'https://drive.google.com/file/d/1EnNaPnCtjNXf0nx4DhqPbV-9u7Q6-zKA/view?usp=sharing',
         description:
             'Stiker digital IBM SkillsBuild untuk IBM Granite Models for Software Development.',
-        fileName: 'Digital Sticker_IBM Granite Models for Software Development.png',
+        fileName:
+            'Digital Sticker_IBM Granite Models for Software Development.png',
         contentType: 'image/png',
       ),
       PortfolioMediaItem(
@@ -944,6 +1162,52 @@ final portfolioEntries = <PortfolioEntry>[
     ],
     categories: const ['Web', 'UI/UX'],
     previewAssetPath: 'assets/images/projects/wryck-porto.png',
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough portofolio ini — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/wryck-porto/hero.mp4',
+        description: 'assets/images/projects/wryck-porto/01-hero-id.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Hero portofolio (ID)',
+        url: 'assets/images/projects/wryck-porto/01-hero-id.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Hero portofolio (EN)',
+        url: 'assets/images/projects/wryck-porto/02-hero-en.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Tema gelap (EN)',
+        url: 'assets/images/projects/wryck-porto/03-dark-en.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Pencarian proyek "timer"',
+        url: 'assets/images/projects/wryck-porto/04-search.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Detail proyek Smart Employee',
+        url: 'assets/images/projects/wryck-porto/05-detail-smart-employee.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Detail Skills',
+        url: 'assets/images/projects/wryck-porto/06-skills-detail.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Detail proyek SIM Online',
+        url: 'assets/images/projects/wryck-porto/07-detail-sim-online.webp',
+      ),
+    ],
     outcomes: const [
       'Informasi karier dan proyek tersedia dalam pengalaman web yang terstruktur dan dapat dicari.',
       'Konten portofolio dapat diperbarui tanpa mengubah kode halaman secara langsung.',
@@ -1002,6 +1266,68 @@ final portfolioEntries = <PortfolioEntry>[
     ],
     categories: const ['Mobile/Web', 'UI/UX', 'Creative Tools'],
     previewAssetPath: 'assets/images/projects/varian-canvas.png',
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough Varian Canvas — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/varian-canvas/hero.mp4',
+        description:
+            'assets/images/projects/varian-canvas/02-canvas-shape.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Canvas guest — LOCAL ONLY',
+        url: 'assets/images/projects/varian-canvas/01-canvas-guest.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Canvas dengan shape tergambar',
+        url: 'assets/images/projects/varian-canvas/02-canvas-shape.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Canvas + flyout Notes & Cards',
+        url: 'assets/images/projects/varian-canvas/03-canvas-sticky.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Layers panel — Object Tree',
+        url: 'assets/images/projects/varian-canvas/04-layers.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'AI Agent panel',
+        url: 'assets/images/projects/varian-canvas/05-ai-panel.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Library',
+        url: 'assets/images/projects/varian-canvas/06-library.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Plus',
+        url: 'assets/images/projects/varian-canvas/07-plus.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Capture',
+        url: 'assets/images/projects/varian-canvas/08-capture.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Settings canvas',
+        url: 'assets/images/projects/varian-canvas/09-settings.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Auth (Supabase)',
+        url: 'assets/images/projects/varian-canvas/10-auth.webp',
+      ),
+    ],
     outcomes: const [
       'Satu workspace canvas mendukung alur kerja ide, media, dan kolaborasi.',
       'Pekerjaan generasi 3D diproses secara asinkron dan hasil GLB dapat dimasukkan kembali ke canvas.',
@@ -1063,6 +1389,87 @@ final portfolioEntries = <PortfolioEntry>[
     ],
     categories: const ['Mobile/Web', 'Productivity'],
     previewAssetPath: 'assets/images/projects/var-lifeos.png',
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough Var LifeOS — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/var-lifeos/hero.mp4',
+        description: 'assets/images/projects/var-lifeos/01-landing.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Landing page Var LifeOS',
+        url: 'assets/images/projects/var-lifeos/01-landing.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Kalender harian kosong',
+        url: 'assets/images/projects/var-lifeos/02-calendar.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Timeline harian dengan node',
+        url: 'assets/images/projects/var-lifeos/03-timeline.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Canvas hari — Life Explorer',
+        url: 'assets/images/projects/var-lifeos/04-canvas.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Canvas dengan node editor terbuka',
+        url: 'assets/images/projects/var-lifeos/05-canvas-seeded.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Node editor — prioritas & subtask',
+        url: 'assets/images/projects/var-lifeos/06-node-editor.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Board view (Open/Planned/Doing)',
+        url: 'assets/images/projects/var-lifeos/07-board.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Table view semua node',
+        url: 'assets/images/projects/var-lifeos/08-table.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Insights panel',
+        url: 'assets/images/projects/var-lifeos/09-insights.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Graph panel',
+        url: 'assets/images/projects/var-lifeos/10-graph.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Workspaces panel',
+        url: 'assets/images/projects/var-lifeos/11-workspaces.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Collab panel — join room',
+        url: 'assets/images/projects/var-lifeos/12-collab.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Settings — prompt signed-out',
+        url: 'assets/images/projects/var-lifeos/13-settings.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Mobile — table view',
+        url: 'assets/images/projects/var-lifeos/14-mobile-table.webp',
+      ),
+    ],
     mediaItems: const [
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
@@ -1120,6 +1527,107 @@ final portfolioEntries = <PortfolioEntry>[
     ],
     categories: const ['Fitness', 'Mobile/Web'],
     previewAssetPath: 'assets/images/projects/warrieck-timer.png',
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough Warrieck Timer — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        description: 'assets/images/projects/warrieck-timer/01-dashboard.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Training Hub — Dashboard berisi rutinitas',
+        url: 'assets/images/projects/warrieck-timer/01-dashboard.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Detail rutinitas Morning Burner',
+        url: 'assets/images/projects/warrieck-timer/02-routine-detail.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Sesi siap — READY 10:00',
+        url: 'assets/images/projects/warrieck-timer/03-session-ready.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Sesi berjalan — WORK PHASE',
+        url: 'assets/images/projects/warrieck-timer/04-session-running.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Sesi dijeda — PAUSED',
+        url: 'assets/images/projects/warrieck-timer/05-session-paused.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Dialog Workout Finished',
+        url: 'assets/images/projects/warrieck-timer/06-session-finished.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Workout History',
+        url: 'assets/images/projects/warrieck-timer/07-history.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Pengaturan AMRAP',
+        url: 'assets/images/projects/warrieck-timer/08-amrap-setup.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Pengaturan TABATA',
+        url: 'assets/images/projects/warrieck-timer/09-tabata-setup.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Pengaturan FOR TIME',
+        url: 'assets/images/projects/warrieck-timer/10-fortime-setup.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Pengaturan EMOM',
+        url: 'assets/images/projects/warrieck-timer/11-emom-setup.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Form Add Workout Routine',
+        url: 'assets/images/projects/warrieck-timer/12-add-workout.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Form workout terisi latihan',
+        url: 'assets/images/projects/warrieck-timer/13-workout-filled.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Settings timer',
+        url: 'assets/images/projects/warrieck-timer/14-settings.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Form Add Exercise',
+        url: 'assets/images/projects/warrieck-timer/15-add-exercise.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Interval Timer Studio',
+        url: 'assets/images/projects/warrieck-timer/16-timer-studio.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Mobile — TABATA setup',
+        url: 'assets/images/projects/warrieck-timer/17-mobile-tabata.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Mobile — sesi berjalan',
+        url: 'assets/images/projects/warrieck-timer/18-mobile-running.webp',
+      ),
+    ],
     outcomes: const [
       'Empat format latihan waktu tersedia dalam satu alur, dari pengaturan hingga sesi berjalan.',
       'Rutinitas, riwayat sesi, dan streak mendukung latihan yang berulang dan personal.',
@@ -1184,6 +1692,63 @@ final portfolioEntries = <PortfolioEntry>[
     ],
     categories: const ['Creative Tools', 'Mobile/Web'],
     previewAssetPath: 'assets/images/projects/warrieck-studio.png',
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough Warrieck Studio — Video',
+        url:
+            'https://varianwarrick.web.app/videos/projects/warrieck-studio/hero.mp4',
+        description:
+            'assets/images/projects/warrieck-studio/02-editor-photo.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Landing & dropzone upload',
+        url: 'assets/images/projects/warrieck-studio/01-landing.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Editor foto — rotate & slider warna',
+        url: 'assets/images/projects/warrieck-studio/02-editor-photo.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Dialog konfirmasi publish',
+        url: 'assets/images/projects/warrieck-studio/03-publish-dialog.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Error publish — quota Storage',
+        url: 'assets/images/projects/warrieck-studio/04-publish-error.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Editor video — Trim & Speed',
+        url: 'assets/images/projects/warrieck-studio/05-editor-video.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Gallery / Riwayat publik',
+        url: 'assets/images/projects/warrieck-studio/06-gallery.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Privacy',
+        url: 'assets/images/projects/warrieck-studio/07-privacy.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Terms',
+        url: 'assets/images/projects/warrieck-studio/08-terms.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Halaman Contact & Report',
+        url: 'assets/images/projects/warrieck-studio/09-contact.webp',
+      ),
+    ],
     outcomes: const [
       'Alur edit dan berbagi media tersedia dalam satu aplikasi web.',
       'Tautan publik memudahkan hasil akhir dibagikan kepada orang lain.',
@@ -1243,12 +1808,68 @@ final portfolioEntries = <PortfolioEntry>[
       'The live preview above runs the FocusBro web workspace at a 16:9 (1920x1080) viewport, while the preview below plays a screen-recorded walkthrough of the native Android app.',
     ],
     categories: const ['Productivity', 'Flutter'],
+    previewItems: const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Demo aplikasi Android FocusBro — Video',
+        url: 'https://varianwarrick.web.app/videos/projects/focusbro/hero.mp4',
+        description: 'assets/images/projects/focusbro/03-focus-running.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Onboarding FocusBro',
+        url: 'assets/images/projects/focusbro/01-onboarding.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Focus timer idle 25:00',
+        url: 'assets/images/projects/focusbro/02-focus-idle.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Focus timer berjalan',
+        url: 'assets/images/projects/focusbro/03-focus-running.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Quick Stats dialog',
+        url: 'assets/images/projects/focusbro/04-quick-stats.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Smart Agenda dengan task',
+        url: 'assets/images/projects/focusbro/05-agenda.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Smart Notes — daftar catatan',
+        url: 'assets/images/projects/focusbro/06-notes.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Note editor dengan toolbar',
+        url: 'assets/images/projects/focusbro/07-note-editor.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'PDF Reader membaca sample.pdf',
+        url: 'assets/images/projects/focusbro/08-pdf-reader.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Settings FocusBro',
+        url: 'assets/images/projects/focusbro/09-settings.webp',
+      ),
+    ],
     mediaItems: const [
       PortfolioMediaItem(
         kind: PortfolioMediaKind.link,
         title: 'Live Web App',
         url: 'https://focusbro-workspace.web.app/',
-        description: 'Aplikasi web workspace FocusBro (pratinjau interaktif 16:9 1920x1080).',
+        description:
+            'Aplikasi web workspace FocusBro (pratinjau interaktif 16:9 1920x1080).',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.video,

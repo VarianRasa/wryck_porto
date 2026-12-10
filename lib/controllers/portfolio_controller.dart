@@ -427,10 +427,7 @@ class PortfolioController extends ChangeNotifier {
             (item) => item.url.contains('smartemployee-app-59c4f.web.app'),
           )) {
         merged = merged.copyWith(
-          mediaItems: [
-            local.mediaItems.first,
-            ...merged.mediaItems,
-          ],
+          mediaItems: [local.mediaItems.first, ...merged.mediaItems],
         );
       } else if (local.mediaItems.isNotEmpty &&
           _needsProjectMediaSync(local.slug, merged.mediaItems)) {
@@ -438,6 +435,11 @@ class PortfolioController extends ChangeNotifier {
       }
       if (remote.mediaItems.isNotEmpty && merged.mediaItems.isEmpty) {
         merged = merged.copyWith(mediaItems: remote.mediaItems);
+      }
+      // Gallery items are curated in code; a stale Firestore doc must not
+      // wipe them, so local previewItems always win.
+      if (local.previewItems.isNotEmpty) {
+        merged = merged.copyWith(previewItems: local.previewItems);
       }
       return merged;
     }).toList();
@@ -458,10 +460,12 @@ class PortfolioController extends ChangeNotifier {
       'var-lifeos' => !urls.contains('https://var-lifeos.web.app/'),
       'focusbro' =>
         !urls.contains('https://focusbro-workspace.web.app/') ||
-        !urls.contains('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
+            !urls.contains(
+              'https://varianwarrick.web.app/videos/focusbro-demo.mp4',
+            ),
       'warrieck-timer' =>
         !urls.contains('https://warrieck-timer.web.app/') ||
-        !urls.contains('https://github.com/VarianRasa/warrieck'),
+            !urls.contains('https://github.com/VarianRasa/warrieck'),
       _ => false,
     };
   }

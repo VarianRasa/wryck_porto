@@ -107,49 +107,45 @@ void main() {
     );
   });
 
-  test(
-    'CV-backed skill, interest, certificate, and tool facts are complete',
-    () {
-      final skills = portfolioEntryBySlug['skills']!;
-      final interests = portfolioEntryBySlug['interests']!;
-      final certification = portfolioEntryBySlug['certification']!;
-      final tools = portfolioEntryBySlug['tools']!;
+  test('CV-backed skill, interest, certificate, and tool facts are complete', () {
+    final skills = portfolioEntryBySlug['skills']!;
+    final interests = portfolioEntryBySlug['interests']!;
+    final certification = portfolioEntryBySlug['certification']!;
+    final tools = portfolioEntryBySlug['tools']!;
 
-      expect(skills.bullets.join(' '), contains('Creativity'));
-      expect(skills.bullets.join(' '), contains('Flutter'));
-      expect(skills.bullets.join(' '), contains('Rust'));
-      expect(skills.bullets.join(' '), contains('PostgreSQL'));
-      expect(
-        interests.bullets,
-        ['Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.'],
-      );
-      expect(
-        interests.summary,
-        'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
-      );
-      expect(certification.bullets, hasLength(5));
-      expect(
-        certification.bullets,
-        contains('Code Generations and Optimization Certificate.'),
-      );
-      expect(
-        certification.mediaItems.map((item) => item.title),
-        containsAll([
-          'BNSP — Junior Web Programmer',
-          'IBM — Code Generation and Optimization Using IBM Granite',
-          'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
-          'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
-          'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
-          'IBM × Hacktiv8 — Certification Milestone',
-          'IBM — Google Drive Folder',
-        ]),
-      );
-      expect(tools.bullets.join(' '), contains('Pencil'));
-      expect(tools.bullets.join(' '), contains('Hermes Agent'));
-      expect(tools.bullets.join(' '), contains('Factory Droid'));
-      expect(tools.bullets.join(' '), contains('Microsoft Office'));
-    },
-  );
+    expect(skills.bullets.join(' '), contains('Creativity'));
+    expect(skills.bullets.join(' '), contains('Flutter'));
+    expect(skills.bullets.join(' '), contains('Rust'));
+    expect(skills.bullets.join(' '), contains('PostgreSQL'));
+    expect(interests.bullets, [
+      'Software Development, System Analysis, UI/UX Design, Database Management, Artificial Intelligence.',
+    ]);
+    expect(
+      interests.summary,
+      'Software Development, System Analysis, UI/UX Design, Database Management, dan Artificial Intelligence.',
+    );
+    expect(certification.bullets, hasLength(5));
+    expect(
+      certification.bullets,
+      contains('Code Generations and Optimization Certificate.'),
+    );
+    expect(
+      certification.mediaItems.map((item) => item.title),
+      containsAll([
+        'BNSP — Junior Web Programmer',
+        'IBM — Code Generation and Optimization Using IBM Granite',
+        'IBM SkillsBuild — Code Generation & Optimization (MDL-566)',
+        'IBM SkillsBuild — Use Generative AI for Software Development (MDL-504)',
+        'IBM SkillsBuild — IBM Granite Models for Software Development (MDL-567)',
+        'IBM × Hacktiv8 — Certification Milestone',
+        'IBM — Google Drive Folder',
+      ]),
+    );
+    expect(tools.bullets.join(' '), contains('Pencil'));
+    expect(tools.bullets.join(' '), contains('Hermes Agent'));
+    expect(tools.bullets.join(' '), contains('Factory Droid'));
+    expect(tools.bullets.join(' '), contains('Microsoft Office'));
+  });
 
   test(
     'CV project entries include Var and Varian while retaining extra projects',
@@ -258,13 +254,85 @@ void main() {
       contains('https://varianwarrick.web.app/'),
     );
     expect(
-      portfolioEntryBySlug['smart-employee-jsc-redesign']!.mediaItems
-          .map((m) => m.url),
+      portfolioEntryBySlug['smart-employee-jsc-redesign']!.mediaItems.map(
+        (m) => m.url,
+      ),
       containsAll([
         'https://smartemployee-app-59c4f.web.app/',
         'https://www.figma.com/design/r10lGMOZeP6sKeAgdUPUNj/CloneSmartEmployee?node-id=0-1&t=b0FeIjReUYajnvC4-1',
       ]),
     );
+  });
+
+  test('gallery preview items reference existing assets and hosted videos', () {
+    const slugsWithGallery = [
+      'warrieck-timer',
+      'var-lifeos',
+      'warrieck-studio',
+      'focusbro',
+      'varian-canvas',
+      'smart-employee-jsc-redesign',
+      'sim-online-ui',
+      'wryck-porto',
+    ];
+    for (final slug in slugsWithGallery) {
+      final entry = portfolioEntryBySlug[slug]!;
+      expect(
+        entry.previewItems,
+        isNotEmpty,
+        reason: '$slug should expose a preview gallery',
+      );
+      expect(
+        entry.previewItems.first.kind,
+        PortfolioMediaKind.video,
+        reason: '$slug gallery should start with the walkthrough video',
+      );
+      for (final item in entry.previewItems) {
+        if (item.kind == PortfolioMediaKind.image) {
+          expect(item.url, startsWith('assets/images/projects/$slug/'));
+          expect(
+            File(item.url).existsSync(),
+            isTrue,
+            reason: '${item.url} should exist for $slug',
+          );
+        } else if (item.kind == PortfolioMediaKind.video) {
+          expect(
+            item.url,
+            'https://varianwarrick.web.app/videos/projects/$slug/hero.mp4',
+            reason: '$slug hero video URL',
+          );
+          final localPath = item.url.replaceFirst(
+            'https://varianwarrick.web.app/',
+            'web/',
+          );
+          expect(
+            File(localPath).existsSync(),
+            isTrue,
+            reason: '$localPath should exist for $slug',
+          );
+          final poster = item.description;
+          expect(poster, isNotNull, reason: '$slug video needs a poster');
+          expect(
+            File(poster!).existsSync(),
+            isTrue,
+            reason: 'poster $poster should exist for $slug',
+          );
+        }
+      }
+    }
+
+    for (final slug in [
+      'chemtwist-application-ui',
+      'necliv-application',
+      'data-warehouse-olap',
+      'varian-careers-website',
+    ]) {
+      expect(
+        portfolioEntryBySlug[slug]!.previewItems,
+        isEmpty,
+        reason: '$slug has no obtainable visuals and stays gallery-free',
+      );
+    }
   });
 
   test('filters cover all web projects including FocusBro and Careers', () {
