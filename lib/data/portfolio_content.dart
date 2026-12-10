@@ -684,17 +684,17 @@ final portfolioEntries = <PortfolioEntry>[
     previewItems: const [
       PortfolioMediaItem(
         kind: PortfolioMediaKind.video,
-        title: 'Slideshow desain Smart Employee (Figma) — Video',
+        title: 'Walkthrough aplikasi Smart Employee (live) — Video',
         url:
             'https://varianwarrick.web.app/videos/projects/smart-employee-jsc-redesign/hero.mp4',
         description:
-            'assets/images/projects/smart-employee-jsc-redesign/03-figma-landing.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/03-live-dashboard.webp',
         contentType: 'video/mp4',
         fileName: 'hero.mp4',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Live app — halaman Login',
+        title: 'Live app — Halaman login',
         url:
             'assets/images/projects/smart-employee-jsc-redesign/01-live-login.webp',
       ),
@@ -706,93 +706,123 @@ final portfolioEntries = <PortfolioEntry>[
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Landing page',
+        title: 'Live app — Dashboard pegawai',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/03-figma-landing.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/03-live-dashboard.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Login',
+        title: 'Live app — Data Persona / profil',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/04-figma-login.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/04-live-profile.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Dashboard admin',
+        title: 'Live app — Absensi (Kepegawaian)',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/05-figma-dashboard.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/05-live-attendance.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Dashboard pegawai',
+        title: 'Live app — Daftar pekerjaan',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/06-figma-dashboard-2.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/06-live-jobs.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Dashboard PIC',
+        title: 'Live app — Tambah pekerjaan',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/07-figma-dashboard-3.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/07-live-jobs-add.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Dashboard kasatpel',
+        title: 'Live app — Daftar proyek',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/08-figma-dashboard-4.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/08-live-projects.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Kepegawaian',
+        title: 'Live app — Dashboard proyek & grafik',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/09-figma-kepegawaian.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/09-live-projects-dashboard.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Kalender',
+        title: 'Live app — Grafik status proyek',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/10-figma-kalender.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/10-live-projects-chart.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Data Persona',
+        title: 'Live app — Pengajuan proyek',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/11-figma-persona.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/11-live-projects-submission.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Laporan',
+        title: 'Live app — Riwayat proyek',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/12-figma-laporan.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/12-live-projects-history.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Laporan (arsip)',
+        title: 'Live app — Kalender / agenda',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/13-figma-laporan-2.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/13-live-calendar.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma Mobile — Beranda',
+        title: 'Live app — Laporan bulanan',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/14-figma-mobile-home.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/14-live-reports.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma Mobile — Dashboard',
+        title: 'Live app — Tambah laporan',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/15-figma-mobile-dashboard.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/15-live-reports-add.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma Mobile — Presensi',
+        title: 'Live app — Arsip laporan',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/16-figma-mobile-presensi.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/16-live-reports-archive.webp',
       ),
       PortfolioMediaItem(
         kind: PortfolioMediaKind.image,
-        title: 'Figma — Alur autentikasi',
+        title: 'Live app — Notifikasi',
         url:
-            'assets/images/projects/smart-employee-jsc-redesign/17-figma-auth.webp',
+            'assets/images/projects/smart-employee-jsc-redesign/17-live-notifications.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Approval proyek (PIC)',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/18-live-approval-pic.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Laporan perlu review (PIC)',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/19-live-reports-review-pic.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Kelola pengguna (Admin)',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/20-live-users-admin.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Tambah pengguna (Admin)',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/21-live-users-add-admin.webp',
+      ),
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: 'Live app — Dashboard admin',
+        url:
+            'assets/images/projects/smart-employee-jsc-redesign/22-live-dashboard-admin.webp',
       ),
     ],
     tags: const ['Jakarta Smart City', 'UI/UX', 'Responsive Design', 'Review'],
