@@ -459,6 +459,9 @@ class PortfolioController extends ChangeNotifier {
       'focusbro' =>
         !urls.contains('https://focusbro-workspace.web.app/') ||
         !urls.contains('https://varianwarrick.web.app/videos/focusbro-demo.mp4'),
+      'warrieck-timer' =>
+        !urls.contains('https://warrieck-timer.web.app/') ||
+        !urls.contains('https://github.com/VarianRasa/warrieck'),
       _ => false,
     };
   }
