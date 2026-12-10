@@ -335,6 +335,265 @@ void main() {
     }
   });
 
+  test('gallery allowlist accepts curated asset and hero video paths', () {
+    expect(
+      isCuratedGalleryAssetPath(
+        'assets/images/projects/warrieck-timer/01-dashboard.webp',
+        'warrieck-timer',
+      ),
+      isTrue,
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        'warrieck-timer',
+      ),
+      isTrue,
+    );
+  });
+
+  test('gallery allowlist rejects non-curated URLs', () {
+    // Images must be bundled assets of the owning entry.
+    expect(
+      isCuratedGalleryAssetPath(
+        'https://evil.example/a.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'http://169.254.169.254/a.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'assets/images/projects/var-lifeos/01-landing.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+      reason: 'asset of another entry',
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'assets/images/projects/warrieck-timer/../secret.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'assets/images/projects/warrieck-timer\\evil.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryAssetPath(
+        'assets/images/projects/warrieck-timer/01-dashboard.webp',
+        '',
+      ),
+      isFalse,
+    );
+
+    // Videos must be the first-party hero for the owning entry.
+    expect(
+      isCuratedGalleryVideoUrl(
+        'https://evil.example/videos/projects/warrieck-timer/hero.mp4',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'http://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        'warrieck-timer',
+      ),
+      isFalse,
+      reason: 'http is not allowed',
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'https://varianwarrick.web.app/videos/projects/var-lifeos/hero.mp4',
+        'warrieck-timer',
+      ),
+      isFalse,
+      reason: 'video of another entry',
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4?token=abc',
+        'warrieck-timer',
+      ),
+      isFalse,
+      reason: 'query params are not allowed',
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'https://user:pass@varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        'warrieck-timer',
+      ),
+      isFalse,
+      reason: 'user info is not allowed',
+    );
+    expect(
+      isCuratedGalleryVideoUrl(
+        'assets/images/projects/warrieck-timer/01-dashboard.webp',
+        'warrieck-timer',
+      ),
+      isFalse,
+    );
+  });
+
+  test('remote previewItems are sanitized on JSON read', () {
+    final json = <String, dynamic>{
+      'slug': 'warrieck-timer',
+      'kind': 'project',
+      'title': 'Timer',
+      'summary': 'Summary',
+      'detailParagraphs': <String>[],
+      'previewItems': <Map<String, dynamic>>[
+        {
+          'kind': 'video',
+          'title': 'Walkthrough',
+          'url':
+              'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+          'description':
+              'assets/images/projects/warrieck-timer/01-dashboard.webp',
+          'contentType': 'video/mp4',
+          'fileName': 'hero.mp4',
+        },
+        {
+          'kind': 'image',
+          'title': 'Dashboard',
+          'url': 'assets/images/projects/warrieck-timer/01-dashboard.webp',
+        },
+        {
+          'kind': 'image',
+          'title': 'Remote tracking pixel',
+          'url': 'https://evil.example/track.webp',
+        },
+        {
+          'kind': 'video',
+          'title': 'Foreign video',
+          'url': 'https://evil.example/movie.mp4',
+          'description': 'https://evil.example/poster.webp',
+        },
+        {
+          'kind': 'image',
+          'title': 'Other project asset',
+          'url': 'assets/images/projects/var-lifeos/01-landing.webp',
+        },
+      ],
+    };
+
+    final restored = PortfolioEntry.fromJson(Map<String, dynamic>.from(json));
+
+    expect(restored.previewItems.map((item) => item.url), [
+      'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+      'assets/images/projects/warrieck-timer/01-dashboard.webp',
+    ]);
+    expect(restored.previewItems.first.description, isNotNull);
+  });
+
+  test('gallery video with hostile poster keeps video but drops poster', () {
+    final sanitized = sanitizeGalleryItems(const [
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.video,
+        title: 'Walkthrough',
+        url:
+            'https://varianwarrick.web.app/videos/projects/warrieck-timer/hero.mp4',
+        description: 'https://evil.example/poster.webp',
+        contentType: 'video/mp4',
+        fileName: 'hero.mp4',
+      ),
+    ], 'warrieck-timer');
+
+    expect(sanitized, hasLength(1));
+    expect(sanitized.single.description, isNull);
+  });
+
+  test('gallery sanitizer caps item count and title length', () {
+    final longTitle = 'x' * (kMaxGalleryTextLength + 50);
+    final items = <PortfolioMediaItem>[
+      PortfolioMediaItem(
+        kind: PortfolioMediaKind.image,
+        title: longTitle,
+        url: 'assets/images/projects/warrieck-timer/01-dashboard.webp',
+      ),
+      for (var i = 0; i < kMaxGalleryItems + 5; i++)
+        PortfolioMediaItem(
+          kind: PortfolioMediaKind.image,
+          title: 'Page $i',
+          url: 'assets/images/projects/warrieck-timer/page-$i.webp',
+        ),
+    ];
+
+    final sanitized = sanitizeGalleryItems(items, 'warrieck-timer');
+
+    expect(sanitized, hasLength(kMaxGalleryItems));
+    expect(sanitized.first.title.length, kMaxGalleryTextLength);
+  });
+
+  test('gallery JSON round-trip preserves curated items', () {
+    final original = portfolioEntryBySlug['warrieck-timer']!;
+
+    final restored = PortfolioEntry.fromJson(
+      Map<String, dynamic>.from(original.toJson()),
+    );
+
+    expect(restored.previewItems, hasLength(original.previewItems.length));
+    expect(
+      restored.previewItems.map((item) => item.url),
+      original.previewItems.map((item) => item.url),
+    );
+  });
+
+  test('remote gallery injection cannot change merged entries', () async {
+    const channel = MethodChannel('posthog_flutter');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null),
+    );
+
+    final controller = PortfolioController(backend: _HostileGalleryBackend());
+    addTearDown(controller.dispose);
+
+    await controller.loadRemoteEntries();
+
+    // Local gallery wins for curated projects.
+    final timer = controller.entryBySlug['warrieck-timer']!;
+    expect(
+      timer.previewItems.map((item) => item.url),
+      portfolioEntryBySlug['warrieck-timer']!.previewItems.map(
+        (item) => item.url,
+      ),
+    );
+
+    // A slug with no local gallery stays gallery-free.
+    expect(
+      controller.entryBySlug['chemtwist-application-ui']!.previewItems,
+      isEmpty,
+    );
+
+    // Remote-only entries never gain a gallery from Firestore.
+    expect(
+      controller.entryBySlug['remote-gallery-project']!.previewItems,
+      isEmpty,
+    );
+  });
+
   test('filters cover all web projects including FocusBro and Careers', () {
     final controller = PortfolioController();
     addTearDown(controller.dispose);
@@ -406,6 +665,63 @@ class _RemoteNewEntryBackend extends DisabledPortfolioBackend {
       title: 'Remote Only Project',
       summary: 'Added via admin.',
       detailParagraphs: [],
+    ),
+  ];
+}
+
+/// Tries to inject non-curated gallery URLs through Firestore data.
+class _HostileGalleryBackend extends DisabledPortfolioBackend {
+  @override
+  bool get isConfigured => true;
+
+  @override
+  Future<List<PortfolioEntry>?> loadEntries() async => const [
+    PortfolioEntry(
+      slug: 'warrieck-timer',
+      kind: PortfolioEntryKind.project,
+      title: 'Remote Timer',
+      summary: 'Remote summary',
+      detailParagraphs: [],
+      previewItems: [
+        PortfolioMediaItem(
+          kind: PortfolioMediaKind.video,
+          title: 'Injected video',
+          url: 'https://evil.example/movie.mp4',
+        ),
+        PortfolioMediaItem(
+          kind: PortfolioMediaKind.image,
+          title: 'Injected image',
+          url: 'https://evil.example/track.webp',
+        ),
+      ],
+    ),
+    PortfolioEntry(
+      slug: 'chemtwist-application-ui',
+      kind: PortfolioEntryKind.project,
+      title: 'Remote ChemTwist',
+      summary: 'Remote summary',
+      detailParagraphs: [],
+      previewItems: [
+        PortfolioMediaItem(
+          kind: PortfolioMediaKind.image,
+          title: 'Injected image',
+          url: 'assets/images/projects/chemtwist-application-ui/01.webp',
+        ),
+      ],
+    ),
+    PortfolioEntry(
+      slug: 'remote-gallery-project',
+      kind: PortfolioEntryKind.project,
+      title: 'Remote Only Project',
+      summary: 'Added via admin.',
+      detailParagraphs: [],
+      previewItems: [
+        PortfolioMediaItem(
+          kind: PortfolioMediaKind.image,
+          title: 'Injected image',
+          url: 'assets/images/projects/remote-gallery-project/01.webp',
+        ),
+      ],
     ),
   ];
 }

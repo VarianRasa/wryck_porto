@@ -346,6 +346,7 @@ class EntryDetailView extends StatelessWidget {
               key: ValueKey('project-gallery-${entry.slug}'),
               items: entry.previewItems,
               language: language,
+              entrySlug: entry.slug,
             )
           else if (standaloneVideoItem != null && quietEditorial)
             _InlineMediaPreview(
@@ -1950,10 +1951,14 @@ class _ProjectPreviewGallery extends StatefulWidget {
     super.key,
     required this.items,
     required this.language,
+    required this.entrySlug,
   });
 
   final List<PortfolioMediaItem> items;
   final PortfolioLanguage language;
+
+  /// Slug of the owning entry; gallery assets/videos must belong to it.
+  final String entrySlug;
 
   @override
   State<_ProjectPreviewGallery> createState() => _ProjectPreviewGalleryState();
@@ -2036,14 +2041,25 @@ class _ProjectPreviewGalleryState extends State<_ProjectPreviewGallery> {
   ) {
     if (item.kind == PortfolioMediaKind.video) {
       final uri = item.uri;
-      final info = uri == null
-          ? null
-          : LinkPreviewInfo.fromUri(
+      // Gallery videos are first-party hero walkthroughs only. The model
+      // already enforces this allowlist; re-check here as defense in depth
+      // so a non-curated flow can never embed an arbitrary host.
+      final isCuratedVideo =
+          uri != null &&
+          uri.scheme == 'https' &&
+          uri.host.toLowerCase() == 'varianwarrick.web.app' &&
+          uri.userInfo.isEmpty &&
+          !uri.hasQuery &&
+          !uri.hasFragment &&
+          uri.path == '/videos/projects/${widget.entrySlug}/hero.mp4';
+      final info = isCuratedVideo
+          ? LinkPreviewInfo.fromUri(
               uri,
               contentType: item.contentType,
               fileName: item.fileName,
               mediaKind: item.kind,
-            );
+            )
+          : null;
       if (info != null && info.canEmbed) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(2),
@@ -2057,26 +2073,19 @@ class _ProjectPreviewGalleryState extends State<_ProjectPreviewGallery> {
       return _galleryError(context, item, tokens);
     }
 
-    final isNetwork =
-        item.url.startsWith('http://') || item.url.startsWith('https://');
-    final image = isNetwork
-        ? Image.network(
-            item.url,
-            fit: BoxFit.contain,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) =>
-                _galleryError(context, item, tokens),
-          )
-        : Image.asset(
-            item.url,
-            fit: BoxFit.contain,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) =>
-                _galleryError(context, item, tokens),
-          );
-    return image;
+    // Gallery images are bundled assets only; never fetch arbitrary network
+    // URLs from gallery data (the model also rejects non-asset paths).
+    if (!isCuratedGalleryAssetPath(item.url, widget.entrySlug)) {
+      return _galleryError(context, item, tokens);
+    }
+    return Image.asset(
+      item.url,
+      fit: BoxFit.contain,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) =>
+          _galleryError(context, item, tokens),
+    );
   }
 
   Widget _galleryError(
@@ -2104,64 +2113,43 @@ class _ProjectPreviewGalleryState extends State<_ProjectPreviewGallery> {
   }
 
   Widget _thumbImage(PortfolioMediaItem item, QuietEditorialTokens tokens) {
-    final isNetwork =
-        item.url.startsWith('http://') || item.url.startsWith('https://');
-    final image = isNetwork
-        ? Image.network(
-            item.url,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) => ColoredBox(
-              color: tokens.surface,
-              child: const Center(
-                child: Icon(Icons.broken_image_outlined, size: 18),
-              ),
-            ),
-          )
-        : Image.asset(
-            item.url,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) => ColoredBox(
-              color: tokens.surface,
-              child: const Center(
-                child: Icon(Icons.broken_image_outlined, size: 18),
-              ),
-            ),
-          );
-    return image;
+    // Thumbnails are bundled assets only (see _stageContent).
+    if (!isCuratedGalleryAssetPath(item.url, widget.entrySlug)) {
+      return ColoredBox(
+        color: tokens.surface,
+        child: const Center(child: Icon(Icons.broken_image_outlined, size: 18)),
+      );
+    }
+    return Image.asset(
+      item.url,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) => ColoredBox(
+        color: tokens.surface,
+        child: const Center(child: Icon(Icons.broken_image_outlined, size: 18)),
+      ),
+    );
   }
 
   Widget _videoThumb(String posterUrl, QuietEditorialTokens tokens) {
-    final isNetwork =
-        posterUrl.startsWith('http://') || posterUrl.startsWith('https://');
-    return isNetwork
-        ? Image.network(
-            posterUrl,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) => ColoredBox(
-              color: tokens.surface,
-              child: const Center(
-                child: Icon(Icons.videocam_outlined, size: 18),
-              ),
-            ),
-          )
-        : Image.asset(
-            posterUrl,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
-            errorBuilder: (context, error, stackTrace) => ColoredBox(
-              color: tokens.surface,
-              child: const Center(
-                child: Icon(Icons.videocam_outlined, size: 18),
-              ),
-            ),
-          );
+    // Posters are bundled assets only (validated in the model as well).
+    if (!isCuratedGalleryAssetPath(posterUrl, widget.entrySlug)) {
+      return ColoredBox(
+        color: tokens.surface,
+        child: const Center(child: Icon(Icons.videocam_outlined, size: 18)),
+      );
+    }
+    return Image.asset(
+      posterUrl,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) => ColoredBox(
+        color: tokens.surface,
+        child: const Center(child: Icon(Icons.videocam_outlined, size: 18)),
+      ),
+    );
   }
 
   @override

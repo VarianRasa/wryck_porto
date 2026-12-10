@@ -436,15 +436,27 @@ class PortfolioController extends ChangeNotifier {
       if (remote.mediaItems.isNotEmpty && merged.mediaItems.isEmpty) {
         merged = merged.copyWith(mediaItems: remote.mediaItems);
       }
-      // Gallery items are curated in code; a stale Firestore doc must not
-      // wipe them, so local previewItems always win.
-      if (local.previewItems.isNotEmpty) {
-        merged = merged.copyWith(previewItems: local.previewItems);
-      }
+      // Gallery items are curated in code only:
+      // * where local content defines a gallery, local items always win
+      //   (a stale Firestore doc must not wipe or alter them);
+      // * where local content has no gallery, remote items are dropped
+      //   instead of letting the doc change the PROJECT PREVIEW layout.
+      // The model allowlist additionally validates any previewItems that
+      // come over the wire.
+      merged = merged.copyWith(previewItems: local.previewItems);
       return merged;
     }).toList();
     final remoteOnly = remoteEntries
         .where((entry) => !localSlugs.contains(entry.slug))
+        // Gallery items are curated in code only; a remote-only entry must
+        // never gain a gallery (or change PROJECT PREVIEW layout) from
+        // Firestore data. The model allowlist additionally validates any
+        // previewItems that do arrive over the wire.
+        .map(
+          (entry) => entry.previewItems.isEmpty
+              ? entry
+              : entry.copyWith(previewItems: const []),
+        )
         .toList();
     return List<PortfolioEntry>.unmodifiable([...mergedLocal, ...remoteOnly]);
   }

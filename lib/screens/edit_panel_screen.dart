@@ -348,6 +348,10 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
       outcomes: _lines(_outcomesController),
       learnings: _lines(_learningsController),
       mediaItems: List<PortfolioMediaItem>.of(_mediaItems),
+      // Preserve the curated gallery; omitting it would persist an empty
+      // list to Firestore on save (the merge guard keeps local items
+      // winning, but the stored doc would lose the gallery).
+      previewItems: entry.previewItems,
     );
   }
 
@@ -432,6 +436,7 @@ class _EditPanelScreenState extends State<EditPanelScreen> {
           learnings: profile.learnings,
           mediaItems: profile.mediaItems,
           previewAssetPath: profile.previewAssetPath,
+          previewItems: profile.previewItems,
         ),
       );
     }

@@ -140,6 +140,104 @@ class PortfolioMediaItem {
   }
 }
 
+/// Gallery (`previewItems`) trust boundary.
+///
+/// Gallery entries are curated in code and bundled with the app, so remote
+/// Firestore data must never be able to inject arbitrary URLs into the
+/// gallery stage (which embeds video and loads images). An item is accepted
+/// only when it matches the curated patterns for its owning entry:
+///
+/// * image/poster: `assets/images/projects/<slug>/...` (bundled asset)
+/// * video: `https://varianwarrick.web.app/videos/projects/<slug>/hero.mp4`
+///   (exact host, path, and file name; no user info, query, or fragment)
+///
+/// Video posters reuse the item's `description`, so that field is accepted
+/// only when it matches the bundled-asset pattern. Item counts and string
+/// lengths are capped so a hostile doc cannot bloat the gallery.
+const int kMaxGalleryItems = 40;
+const int kMaxGalleryUrlLength = 512;
+const int kMaxGalleryTextLength = 300;
+
+bool isCuratedGalleryAssetPath(String path, String slug) {
+  final trimmed = path.trim();
+  if (trimmed.isEmpty || trimmed.length > kMaxGalleryUrlLength) {
+    return false;
+  }
+  if (slug.isEmpty || slug.contains('/') || slug.contains(r'\')) {
+    return false;
+  }
+  if (trimmed.contains('..') || trimmed.contains(r'\')) {
+    return false;
+  }
+  return trimmed.startsWith('assets/images/projects/$slug/');
+}
+
+bool isCuratedGalleryVideoUrl(String url, String slug) {
+  final trimmed = url.trim();
+  if (trimmed.isEmpty || trimmed.length > kMaxGalleryUrlLength) {
+    return false;
+  }
+  if (slug.isEmpty || slug.contains('/') || slug.contains(r'\')) {
+    return false;
+  }
+  final uri = Uri.tryParse(trimmed);
+  if (uri == null) return false;
+  if (uri.scheme != 'https') return false;
+  if (uri.host.toLowerCase() != 'varianwarrick.web.app') return false;
+  if (uri.userInfo.isNotEmpty || uri.hasQuery || uri.hasFragment) {
+    return false;
+  }
+  return uri.path == '/videos/projects/$slug/hero.mp4';
+}
+
+/// Returns the items that match the curated gallery patterns for [slug],
+/// with lengths capped and any invalid poster dropped. Order is preserved
+/// and the result is capped at [kMaxGalleryItems].
+List<PortfolioMediaItem> sanitizeGalleryItems(
+  Iterable<PortfolioMediaItem> items,
+  String slug,
+) {
+  final sanitized = <PortfolioMediaItem>[];
+  for (final item in items) {
+    if (sanitized.length >= kMaxGalleryItems) break;
+    final accepted = switch (item.kind) {
+      PortfolioMediaKind.image when isCuratedGalleryAssetPath(item.url, slug) =>
+        _capGalleryTitle(item),
+      PortfolioMediaKind.video when isCuratedGalleryVideoUrl(item.url, slug) =>
+        _sanitizeGalleryVideoPoster(item, slug),
+      _ => null,
+    };
+    if (accepted != null) sanitized.add(accepted);
+  }
+  return List.unmodifiable(sanitized);
+}
+
+PortfolioMediaItem _capGalleryTitle(PortfolioMediaItem item) {
+  if (item.title.length <= kMaxGalleryTextLength) return item;
+  return item.copyWith(title: item.title.substring(0, kMaxGalleryTextLength));
+}
+
+PortfolioMediaItem _sanitizeGalleryVideoPoster(
+  PortfolioMediaItem item,
+  String slug,
+) {
+  final poster = item.description;
+  final validPoster = poster != null && isCuratedGalleryAssetPath(poster, slug)
+      ? poster
+      : null;
+  if (validPoster == item.description &&
+      item.title.length <= kMaxGalleryTextLength) {
+    return item;
+  }
+  return item.copyWith(
+    title: item.title.length > kMaxGalleryTextLength
+        ? item.title.substring(0, kMaxGalleryTextLength)
+        : item.title,
+    description: validPoster,
+    replaceDescription: validPoster == null,
+  );
+}
+
 class PortfolioEntry {
   const PortfolioEntry({
     required this.slug,
@@ -341,7 +439,11 @@ class PortfolioEntry {
         'previewAssetPath',
         fallback?.previewAssetPath,
       ),
-      previewItems: _readPreviewItems(json, fallback?.previewItems ?? const []),
+      previewItems: _readPreviewItems(
+        json,
+        slug: readNullableString('slug', fallback?.slug) ?? '',
+        fallbackValue: fallback?.previewItems ?? const [],
+      ),
     );
   }
 
@@ -366,23 +468,28 @@ class PortfolioEntry {
   }
 
   static List<PortfolioMediaItem> _readPreviewItems(
-    Map<String, dynamic> json,
-    List<PortfolioMediaItem> fallbackValue,
-  ) {
+    Map<String, dynamic> json, {
+    required String slug,
+    required List<PortfolioMediaItem> fallbackValue,
+  }) {
     final value = json['previewItems'];
     if (value is! List) {
-      return fallbackValue;
+      return sanitizeGalleryItems(fallbackValue, slug);
     }
 
-    return value
+    final parsed = value
         .whereType<Map>()
         .map((rawItem) {
           return PortfolioMediaItem.fromJson(
             Map<String, dynamic>.from(rawItem),
           );
         })
-        .where((item) => item.url.trim().isNotEmpty)
-        .toList(growable: false);
+        .where((item) => item.url.trim().isNotEmpty);
+    // Remote gallery items are accepted only when they match the curated
+    // per-slug patterns (bundled assets / first-party hero videos). Local
+    // fallback items are validated by the same gate, so no code path lets
+    // a stale or hostile Firestore doc inject arbitrary gallery URLs.
+    return sanitizeGalleryItems(parsed, slug);
   }
 }
 
